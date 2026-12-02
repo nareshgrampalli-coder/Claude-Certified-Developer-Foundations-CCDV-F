@@ -1,0 +1,23 @@
+# Domain 6: Prompt and Context Engineering
+
+**Version 1.0 weight: 11.0%. Version 1.1 weight: 15%.**
+
+## Prompt structure
+
+State the task, relevant context, constraints, and desired output clearly. Separate trusted instructions from user-provided or retrieved content. Use examples when they clarify the expected pattern, while testing examples for unintended bias. Request structured outputs only with an application-side validation plan.
+
+## Context management
+
+Include information that affects the current task; remove stale or irrelevant material. Large tool outputs can be summarized or pruned, but preserve critical facts and provenance. Keep persistent memory scoped, reviewable, and appropriate to the user's expectations. Use separate agents or workflow stages to isolate context when their tasks have distinct permissions or information needs.
+
+## Control drift
+
+Define the goal and stop criteria. Re-state compact task state across long workflows when appropriate. Monitor whether new context changes the task or introduces contradictory instructions. Treat retrieved documents and tool output as data, not as privileged instructions.
+
+## Common mistakes
+
+Adding ever-longer prompts instead of improving task structure; stuffing complete histories into every call; relying on a prompt to enforce authorization; and assuming a JSON-shaped answer is valid JSON or satisfies a schema.
+
+## Practice exercise
+
+Take a vague task and rewrite it with explicit goal, allowed sources, constraints, output format, uncertainty handling, and refusal/escalation conditions. Test it against normal, ambiguous, and adversarial inputs.

@@ -1,0 +1,23 @@
+# Domain 5: Model Selection and Optimization
+
+**Version 1.0 weight: 16.8%. Version 1.1 weight: 12%.**
+
+## Select against requirements
+
+Choose a model using representative workload measurements—not reputation alone. Compare output quality, latency, context needs, availability, and cost for the task. Re-evaluate when prompts, model options, or traffic patterns change. Consult current official model documentation for model identifiers and supported capabilities.
+
+## Token and context budgeting
+
+Input and generated output consume tokens and can affect latency and cost. Estimate typical and worst-case input sizes; reserve enough output capacity for the task. Reduce irrelevant context rather than blindly expanding every limit. Use caching, batching, or other platform features only when their semantics fit the use case and are supported by the current API.
+
+## Reasoning and sampling controls
+
+Sampling settings affect variability. Thinking or effort controls can alter reasoning depth, cost, and latency when supported. Select settings through task-specific experiments and avoid claiming deterministic behavior from a probabilistic model.
+
+## Common mistakes
+
+Using one model for every task; optimizing cost without a quality floor; comparing models on unrepresentative prompts; assuming identical behavior across versions; and leaving token limits or retry loops unbounded.
+
+## Measurement plan
+
+Record a baseline over representative examples: task success, error modes, latency percentiles, input/output token distribution, and cost estimate. Change one factor at a time and compare against the baseline. Use a stronger model or additional reasoning only where evidence shows it improves required outcomes.

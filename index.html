@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Independent study resources for the Claude Certified Developer – Foundations exam.">
+  <title>Claude Developer Foundations | Study Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">Claude Developer <span>Foundations</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#domains">Domains</a>
+      <a href="#practice">Practice</a>
+      <a href="#plan">Study plan</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Independent certification study project</p>
+      <h1>Build Claude-powered software with confidence.</h1>
+      <p class="lede">A focused, hands-on study companion for the Claude Certified Developer – Foundations (CCDV-F). Learn the blueprint, practice production decisions, and track your progress locally.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#domains">Explore the domains</a>
+        <a class="button secondary" href="#practice">Start practice</a>
+        <a class="button secondary" href="docs/content/quick_start.md">Quick start guide</a>
+      </div>
+      <p class="notice"><strong>Blueprint note:</strong> Domain weights below follow the accessible exam guide. Verify the current exam guide before scheduling; the provider may update the blueprint.</p>
+    </section>
+
+    <section class="section" id="domains">
+      <div class="section-heading">
+        <div><p class="eyebrow">Exam blueprint</p><h2>Eight domains. One practical skill set.</h2></div>
+        <p>Weights are reproduced from the exam guide. Prioritize high-weight areas, but prepare across the complete blueprint.</p>
+      </div>
+      <div id="domain-list" class="domain-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section practice-section" id="practice">
+      <div class="section-heading">
+        <div><p class="eyebrow">Knowledge check</p><h2>Practice by making the call.</h2></div>
+        <p>Original, illustrative questions—not official exam items. Each question includes an explanation and domain attribution.</p>
+      </div>
+      <div class="practice-card">
+        <div class="practice-meta"><span id="question-count"></span><span id="question-domain"></span></div>
+        <h3 id="question-text">Loading practice question…</h3>
+        <form id="answer-form">
+          <fieldset id="answer-options"><legend class="sr-only">Choose one answer</legend></fieldset>
+          <div class="controls">
+            <button type="button" class="button secondary" id="previous-button">Previous</button>
+            <button type="submit" class="button primary" id="submit-button">Check answer</button>
+            <button type="button" class="button secondary" id="next-button">Next</button>
+          </div>
+        </form>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div class="practice-footer">
+          <button type="button" class="text-button" id="reset-button">Reset saved answers</button>
+          <span id="score"></span>
+        </div>
+      </div>
+      <p class="fine-print">Progress is stored in this browser using local storage. It is not uploaded. Clearing site data removes it.</p>
+    </section>
+
+    <section class="section" id="plan">
+      <div class="section-heading">
+        <div><p class="eyebrow">Four-week plan</p><h2>Study by building, not just reading.</h2></div>
+        <p>Designed for developers with API, JSON, CLI, and basic LLM experience. Adjust the pace to your schedule.</p>
+      </div>
+      <div class="plan-grid">
+        <article><span>01</span><h3>Map the platform</h3><p>Review the blueprint. Make a minimal Messages API integration, then inspect request/response structure, streaming, errors, and token usage.</p></article>
+        <article><span>02</span><h3>Design behavior</h3><p>Practice model selection, prompt structure, context boundaries, tool definitions, and the decision between a deterministic workflow and an agent.</p></article>
+        <article><span>03</span><h3>Make it production-ready</h3><p>Add validation, least-privilege tools, human approval for consequential actions, evaluation cases, observability, and recovery paths.</p></article>
+        <article><span>04</span><h3>Review and rehearse</h3><p>Revisit weak domains, explain tradeoffs aloud, build a small Claude Code or MCP exercise, and use official sources to confirm current details.</p></article>
+      </div>
+      <p class="fine-print"><a href="docs/content/ccdv_f_study_guide.md">Read the complete study guide</a> · <a href="docs/content/exam_strategy_and_study_tracker.md">Open exam strategy and study tracker</a></p>
+    </section>
+
+    <section class="section" id="sources">
+      <p class="eyebrow">Accuracy and scope</p>
+      <h2>Use authoritative, current references.</h2>
+      <p>This project is independent and is not affiliated with or endorsed by Anthropic. It does not reproduce exam questions, promise coverage, or predict an exam result. Certification logistics and domain weights can change.</p>
+      <ul class="source-list">
+        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf">Claude Certified Developer – Foundations Exam Guide (PDF)</a> — blueprint and domain descriptions. Accessed 2026-12-02.</li>
+        <li><a href="https://docs.anthropic.com/en/docs/intro-to-claude">Anthropic Claude documentation</a> — product and API documentation; consult the current documentation for implementation details.</li>
+        <li><a href="https://modelcontextprotocol.io/">Model Context Protocol documentation</a> — MCP specifications and implementation resources.</li>
+        <li><a href="https://academy.claude.com/">Claude Academy</a> — Anthropic learning resources.</li>
+      </ul>
+      <p class="fine-print">Exam item count, duration, passing score, registration, and question-format details are intentionally not stated here because they were not independently verified from a current official source while creating this project.</p>
+    </section>
+  </main>
+  <footer><span>Claude Developer Foundations Study Lab</span><span>Independent learning resource · Not an official exam product</span></footer>
+</body>
+</html>
