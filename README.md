@@ -86,10 +86,10 @@ The tests cover question-bank size and distribution, answer schema, shuffling, c
 
 ## GitHub Pages
 
-The site uses plain HTML, CSS, JavaScript, and JSON and requires no compilation. The deployment workflow attempts to enable GitHub Pages and configure its source as GitHub Actions on first run. If that is blocked by repository permissions:
+The site uses plain HTML, CSS, JavaScript, and JSON and requires no compilation. To publish from a branch:
 
-1. In the repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
-2. Push to `main`, or run **Deploy static site to GitHub Pages** from the **Actions** tab.
-3. Wait for the workflow to finish, then open the Pages URL shown in the workflow's `github-pages` deployment environment. For this repository, the expected URL is `https://nareshgrampalli-coder.github.io/Claude-Certified-Developer-Foundations-CCDV-F/`.
+1. In the repository, open **Settings → Pages**.
+2. Select **Deploy from a branch**, choose `main` and `/(root)`, then save.
+3. Wait for GitHub Pages to publish, then open `https://nareshgrampalli-coder.github.io/Claude-Certified-Developer-Foundations-CCDV-F/`.
 
-The workflow publishes the repository root as-is; it does not run a site generator or require a build step. Subsequent pushes to `main` deploy updates automatically.
+The `.nojekyll` file disables Jekyll processing so the domain-guide Markdown remains available as raw text to the site's reader. Subsequent pushes to `main` deploy updates automatically.
