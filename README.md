@@ -86,4 +86,10 @@ The tests cover question-bank size and distribution, answer schema, shuffling, c
 
 ## GitHub Pages
 
-Publish from the repository root. The site uses plain HTML, CSS, JavaScript, and JSON and requires no compilation.
+The site uses plain HTML, CSS, JavaScript, and JSON and requires no compilation. To publish it:
+
+1. In the repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
+2. Push to `main`, or run **Deploy static site to GitHub Pages** from the **Actions** tab.
+3. Wait for the workflow to finish, then open the Pages URL shown in the workflow's `github-pages` deployment environment. For this repository, the expected URL is `https://nareshgrampalli-coder.github.io/Claude-Certified-Developer-Foundations-CCDV-F/`.
+
+The workflow publishes the repository root as-is; it does not run a site generator or require a build step. Subsequent pushes to `main` deploy updates automatically.
