@@ -86,7 +86,7 @@ The tests cover question-bank size and distribution, answer schema, shuffling, c
 
 ## GitHub Pages
 
-The site uses plain HTML, CSS, JavaScript, and JSON and requires no compilation. To publish it:
+The site uses plain HTML, CSS, JavaScript, and JSON and requires no compilation. The deployment workflow attempts to enable GitHub Pages and configure its source as GitHub Actions on first run. If that is blocked by repository permissions:
 
 1. In the repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**.
 2. Push to `main`, or run **Deploy static site to GitHub Pages** from the **Actions** tab.
