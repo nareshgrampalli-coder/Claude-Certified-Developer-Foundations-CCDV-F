@@ -26,3 +26,8 @@ Embedding credentials in a frontend; swallowing API errors; assuming streaming c
 ## Decision exercise
 
 Given a feature requirement, sketch the trust boundary, request flow, response handling, failure behavior, and metrics before writing a prompt. Application correctness is a system property, not just a prompt property.
+
+## Authoritative reading
+
+- [Anthropic developer documentation](https://docs.anthropic.com/en/docs) — current Messages API and SDK references.
+- [Official CCDV-F exam guide](https://anthropic-partners.skilljar.com/page/partner-certifications) — verify current application and integration objectives.

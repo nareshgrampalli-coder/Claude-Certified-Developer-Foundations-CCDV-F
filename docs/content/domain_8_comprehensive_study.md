@@ -21,3 +21,8 @@ Overly broad tools; vague descriptions; unvalidated free-form arguments; leaking
 ## Practice exercise
 
 Design a read-only lookup tool and a separate update tool. Specify each schema, permission, error behavior, approval requirement, and test case. Review whether the agent can complete the task without needing unrelated capabilities.
+
+## Authoritative reading
+
+- [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28) — protocol roles and security requirements.
+- [Anthropic developer documentation](https://docs.anthropic.com/en/docs) — Claude tool use and integration guidance.

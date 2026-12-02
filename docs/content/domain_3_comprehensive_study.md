@@ -23,3 +23,8 @@ Granting broad command or filesystem access without need; assuming model-generat
 ## Hands-on exercise
 
 Use Claude Code on a small, non-sensitive repository task. Ask it to trace a bug, propose a minimal fix, edit the relevant file, run a focused test, and report limitations. Inspect whether it followed repository conventions and whether its validation actually covers the requested behavior.
+
+## Authoritative reading
+
+- [Claude Code documentation](https://docs.anthropic.com/en/docs/claude-code/overview) — product, configuration, and workflow references.
+- [Official CCDV-F exam guide](https://anthropic-partners.skilljar.com/page/partner-certifications) — confirm the current Claude Code objectives.

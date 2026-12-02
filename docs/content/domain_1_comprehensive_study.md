@@ -25,3 +25,8 @@ Do not delegate fixed steps to an unconstrained agent. Do not equate a longer ch
 ## Practice prompt
 
 For a task, write down which steps are invariant, where judgment is needed, what tools are permitted, how success is measured, and what happens when the agent cannot safely finish.
+
+## Authoritative reading
+
+- [Anthropic developer documentation](https://docs.anthropic.com/en/docs) — agent, tool-use, and API guidance.
+- [Official CCDV-F exam guide](https://anthropic-partners.skilljar.com/page/partner-certifications) — domain objectives and version updates.

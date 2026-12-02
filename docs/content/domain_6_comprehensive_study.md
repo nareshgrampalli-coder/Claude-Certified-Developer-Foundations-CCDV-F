@@ -21,3 +21,8 @@ Adding ever-longer prompts instead of improving task structure; stuffing complet
 ## Practice exercise
 
 Take a vague task and rewrite it with explicit goal, allowed sources, constraints, output format, uncertainty handling, and refusal/escalation conditions. Test it against normal, ambiguous, and adversarial inputs.
+
+## Authoritative reading
+
+- [Anthropic developer documentation](https://docs.anthropic.com/en/docs) — current prompting and context guidance.
+- [Official CCDV-F exam guide](https://anthropic-partners.skilljar.com/page/partner-certifications) — check version-specific prompt and context objectives.

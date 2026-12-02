@@ -1,0 +1,291 @@
+"use strict";
+
+(() => {
+  const storageKey = "ccdv-f-exam-session-v1";
+  const domains = [
+    "Agents and Workflows",
+    "Applications and Integration",
+    "Claude Code",
+    "Eval, Testing, and Debugging",
+    "Model Selection and Optimization",
+    "Prompt and Context Engineering",
+    "Security and Safety",
+    "Tools and MCPs"
+  ];
+  const elements = Object.fromEntries([
+    "error", "loading", "setup", "filterLabel", "count", "limit", "start", "resume", "reset",
+    "questionPanel", "questionProgress", "questionDomain", "questionText", "form",
+    "options", "instruction", "back", "submit", "forward", "pause", "scorecard", "feedback",
+    "results", "overall", "domainResults", "review", "finish"
+  ].map(key => [key, document.getElementById({
+    error: "exam-error", loading: "loading-state", setup: "setup-panel", filterLabel: "domain-filter-label",
+    count: "question-count-select", limit: "bank-limit", start: "start-button",
+    resume: "resume-button", reset: "reset-session-button",
+    questionPanel: "question-panel", questionProgress: "question-progress",
+    questionDomain: "question-domain", questionText: "question-text",
+    form: "question-form", options: "question-options",
+    instruction: "selection-instruction", back: "back-button",
+    submit: "answer-submit", forward: "forward-button",
+    pause: "pause-button", scorecard: "scorecard-button", feedback: "answer-feedback",
+    results: "results-panel", overall: "overall-result",
+    domainResults: "domain-results", review: "review-button",
+    finish: "finish-button"
+  }[key])]));
+  const requestedDomain = new URLSearchParams(window.location.search).get("domain");
+  const domainFilter = requestedDomain && /^[1-8]$/.test(requestedDomain) ? Number(requestedDomain) : null;
+  let bank = [];
+  let session = null;
+  let reviewMode = false;
+
+  function setError(message) {
+    elements.error.textContent = message;
+    elements.error.hidden = false;
+  }
+
+  function readSaved() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (!saved || !Array.isArray(saved.questionIds) || !saved.answers || typeof saved.answers !== "object") return null;
+      return saved;
+    } catch (error) {
+      console.error("Could not read saved practice session.", error);
+      setError("Saved practice progress could not be read. You can reset it and start a new session.");
+      return null;
+    }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(session));
+    } catch (error) {
+      console.error("Could not save practice session.", error);
+      setError("Progress could not be saved in this browser. Check storage availability before continuing.");
+    }
+  }
+
+  function getQuestions() {
+    const byId = new Map(bank.map(question => [question.id, question]));
+    return session.questionIds.map(id => byId.get(id)).filter(Boolean);
+  }
+
+  function currentQuestion() {
+    return bank.find(question => question.id === session.questionIds[session.currentIndex]);
+  }
+
+  function completed() {
+    return ExamCore.isComplete(session);
+  }
+
+  function showSetup() {
+    elements.setup.hidden = false;
+    elements.questionPanel.hidden = true;
+    elements.results.hidden = true;
+    const saved = readSaved();
+    const compatible = ExamCore.restoreSession(saved, bank, domainFilter || "all");
+    elements.resume.hidden = !compatible;
+    elements.reset.hidden = !saved;
+  }
+
+  function startNew() {
+    const saved = readSaved();
+    if (saved && !window.confirm("Starting a new session will replace the saved practice session. Continue?")) return;
+    const count = Number(elements.count.value);
+    let selected;
+    try {
+      selected = ExamCore.chooseQuestions(bank, count, domainFilter || null);
+    } catch (error) {
+      setError(error.message);
+      return;
+    }
+    session = ExamCore.createSession(selected, domainFilter || "all");
+    reviewMode = false;
+    save();
+    renderQuestion();
+  }
+
+  function resumeSaved() {
+    const saved = readSaved();
+    const restored = ExamCore.restoreSession(saved, bank, domainFilter || "all");
+    if (!restored) {
+      setError("No compatible saved session is available.");
+      return;
+    }
+    session = restored;
+    reviewMode = completed();
+    if (completed()) renderResults();
+    else renderQuestion();
+  }
+
+  function setSelectedDraft() {
+    if (!session || reviewMode) return;
+    const selected = [...elements.options.querySelectorAll("input:checked")].map(input => Number(input.value));
+    const question = currentQuestion();
+    if (selected.length) session.drafts[question.id] = selected;
+    else delete session.drafts[question.id];
+    save();
+  }
+
+  function renderQuestion() {
+    if (!session) return;
+    const question = currentQuestion();
+    if (!question) {
+      setError("A saved question is missing from the current question bank. Reset the saved session and begin again.");
+      return;
+    }
+    elements.setup.hidden = true;
+    elements.results.hidden = true;
+    elements.questionPanel.hidden = false;
+    elements.questionProgress.textContent = `Question ${session.currentIndex + 1} of ${session.questionIds.length}${reviewMode ? " · Review" : ""}`;
+    elements.questionDomain.textContent = domains[question.domain - 1];
+    elements.questionText.textContent = question.prompt;
+    elements.instruction.textContent = question.type === "multiple"
+      ? `Select ${question.answer.length} answers.`
+      : "Select one answer.";
+    elements.options.querySelectorAll(".option").forEach(option => option.remove());
+    const savedAnswer = session.answers[question.id];
+    const checkedValues = savedAnswer?.selected || session.drafts[question.id] || [];
+    question.options.forEach((text, index) => {
+      const label = document.createElement("label");
+      label.className = "option";
+      const input = document.createElement("input");
+      input.type = question.type === "multiple" ? "checkbox" : "radio";
+      input.name = "response";
+      input.value = String(index);
+      input.checked = checkedValues.includes(index);
+      input.disabled = reviewMode || Boolean(savedAnswer?.submitted);
+      label.append(input, document.createTextNode(text));
+      elements.options.append(label);
+    });
+    elements.feedback.className = "feedback";
+    elements.feedback.textContent = "";
+    if (savedAnswer?.submitted) {
+      const correct = ExamCore.isCorrect(question, savedAnswer.selected);
+      elements.feedback.classList.add(correct ? "correct" : "incorrect");
+      elements.feedback.textContent = `${correct ? "Correct. " : "Incorrect. "}${question.explanation}`;
+    }
+    elements.back.disabled = session.currentIndex === 0;
+    elements.forward.disabled = session.currentIndex === session.questionIds.length - 1;
+    elements.submit.hidden = reviewMode || Boolean(savedAnswer?.submitted);
+    elements.pause.hidden = reviewMode;
+    elements.scorecard.hidden = !reviewMode;
+    elements.back.textContent = reviewMode ? "Previous answer" : "Previous";
+    elements.forward.textContent = reviewMode ? "Next answer" : "Next";
+  }
+
+  function renderResults() {
+    if (!completed()) return;
+    const questions = getQuestions();
+    const answers = questions.map(question => ({ selected: session.answers[question.id].selected }));
+    const score = ExamCore.scoreSession(questions, answers, domains.length);
+    elements.setup.hidden = true;
+    elements.questionPanel.hidden = true;
+    elements.results.hidden = false;
+    elements.overall.textContent = `${score.correct} of ${score.total} correct (${score.percent}%). Practice feedback only; this is not an official exam score.`;
+    elements.domainResults.replaceChildren();
+    score.byDomain.forEach((result, index) => {
+      const item = document.createElement("article");
+      item.className = "result-item";
+      const heading = document.createElement("h3");
+      heading.textContent = domains[index];
+      const detail = document.createElement("p");
+      detail.textContent = `${result.correct} of ${result.total} correct`;
+      item.append(heading, detail);
+      elements.domainResults.append(item);
+    });
+  }
+
+  elements.form.addEventListener("change", setSelectedDraft);
+  elements.form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!session || reviewMode) return;
+    const question = currentQuestion();
+    const selected = [...elements.options.querySelectorAll("input:checked")].map(input => Number(input.value));
+    if (selected.length !== question.answer.length) {
+      elements.feedback.className = "feedback incorrect";
+      elements.feedback.textContent = question.type === "multiple"
+        ? `Select exactly ${question.answer.length} answers before submitting.`
+        : "Select an answer before submitting.";
+      return;
+    }
+    session.answers[question.id] = { selected, submitted: true };
+    delete session.drafts[question.id];
+    save();
+    if (completed()) renderResults();
+    else renderQuestion();
+  });
+  elements.back.addEventListener("click", () => {
+    session.currentIndex = Math.max(0, session.currentIndex - 1);
+    save();
+    renderQuestion();
+  });
+  elements.forward.addEventListener("click", () => {
+    session.currentIndex = Math.min(session.questionIds.length - 1, session.currentIndex + 1);
+    save();
+    renderQuestion();
+  });
+  elements.pause.addEventListener("click", () => {
+    save();
+    showSetup();
+  });
+  elements.start.addEventListener("click", startNew);
+  elements.resume.addEventListener("click", resumeSaved);
+  elements.reset.addEventListener("click", () => {
+    if (window.confirm("Permanently clear the saved practice session from this browser?")) {
+      localStorage.removeItem(storageKey);
+      session = null;
+      showSetup();
+    }
+  });
+  elements.review.addEventListener("click", () => {
+    reviewMode = true;
+    session.currentIndex = 0;
+    renderQuestion();
+  });
+  elements.scorecard.addEventListener("click", renderResults);
+  elements.finish.addEventListener("click", () => {
+    session = null;
+    showSetup();
+  });
+
+  async function initialize() {
+    try {
+      const response = await fetch("../content/question_bank.json");
+      if (!response.ok) throw new Error(`Question bank request failed (${response.status}).`);
+      bank = await response.json();
+      if (!Array.isArray(bank) || bank.length === 0) throw new Error("Question bank is empty or invalid.");
+      const scopedBank = domainFilter ? bank.filter(question => question.domain === domainFilter) : bank;
+      elements.filterLabel.textContent = domainFilter
+        ? `Domain practice: ${domains[domainFilter - 1]}`
+        : "Full-bank practice across all eight domains.";
+      const maxCount = Math.floor(scopedBank.length / 5) * 5;
+      elements.count.replaceChildren();
+      if (maxCount < 5) {
+        const option = document.createElement("option");
+        option.textContent = "Not enough questions for a five-question session";
+        option.value = "";
+        elements.count.append(option);
+        elements.count.disabled = true;
+        elements.start.disabled = true;
+        elements.limit.textContent = `This bank has ${scopedBank.length} available question(s); at least five are required.`;
+      } else {
+        for (let amount = 5; amount <= maxCount; amount += 5) {
+          const option = document.createElement("option");
+          option.value = String(amount);
+          option.textContent = String(amount);
+          elements.count.append(option);
+        }
+        elements.count.value = String(maxCount);
+        elements.limit.textContent = `${scopedBank.length} available; choose in increments of five.`;
+      }
+      elements.loading.hidden = true;
+      showSetup();
+    } catch (error) {
+      console.error("Could not initialize practice exam.", error);
+      elements.loading.hidden = true;
+      setError(`Could not load practice questions. ${error.message} Serve the project over HTTP instead of opening the file directly.`);
+      elements.start.disabled = true;
+    }
+  }
+
+  initialize();
+})();

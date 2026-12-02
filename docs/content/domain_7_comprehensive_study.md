@@ -26,3 +26,8 @@ Treating a model refusal as the sole security control; granting broad tools beca
 ## Threat-model prompt
 
 For each feature, identify the asset, trust boundary, attacker-controlled input, possible tool side effect, authorization check, data exposure, and recovery path. Test realistic malicious and malformed inputs in a safe environment.
+
+## Authoritative reading
+
+- [Anthropic developer documentation](https://docs.anthropic.com/en/docs) — current API and application security guidance.
+- [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28) — trust, consent, authorization, and security considerations.

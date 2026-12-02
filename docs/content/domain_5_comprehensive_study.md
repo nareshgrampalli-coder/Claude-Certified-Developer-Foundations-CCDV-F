@@ -21,3 +21,8 @@ Using one model for every task; optimizing cost without a quality floor; compari
 ## Measurement plan
 
 Record a baseline over representative examples: task success, error modes, latency percentiles, input/output token distribution, and cost estimate. Change one factor at a time and compare against the baseline. Use a stronger model or additional reasoning only where evidence shows it improves required outcomes.
+
+## Authoritative reading
+
+- [Anthropic developer documentation](https://docs.anthropic.com/en/docs) — current model, token, and API feature references.
+- [Official CCDV-F exam guide](https://anthropic-partners.skilljar.com/page/partner-certifications) — confirm current model-selection objectives and weight.

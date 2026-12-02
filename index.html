@@ -22,46 +22,37 @@
     <section class="hero">
       <p class="eyebrow">Independent certification study project</p>
       <h1>Build Claude-powered software with confidence.</h1>
-      <p class="lede">A focused, hands-on study companion for the Claude Certified Developer – Foundations (CCDV-F). Learn the blueprint, practice production decisions, and track your progress locally.</p>
+      <p class="lede">A hands-on study companion for developers building production applications with Claude. Explore the eight-domain blueprint, read study guides, and take an original 100-question practice exam.</p>
       <div class="hero-actions">
         <a class="button primary" href="#domains">Explore the domains</a>
         <a class="button secondary" href="#practice">Start practice</a>
         <a class="button secondary" href="docs/content/quick_start.md">Quick start guide</a>
       </div>
-      <p class="notice"><strong>Blueprint note:</strong> Domain weights below follow the accessible exam guide. Verify the current exam guide before scheduling; the provider may update the blueprint.</p>
+      <p class="notice"><strong>Blueprint transition:</strong> Version 1.0 is effective through December 6, 2026; Version 1.1 is stated to take effect December 7, 2026. Domain cards show both weights. The 100-item question bank follows the Version 1.1 distribution, assuming a study target on or after that date.</p>
     </section>
 
     <section class="section" id="domains">
       <div class="section-heading">
         <div><p class="eyebrow">Exam blueprint</p><h2>Eight domains. One practical skill set.</h2></div>
-        <p>Weights are reproduced from the exam guide. Prioritize high-weight areas, but prepare across the complete blueprint.</p>
+        <p>Review both effective versions. Practice allocation follows the announced Version 1.1 weights; the domain order follows the official guide.</p>
       </div>
+      <p id="home-loading" role="status">Loading domain links…</p>
       <div id="domain-list" class="domain-grid" aria-live="polite"></div>
+      <p id="home-error" class="error-state" role="alert" hidden>Domain links could not be initialized. Reload the page or use the study guide list in the README.</p>
+      <noscript><p class="error-state">Enable JavaScript to display the generated domain links. The study guide files remain available in <a href="docs/content/ccdv_f_study_guide.md">the guide</a>.</p></noscript>
     </section>
 
     <section class="section practice-section" id="practice">
       <div class="section-heading">
-        <div><p class="eyebrow">Knowledge check</p><h2>Practice by making the call.</h2></div>
-        <p>Original, illustrative questions—not official exam items. Each question includes an explanation and domain attribution.</p>
+        <div><p class="eyebrow">100 original questions</p><h2>Practice by making the call.</h2></div>
+        <p>Choose a session size in multiples of five or practice a single domain. New sessions are shuffled; saved sessions can be resumed on this device.</p>
       </div>
       <div class="practice-card">
-        <div class="practice-meta"><span id="question-count"></span><span id="question-domain"></span></div>
-        <h3 id="question-text">Loading practice question…</h3>
-        <form id="answer-form">
-          <fieldset id="answer-options"><legend class="sr-only">Choose one answer</legend></fieldset>
-          <div class="controls">
-            <button type="button" class="button secondary" id="previous-button">Previous</button>
-            <button type="submit" class="button primary" id="submit-button">Check answer</button>
-            <button type="button" class="button secondary" id="next-button">Next</button>
-          </div>
-        </form>
-        <p id="feedback" class="feedback" aria-live="polite"></p>
-        <div class="practice-footer">
-          <button type="button" class="text-button" id="reset-button">Reset saved answers</button>
-          <span id="score"></span>
-        </div>
+        <h3>Start a practice session</h3>
+        <p>The practice exam reports overall and per-domain correct answers after all selected questions have been submitted. Multiple-response answers are scored as exact-set correct or incorrect for this exercise only.</p>
+        <a class="button primary" href="docs/pages/exam.html">Open practice exam</a>
       </div>
-      <p class="fine-print">Progress is stored in this browser using local storage. It is not uploaded. Clearing site data removes it.</p>
+      <p class="fine-print">Progress is stored in this browser's local storage, not uploaded. Resetting requires confirmation. No separate foundational framework is prescribed in the CCDV-F guide; framework practice is therefore not invented.</p>
     </section>
 
     <section class="section" id="plan">
@@ -81,14 +72,15 @@
     <section class="section" id="sources">
       <p class="eyebrow">Accuracy and scope</p>
       <h2>Use authoritative, current references.</h2>
-      <p>This project is independent and is not affiliated with or endorsed by Anthropic. It does not reproduce exam questions, promise coverage, or predict an exam result. Certification logistics and domain weights can change.</p>
+      <p>This project is independent and is not affiliated with or endorsed by Anthropic. It does not reproduce exam questions, promise coverage, or predict an exam result. Confirm the effective guide on your exam date.</p>
       <ul class="source-list">
-        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf">Claude Certified Developer – Foundations Exam Guide (PDF)</a> — blueprint and domain descriptions. Accessed 2026-12-02.</li>
-        <li><a href="https://docs.anthropic.com/en/docs/intro-to-claude">Anthropic Claude documentation</a> — product and API documentation; consult the current documentation for implementation details.</li>
-        <li><a href="https://modelcontextprotocol.io/">Model Context Protocol documentation</a> — MCP specifications and implementation resources.</li>
-        <li><a href="https://academy.claude.com/">Claude Academy</a> — Anthropic learning resources.</li>
+        <li><a href="https://anthropic-partners.skilljar.com/page/partner-certifications">Anthropic partner certification page</a> — official listing, exam guide, and preparation resources. Accessed 2026-12-02.</li>
+        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf">Exam Guide Version 1.0 (PDF)</a> — 53 items, 120 minutes, item format, and Version 1.0 blueprint. Accessed 2026-12-02.</li>
+        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf">Exam Guide Version 1.1 (PDF)</a> — announced effective date December 7, 2026 and revised domain weights. Accessed 2026-12-02.</li>
+        <li><a href="https://docs.anthropic.com/en/docs">Anthropic Claude API and developer documentation</a> — use current API, SDK, model, tools, and Claude Code references.</li>
+        <li><a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol specification</a> — protocol roles and security considerations.</li>
       </ul>
-      <p class="fine-print">Exam item count, duration, passing score, registration, and question-format details are intentionally not stated here because they were not independently verified from a current official source while creating this project.</p>
+      <p class="fine-print">Version 1.0 guide facts: 53 questions, 120 minutes, multiple-choice and multiple-response. The Version 1.1 guide confirms a 120-minute time limit; its item count, question formats, and passing requirements are not stated here because they were not independently verified. Passing score is not stated. Version 1.0 domain details are replaced by Version 1.1 from December 7; consult the current guide for applicable requirements.</p>
     </section>
   </main>
   <footer><span>Claude Developer Foundations Study Lab</span><span>Independent learning resource · Not an official exam product</span></footer>

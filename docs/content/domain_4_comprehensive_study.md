@@ -25,3 +25,8 @@ Relying on one impressive demo; changing prompt and model together so cause is u
 ## Practice
 
 For each observed defect, record its reproducibility, likely boundary, impact, test case, change made, and regression result. Avoid logging sensitive raw content unless it is necessary, permitted, and protected.
+
+## Authoritative reading
+
+- [Anthropic developer documentation](https://docs.anthropic.com/en/docs) — current product and API behavior relevant to evaluation and debugging.
+- [Official CCDV-F exam guide](https://anthropic-partners.skilljar.com/page/partner-certifications) — confirm the version-specific evaluation objectives.

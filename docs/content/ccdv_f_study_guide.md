@@ -21,7 +21,7 @@ The Version 1.0 guide lists eight domains and 53 exam items over 120 minutes. It
 
 Version 1.1, published with a December 7, 2026 effective date, updates the domain weights to 17%, 20%, 8%, 10%, 12%, 15%, 8%, and 10% respectively. Because this project was assembled on December 2, 2026, the older weights are the active reference at preparation time. For an exam on or after the change date, study the revised guide's domain descriptions and use its weights.
 
-The initial guide describes multiple-choice and multiple-response items and says the number of responses to select is stated. Verify current logistics, passing requirements, delivery, and guide effective date directly with the provider. This site avoids guessing details not verified from the exam guide.
+Version 1.0 lists 53 items in 120 minutes and describes multiple-choice and multiple-response items, with the required response count stated. The Version 1.1 guide also lists a 120-minute time limit. Its item count, question formats, and passing requirement are not asserted here because they were not independently verified from the accessible official material. Verify current logistics and the effective guide directly with the provider. This site avoids guessing details that are not verified.
 
 ## How to prepare
 
