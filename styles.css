@@ -79,6 +79,9 @@ select { background: white; border: 1px solid var(--line); border-radius: 5px; c
 .practice-card button:disabled { cursor: not-allowed; opacity: .55; }
 footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; font-size: .82rem; justify-content: space-between; margin: 0 auto; max-width: 1200px; padding: 1.5rem 5vw; }
 .sr-only { clip: rect(0,0,0,0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+.markdown-content table { border-collapse: collapse; display: block; margin: 1.5rem 0; max-width: 100%; overflow-x: auto; }
+.markdown-content th, .markdown-content td { border: 1px solid var(--line); padding: .55rem .75rem; text-align: left; }
+.markdown-content th { background: #eeece5; }
 @media (max-width: 850px) { .domain-grid, .plan-grid { grid-template-columns: repeat(2, 1fr); } .section-heading { align-items: start; flex-direction: column; gap: .5rem; } }
 @media (max-width: 560px) { .site-header { align-items: flex-start; flex-direction: column; gap: .6rem; } nav { flex-wrap: wrap; gap: .5rem 1rem; } .domain-grid, .plan-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: .4rem; } }
 @media (max-width: 560px) { .result-grid { grid-template-columns: 1fr; } .practice-card .controls { align-items: stretch; flex-direction: column; } .practice-card .controls .button { text-align: center; } }

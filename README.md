@@ -5,10 +5,10 @@ An independent study and practice project for developers preparing for Anthropic
 ## Start studying
 
 - [Open the home page](index.html)
-- Start with the [quick-start guide](docs/content/quick_start.md), then the [full study guide](docs/content/ccdv_f_study_guide.md).
+- Start with the [quick-start guide](docs/pages/domain.html?guide=quick_start), then the [full study guide](docs/pages/domain.html?guide=ccdv_f_study_guide).
 - Visit any domain card for its study guide and randomized domain practice.
 - Launch a full-bank session at [Practice exam](docs/pages/exam.html).
-- Use the [exam strategy and study tracker](docs/content/exam_strategy_and_study_tracker.md) to plan review.
+- Use the [exam strategy and study tracker](docs/pages/domain.html?guide=exam_strategy_and_study_tracker) to plan review.
 
 ## Blueprint and version note
 
@@ -28,7 +28,7 @@ docs/
   assets/js/
     exam_core.js           Pure shuffle, validation, session, and scoring helpers
     exam_app.js            Browser practice-exam interface
-    domain_app.js          Safe Markdown rendering for domain guides
+    domain_app.js          Safe Markdown rendering for domain and study guides
   content/
     ccdv_f_study_guide.md
     quick_start.md
@@ -37,7 +37,7 @@ docs/
     ... domain_2 through domain_8 ...
     question_bank.json     100 original single- and multiple-response questions
   pages/
-    domain.html            Domain guide and practice links
+    domain.html            Rendered study guides and domain practice links
     exam.html              Full-bank and domain-practice page
 tests/
   exam_core.test.js
