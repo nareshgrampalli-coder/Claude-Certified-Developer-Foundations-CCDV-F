@@ -5,10 +5,10 @@ This independent guide is for developers who already know programming, HTTP APIs
 ## First session
 
 1. Read the Version 1.1 exam guide linked on the home page and confirm its requirements for your exam date.
-2. Take the short practice sampler on the home page without looking up answers. Record which decisions felt uncertain.
+2. Take a five-question practice session without looking up answers. Record which decisions felt uncertain.
 3. Read the matching domain guides and follow their official documentation links.
 4. Build a small Claude API feature: validate input, call the model, handle errors, validate output, and log safe operational metadata.
-5. Reattempt the sampler and explain why each distractor is unsafe, inefficient, or mismatched to the requirement.
+5. Review the submitted answers and explain why each distractor is unsafe, inefficient, or mismatched to the requirement.
 
 ## Suggested weekly rhythm
 

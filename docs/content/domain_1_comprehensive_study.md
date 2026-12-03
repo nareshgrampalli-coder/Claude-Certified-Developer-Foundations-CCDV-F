@@ -22,6 +22,12 @@ Set iteration, time, and tool-call limits. Define completion criteria and a safe
 
 Do not delegate fixed steps to an unconstrained agent. Do not equate a longer chain with higher quality. Do not allow the model to grant itself permissions or silently repeat irreversible actions. Test the complete control flow, including tool failure, malformed output, and maximum-iteration behavior.
 
+## Decision walkthrough
+
+For a refund request, keep identity checks, order eligibility, refund limits, and payment execution in deterministic application code. Use a model only to classify an ambiguous request or summarize the applicable policy. Pass validated facts between stages, require approval when policy calls for it, and make the payment operation idempotent so retries cannot issue a second refund.
+
+Before adding another agent step, ask whether it changes the decision. If it only reformats known data, use ordinary code. If evidence can change the next action, bound the agent with permitted tools, a completion condition, and a safe escalation path.
+
 ## Practice prompt
 
 For a task, write down which steps are invariant, where judgment is needed, what tools are permitted, how success is measured, and what happens when the agent cannot safely finish.

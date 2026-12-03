@@ -23,6 +23,12 @@ Test normal requests, empty or invalid input, truncation, API errors, malformed 
 
 Embedding credentials in a frontend; swallowing API errors; assuming streaming chunks are complete sentences; retrying all errors identically; trusting generated JSON without parsing and validation; and coupling core business logic to incidental response wording.
 
+## Request-to-response checklist
+
+For a checkout assistant, validate the user and request before calling the model. Keep provider credentials on the server, parse response blocks by type, and treat a tool request as a proposed action rather than permission. Validate tool arguments and authorization before execution; return the tool result through the expected continuation path.
+
+For retries, distinguish transient failures from permanent client errors and use the same idempotency identity for the same logical operation. For streaming, update the interface from partial events but mark completion only after a normal terminal event. Record latency and categorized errors without retaining unnecessary prompt or customer data.
+
 ## Decision exercise
 
 Given a feature requirement, sketch the trust boundary, request flow, response handling, failure behavior, and metrics before writing a prompt. Application correctness is a system property, not just a prompt property.

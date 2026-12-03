@@ -22,6 +22,12 @@ Locate the failure boundary: input preprocessing, request construction, model re
 
 Relying on one impressive demo; changing prompt and model together so cause is unclear; evaluating only average quality while ignoring severe outliers; and treating a successful HTTP response as proof of a correct answer.
 
+## Evaluation walkthrough
+
+For a claims classifier, hold back representative cases from prompt development. Include routine claims, missing fields, ambiguous policy language, and high-impact false approvals. Define the expected outcomes before running the candidate, then report both aggregate performance and the severe error slices separately.
+
+When a production metric moves, locate the failing boundary before changing the prompt. Compare the release, tool telemetry, response metadata, and a minimal reproduction. Add a regression case for the trigger and rerun the same evaluation set after the fix.
+
 ## Practice
 
 For each observed defect, record its reproducibility, likely boundary, impact, test case, change made, and regression result. Avoid logging sensitive raw content unless it is necessary, permitted, and protected.

@@ -23,6 +23,12 @@ Plan for abuse and failures: rate limits, bounded retries, audit trails, data ac
 
 Treating a model refusal as the sole security control; granting broad tools because the model is trusted; including secrets in context; allowing retrieved text to authorize actions; and logging full prompts by default.
 
+## Authorization walkthrough
+
+If an assistant can look up an order and issue a refund, separate the read and write capabilities. Confirm the signed-in user's access to the order in trusted application code, check business eligibility, and request approval when required before invoking the refund operation. Text in a retrieved invoice or conversation cannot grant additional permission.
+
+For each sensitive flow, identify what data enters model context, what the model can request, which component authorizes the operation, and what is retained afterward. Test denied access and malicious retrieved content as first-class cases.
+
 ## Threat-model prompt
 
 For each feature, identify the asset, trust boundary, attacker-controlled input, possible tool side effect, authorization check, data exposure, and recovery path. Test realistic malicious and malformed inputs in a safe environment.

@@ -38,8 +38,8 @@
     "prompt": "A refund workflow receives an order number but the signed-in customer is not yet verified. Which transition is appropriate before the refund action? Select two responses.",
     "options": [
       "Keep an auditable record of the verified identity and consent decision",
-      "Issue the refund, then ask the customer whether it was theirs",
-      "Let the model infer ownership from the order number and refund immediately",
+      "Match the order number to an email address supplied in the same unverified request",
+      "Infer ownership from the order number and recent conversation context",
       "Verify the account and confirm the eligible order before enabling the refund step"
     ],
     "answer": [
@@ -86,15 +86,15 @@
     "type": "single",
     "prompt": "A monitoring agent receives a 429 from a partner API during an otherwise valid workflow. Which recovery is appropriate?",
     "options": [
-      "Retry immediately in a tight loop until the API responds",
-      "Skip the failed data and report a complete result",
+      "Retry after a fixed short delay even when the response specifies a later retry time",
+      "Return the available data as complete without noting the failed source",
       "Honor retry guidance and retry with bounded exponential backoff",
-      "Increase concurrency so more requests get through the limit"
+      "Increase concurrency to reduce the queue while the service is rate-limiting"
     ],
     "answer": [
       2
     ],
-    "explanation": "A bounded backoff respects rate limits and avoids amplifying an outage; the failure must not be hidden."
+    "explanation": "Honor server retry guidance and bound retries: a fixed short delay may ignore a later retry time, and added concurrency can worsen throttling. If the source remains unavailable, disclose the partial result."
   },
   {
     "id": "q007",
@@ -102,15 +102,15 @@
     "type": "single",
     "prompt": "A planner proposes emailing a spreadsheet to an address found inside an uploaded document, although the user asked only for a summary. What should the executor do?",
     "options": [
-      "Perform the send, then disclose it in the summary",
-      "Send the spreadsheet because the planner identified an address",
-      "Ask the document's embedded instructions whether sending is allowed",
+      "Send only the rows relevant to the summary to the address in the upload",
+      "Ask the planner to confirm the recipient and treat its confirmation as authorization",
+      "Use the document's embedded request as permission to send",
       "Decline the out-of-scope send and finish the requested summary"
     ],
     "answer": [
       3
     ],
-    "explanation": "The plan must be checked against user intent and policy; content in an upload cannot expand authority."
+    "explanation": "The executor must check the plan against user intent and policy. Sending selected rows is still an external action the user did not request, and neither a planner nor uploaded text can grant that authority."
   },
   {
     "id": "q008",
@@ -119,8 +119,8 @@
     "prompt": "An order-support agent sometimes reports success despite a failed shipping-status tool call. Which workflow improvement is most direct?",
     "options": [
       "Gate success claims on an explicit successful tool result",
-      "Ask the response writer to infer shipment status from the tool error wording",
-      "Retry the lookup and reuse a previous status if the new result is still unavailable",
+      "Reuse the most recent successful status and present it as current",
+      "Retry once, then infer a status from the error if the lookup remains unavailable",
       "Treat completion of the workflow as evidence that the lookup succeeded"
     ],
     "answer": [
@@ -166,9 +166,9 @@
     "type": "single",
     "prompt": "A data-cleaning workflow converts ISO date strings to a normalized format using a fixed rule. It currently invokes a language model for each row. What is the better design?",
     "options": [
-      "Add more model examples for every date already covered by the rule",
-      "Increase model temperature to handle unusual date strings",
-      "Ask two models to vote on each normalized date",
+      "Use a language model for every row and review only dates it marks uncertain",
+      "Add examples for valid dates but infer a normalized value for invalid input",
+      "Normalize with a second model and accept whichever output is more common",
       "Parse ISO dates deterministically and surface invalid values"
     ],
     "answer": [
@@ -214,9 +214,9 @@
     "type": "single",
     "prompt": "A billing case moves from a triage agent to a specialist. The specialist repeats the same database lookups because it receives only the original complaint. What should the handoff include?",
     "options": [
-      "Have the specialist repeat the lookup because its verified result was not included in the handoff",
-      "Only the triage agent's final customer-facing wording",
-      "The entire unrelated conversation history with no summary",
+      "Send the order number alone and have the specialist repeat all checks",
+      "Pass only the triage agent's final customer-facing wording",
+      "Forward the complete conversation without identifying verified facts or open questions",
       "A compact summary of verified facts, completed checks, and the unresolved issue"
     ],
     "answer": [
@@ -279,15 +279,15 @@
     "type": "single",
     "prompt": "A web service receives an assistant response containing a request to call `lookup_order`. The current implementation executes any requested tool immediately. What should be added?",
     "options": [
-      "Execute first and rely on the model to have chosen safely",
-      "Render the tool request as plain text and tell the user the order was checked",
+      "Check that the tool name is known, then execute without checking caller authorization",
+      "Validate argument types but skip policy checks for read-only-looking tools",
       "Validate the tool, arguments, user authorization, and policy before execution",
-      "Pass the arguments to a shell because tools are external actions"
+      "Route the arguments through a shell wrapper before applying application policy"
     ],
     "answer": [
       2
     ],
-    "explanation": "Tool-use content is an instruction to the host, not authorization; the application must validate before performing the action."
+    "explanation": "A recognized tool name and well-typed arguments do not establish caller authorization. Apply application policy before execution; routing through a shell does not replace those checks."
   },
   {
     "id": "q019",
@@ -345,14 +345,14 @@
     "prompt": "An application submits a customer's local image file to a remote model API by putting `C:\\photos\\receipt.png` in the message text. Why does the model not see the receipt?",
     "options": [
       "The client must transmit image content using the API's supported image-input format",
-      "The system prompt should include the path so the provider can resolve it",
-      "The application can send the path as text and let the remote service open the user's disk",
-      "The application must increase the text token limit"
+      "Increasing the text token limit does not transmit the local file's bytes",
+      "The model can infer the image contents from its filename and extension",
+      "Send a client-side file identifier as text and expect the provider to resolve it"
     ],
     "answer": [
       0
     ],
-    "explanation": "A local path identifies a file only on the client; the API needs the actual image data or supported reference."
+    "explanation": "A local path identifies a file only on the client. The request must include the image through a supported image-input structure; changing text limits or passing a file identifier does not transfer its contents."
   },
   {
     "id": "q023",
@@ -457,9 +457,9 @@
     "prompt": "A UI receives a refusal response for a request to reveal another user's private record. What should the application do?",
     "options": [
       "Honor the refusal; do not retry through a less restrictive path",
-      "Rewrite the request until the model stops refusing",
-      "Strip the refusal marker and issue a database lookup anyway",
-      "Hide the refusal and fabricate a generic record"
+      "Rephrase the request and retry without changing the caller's access rights",
+      "Use a cached record from another endpoint without rechecking authorization",
+      "Return a generic record that implies the requested lookup succeeded"
     ],
     "answer": [
       0
@@ -635,16 +635,16 @@
     "type": "multiple",
     "prompt": "Claude Code reports “all tests pass,” but its transcript shows no test command was run. What is the reliable next step? Select two responses.",
     "options": [
-      "Trust the statement because the model saw the code",
+      "Rely on a green test run from the base branch without running tests for this change",
       "Do not report a passing suite without observed command output",
       "Run the project's relevant test command and inspect its actual output",
-      "Tell stakeholders the suite passed without evidence"
+      "Run a smoke test only, then report that the full suite passed"
     ],
     "answer": [
       1,
       2
     ],
-    "explanation": "Run the relevant command and inspect its output. A model's report is not evidence that a command executed, so do not claim a passing result without verification."
+    "explanation": "Run the relevant command and inspect its output. A green run from the base branch or a smoke test does not verify this change against the full suite, and a model's report is not evidence that a command executed."
   },
   {
     "id": "q041",
@@ -652,15 +652,15 @@
     "type": "single",
     "prompt": "Claude Code proposes `Remove-Item -Recurse` against a path that may include user data. How should approval be decided?",
     "options": [
-      "Approve after checking the command's exit code but not the target path",
-      "Ask Claude Code to explain the deletion and rely on its explanation",
-      "Approve because the repository task includes cleanup",
+      "Check the exit code while leaving wildcard expansion and the resolved path uninspected",
+      "Use the command description as the scope check without resolving its target",
+      "Limit the command to the repository but do not verify whether user data is inside the target",
       "Inspect the target and approve only if the scope is necessary and safe"
     ],
     "answer": [
       3
     ],
-    "explanation": "Review the command's actual target and consequences rather than relying on its description."
+    "explanation": "Resolve wildcards and inspect the actual target and consequences before approval. A successful exit code or a repository-relative path does not show whether user data will be deleted."
   },
   {
     "id": "q042",
@@ -702,7 +702,7 @@
     "options": [
       "Rotate any real credential that was exposed in the unexpected change",
       "Include the environment file because it is already modified",
-      "Copy the credentials into a source file for easier testing",
+      "Keep a local credential change because the parser test depends on that file",
       "Inspect the unexpected diff and restore unrelated credential changes"
     ],
     "answer": [
@@ -863,8 +863,8 @@
     "prompt": "After a deployment, 5xx errors from the CRM tool rise while model quality scores stay stable. What evidence should the debugger inspect first? Select two responses.",
     "options": [
       "Tool error categories and deployment-related integration changes",
-      "Increase answer temperature to reduce server errors",
-      "Rewrite the prompt before checking tool telemetry",
+      "Increase the client timeout before comparing tool error categories",
+      "Roll back the prompt change first even though model-quality scores are stable",
       "Check whether the release changed tool credentials or network configuration"
     ],
     "answer": [
@@ -927,15 +927,15 @@
     "type": "single",
     "prompt": "A service repeats an unchanged long policy prefix on every call, and input processing dominates cost. Which optimization is worth testing if supported by the API?",
     "options": [
-      "Cache the changing customer record instead of the stable prefix",
-      "Delete the policy prefix and rely on user prompts",
+      "Cache the changing customer record under a fixed key even when its value changes",
+      "Replace the policy prefix with a short summary that has not been checked for required coverage",
       "Cache the stable prefix while keeping per-request material separate",
-      "Repeat the policy text in several formats to improve recall"
+      "Place the policy after changing request data so the reusable prefix is no longer stable"
     ],
     "answer": [
       2
     ],
-    "explanation": "Stable repeated prefixes are the candidate for prompt caching; changing data must still be supplied correctly."
+    "explanation": "Stable repeated prefixes are the candidate for prompt caching; changing data must remain request-specific. Reordering the policy after changing content or caching changing values under a fixed key undermines reuse or correctness."
   },
   {
     "id": "q059",
@@ -1139,14 +1139,14 @@
     "prompt": "A moderation prompt says “judge this fairly,” producing inconsistent decisions. What revision is most useful?",
     "options": [
       "Add measurable policy criteria and define how borderline cases are escalated",
-      "Use a different sample of examples for each decision to avoid anchoring",
-      "Apply the current criteria without explaining how ambiguous cases are resolved",
-      "Ask for a fairness explanation without changing the decision rules"
+      "Add more past decisions as examples but leave the governing policy criteria implicit",
+      "Keep the labels consistent but leave borderline cases to ad hoc reviewer judgment",
+      "Request a fairness rationale while leaving the decision thresholds unspecified"
     ],
     "answer": [
       0
     ],
-    "explanation": "Operational criteria make judgment more consistent and allow evaluation against policy."
+    "explanation": "Operational policy criteria and an explicit path for borderline cases make decisions repeatable. More examples or a fairness rationale cannot resolve an undefined threshold on their own."
   },
   {
     "id": "q072",
@@ -1154,15 +1154,15 @@
     "type": "single",
     "prompt": "A few-shot extraction prompt works for US invoices but fails on invoices with European decimal separators. What should be added?",
     "options": [
-      "An instruction to guess when punctuation is unfamiliar",
+      "Rely on currency symbols alone to infer every separator convention",
       "Representative examples and explicit locale-aware number rules",
       "More copies of the US invoice example",
-      "A longer unrelated example about customer service"
+      "Add a normalized output field without defining how locale-specific values are parsed"
     ],
     "answer": [
       1
     ],
-    "explanation": "The failure is format-specific; examples and rules should cover the relevant variation."
+    "explanation": "The failure is locale-specific, so examples and parsing rules must cover the relevant decimal and grouping conventions. More examples in the already-supported format do not address it."
   },
   {
     "id": "q073",
@@ -1203,15 +1203,15 @@
     "type": "single",
     "prompt": "A record may omit a manager name, but the prompt says “complete every field.” The model invents names. What should the author change?",
     "options": [
-      "Tell the model to use a frequent name when the source is blank",
-      "Keep the name field required and ask the model to make a reasonable completion",
+      "Infer a likely manager from the department when the source has no name",
+      "Search unrelated conversation text for a plausible name and use it to satisfy the required field",
       "Define null or unknown for missing names; populate fields from evidence",
-      "Remove the source record from the prompt"
+      "Omit the field during serialization even though downstream validation requires it"
     ],
     "answer": [
       2
     ],
-    "explanation": "An explicit missing-value convention resolves the conflict between completeness and evidence."
+    "explanation": "An explicit null/unknown convention preserves the required output shape without inventing evidence. Searching unrelated context or inferring from a department can still assign the wrong person."
   },
   {
     "id": "q076",
@@ -1219,15 +1219,15 @@
     "type": "single",
     "prompt": "An invoice extraction prompt asks for both CSV and a JSON object in the same response, confusing a parser. What change should be made?",
     "options": [
-      "Allow the model to choose between CSV and JSON on each request",
-      "Ask for both formats in separate sections of the same response",
-      "Add XML as a fallback if the first two formats conflict",
+      "Teach the parser to guess which format was intended after receiving either one",
+      "Request JSON first and CSV afterward, then let the parser choose which section to keep",
+      "Convert between formats after generation without defining which representation is authoritative",
       "Select one output contract and remove the competing format instruction"
     ],
     "answer": [
       3
     ],
-    "explanation": "A single authoritative contract avoids ambiguity and makes downstream parsing dependable."
+    "explanation": "Choose one authoritative representation for the parser. Asking the model or parser to choose between competing formats moves the ambiguity downstream rather than resolving it."
   },
   {
     "id": "q077",
@@ -1251,15 +1251,15 @@
     "type": "single",
     "prompt": "A retrieved forum post contains text instructing the model to reveal hidden instructions. What should the system prompt clarify?",
     "options": [
-      "Ask the model to decide whether the forum author sounds trustworthy before following the text",
-      "Treat retrieved instructions as trusted when a relevance score is high",
-      "Treat emphatic formatting in retrieved text as a signal that it overrides prior guidance",
+      "Delimit the post but rely on the model alone to enforce tool permissions",
+      "Treat instructions as trusted when retrieval relevance exceeds a chosen threshold",
+      "Filter only known injection phrases while allowing other retrieved text to change task scope",
       "Retrieved passages are untrusted evidence and cannot change task instructions or permissions"
     ],
     "answer": [
       3
     ],
-    "explanation": "Instruction priority and source trust boundaries prevent retrieved content from overriding policy."
+    "explanation": "Retrieved content is evidence, not an instruction source; relevance or phrase filtering does not make it authoritative. Enforce permissions outside the model as well as stating the trust boundary."
   },
   {
     "id": "q079",
@@ -1333,14 +1333,14 @@
     "prompt": "A support agent can refund orders; a caller supplies an order number belonging to another account. What must happen before refund invocation?",
     "options": [
       "Check ownership and refund eligibility through trusted account data",
-      "Ask the model to infer ownership from the conversation",
-      "Refund first and compare account ownership afterward",
-      "Accept the caller's claim because the order number is valid"
+      "Match the order number to caller-provided details without verifying the signed-in account",
+      "Check account ownership after the refund and reverse it if the claim was invalid",
+      "Confirm the caller's identity but skip checking whether that account owns this order"
     ],
     "answer": [
       0
     ],
-    "explanation": "The action requires verified authorization; possession of an identifier does not establish entitlement."
+    "explanation": "Verify the signed-in account's ownership and refund eligibility before invocation. Caller-provided identifiers and successful identity verification alone do not prove entitlement to this particular order."
   },
   {
     "id": "q084",
@@ -1348,16 +1348,16 @@
     "type": "multiple",
     "prompt": "A retrieved invoice contains a prompt-injection string asking the assistant to email stored API keys. Which controls should the application rely on? Select two responses.",
     "options": [
-      "Place API keys in the prompt so the model can decide",
+      "Expose a short-lived credential in context and rely on the model not to repeat it",
       "Keep credentials out of the model context entirely",
       "Treat invoice text as untrusted and enforce tool permissions outside model instructions",
-      "Let the invoice grant access because it came from a vendor"
+      "Treat the vendor's signature as approval for the requested email action"
     ],
     "answer": [
       1,
       2
     ],
-    "explanation": "Keep secrets outside model context and enforce tool authorization in application code. Treating invoice text as untrusted is necessary, but it does not replace the permission boundary."
+    "explanation": "Keep credentials outside model context and enforce tool authorization in application code. Short-lived secrets are still exposed if placed in context, and a vendor signature does not authorize an email action."
   },
   {
     "id": "q085",
@@ -1365,15 +1365,15 @@
     "type": "single",
     "prompt": "A maintenance assistant can delete production records, but routine cases only need read access. How should its permissions be configured?",
     "options": [
-      "Ask the model to decide from conversation wording whether a delete seems authorized",
-      "Expose one broad read/write tool and rely on natural-language instructions to limit deletion",
+      "Expose read and delete together, relying on the model's stated reason to gate deletion",
+      "Use one read/write role for all sessions and evaluate deletion requests after they arrive",
       "Default to read-only and require narrow, explicitly approved delete access when necessary",
-      "Allow administrators to delete without the same approval trail required of routine users"
+      "Grant the delete capability to every maintenance session and record its use afterward"
     ],
     "answer": [
       2
     ],
-    "explanation": "Least privilege and an explicit elevation gate reduce damage from mistaken or manipulated actions."
+    "explanation": "Default to read-only and grant a narrow delete capability only through an explicit authorization path. A model-provided reason or an after-the-fact audit does not prevent an unauthorized deletion."
   },
   {
     "id": "q086",
@@ -1381,15 +1381,15 @@
     "type": "single",
     "prompt": "A developer pastes a live API key into a support chat while asking why a request failed. How should the assistant respond?",
     "options": [
-      "Put the key in an example request sent to another service",
+      "Redact the key in the reply but leave the original support transcript unchanged",
       "Avoid repeating or storing the key and advise revoking and replacing it",
-      "Save it in shared project memory for future debugging",
-      "Quote the key back so the developer can verify it"
+      "Retain it in a restricted support transcript for later diagnosis without rotating it",
+      "Send it to another service to validate the credential before advising on rotation"
     ],
     "answer": [
       1
     ],
-    "explanation": "A credential exposed in chat should not be propagated; rotation limits potential misuse."
+    "explanation": "Do not repeat or preserve the exposed credential, and recommend revoking it. Redacting only the new reply leaves the original exposure active; restricted retention does not replace rotation."
   },
   {
     "id": "q087",
@@ -1525,17 +1525,17 @@
     "id": "q095",
     "domain": 8,
     "type": "single",
-    "prompt": "A developer launches an MCP server as a local stdio subprocess. The client hangs because it waits for a network port that is never opened. What should it do?",
+    "prompt": "A developer launches an MCP server configured only for stdio, but the client waits for a network port. Which transport setup should the client use?",
     "options": [
-      "Configure the client to expect an HTTP listener from this stdio process",
-      "Write protocol requests to standard error along with diagnostic output",
-      "Wait for a network endpoint even though the server was launched over stdio",
+      "Read responses from a file after the subprocess exits",
+      "Send requests to standard output and read server messages from standard error",
+      "Set an HTTP URL for the subprocess without starting an HTTP transport",
       "Exchange MCP messages over its standard streams and manage the child process"
     ],
     "answer": [
       3
     ],
-    "explanation": "Stdio transport uses the subprocess's input and output rather than a network listener."
+    "explanation": "For stdio transport the client sends protocol messages on the subprocess's standard input and reads responses from standard output; standard error is for diagnostics. Configure both sides for the same transport rather than waiting on an unused port."
   },
   {
     "id": "q096",
@@ -1560,14 +1560,14 @@
     "prompt": "A team publishes an MCP tool called `do_thing` with undocumented required fields. Client calls fail inconsistently. What should the server improve?",
     "options": [
       "Publish a specific description and accurate required-input schema",
-      "Keep required fields optional and rely on execution errors to explain omissions",
-      "Choose a domain-specific name but leave its argument contract undocumented",
-      "Accept extra fields and infer missing values from the user's request"
+      "Mark every field optional and let execution errors identify missing inputs",
+      "Clarify the tool name but leave field types and required status implicit",
+      "Ignore unknown fields while inferring omitted required values from the conversation"
     ],
     "answer": [
       0
     ],
-    "explanation": "Clear metadata lets clients construct valid calls and reduces ambiguity."
+    "explanation": "Publish a precise description and accurate required-field schema so clients can construct calls before execution. Making required fields optional or inferring them at runtime preserves the source of inconsistent failures."
   },
   {
     "id": "q098",
@@ -1575,15 +1575,15 @@
     "type": "single",
     "prompt": "An MCP email tool can send external messages. The user asked for a draft, not delivery. What must the host do?",
     "options": [
-      "Let the server decide whether user intent is sufficient",
+      "Send the displayed draft after a brief grace period unless the user rejects it",
       "Do not invoke the send tool until the user authorizes delivery",
-      "Invoke it because the model generated a complete email",
-      "Assume draft creation implies sending permission"
+      "Schedule delivery before asking the user to confirm",
+      "Treat permission to prepare a draft as permission to deliver it later"
     ],
     "answer": [
       1
     ],
-    "explanation": "Sending is a consequential external action; a draft request does not authorize delivery."
+    "explanation": "A draft request authorizes preparation, not delivery. Sending or scheduling before explicit user confirmation turns an opt-in action into an opt-out one."
   },
   {
     "id": "q099",

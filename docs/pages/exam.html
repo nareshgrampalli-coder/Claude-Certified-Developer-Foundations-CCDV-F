@@ -17,9 +17,9 @@
   <main class="exam-main">
     <section class="section">
       <p class="eyebrow">Independent practice</p>
-      <h1 class="page-title">Practice exam</h1>
-      <p class="lede">100 original practice questions across eight domains. Choose a full-bank session or select a domain from the home page. This untimed practice is not an official exam or score predictor.</p>
-      <div class="notice"><strong>Format:</strong> The official guide describes multiple-choice and multiple-response questions. Practice multiple-response questions require the exact selected set; this practice scoring is not a claim about official scoring.</div>
+      <h1 class="page-title" id="practice-page-title">Practice exam</h1>
+      <p class="lede" id="practice-page-description">Choose full-bank practice or focus on a single domain. Sessions are untimed practice and do not predict an official exam score.</p>
+      <div class="notice" id="practice-format-note"><strong>Practice format:</strong> Questions may ask for one or two responses. Multiple-response answers are scored as correct only when the exact set is selected; this does not claim to reproduce official scoring.</div>
       <p id="loading-state" role="status">Loading the practice question bank…</p>
       <div id="exam-error" class="error-state" role="alert" hidden></div>
       <div id="setup-panel" class="practice-card" hidden>
@@ -40,12 +40,16 @@
         <h2 id="question-text" class="question-title"></h2>
         <form id="question-form">
           <fieldset id="question-options"><legend id="selection-instruction"></legend></fieldset>
-          <div class="controls">
-            <button type="button" class="button secondary" id="back-button">Previous</button>
-            <button type="submit" class="button primary" id="answer-submit">Submit answer</button>
-            <button type="button" class="button secondary" id="forward-button">Next</button>
-            <button type="button" class="text-button" id="pause-button">Pause and save</button>
-            <button type="button" class="text-button" id="scorecard-button" hidden>Return to scorecard</button>
+          <div class="question-actions">
+            <div class="question-navigation" role="group" aria-label="Move between questions">
+              <button type="button" class="button secondary" id="back-button">Previous</button>
+              <button type="button" class="button secondary" id="forward-button">Next</button>
+            </div>
+            <div class="question-submit-actions" role="group" aria-label="Save or submit">
+              <button type="submit" class="button primary" id="answer-submit">Submit answer</button>
+              <button type="button" class="button secondary" id="pause-button">Save and exit</button>
+              <button type="button" class="button secondary" id="scorecard-button" hidden>Return to scorecard</button>
+            </div>
           </div>
         </form>
         <p id="answer-feedback" class="feedback" aria-live="polite"></p>

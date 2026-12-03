@@ -18,6 +18,12 @@ Sampling settings affect variability. Thinking or effort controls can alter reas
 
 Using one model for every task; optimizing cost without a quality floor; comparing models on unrepresentative prompts; assuming identical behavior across versions; and leaving token limits or retry loops unbounded.
 
+## Selection walkthrough
+
+For a support classifier, compare candidate models on the same held-out requests and labels. Set a minimum quality threshold first, then compare latency percentiles and cost for candidates that meet it. Slice out rare but costly misclassifications instead of letting routine cases hide them.
+
+If routine requests dominate traffic, test a routing policy that sends only validated hard or uncertain cases to a stronger model. Measure routing accuracy and end-to-end cost; do not rely on a model's uncalibrated confidence alone.
+
 ## Measurement plan
 
 Record a baseline over representative examples: task success, error modes, latency percentiles, input/output token distribution, and cost estimate. Change one factor at a time and compare against the baseline. Use a stronger model or additional reasoning only where evidence shows it improves required outcomes.

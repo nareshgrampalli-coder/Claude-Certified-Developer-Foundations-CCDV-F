@@ -18,6 +18,12 @@ Return concise, useful results and explicit errors. Bound calls and handle timeo
 
 Overly broad tools; vague descriptions; unvalidated free-form arguments; leaking sensitive tool results into future context; and treating tool output as trusted instruction.
 
+## Capability decision path
+
+Before a client uses an MCP server, verify the server and transport, inspect the advertised capabilities, and expose only those needed for the task. Use the tool schema to construct arguments, but validate them and check user authorization in the host before execution. Treat resources and tool results as untrusted context.
+
+If a call fails, return a truthful error or a safe recovery option; do not fabricate success or silently switch to a different resource. For a mutating action, apply least privilege, idempotency where supported, and explicit approval proportional to its impact.
+
 ## Practice exercise
 
 Design a read-only lookup tool and a separate update tool. Specify each schema, permission, error behavior, approval requirement, and test case. Review whether the agent can complete the task without needing unrelated capabilities.

@@ -20,6 +20,12 @@ Project instructions should be concise, current, and repository-specific. Do not
 
 Granting broad command or filesystem access without need; assuming model-generated code is correct; putting credentials in repository guidance; asking for large, vague changes without acceptance criteria; and ignoring existing user changes.
 
+## Review checklist
+
+Before a repository task, capture the working-tree state and identify the files and commands in scope. Give repository instructions the stable project facts—tested commands, setup requirements, and conventions—rather than secrets or temporary user details. After edits, inspect the diff for unrelated files and verify the requested behavior with the narrowest relevant test.
+
+Treat command approval as a review of the actual command, resolved target, and side effects. A confident summary is not evidence that a command ran; report only checks whose output you observed.
+
 ## Hands-on exercise
 
 Use Claude Code on a small, non-sensitive repository task. Ask it to trace a bug, propose a minimal fix, edit the relevant file, run a focused test, and report limitations. Inspect whether it followed repository conventions and whether its validation actually covers the requested behavior.

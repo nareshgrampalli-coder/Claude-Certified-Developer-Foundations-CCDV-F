@@ -13,12 +13,14 @@
     "Tools and MCPs"
   ];
   const elements = Object.fromEntries([
-    "error", "loading", "setup", "filterLabel", "count", "limit", "start", "resume", "reset",
+    "error", "loading", "pageTitle", "pageDescription", "formatNote", "setup", "filterLabel", "count", "limit", "start", "resume", "reset",
     "questionPanel", "questionProgress", "questionDomain", "questionText", "form",
     "options", "instruction", "back", "submit", "forward", "pause", "scorecard", "feedback",
-    "results", "overall", "domainResults", "review", "finish"
+    "results", "resultsTitle", "overall", "domainResults", "review", "finish"
   ].map(key => [key, document.getElementById({
-    error: "exam-error", loading: "loading-state", setup: "setup-panel", filterLabel: "domain-filter-label",
+    error: "exam-error", loading: "loading-state", pageTitle: "practice-page-title",
+    pageDescription: "practice-page-description", formatNote: "practice-format-note",
+    setup: "setup-panel", filterLabel: "domain-filter-label",
     count: "question-count-select", limit: "bank-limit", start: "start-button",
     resume: "resume-button", reset: "reset-session-button",
     questionPanel: "question-panel", questionProgress: "question-progress",
@@ -27,7 +29,7 @@
     instruction: "selection-instruction", back: "back-button",
     submit: "answer-submit", forward: "forward-button",
     pause: "pause-button", scorecard: "scorecard-button", feedback: "answer-feedback",
-    results: "results-panel", overall: "overall-result",
+    results: "results-panel", resultsTitle: "results-title", overall: "overall-result",
     domainResults: "domain-results", review: "review-button",
     finish: "finish-button"
   }[key])]));
@@ -36,6 +38,14 @@
   let bank = [];
   let session = null;
   let reviewMode = false;
+
+  if (domainFilter) {
+    const domainName = domains[domainFilter - 1];
+    elements.pageTitle.textContent = `${domainName} practice`;
+    elements.pageDescription.textContent = `Loading original questions from ${domainName} only. This untimed practice is not an official exam or score predictor.`;
+    document.title = `${domainName} practice | CCDV-F Study Lab`;
+    elements.filterLabel.textContent = `Questions from ${domainName} only`;
+  }
 
   function setError(message) {
     elements.error.textContent = message;
@@ -180,9 +190,14 @@
     elements.setup.hidden = true;
     elements.questionPanel.hidden = true;
     elements.results.hidden = false;
-    elements.overall.textContent = `${score.correct} of ${score.total} correct (${score.percent}%). Practice feedback only; this is not an official exam score.`;
+    const scopeLabel = domainFilter ? ` in ${domains[domainFilter - 1]} practice` : "";
+    elements.resultsTitle.textContent = domainFilter
+      ? `${domains[domainFilter - 1]} practice feedback`
+      : "Practice feedback";
+    elements.overall.textContent = `${score.correct} of ${score.total} correct (${score.percent}%)${scopeLabel}. Practice feedback only; this is not an official exam score.`;
     elements.domainResults.replaceChildren();
     score.byDomain.forEach((result, index) => {
+      if (domainFilter && index !== domainFilter - 1) return;
       const item = document.createElement("article");
       item.className = "result-item";
       const heading = document.createElement("h3");
@@ -255,9 +270,22 @@
       if (!Array.isArray(bank) || bank.length === 0) throw new Error("Question bank is empty or invalid.");
       const scopedBank = domainFilter ? bank.filter(question => question.domain === domainFilter) : bank;
       elements.filterLabel.textContent = domainFilter
-        ? `Domain practice: ${domains[domainFilter - 1]}`
-        : "Full-bank practice across all eight domains.";
+        ? `Questions from ${domains[domainFilter - 1]} only`
+        : "Full bank · all eight domains";
+      if (!domainFilter) {
+        elements.pageDescription.textContent = `${scopedBank.length} original questions across eight domains. Choose a session in five-question increments. This untimed practice is not an official exam or score predictor.`;
+      }
+      if (domainFilter) {
+        const domainName = domains[domainFilter - 1];
+        elements.pageTitle.textContent = `${domainName} practice`;
+        document.title = `${domainName} practice | CCDV-F Study Lab`;
+      }
       const maxCount = Math.floor(scopedBank.length / 5) * 5;
+      if (domainFilter) {
+        elements.pageDescription.textContent = maxCount >= 5
+          ? `${scopedBank.length} original questions are available for ${domains[domainFilter - 1]}. Choose up to ${maxCount} questions per session, in increments of five. This untimed practice is not an official exam or score predictor.`
+          : `Only ${scopedBank.length} original question(s) are available for this domain; at least five are required to start a session. This is untimed practice, not an official exam or score predictor.`;
+      }
       elements.count.replaceChildren();
       if (maxCount < 5) {
         const option = document.createElement("option");
