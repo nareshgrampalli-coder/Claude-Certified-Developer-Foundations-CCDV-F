@@ -6,22 +6,20 @@ The CCDV-F exam guide describes the foundational skills needed to build, integra
 
 ## Blueprint reference
 
-The Version 1.0 guide lists eight domains and 53 exam items over 120 minutes. Its weights are:
+The Version 1.1 guide lists these eight domains and their weights:
 
-| Domain | Version 1.0 |
+| Domain | Version 1.1 |
 |---|---:|
-| Agents and Workflows | 14.7% |
-| Applications and Integration | 33.1% |
-| Claude Code | 3.1% |
-| Eval, Testing, and Debugging | 2.6% |
-| Model Selection and Optimization | 16.8% |
-| Prompt and Context Engineering | 11.0% |
-| Security and Safety | 8.1% |
-| Tools and MCPs | 10.6% |
+| Agents and Workflows | 17% |
+| Applications and Integration | 20% |
+| Claude Code | 8% |
+| Eval, Testing, and Debugging | 10% |
+| Model Selection and Optimization | 12% |
+| Prompt and Context Engineering | 15% |
+| Security and Safety | 8% |
+| Tools and MCPs | 10% |
 
-Version 1.1, published with a December 7, 2026 effective date, updates the domain weights to 17%, 20%, 8%, 10%, 12%, 15%, 8%, and 10% respectively. Because this project was assembled on December 2, 2026, the older weights are the active reference at preparation time. For an exam on or after the change date, study the revised guide's domain descriptions and use its weights.
-
-Version 1.0 lists 53 items in 120 minutes and describes multiple-choice and multiple-response items, with the required response count stated. The Version 1.1 guide also lists a 120-minute time limit. Its item count, question formats, and passing requirement are not asserted here because they were not independently verified from the accessible official material. Verify current logistics and the effective guide directly with the provider. This site avoids guessing details that are not verified.
+The guide states an effective date of December 7, 2026 and a 120-minute time limit. Its item count, question formats, and passing requirement are not asserted here because they were not independently verified from the accessible official material. Verify current logistics directly with the provider.
 
 ## How to prepare
 

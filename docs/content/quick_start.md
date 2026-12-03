@@ -4,7 +4,7 @@ This independent guide is for developers who already know programming, HTTP APIs
 
 ## First session
 
-1. Read the exam guide and note which version is effective on your planned exam date. Version 1.0 remains effective through December 6, 2026; Version 1.1 is stated to take effect December 7, 2026.
+1. Read the Version 1.1 exam guide linked on the home page and confirm its requirements for your exam date.
 2. Take the short practice sampler on the home page without looking up answers. Record which decisions felt uncertain.
 3. Read the matching domain guides and follow their official documentation links.
 4. Build a small Claude API feature: validate input, call the model, handle errors, validate output, and log safe operational metadata.
@@ -14,7 +14,7 @@ This independent guide is for developers who already know programming, HTTP APIs
 
 Allow four weeks at roughly five to seven hours per week (about 20–28 hours total), balancing short reading sessions with coding and evaluation exercises. In weeks one and two, focus on Applications and Integration, Agents and Workflows, and Model Selection and Optimization. In week three, cover Prompt and Context Engineering, Tools and MCPs, and Security and Safety. In week four, revisit Claude Code and Eval, Testing, and Debugging, then run a small end-to-end project review.
 
-The Version 1.0 blueprint weights are: Agents and Workflows 14.7%; Applications and Integration 33.1%; Claude Code 3.1%; Eval, Testing, and Debugging 2.6%; Model Selection and Optimization 16.8%; Prompt and Context Engineering 11.0%; Security and Safety 8.1%; Tools and MCPs 10.6%. Version 1.1 revises these weights; check the current guide.
+The Version 1.1 domain weights are: Agents and Workflows 17%; Applications and Integration 20%; Claude Code 8%; Eval, Testing, and Debugging 10%; Model Selection and Optimization 12%; Prompt and Context Engineering 15%; Security and Safety 8%; Tools and MCPs 10%.
 
 ## Learning loop
 

@@ -1,14 +1,14 @@
 "use strict";
 
 const domains = [
-  { name: "Agents and Workflows", v10: 14.7, v11: 17, summary: "Choose workflow or agent patterns; understand orchestration, supervisors, and subagents." },
-  { name: "Applications and Integration", v10: 33.1, v11: 20, summary: "Integrate Claude into applications, manage API requests and responses, and ship reliable features." },
-  { name: "Claude Code", v10: 3.1, v11: 8, summary: "Use Claude Code components, configuration, sessions, and automation capabilities." },
-  { name: "Eval, Testing, and Debugging", v10: 2.6, v11: 10, summary: "Test behavior, interpret traces, isolate failures, and select recovery strategies." },
-  { name: "Model Selection and Optimization", v10: 16.8, v11: 12, summary: "Reason about models, token limits, thinking options, cost, latency, and sampling." },
-  { name: "Prompt and Context Engineering", v10: 11, v11: 15, summary: "Structure instructions and manage context, memory, compaction, and isolation." },
-  { name: "Security and Safety", v10: 8.1, v11: 8, summary: "Handle untrusted inputs, protect data, and apply authentication, authorization, and approval controls." },
-  { name: "Tools and MCPs", v10: 10.6, v11: 10, summary: "Design tool interfaces, MCP integrations, permissions, error handling, and human approval." }
+  { name: "Agents and Workflows", weight: 17, summary: "Choose workflow or agent patterns; understand orchestration, supervisors, and subagents." },
+  { name: "Applications and Integration", weight: 20, summary: "Integrate Claude into applications, manage API requests and responses, and ship reliable features." },
+  { name: "Claude Code", weight: 8, summary: "Use Claude Code components, configuration, sessions, and automation capabilities." },
+  { name: "Eval, Testing, and Debugging", weight: 10, summary: "Test behavior, interpret traces, isolate failures, and select recovery strategies." },
+  { name: "Model Selection and Optimization", weight: 12, summary: "Reason about models, token limits, thinking options, cost, latency, and sampling." },
+  { name: "Prompt and Context Engineering", weight: 15, summary: "Structure instructions and manage context, memory, compaction, and isolation." },
+  { name: "Security and Safety", weight: 8, summary: "Handle untrusted inputs, protect data, and apply authentication, authorization, and approval controls." },
+  { name: "Tools and MCPs", weight: 10, summary: "Design tool interfaces, MCP integrations, permissions, error handling, and human approval." }
 ];
 
 const domainList = document.querySelector("#domain-list");
@@ -23,7 +23,7 @@ if (domainList) {
 
     const weights = document.createElement("p");
     weights.className = "weight";
-    weights.textContent = `v1.0 ${domain.v10}% · v1.1 ${domain.v11}%`;
+    weights.textContent = `Version 1.1 weight: ${domain.weight}%`;
     const heading = document.createElement("h3");
     heading.textContent = `${number}. ${domain.name}`;
     const summary = document.createElement("p");

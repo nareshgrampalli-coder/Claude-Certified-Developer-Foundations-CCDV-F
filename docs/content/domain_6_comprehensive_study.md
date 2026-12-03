@@ -1,6 +1,6 @@
 # Domain 6: Prompt and Context Engineering
 
-**Version 1.0 weight: 11.0%. Version 1.1 weight: 15%.**
+**Version 1.1 blueprint weight: 15%.**
 
 ## Prompt structure
 

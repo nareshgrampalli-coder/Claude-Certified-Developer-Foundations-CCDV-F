@@ -1,6 +1,6 @@
 # Domain 8: Tools and MCPs
 
-**Version 1.0 weight: 10.6%. Version 1.1 weight: 10%.**
+**Version 1.1 blueprint weight: 10%.**
 
 ## Tool use
 

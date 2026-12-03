@@ -1,6 +1,6 @@
 # Domain 5: Model Selection and Optimization
 
-**Version 1.0 weight: 16.8%. Version 1.1 weight: 12%.**
+**Version 1.1 blueprint weight: 12%.**
 
 ## Select against requirements
 

@@ -1,6 +1,6 @@
 # Domain 7: Security and Safety
 
-**Version 1.0 weight: 8.1%. Version 1.1 weight: 8%.**
+**Version 1.1 blueprint weight: 8%.**
 
 ## Trust boundaries
 

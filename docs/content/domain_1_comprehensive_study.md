@@ -1,6 +1,6 @@
 # Domain 1: Agents and Workflows
 
-**Version 1.0 weight: 14.7%. Version 1.1 weight: 17%.** Confirm the effective blueprint for your exam date.
+**Version 1.1 blueprint weight: 17%.**
 
 ## Core distinction
 

@@ -1,6 +1,6 @@
 # Domain 2: Applications and Integration
 
-**Version 1.0 weight: 33.1%. Version 1.1 weight: 20%.** This is the largest Version 1.0 domain; Version 1.1 changes its relative priority.
+**Version 1.1 blueprint weight: 20%.**
 
 ## Integration lifecycle
 

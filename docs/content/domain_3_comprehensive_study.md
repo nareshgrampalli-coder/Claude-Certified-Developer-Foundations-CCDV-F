@@ -1,6 +1,6 @@
 # Domain 3: Claude Code
 
-**Version 1.0 weight: 3.1%. Version 1.1 weight: 8%.**
+**Version 1.1 blueprint weight: 8%.**
 
 ## What to know
 

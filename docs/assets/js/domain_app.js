@@ -2,14 +2,14 @@
 
 (() => {
   const domains = [
-    ["Agents and Workflows", "14.7%", "17%"],
-    ["Applications and Integration", "33.1%", "20%"],
-    ["Claude Code", "3.1%", "8%"],
-    ["Eval, Testing, and Debugging", "2.6%", "10%"],
-    ["Model Selection and Optimization", "16.8%", "12%"],
-    ["Prompt and Context Engineering", "11.0%", "15%"],
-    ["Security and Safety", "8.1%", "8%"],
-    ["Tools and MCPs", "10.6%", "10%"]
+    ["Agents and Workflows", "17%"],
+    ["Applications and Integration", "20%"],
+    ["Claude Code", "8%"],
+    ["Eval, Testing, and Debugging", "10%"],
+    ["Model Selection and Optimization", "12%"],
+    ["Prompt and Context Engineering", "15%"],
+    ["Security and Safety", "8%"],
+    ["Tools and MCPs", "10%"]
   ];
   const guides = {
     quick_start: ["Quick start guide", "quick_start.md"],
@@ -165,10 +165,10 @@
       weights.hidden = true;
       return;
     }
-    const [name, oldWeight, newWeight] = domains[domainNumber - 1];
+    const [name, weight] = domains[domainNumber - 1];
     title.textContent = `${domainNumber}. ${name}`;
     document.title = `${domainNumber}. ${name} | CCDV-F Study Lab`;
-    weights.textContent = `Version 1.0: ${oldWeight} · Version 1.1 from December 7, 2026: ${newWeight}`;
+    weights.textContent = `Version 1.1 blueprint weight: ${weight}`;
     document.querySelector("#domain-practice").href = `exam.html?domain=${domainNumber}`;
     try {
       const response = await fetch(`../content/domain_${domainNumber}_comprehensive_study.md`);

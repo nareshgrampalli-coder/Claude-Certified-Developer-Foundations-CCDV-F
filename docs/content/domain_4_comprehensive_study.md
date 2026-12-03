@@ -1,6 +1,6 @@
 # Domain 4: Eval, Testing, and Debugging
 
-**Version 1.0 weight: 2.6%. Version 1.1 weight: 10%.** The revised guide raises this domain's importance substantially.
+**Version 1.1 blueprint weight: 10%.**
 
 ## Evaluation fundamentals
 

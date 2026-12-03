@@ -12,11 +12,9 @@ An independent study and practice project for developers preparing for Anthropic
 
 ## Blueprint and version note
 
-The official Version 1.0 guide lists 53 items in 120 minutes, with multiple-choice and multiple-response items; the guide says the number of responses to select is stated. The Version 1.1 guide also lists a 120-minute time limit. Passing score is not recorded here because it was not verified from the accessible official material. Version 1.0 domain weights are 14.7%, 33.1%, 3.1%, 2.6%, 16.8%, 11.0%, 8.1%, and 10.6%, respectively.
+The Version 1.1 guide is stated to take effect on December 7, 2026 and lists a 120-minute time limit. The question bank follows its domain weights: 17%, 20%, 8%, 10%, 12%, 15%, 8%, and 10%. Item count, question formats, and passing requirements are not asserted here when they are not verified; consult the official guide for applicable exam details.
 
-Anthropic has published a Version 1.1 guide stated to take effect on December 7, 2026. Its revised weights are 17%, 20%, 8%, 10%, 12%, 15%, 8%, and 10%. The practice bank follows those announced Version 1.1 weights, assuming a study target on or after the effective date. If taking the exam before December 7, use the Version 1.0 blueprint. Version 1.1's item count, question formats, and passing requirements are not asserted here; consult that full guide for any updates.
-
-The official domain order is used throughout. Practice allocation for 100 questions is exact under Version 1.1: 17 / 20 / 8 / 10 / 12 / 15 / 8 / 10. This is simply 100 times each whole-number weight; no rounding is needed.
+The official domain order is used throughout. Practice allocation for 100 questions is exact: 17 / 20 / 8 / 10 / 12 / 15 / 8 / 10. This is 100 times each whole-number weight; no rounding is needed.
 
 ## Project layout
 
@@ -67,8 +65,7 @@ Saved session order, draft selections, and submitted answers are stored in this 
 ## Sources and accuracy
 
 - [Anthropic partner certification page](https://anthropic-partners.skilljar.com/page/partner-certifications)
-- [Official Version 1.0 exam guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946716/Claude_Certified_Developer_-_Foundations_Exam_Guide.pdf)
-- [Official Version 1.1 exam guide, effective December 7, 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf)
+- [Official Version 1.1 exam guide, stated effective December 7, 2026](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf)
 - [Anthropic developer documentation](https://docs.anthropic.com/en/docs)
 - [Model Context Protocol specification](https://modelcontextprotocol.io/specification/2026-07-28)
 
