@@ -57,11 +57,11 @@ Open `http://localhost:8000/`. Opening the HTML file directly with `file://` wil
 
 ## Practice behavior and storage
 
-Choose a question count in multiples of five, bounded by the current bank size. New full-bank and domain sessions are randomized. A saved session preserves its order and submitted answers when resumed. Answers are submitted one question at a time; submitted responses can be reviewed without changing them. The final card is available only after every selected question is submitted and reports overall and all-domain correct/total counts.
+Choose a question count in multiples of five, bounded by the available questions. Full-bank sessions use all eight domains; domain sessions contain only the selected domain's questions. New sessions are randomized, and saved sessions preserve their order and submitted answers when resumed. Answers are submitted one question at a time; submitted responses can be reviewed without changing them. The final card appears only after every selected question is submitted and reports overall results plus per-domain results for full-bank sessions, or only the selected domain's result for domain practice.
 
 Multiple-response practice is scored correct only when the exact answer set is selected. This is a study aid and does not claim to reproduce official scoring. The exam page is untimed; practice results neither predict an official result nor map to a scaled score.
 
-Saved session order, draft selections, and submitted answers are stored in this browser's local storage under `ccdv-f-exam-session-v1`; they are not sent to a server. Pause and resume work on the same browser/device. Resetting progress requires confirmation. Clearing browser site data also deletes the saved session.
+Saved session order, draft selections, and submitted answers are stored in this browser's local storage under `ccdv-f-exam-session-v1`; they are not sent to a server. Pause and resume work on the same browser/device. Resetting progress requires confirmation. Clearing browser site data also deletes the saved session. Question navigation and answer submission are grouped separately, with controls stacking on narrow screens.
 
 ## Sources and accuracy
 

@@ -46,7 +46,9 @@ Other requirements: [optional]
    high-risk material while covering all domains. If domain ordering differs
    from the official guide, make that explicit.
 3. On the home page, show each domain and weight with adjacent links to its
-   study guide and practice questions.
+   study guide and practice questions. Domain practice must be clearly scoped
+   to the selected domain from setup through question display and results; do
+   not show full-bank counts or unrelated domain results in that flow.
 4. If a foundational framework is relevant and verified, explain its
    components, map them to the domains, and provide three original practice
    questions per component. Present one question at a time with Previous,
@@ -64,14 +66,17 @@ Other requirements: [optional]
 1. Write the requested number of original, scenario-based questions, allocated
    approximately by domain weight using a documented rounding method. Ensure
    every domain is represented, the counts sum to the requested total, and
-   each question has an unambiguous answer and useful explanation. Make
-   distractors plausible and scenario-specific, reflecting realistic
+   each question has one unambiguous answer and a useful explanation. Review
+   every item for competing defensible answers, including distractors that are
+   factually true but overlap with the keyed answer. Make distractors plausible
+   and scenario-specific, reflecting realistic
    misconceptions or incomplete reasoning. Avoid absurd or obviously careless
    options, giveaway absolutes, and making the correct option stand out through
    extra detail or tone. Keep wrong options clearly wrong in context, with no
-   second defensible answer. Explain why plausible distractors are wrong where
-   helpful; avoid predictable answer patterns. Adapt complexity to the target
-   audience.
+   second defensible answer. Explain why plausible distractors fail in the
+   scenario where helpful; avoid predictable answer patterns and mismatches
+   between the keyed answer, options, and explanation. Adapt complexity to the
+   target audience.
 2. Use verified official question formats where feasible. Clearly label any
    additional formats as supplementary, and distinguish practice scoring
    from official scoring. Never claim a practice percentage predicts an
@@ -85,7 +90,11 @@ Other requirements: [optional]
    multiples of five, bounded by the available bank. If the bank has fewer
    than five questions, explain the limitation instead of offering an invalid
    choice. Show one question at a time, allow answer submission, show feedback
-   and explanations, and report overall and per-domain results.
+   and explanations, and report overall and per-domain results. Domain
+   practice must filter the bank before selecting a session, identify its
+   question count and selected domain in the setup and question views, and
+   show only that domain in its result breakdown. Keep full-bank practice
+   behavior distinct and unchanged.
 4. Randomize question order for new exam sessions, domain practice, and
    framework or scenario practice. Preserve the order when resuming a saved
    exam. Provide pause and resume using local browser storage, and require
@@ -99,7 +108,9 @@ Other requirements: [optional]
 1. Build an accessible, responsive site with clear navigation, keyboard
    controls, and visible loading and error states. Use lowercase snake_case
    for new files unless existing project conventions require otherwise.
-   Preserve existing functionality and avoid unrelated changes.
+   Group question navigation separately from submit/save actions and ensure
+   the controls remain usable on narrow screens. Preserve existing
+   functionality and avoid unrelated changes.
 2. Document the project layout, local serving, tests, deployment, sources,
    exam version, and limitations. Do not require a build step for GitHub
    Pages unless there is a specific need.
