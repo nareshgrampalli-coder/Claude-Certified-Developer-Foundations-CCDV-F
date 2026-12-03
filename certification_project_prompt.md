@@ -22,8 +22,11 @@ Other requirements: [optional]
 
 1. Find and cite the provider's current official certification page, exam
    guide, blueprint, and relevant documentation. Verify the version and
-   effective date against the target exam date. If sources conflict or a
-   newer blueprint has not taken effect, clearly distinguish them.
+   effective date against the target exam date. Base the study content,
+   weights, and question allocation on the blueprint applicable to that date.
+   Omit superseded-version content unless a version transition materially
+   affects the target exam date; if it does, explain only the necessary
+   transition and clearly identify which blueprint applies.
 2. Record the official domains, weights, exam duration, item count, question
    formats, and passing requirements only when verified. Cite source links
    and access dates. Mark unavailable facts as unknown; do not invent them.

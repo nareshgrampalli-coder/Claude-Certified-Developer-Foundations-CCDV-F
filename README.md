@@ -12,13 +12,14 @@ An independent study and practice project for developers preparing for Anthropic
 
 ## Blueprint and version note
 
-The Version 1.1 guide is stated to take effect on December 7, 2026 and lists a 120-minute time limit. The question bank follows its domain weights: 17%, 20%, 8%, 10%, 12%, 15%, 8%, and 10%. Item count, question formats, and passing requirements are not asserted here when they are not verified; consult the official guide for applicable exam details.
+This project focuses exclusively on Version 1.1; superseded blueprint material is intentionally omitted. The guide is stated to take effect on December 7, 2026 and lists a 120-minute time limit. The question bank follows its domain weights: 17%, 20%, 8%, 10%, 12%, 15%, 8%, and 10%. Item count, question formats, and passing requirements are not asserted here when they are not verified; consult the official guide for applicable exam details.
 
 The official domain order is used throughout. Practice allocation for 100 questions is exact: 17 / 20 / 8 / 10 / 12 / 15 / 8 / 10. This is 100 times each whole-number weight; no rounding is needed.
 
 ## Project layout
 
 ```text
+certification_project_prompt.md   Reusable prompt for certification study projects
 index.html
 app.js
 styles.css
