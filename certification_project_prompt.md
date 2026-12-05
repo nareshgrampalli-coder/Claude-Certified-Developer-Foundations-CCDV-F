@@ -99,14 +99,18 @@ Other requirements: [optional]
    multiples of five, bounded by the available bank. If the bank has fewer
    than five questions, explain the limitation instead of offering an invalid
    choice. Show one question at a time. After each submission, show whether
-   the answer is correct and provide its explanation. After the final answer,
-   keep that feedback visible and require an explicit action to open the
-   scorecard rather than replacing the explanation immediately. Report
-   overall and topic-wise results, and per-domain results for full-bank
-   sessions. Domain
+   the answer is correct and provide its explanation; visually distinguish a
+   correct selection and its explanation using accessible success styling.
+   After the final answer, keep that feedback visible and require an explicit
+   action to open the scorecard rather than replacing the explanation
+   immediately. Report overall results and correct/total counts with
+   percentages for each represented topic, plus per-domain results for
+   full-bank sessions. Domain
    practice must filter the bank before selecting a session, identify its
    question count and selected domain in the setup and question views, and
-   show only that domain and its topic-wise results in the scorecard. Keep full-bank practice
+   show only that domain and its topic-wise results in the scorecard. Assign
+   every question to a relevant blueprint topic and test topic-level totals
+   and correctness, including domain-only sessions. Keep full-bank practice
    behavior distinct and unchanged.
 4. Randomize question order for new exam sessions, domain practice, and
    framework or scenario practice. Preserve the order when resuming a saved
@@ -128,8 +132,9 @@ Other requirements: [optional]
    exam version, and limitations. Do not require a build step for GitHub
    Pages unless there is a specific need.
 3. Test question counts and domain allocation, answer validation and
-   scoring, shuffling without lost or duplicated questions, navigation,
-   saved-session resume, and reset confirmation. For ordering questions,
+   scoring, including correct/total topic breakdowns, shuffling without lost
+   or duplicated questions, final-answer feedback before scorecard display,
+   navigation, saved-session resume, and reset confirmation. For ordering questions,
    verify that five statements are shuffled, five distinct sequence choices
    are shown as single-select options, and the saved statement mapping remains
    stable when resuming. For framework practice, verify the score card's
