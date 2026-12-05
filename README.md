@@ -4,7 +4,7 @@ An independent study and practice project for developers preparing for Anthropic
 
 ## Start studying
 
-- Explore the five-module [Claude Developer course](docs/content/developer_course/index.md), from model foundations through production deployment and reuse.
+- Explore the five-module [Claude Developer course](docs/pages/course.html), from model foundations through production deployment and reuse.
 - [Open the live home page](https://nareshgrampalli-coder.github.io/Claude-Certified-Developer-Foundations-CCDV-F/)
 - [Open the local home page](index.html)
 - Start with the [five-module Claude Developer course](docs/content/developer_course/index.md).

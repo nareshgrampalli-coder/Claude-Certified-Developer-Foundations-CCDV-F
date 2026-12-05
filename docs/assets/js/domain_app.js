@@ -14,6 +14,18 @@
   const guides = {
     exam_strategy_and_study_tracker: ["Exam strategy and study tracker", "exam_strategy_and_study_tracker.md"]
   };
+  const courseModules = [
+    ["MSO Foundations", "module-01-mso-foundations.md"],
+    ["Production-Grade Prompting, Agents & Tool-use", "module-02-production-prompting-agents-tool-use.md"],
+    ["Claude Code, MCP & Integration", "module-03-claude-code-mcp-integration.md"],
+    ["Production Engineering, Evals, and Security", "module-04-production-engineering-evals-security.md"],
+    ["Accelerators and IP Contribution", "module-05-accelerators-ip-contribution.md"]
+  ];
+  const coursePages = Object.fromEntries(courseModules.map((module, index) => [
+    module[1],
+    `course.html?module=${index + 1}`
+  ]));
+  coursePages["index.md"] = "course.html";
   const guidePages = Object.fromEntries(Object.keys(guides).map(key => [
     guides[key][1],
     `guide=${key}`
@@ -21,12 +33,14 @@
   const params = new URLSearchParams(window.location.search);
   const domainNumber = Number(params.get("domain"));
   const guideKey = params.get("guide");
+  const moduleNumber = Number(params.get("module"));
   const title = document.querySelector("#domain-title");
   const weights = document.querySelector("#domain-weights");
   const content = document.querySelector("#domain-content");
   const error = document.querySelector("#domain-error");
 
   function localPageHref(path) {
+    if (coursePages[path]) return coursePages[path];
     const page = guidePages[path];
     return page ? `domain.html?${page}` : null;
   }
@@ -125,6 +139,32 @@
   }
 
   async function load() {
+    if (document.querySelector("#course-modules")) {
+      const courseNavigation = document.querySelector("#course-modules");
+      courseModules.forEach((module, index) => {
+        const link = document.createElement("a");
+        link.className = "course-module-link";
+        link.href = `course.html?module=${index + 1}`;
+        link.textContent = `${index + 1}. ${module[0]}`;
+        courseNavigation.append(link);
+      });
+      const selectedModule = Number.isInteger(moduleNumber) && moduleNumber >= 1 && moduleNumber <= courseModules.length
+        ? courseModules[moduleNumber - 1]
+        : null;
+      const fileName = selectedModule ? selectedModule[1] : "index.md";
+      title.textContent = selectedModule ? `Module ${moduleNumber} — ${selectedModule[0]}` : "Claude Developer Course";
+      document.title = `${title.textContent} | Study Lab`;
+      try {
+        const response = await fetch(`../content/developer_course/${fileName}`);
+        if (!response.ok) throw new Error(`Course content request failed (${response.status}).`);
+        content.innerHTML = renderMarkdown(await response.text());
+      } catch (loadError) {
+        console.error("Could not load course content.", loadError);
+        error.textContent = `Could not load course content. ${loadError.message}`;
+        error.hidden = false;
+      }
+      return;
+    }
     if (guideKey) {
       const guide = guides[guideKey];
       if (!guide) {
