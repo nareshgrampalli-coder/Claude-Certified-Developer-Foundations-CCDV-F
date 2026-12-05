@@ -184,7 +184,15 @@
       const correctOptions = question.answer.map(index =>
         `${String.fromCharCode(65 + index)}. ${question.options[index]}`
       ).join("; ");
-      elements.feedback.textContent = `${correct ? "Correct." : "Incorrect."} Correct answer: ${correctOptions} Domain: ${domains[question.domain - 1]}. Topic: ${domainTopics[question.domain - 1]}. Explanation: ${question.explanation}`;
+      const feedbackLines = [
+        `${correct ? "Correct." : "Incorrect."} Correct answer: ${correctOptions}`,
+        `Domain: ${domains[question.domain - 1]}`,
+        `Topic: ${domainTopics[question.domain - 1]}`,
+        `Explanation: ${question.explanation}`
+      ];
+      elements.feedback.replaceChildren(...feedbackLines.flatMap((line, index) =>
+        index ? [document.createElement("br"), document.createTextNode(line)] : [document.createTextNode(line)]
+      ));
     }
     elements.back.disabled = session.currentIndex === 0;
     elements.forward.disabled = session.currentIndex === session.questionIds.length - 1;
