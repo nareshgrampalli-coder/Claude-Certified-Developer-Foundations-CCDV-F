@@ -67,18 +67,27 @@
     const summary = {
       correct: 0,
       total: questions.length,
-      byDomain: Array.from({ length: domainCount }, () => ({ correct: 0, total: 0 }))
+      byDomain: Array.from({ length: domainCount }, () => ({ correct: 0, total: 0 })),
+      byTopic: {}
     };
     questions.forEach((question, index) => {
       const domainScore = summary.byDomain[question.domain - 1];
       if (!domainScore) throw new RangeError("Question domain is outside the configured domain list.");
       domainScore.total += 1;
+      if (question.topic) {
+        if (!summary.byTopic[question.topic]) summary.byTopic[question.topic] = { correct: 0, total: 0 };
+        summary.byTopic[question.topic].total += 1;
+      }
       if (answers[index] && isCorrect(question, answers[index].selected)) {
         domainScore.correct += 1;
         summary.correct += 1;
+        if (question.topic) summary.byTopic[question.topic].correct += 1;
       }
     });
     summary.percent = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
+    Object.values(summary.byTopic).forEach(topicScore => {
+      topicScore.percent = Math.round((topicScore.correct / topicScore.total) * 100);
+    });
     return summary;
   }
 

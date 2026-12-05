@@ -67,3 +67,18 @@ test("score reports rounded overall and per-domain outcomes", () => {
   assert.deepEqual(score.byDomain[0], { correct: 1, total: 2 });
   assert.deepEqual(score.byDomain[1], { correct: 1, total: 1 });
 });
+
+test("score reports correct and total outcomes by topic", () => {
+  const questions = [
+    { ...bank[0], topic: "Workflow orchestration" },
+    { ...bank[1], topic: "Workflow orchestration" },
+    { ...bank[10], topic: "API integration" }
+  ];
+  const score = scoreSession(questions, [
+    { selected: [0, 2] },
+    { selected: [0] },
+    { selected: [1] }
+  ], 8);
+  assert.deepEqual(score.byTopic["Workflow orchestration"], { correct: 1, total: 2, percent: 50 });
+  assert.deepEqual(score.byTopic["API integration"], { correct: 1, total: 1, percent: 100 });
+});

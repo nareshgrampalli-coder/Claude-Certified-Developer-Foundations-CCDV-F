@@ -98,11 +98,15 @@ Other requirements: [optional]
 3. Provide a practice exam that lets students choose a question count in
    multiples of five, bounded by the available bank. If the bank has fewer
    than five questions, explain the limitation instead of offering an invalid
-   choice. Show one question at a time, allow answer submission, show feedback
-   and explanations, and report overall and per-domain results. Domain
+   choice. Show one question at a time. After each submission, show whether
+   the answer is correct and provide its explanation. After the final answer,
+   keep that feedback visible and require an explicit action to open the
+   scorecard rather than replacing the explanation immediately. Report
+   overall and topic-wise results, and per-domain results for full-bank
+   sessions. Domain
    practice must filter the bank before selecting a session, identify its
    question count and selected domain in the setup and question views, and
-   show only that domain in its result breakdown. Keep full-bank practice
+   show only that domain and its topic-wise results in the scorecard. Keep full-bank practice
    behavior distinct and unchanged.
 4. Randomize question order for new exam sessions, domain practice, and
    framework or scenario practice. Preserve the order when resuming a saved

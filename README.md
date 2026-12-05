@@ -60,7 +60,7 @@ Open `http://localhost:8000/`. Opening the HTML file directly with `file://` wil
 
 ## Practice behavior and storage
 
-Choose a question count in multiples of five, bounded by the available questions. Full-bank sessions use all eight domains; domain sessions contain only the selected domain's questions. New sessions are randomized, and saved sessions preserve their order and submitted answers when resumed. Answers are submitted one question at a time; submitted responses can be reviewed without changing them. The final card appears only after every selected question is submitted and reports overall results plus per-domain results for full-bank sessions, or only the selected domain's result for domain practice.
+Choose a question count in multiples of five, bounded by the available questions. Full-bank sessions use all eight domains; domain sessions contain only the selected domain's questions. New sessions are randomized, and saved sessions preserve their order and submitted answers when resumed. Answers are submitted one question at a time; each submission shows correctness and an explanation. After the final answer, review its feedback before opening the scorecard. Submitted responses can also be reviewed afterward without changing them. The scorecard reports overall and topic-wise results, plus per-domain results for full-bank sessions or only the selected domain's result for domain practice.
 
 Multiple-response practice is scored correct only when the exact answer set is selected. This is a study aid and does not claim to reproduce official scoring. The exam page is untimed; practice results neither predict an official result nor map to a scaled score.
 
@@ -83,7 +83,7 @@ With Node.js installed, run the dependency-free regression tests:
 node --test
 ```
 
-The tests cover question-bank size and distribution, answer schema, shuffling, count validation, single-/multiple-response scoring, saved-order restoration, session completion, and per-domain scoring. The study guides are independently written learning material aligned to the topics and skills represented in the practice bank; they are not official exam content or a guarantee of coverage.
+The tests cover question-bank size and distribution, answer schema, shuffling, count validation, single-/multiple-response scoring, saved-order restoration, session completion, and per-domain and per-topic scoring. The study guides are independently written learning material aligned to the topics and skills represented in the practice bank; they are not official exam content or a guarantee of coverage.
 
 ## GitHub Pages
 
