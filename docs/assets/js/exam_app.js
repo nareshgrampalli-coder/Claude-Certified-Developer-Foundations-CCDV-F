@@ -12,6 +12,16 @@
     "Security and Safety",
     "Tools and MCPs"
   ];
+  const domainTopics = [
+    "Workflow orchestration and state management",
+    "Application integration and reliability",
+    "Claude Code development workflows",
+    "Evaluation and debugging practices",
+    "Model selection and optimization",
+    "Prompt and context design",
+    "Security and safety controls",
+    "Tool use and MCP integration"
+  ];
   const elements = Object.fromEntries([
     "error", "loading", "pageTitle", "pageDescription", "formatNote", "setup", "filterLabel", "count", "limit", "start", "resume", "reset",
     "questionPanel", "questionProgress", "questionDomain", "questionText", "form",
@@ -163,7 +173,7 @@
       input.value = String(index);
       input.checked = checkedValues.includes(index);
       input.disabled = reviewMode || Boolean(savedAnswer?.submitted);
-      label.append(input, document.createTextNode(text));
+      label.append(input, document.createTextNode(`${String.fromCharCode(65 + index)}. ${text}`));
       elements.options.append(label);
     });
     elements.feedback.className = "feedback";
@@ -171,7 +181,10 @@
     if (savedAnswer?.submitted) {
       const correct = ExamCore.isCorrect(question, savedAnswer.selected);
       elements.feedback.classList.add(correct ? "correct" : "incorrect");
-      elements.feedback.textContent = `${correct ? "Correct. " : "Incorrect. "}${question.explanation}`;
+      const correctOptions = question.answer.map(index =>
+        `${String.fromCharCode(65 + index)}. ${question.options[index]}`
+      ).join("; ");
+      elements.feedback.textContent = `${correct ? "Correct." : "Incorrect."} Correct answer: ${correctOptions} Domain: ${domains[question.domain - 1]}. Topic: ${domainTopics[question.domain - 1]}. Explanation: ${question.explanation}`;
     }
     elements.back.disabled = session.currentIndex === 0;
     elements.forward.disabled = session.currentIndex === session.questionIds.length - 1;
