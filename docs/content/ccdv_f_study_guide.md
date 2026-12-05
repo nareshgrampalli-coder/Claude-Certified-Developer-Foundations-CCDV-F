@@ -41,6 +41,8 @@ Keep secrets server-side, minimize sensitive data, enforce access control in tru
 
 ## Domain guides
 
+Each domain guide is organized around its listed topics and expands them with explanations, decision criteria, practical scenarios, common traps, exam-oriented cues, and a self-check. Use the practice questions to test whether you can apply the ideas to new situations, not to memorize answer patterns. The guides and questions are original study material, not official exam questions or a guarantee of coverage.
+
 Read [Agents and Workflows](domain_1_comprehensive_study.md), [Applications and Integration](domain_2_comprehensive_study.md), [Claude Code](domain_3_comprehensive_study.md), [Eval, Testing, and Debugging](domain_4_comprehensive_study.md), [Model Selection and Optimization](domain_5_comprehensive_study.md), [Prompt and Context Engineering](domain_6_comprehensive_study.md), [Security and Safety](domain_7_comprehensive_study.md), and [Tools and MCPs](domain_8_comprehensive_study.md).
 
 ## Authoritative references

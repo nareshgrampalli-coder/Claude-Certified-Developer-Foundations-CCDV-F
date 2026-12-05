@@ -7,7 +7,7 @@ An independent study and practice project for developers preparing for Anthropic
 - [Open the live home page](https://nareshgrampalli-coder.github.io/Claude-Certified-Developer-Foundations-CCDV-F/)
 - [Open the local home page](index.html)
 - Start with the [quick-start guide](docs/pages/domain.html?guide=quick_start), then the [full study guide](docs/pages/domain.html?guide=ccdv_f_study_guide).
-- Visit any domain card for its study guide and randomized domain practice.
+- Visit any domain card for its topic-organized study guide and randomized domain practice. Each guide explains core concepts, decision criteria, practical examples, common traps, and self-check questions.
 - Launch a full-bank session at [Practice exam](docs/pages/exam.html).
 - Use the [exam strategy and study tracker](docs/pages/domain.html?guide=exam_strategy_and_study_tracker) to plan review.
 
@@ -35,6 +35,8 @@ docs/
     exam_strategy_and_study_tracker.md
     domain_1_comprehensive_study.md
     ... domain_2 through domain_8 ...
+                             Topic-organized guides with explanations,
+                             walkthroughs, exam cues, and self-checks
     question_bank.json     100 original single- and multiple-response questions
   pages/
     domain.html            Rendered study guides and domain practice links
@@ -81,7 +83,7 @@ With Node.js installed, run the dependency-free regression tests:
 node --test
 ```
 
-The tests cover question-bank size and distribution, answer schema, shuffling, count validation, single-/multiple-response scoring, saved-order restoration, session completion, and per-domain scoring.
+The tests cover question-bank size and distribution, answer schema, shuffling, count validation, single-/multiple-response scoring, saved-order restoration, session completion, and per-domain scoring. The study guides are independently written learning material aligned to the topics and skills represented in the practice bank; they are not official exam content or a guarantee of coverage.
 
 ## GitHub Pages
 

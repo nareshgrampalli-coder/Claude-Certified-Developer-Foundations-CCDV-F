@@ -18,4 +18,4 @@ The Version 1.1 domain weights are: Agents and Workflows 17%; Applications and I
 
 ## Learning loop
 
-For each topic: state the requirement, compare at least two implementation choices, build a small example, test normal and failure cases, and write down the tradeoff. Prioritize a correct, bounded, secure implementation over a clever but untestable agent.
+For each topic in a domain guide: explain the core idea in your own words, state the requirement in a scenario, compare implementation choices, and identify the trade-off. Then attempt related practice questions without looking up answers, explain why the distractors do not fit, and revisit any topic where your reasoning was uncertain. Build a small example when practical and test normal and failure cases. Prioritize a correct, bounded, secure implementation over a clever but untestable agent.

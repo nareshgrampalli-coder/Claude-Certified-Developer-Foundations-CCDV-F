@@ -41,10 +41,19 @@ Other requirements: [optional]
 1. Create a concise quick-start guide, a realistic study plan tailored to
    the audience and available time, and a comprehensive guide for each
    official domain. Match the actual blueprint; do not assume six domains.
-2. Cover key concepts, practical scenarios, common mistakes, decision
-   criteria, and links to authoritative sources. Prioritize high-weight and
-   high-risk material while covering all domains. If domain ordering differs
-   from the official guide, make that explicit.
+   In each domain guide, explicitly list the topics and organize the teaching
+   content around them so a student can learn and apply each topic, not just
+   scan a summary.
+2. For each topic, explain key terms and concepts, when to use the relevant
+   approaches, important trade-offs, and common failure modes. Include
+   practical scenarios or walkthroughs, concise exam decision cues, common
+   traps, and a self-check that asks students to reason about new situations.
+   Align examples and emphasis with the official objectives and the original
+   practice bank without turning the guide into an answer key. Link to
+   authoritative sources and clearly distinguish verified blueprint facts
+   from original explanatory material. Prioritize high-weight and high-risk
+   material while covering every domain. If domain ordering differs from the
+   official guide, make that explicit.
 3. On the home page, show each domain and weight with adjacent links to its
    study guide and practice questions. Domain practice must be clearly scoped
    to the selected domain from setup through question display and results; do
