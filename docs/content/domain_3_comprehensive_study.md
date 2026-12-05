@@ -2,6 +2,14 @@
 
 **Version 1.1 blueprint weight: 8%.**
 
+## Topics
+
+- Claude Code capabilities and configuration
+- Project guidance, settings, commands, skills, and agents
+- Repository inspection and scoped implementation workflows
+- Permissions, command approval, and safe operation
+- Testing, change review, and reporting validation
+
 ## What to know
 
 Claude Code is an agentic coding tool that can inspect a repository, edit files, and run commands according to the user's task and configured permissions. Understand the purpose of project guidance such as `CLAUDE.md`, settings, commands, skills, agents, and session-related workflows from the current product documentation.

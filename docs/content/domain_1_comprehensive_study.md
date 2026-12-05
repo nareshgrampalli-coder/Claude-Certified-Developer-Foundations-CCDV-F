@@ -2,6 +2,13 @@
 
 **Version 1.1 blueprint weight: 17%.**
 
+## Topics
+
+- Workflow orchestration and state management
+- Choosing between workflows, agents, and deterministic code
+- Subagent and supervisor coordination
+- Reliability limits, tool permissions, and stop conditions
+
 ## Core distinction
 
 A workflow follows a predefined sequence of steps, even when individual steps use a model. An agent uses a model to select actions or tools based on the current state and continues until a goal, limit, or stop condition is reached. Prefer the least autonomous design that satisfies the requirement.

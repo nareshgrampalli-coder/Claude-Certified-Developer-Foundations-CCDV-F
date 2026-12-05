@@ -2,6 +2,14 @@
 
 **Version 1.1 blueprint weight: 10%.**
 
+## Topics
+
+- Representative evaluation datasets and measurable outcomes
+- Automated checks, human review, and failure-mode coverage
+- Systematic debugging across application boundaries
+- Regression testing and controlled iteration
+- Quality, latency, token use, and error-rate metrics
+
 ## Evaluation fundamentals
 
 An evaluation turns a product requirement into repeatable examples and measurable outcomes. Build a representative set that includes ordinary cases, edge cases, and known failure modes. Define expected behavior before changing prompts or models. Combine automated checks for objective properties with human review for qualities that resist simple metrics.

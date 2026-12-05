@@ -2,6 +2,14 @@
 
 **Version 1.1 blueprint weight: 8%.**
 
+## Topics
+
+- Trust boundaries and prompt injection
+- Authentication, authorization, and least privilege
+- Tool argument validation and consequential actions
+- Privacy, data minimization, and logging
+- Abuse handling, human approval, and recovery
+
 ## Trust boundaries
 
 Treat user input, retrieved documents, web pages, and tool outputs as potentially untrusted. Prompt injection can attempt to override instructions or trigger unsafe tool use. Delimiting or labeling untrusted content helps communicate its role, but is not a substitute for application-level controls.

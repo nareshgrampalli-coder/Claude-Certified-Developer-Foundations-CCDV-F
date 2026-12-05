@@ -2,6 +2,14 @@
 
 **Version 1.1 blueprint weight: 15%.**
 
+## Topics
+
+- Prompt structure, constraints, and output formats
+- Context selection, provenance, and memory management
+- Goal, stop-condition, and instruction-drift management
+- Untrusted input and retrieved-content handling
+- Structured-output validation
+
 ## Prompt structure
 
 State the task, relevant context, constraints, and desired output clearly. Separate trusted instructions from user-provided or retrieved content. Use examples when they clarify the expected pattern, while testing examples for unintended bias. Request structured outputs only with an application-side validation plan.

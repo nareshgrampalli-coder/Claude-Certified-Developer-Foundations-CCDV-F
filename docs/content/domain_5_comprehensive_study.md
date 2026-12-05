@@ -2,6 +2,14 @@
 
 **Version 1.1 blueprint weight: 12%.**
 
+## Topics
+
+- Model selection against workload requirements
+- Token and context budgeting
+- Reasoning and sampling controls
+- Quality, latency, and cost measurement
+- Model routing and optimization
+
 ## Select against requirements
 
 Choose a model using representative workload measurements—not reputation alone. Compare output quality, latency, context needs, availability, and cost for the task. Re-evaluate when prompts, model options, or traffic patterns change. Consult current official model documentation for model identifiers and supported capabilities.

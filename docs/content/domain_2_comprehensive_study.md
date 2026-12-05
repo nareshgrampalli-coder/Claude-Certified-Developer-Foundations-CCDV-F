@@ -2,6 +2,14 @@
 
 **Version 1.1 blueprint weight: 20%.**
 
+## Topics
+
+- API and SDK request-response lifecycle
+- Authentication, input validation, and trust boundaries
+- Streaming and tool-use handoffs
+- Error handling, timeouts, retries, and idempotency
+- Integration testing and production observability
+
 ## Integration lifecycle
 
 Build requests through the documented SDK or API. Validate caller input and enforce product rules before sending. Keep API credentials in a trusted server-side environment, never in browser code or source control. Parse response content according to its block type; do not assume every response is plain text or that transport success means application success.

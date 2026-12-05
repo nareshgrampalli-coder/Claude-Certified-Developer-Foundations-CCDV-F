@@ -2,6 +2,14 @@
 
 **Version 1.1 blueprint weight: 10%.**
 
+## Topics
+
+- Tool descriptions, schemas, and argument validation
+- MCP roles, capabilities, and protocol concepts
+- Server identity, transport, configuration, and permissions
+- Robust execution, timeouts, and idempotency
+- Safe handling of tool results and side effects
+
 ## Tool use
 
 A tool description should communicate the action, when it is appropriate, required arguments, constraints, and meaningful failure outcomes. Keep tool schemas narrow and inputs explicit. Validate all arguments and enforce authorization in the executing application; model selection of a tool is not proof of permission.
