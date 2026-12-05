@@ -30,13 +30,10 @@ if (domainList) {
     summary.textContent = domain.summary;
     const links = document.createElement("p");
     links.className = "domain-links";
-    const study = document.createElement("a");
-    study.href = `docs/pages/domain.html?domain=${number}`;
-    study.textContent = "Study guide";
     const practice = document.createElement("a");
     practice.href = `docs/pages/exam.html?domain=${number}`;
     practice.textContent = "Domain practice";
-    links.append(study, document.createTextNode(" · "), practice);
+    links.append(practice);
     card.append(weights, heading, summary, links);
     domainList.append(card);
   });

@@ -12,14 +12,8 @@
     ["Tools and MCPs", "10%"]
   ];
   const guides = {
-    quick_start: ["Quick start guide", "quick_start.md"],
-    ccdv_f_study_guide: ["CCDV-F study guide", "ccdv_f_study_guide.md"],
     exam_strategy_and_study_tracker: ["Exam strategy and study tracker", "exam_strategy_and_study_tracker.md"]
   };
-  const domainPages = Object.fromEntries(domains.map((_, index) => [
-    `domain_${index + 1}_comprehensive_study.md`,
-    `domain=${index + 1}`
-  ]));
   const guidePages = Object.fromEntries(Object.keys(guides).map(key => [
     guides[key][1],
     `guide=${key}`
@@ -33,7 +27,7 @@
   const error = document.querySelector("#domain-error");
 
   function localPageHref(path) {
-    const page = domainPages[path] || guidePages[path];
+    const page = guidePages[path];
     return page ? `domain.html?${page}` : null;
   }
 
@@ -170,15 +164,7 @@
     document.title = `${domainNumber}. ${name} | CCDV-F Study Lab`;
     weights.textContent = `Version 1.1 blueprint weight: ${weight}`;
     document.querySelector("#domain-practice").href = `exam.html?domain=${domainNumber}`;
-    try {
-      const response = await fetch(`../content/domain_${domainNumber}_comprehensive_study.md`);
-      if (!response.ok) throw new Error(`Study guide request failed (${response.status}).`);
-      content.innerHTML = renderMarkdown(await response.text());
-    } catch (loadError) {
-      console.error("Could not load domain study guide.", loadError);
-      error.textContent = `Could not load this study guide. ${loadError.message}`;
-      error.hidden = false;
-    }
+    content.innerHTML = '<p>Detailed certification theory guides have been removed. Continue with the <a href="../content/developer_course/index.md">five-module Developer course</a>, or use the practice link below.</p>';
   }
   load();
 })();

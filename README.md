@@ -4,10 +4,11 @@ An independent study and practice project for developers preparing for Anthropic
 
 ## Start studying
 
+- Explore the five-module [Claude Developer course](docs/content/developer_course/index.md), from model foundations through production deployment and reuse.
 - [Open the live home page](https://nareshgrampalli-coder.github.io/Claude-Certified-Developer-Foundations-CCDV-F/)
 - [Open the local home page](index.html)
-- Start with the [quick-start guide](docs/pages/domain.html?guide=quick_start), then the [full study guide](docs/pages/domain.html?guide=ccdv_f_study_guide).
-- Visit any domain card for its topic-organized study guide and randomized domain practice. Each guide explains core concepts, decision criteria, practical examples, common traps, and self-check questions.
+- Start with the [five-module Claude Developer course](docs/content/developer_course/index.md).
+- Visit any domain card for randomized domain practice.
 - Launch a full-bank session at [Practice exam](docs/pages/exam.html).
 - Use the [exam strategy and study tracker](docs/pages/domain.html?guide=exam_strategy_and_study_tracker) to plan review.
 
@@ -25,18 +26,24 @@ index.html
 app.js
 styles.css
 docs/
+  content/
+    developer_course/
+      index.md                 Five-module course index
+      module-01-*.md           MSO Foundations
+      module-02-*.md           Production prompting, agents, and tool-use
+      module-03-*.md           Claude Code, MCP, and integration
+      module-04-*.md           Production engineering, evals, and security
+      module-05-*.md           Accelerators and IP contribution
   assets/js/
     exam_core.js           Pure shuffle, validation, session, and scoring helpers
     exam_app.js            Browser practice-exam interface
     domain_app.js          Safe Markdown rendering for domain and study guides
   content/
-    ccdv_f_study_guide.md
-    quick_start.md
     exam_strategy_and_study_tracker.md
-    domain_1_comprehensive_study.md
-    ... domain_2 through domain_8 ...
-                             Topic-organized guides with explanations,
-                             walkthroughs, exam cues, and self-checks
+    developer_course/
+      index.md              Five-module Developer course index
+      module-01-*.md        MSO Foundations
+      ... module-02 through module-05 ...
     question_bank.json     100 original single- and multiple-response questions
   pages/
     domain.html            Rendered study guides and domain practice links
@@ -83,7 +90,7 @@ With Node.js installed, run the dependency-free regression tests:
 node --test
 ```
 
-The tests cover question-bank size and distribution, answer schema, shuffling, count validation, single-/multiple-response scoring, saved-order restoration, session completion, and per-domain and per-topic scoring. The study guides are independently written learning material aligned to the topics and skills represented in the practice bank; they are not official exam content or a guarantee of coverage.
+The tests cover question-bank size and distribution, answer schema, shuffling, count validation, single-/multiple-response scoring, saved-order restoration, session completion, and per-domain and per-topic scoring. The Developer course and remaining study resources are independent learning material, not official exam content or a guarantee of coverage.
 
 ## GitHub Pages
 
