@@ -284,29 +284,26 @@
       : "Practice feedback";
     elements.overall.textContent = `${score.correct} of ${score.total} correct (${score.percent}%)${scopeLabel}. Practice feedback only; this is not an official exam score.`;
     elements.domainResults.replaceChildren();
+    const domainHeading = document.createElement("h3");
+    domainHeading.className = "score-section-title";
+    domainHeading.textContent = "Domain results";
+    elements.domainResults.append(domainHeading);
     score.byDomain.forEach((result, index) => {
       if (domainFilter && index !== domainFilter - 1) return;
-      const item = document.createElement("article");
-      item.className = "result-item";
-      const heading = document.createElement("h3");
-      heading.textContent = domains[index];
-      const detail = document.createElement("p");
-      detail.textContent = `${result.correct} of ${result.total} correct`;
-      item.append(heading, detail);
-      elements.domainResults.append(item);
+      const line = document.createElement("p");
+      line.className = "score-line";
+      line.textContent = `${index + 1}. ${domains[index]} — ${result.correct} of ${result.total} correct`;
+      elements.domainResults.append(line);
     });
     const topicHeading = document.createElement("h3");
+    topicHeading.className = "score-section-title";
     topicHeading.textContent = "Topic-wise results";
     elements.domainResults.append(topicHeading);
-    Object.entries(score.byTopic).forEach(([topic, result]) => {
-      const item = document.createElement("article");
-      item.className = "result-item";
-      const heading = document.createElement("h4");
-      heading.textContent = topic;
-      const detail = document.createElement("p");
-      detail.textContent = `${result.correct} of ${result.total} correct (${result.percent}%)`;
-      item.append(heading, detail);
-      elements.domainResults.append(item);
+    Object.entries(score.byTopic).forEach(([topic, result], index) => {
+      const line = document.createElement("p");
+      line.className = "score-line";
+      line.textContent = `${index + 1}. ${topic} — ${result.correct} of ${result.total} correct (${result.percent}%)`;
+      elements.domainResults.append(line);
     });
   }
 
