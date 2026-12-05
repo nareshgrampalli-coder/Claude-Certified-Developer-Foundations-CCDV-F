@@ -1,121 +1,53 @@
 "use strict";
 
 (() => {
-  const storageKey = "ccdv-f-exam-session-v1";
-  const domains = [
-    "Agents and Workflows",
-    "Applications and Integration",
-    "Claude Code",
-    "Eval, Testing, and Debugging",
-    "Model Selection and Optimization",
-    "Prompt and Context Engineering",
-    "Security and Safety",
-    "Tools and MCPs"
+  const storageKey = "claude-developer-course-session-v1";
+  const modules = [
+    "MSO Foundations",
+    "Production-Grade Prompting, Agents & Tool-use",
+    "Claude Code, MCP & Integration",
+    "Production Engineering, Evals, and Security",
+    "Accelerators and IP Contribution"
   ];
-  const domainTopics = [
-    "Workflow orchestration and state management",
-    "Application integration and reliability",
-    "Claude Code development workflows",
-    "Evaluation and debugging practices",
-    "Model selection and optimization",
-    "Prompt and context design",
-    "Security and safety controls",
-    "Tool use and MCP integration"
-  ];
-  const topicGroups = [
-    [
-      ["Workflow orchestration and state management", "q001 q002 q004 q005 q012 q014 q016"],
-      ["Choosing between workflows, agents, and deterministic code", "q011 q013"],
-      ["Subagent and supervisor coordination", "q004 q014"],
-      ["Reliability limits, tool permissions, and stop conditions", "q003 q006 q007 q008 q009 q010 q015 q017"]
-    ],
-    [
-      ["API and SDK request-response lifecycle", "q022 q028 q031 q032 q036"],
-      ["Authentication, input validation, and trust boundaries", "q020 q027 q029 q030 q037"],
-      ["Streaming and tool-use handoffs", "q018 q019 q028 q032"],
-      ["Error handling, timeouts, retries, and idempotency", "q021 q026 q034 q036"],
-      ["Integration testing and production observability", "q023 q024 q025 q033 q035"]
-    ],
-    [
-      ["Claude Code capabilities and configuration", "q042 q043"],
-      ["Project guidance, settings, commands, skills, and agents", "q038 q043"],
-      ["Repository inspection and scoped implementation workflows", "q039 q042 q045"],
-      ["Permissions, command approval, and safe operation", "q041 q044"],
-      ["Testing, change review, and reporting validation", "q039 q040 q044 q045"]
-    ],
-    [
-      ["Representative evaluation datasets and measurable outcomes", "q046 q047 q048 q051"],
-      ["Automated checks, human review, and failure-mode coverage", "q046 q048 q052 q053"],
-      ["Systematic debugging across application boundaries", "q049 q054"],
-      ["Regression testing and controlled iteration", "q049 q050 q054"],
-      ["Quality, latency, token use, and error-rate metrics", "q050 q051 q055"]
-    ],
-    [
-      ["Model selection against workload requirements", "q056 q060 q064"],
-      ["Token and context budgeting", "q059 q061 q066"],
-      ["Reasoning and sampling controls", "q065"],
-      ["Quality, latency, and cost measurement", "q056 q060 q064 q067"],
-      ["Model routing and optimization", "q057 q058 q062 q063"]
-    ],
-    [
-      ["Prompt structure, constraints, and output formats", "q069 q070 q071 q072 q076 q079 q080"],
-      ["Context selection, provenance, and memory management", "q074 q077 q081"],
-      ["Goal, stop-condition, and instruction-drift management", "q073 q075 q082"],
-      ["Untrusted input and retrieved-content handling", "q068 q078"],
-      ["Structured-output validation", "q069 q075 q076 q079"]
-    ],
-    [
-      ["Trust boundaries and prompt injection", "q084"],
-      ["Authentication, authorization, and least privilege", "q083 q085 q090"],
-      ["Tool argument validation and consequential actions", "q083 q088 q089"],
-      ["Privacy, data minimization, and logging", "q086 q087"],
-      ["Abuse handling, human approval, and recovery", "q084 q085 q089 q090"]
-    ],
-    [
-      ["Tool descriptions, schemas, and argument validation", "q091 q097"],
-      ["MCP roles, capabilities, and protocol concepts", "q094 q099 q100"],
-      ["Server identity, transport, configuration, and permissions", "q093 q095 q096"],
-      ["Robust execution, timeouts, and idempotency", "q092 q098"],
-      ["Safe handling of tool results and side effects", "q092 q096 q098 q100"]
-    ]
-  ];
-  const topicByQuestionId = new Map();
-  topicGroups.forEach(groups => groups.forEach(([topic, ids]) => {
-    ids.split(" ").forEach(id => topicByQuestionId.set(id, topic));
-  }));
+  const params = new URLSearchParams(window.location.search);
+  const requestedModule = params.get("module");
+  const selectedModule = requestedModule && /^[1-5]$/.test(requestedModule) ? Number(requestedModule) : null;
+  const isMock = !selectedModule && params.get("mode") === "mock";
+  const sessionScope = selectedModule ? `module:${selectedModule}` : isMock ? "mock" : "practice";
   const elements = Object.fromEntries([
-    "error", "loading", "pageTitle", "pageDescription", "formatNote", "setup", "filterLabel", "count", "limit", "start", "resume", "reset",
-    "questionPanel", "questionProgress", "questionDomain", "questionText", "form",
-    "options", "instruction", "back", "submit", "forward", "pause", "scorecard", "feedback",
-    "results", "resultsTitle", "overall", "domainResults", "review", "finish"
-  ].map(key => [key, document.getElementById({
-    error: "exam-error", loading: "loading-state", pageTitle: "practice-page-title",
-    pageDescription: "practice-page-description", formatNote: "practice-format-note",
-    setup: "setup-panel", filterLabel: "domain-filter-label",
-    count: "question-count-select", limit: "bank-limit", start: "start-button",
-    resume: "resume-button", reset: "reset-session-button",
-    questionPanel: "question-panel", questionProgress: "question-progress",
-    questionDomain: "question-domain", questionText: "question-text",
-    form: "question-form", options: "question-options",
-    instruction: "selection-instruction", back: "back-button",
-    submit: "answer-submit", forward: "forward-button",
-    pause: "pause-button", scorecard: "scorecard-button", feedback: "answer-feedback",
-    results: "results-panel", resultsTitle: "results-title", overall: "overall-result",
-    domainResults: "domain-results", review: "review-button",
-    finish: "finish-button"
-  }[key])]));
-  const requestedDomain = new URLSearchParams(window.location.search).get("domain");
-  const domainFilter = requestedDomain && /^[1-8]$/.test(requestedDomain) ? Number(requestedDomain) : null;
+    ["error", "exam-error"], ["loading", "loading-state"], ["pageTitle", "practice-page-title"],
+    ["pageDescription", "practice-page-description"], ["formatNote", "practice-format-note"],
+    ["setup", "setup-panel"], ["filterLabel", "module-filter-label"],
+    ["count", "question-count-select"], ["limit", "bank-limit"], ["start", "start-button"],
+    ["resume", "resume-button"], ["reset", "reset-session-button"],
+    ["questionPanel", "question-panel"], ["questionProgress", "question-progress"],
+    ["questionModule", "question-module"], ["questionText", "question-text"],
+    ["form", "question-form"], ["options", "question-options"],
+    ["instruction", "selection-instruction"], ["back", "back-button"],
+    ["submit", "answer-submit"], ["forward", "forward-button"],
+    ["pause", "pause-button"], ["scorecard", "scorecard-button"], ["feedback", "answer-feedback"],
+    ["results", "results-panel"], ["resultsTitle", "results-title"], ["overall", "overall-result"],
+    ["moduleResults", "module-results"], ["review", "review-button"],
+    ["finish", "finish-button"]
+  ].map(([key, id]) => [key, document.getElementById(id)]));
+
   let bank = [];
   let session = null;
   let reviewMode = false;
 
-  if (domainFilter) {
-    const domainName = domains[domainFilter - 1];
-    elements.pageTitle.textContent = `${domainName} practice`;
-    elements.pageDescription.textContent = `Loading original questions from ${domainName} only. This untimed practice is not an official exam or score predictor.`;
-    document.title = `${domainName} practice | CCDV-F Study Lab`;
-    elements.filterLabel.textContent = `Questions from ${domainName} only`;
+  if (selectedModule) {
+    elements.pageTitle.textContent = `Module ${selectedModule} practice`;
+    elements.pageDescription.textContent = `Practice questions for Module ${selectedModule}: ${modules[selectedModule - 1]}.`;
+    document.title = `Module ${selectedModule} practice | Claude Developer Course`;
+  } else if (isMock) {
+    elements.pageTitle.textContent = "Cumulative course mock exam";
+    elements.pageDescription.textContent = "A comprehensive, untimed mock exam with equal representation from all five course modules.";
+    document.title = "Cumulative mock exam | Claude Developer Course";
+    elements.start.textContent = "Start mock exam";
+  } else {
+    elements.pageTitle.textContent = "Course-wide practice";
+    elements.pageDescription.textContent = "Choose a randomized practice set from across all five course modules.";
+    document.title = "Course practice | Claude Developer Course";
   }
 
   function setError(message) {
@@ -129,7 +61,7 @@
       if (!saved || !Array.isArray(saved.questionIds) || !saved.answers || typeof saved.answers !== "object") return null;
       return saved;
     } catch (error) {
-      console.error("Could not read saved practice session.", error);
+      console.error("Could not read saved course session.", error);
       setError("Saved practice progress could not be read. You can reset it and start a new session.");
       return null;
     }
@@ -139,7 +71,7 @@
     try {
       localStorage.setItem(storageKey, JSON.stringify(session));
     } catch (error) {
-      console.error("Could not save practice session.", error);
+      console.error("Could not save course session.", error);
       setError("Progress could not be saved in this browser. Check storage availability before continuing.");
     }
   }
@@ -162,23 +94,23 @@
     elements.questionPanel.hidden = true;
     elements.results.hidden = true;
     const saved = readSaved();
-    const compatible = ExamCore.restoreSession(saved, bank, domainFilter || "all");
+    const compatible = ExamCore.restoreSession(saved, bank, sessionScope);
     elements.resume.hidden = !compatible;
     elements.reset.hidden = !saved;
   }
 
   function startNew() {
     const saved = readSaved();
-    if (saved && !window.confirm("Starting a new session will replace the saved practice session. Continue?")) return;
+    if (saved && !window.confirm("Starting a new session will replace the saved course practice session. Continue?")) return;
     const count = Number(elements.count.value);
     let selected;
     try {
-      selected = ExamCore.chooseQuestions(bank, count, domainFilter || null);
+      selected = ExamCore.chooseQuestions(bank, count, selectedModule);
     } catch (error) {
       setError(error.message);
       return;
     }
-    session = ExamCore.createSession(selected, domainFilter || "all");
+    session = ExamCore.createSession(selected, sessionScope);
     reviewMode = false;
     save();
     renderQuestion();
@@ -186,9 +118,9 @@
 
   function resumeSaved() {
     const saved = readSaved();
-    const restored = ExamCore.restoreSession(saved, bank, domainFilter || "all");
+    const restored = ExamCore.restoreSession(saved, bank, sessionScope);
     if (!restored) {
-      setError("No compatible saved session is available.");
+      setError("No compatible saved course session is available.");
       return;
     }
     session = restored;
@@ -210,15 +142,14 @@
     if (!session) return;
     const question = currentQuestion();
     if (!question) {
-      setError("A saved question is missing from the current question bank. Reset the saved session and begin again.");
+      setError("A saved question is missing from the current course bank. Reset the saved session and begin again.");
       return;
     }
     elements.setup.hidden = true;
     elements.results.hidden = true;
     elements.questionPanel.hidden = false;
     elements.questionProgress.textContent = `Question ${session.currentIndex + 1} of ${session.questionIds.length}${reviewMode ? " · Review" : ""}`;
-    elements.questionDomain.textContent = domains[question.domain - 1];
-    question.topic = topicByQuestionId.get(question.id) || domainTopics[question.domain - 1];
+    elements.questionModule.textContent = `Module ${question.module}: ${modules[question.module - 1]}`;
     elements.questionText.textContent = question.prompt;
     elements.instruction.textContent = question.type === "multiple"
       ? `Select ${question.answer.length} answers.`
@@ -230,9 +161,7 @@
     question.options.forEach((text, index) => {
       const label = document.createElement("label");
       label.className = "option";
-      if (submittedCorrectly && savedAnswer.selected.includes(index)) {
-        label.classList.add("correct-selection");
-      }
+      if (submittedCorrectly && savedAnswer.selected.includes(index)) label.classList.add("correct-selection");
       const input = document.createElement("input");
       input.type = question.type === "multiple" ? "checkbox" : "radio";
       input.name = "response";
@@ -252,8 +181,8 @@
       ).join("; ");
       const feedbackLines = [
         `${correct ? "Correct." : "Incorrect."} Correct answer: ${correctOptions}`,
-        `Domain: ${domains[question.domain - 1]}`,
-        `Topic: ${domainTopics[question.domain - 1]}`,
+        `Module: ${modules[question.module - 1]}`,
+        `Topic: ${question.topic}`,
         `Explanation: ${question.explanation}`
       ];
       elements.feedback.replaceChildren(...feedbackLines.flatMap((line, index) =>
@@ -274,36 +203,36 @@
     if (!completed()) return;
     const questions = getQuestions();
     const answers = questions.map(question => ({ selected: session.answers[question.id].selected }));
-    const score = ExamCore.scoreSession(questions, answers, domains.length);
+    const score = ExamCore.scoreSession(questions, answers, modules.length);
     elements.setup.hidden = true;
     elements.questionPanel.hidden = true;
     elements.results.hidden = false;
-    const scopeLabel = domainFilter ? ` in ${domains[domainFilter - 1]} practice` : "";
-    elements.resultsTitle.textContent = domainFilter
-      ? `${domains[domainFilter - 1]} practice feedback`
-      : "Practice feedback";
-    elements.overall.textContent = `${score.correct} of ${score.total} correct (${score.percent}%)${scopeLabel}. Practice feedback only; this is not an official exam score.`;
-    elements.domainResults.replaceChildren();
-    const domainHeading = document.createElement("h3");
-    domainHeading.className = "score-section-title";
-    domainHeading.textContent = "Domain results";
-    elements.domainResults.append(domainHeading);
-    score.byDomain.forEach((result, index) => {
-      if (domainFilter && index !== domainFilter - 1) return;
+    const scopeLabel = selectedModule
+      ? ` in Module ${selectedModule} practice`
+      : isMock ? " in the cumulative mock exam" : " in course-wide practice";
+    elements.resultsTitle.textContent = isMock ? "Mock exam feedback" : "Practice feedback";
+    elements.overall.textContent = `${score.correct} of ${score.total} correct (${score.percent}%)${scopeLabel}. This is independent study feedback, not an official score.`;
+    elements.moduleResults.replaceChildren();
+    const moduleHeading = document.createElement("h3");
+    moduleHeading.className = "score-section-title";
+    moduleHeading.textContent = "Results by module";
+    elements.moduleResults.append(moduleHeading);
+    score.byModule.forEach((result, index) => {
+      if (!result.total) return;
       const line = document.createElement("p");
       line.className = "score-line";
-      line.textContent = `${index + 1}. ${domains[index]} — ${result.correct} of ${result.total} correct`;
-      elements.domainResults.append(line);
+      line.textContent = `Module ${index + 1}: ${modules[index]} — ${result.correct} of ${result.total} correct`;
+      elements.moduleResults.append(line);
     });
     const topicHeading = document.createElement("h3");
     topicHeading.className = "score-section-title";
-    topicHeading.textContent = "Topic-wise results";
-    elements.domainResults.append(topicHeading);
-    Object.entries(score.byTopic).forEach(([topic, result], index) => {
+    topicHeading.textContent = "Results by topic";
+    elements.moduleResults.append(topicHeading);
+    Object.entries(score.byTopic).forEach(([topic, result]) => {
       const line = document.createElement("p");
       line.className = "score-line";
-      line.textContent = `${index + 1}. ${topic} — ${result.correct} of ${result.total} correct (${result.percent}%)`;
-      elements.domainResults.append(line);
+      line.textContent = `${topic} — ${result.correct} of ${result.total} correct (${result.percent}%)`;
+      elements.moduleResults.append(line);
     });
   }
 
@@ -342,7 +271,7 @@
   elements.start.addEventListener("click", startNew);
   elements.resume.addEventListener("click", resumeSaved);
   elements.reset.addEventListener("click", () => {
-    if (window.confirm("Permanently clear the saved practice session from this browser?")) {
+    if (window.confirm("Permanently clear the saved course practice session from this browser?")) {
       localStorage.removeItem(storageKey);
       session = null;
       showSetup();
@@ -364,29 +293,23 @@
   async function initialize() {
     try {
       const response = await fetch("../content/question_bank.json");
-      if (!response.ok) throw new Error(`Question bank request failed (${response.status}).`);
+      if (!response.ok) throw new Error(`Course question bank request failed (${response.status}).`);
       bank = await response.json();
-      if (!Array.isArray(bank) || bank.length === 0) throw new Error("Question bank is empty or invalid.");
-      bank.forEach(question => {
-        question.topic = topicByQuestionId.get(question.id) || domainTopics[question.domain - 1];
-      });
-      const scopedBank = domainFilter ? bank.filter(question => question.domain === domainFilter) : bank;
-      elements.filterLabel.textContent = domainFilter
-        ? `Questions from ${domains[domainFilter - 1]} only`
-        : "Full bank · all eight domains";
-      if (!domainFilter) {
-        elements.pageDescription.textContent = `${scopedBank.length} original questions across eight domains. Choose a session in five-question increments. This untimed practice is not an official exam or score predictor.`;
+      if (!Array.isArray(bank) || bank.length === 0) throw new Error("Course question bank is empty or invalid.");
+      const scopedBank = selectedModule ? bank.filter(question => question.module === selectedModule) : bank;
+      if (isMock && modules.some((_, index) => bank.filter(question => question.module === index + 1).length !== bank.length / modules.length)) {
+        throw new Error("The cumulative mock exam bank must have equal question counts for all five modules.");
       }
-      if (domainFilter) {
-        const domainName = domains[domainFilter - 1];
-        elements.pageTitle.textContent = `${domainName} practice`;
-        document.title = `${domainName} practice | CCDV-F Study Lab`;
-      }
+      elements.filterLabel.textContent = selectedModule
+        ? `Module ${selectedModule} · ${modules[selectedModule - 1]}`
+        : isMock ? "Cumulative mock exam · all five modules" : "Course-wide practice · all five modules";
       const maxCount = Math.floor(scopedBank.length / 5) * 5;
-      if (domainFilter) {
-        elements.pageDescription.textContent = maxCount >= 5
-          ? `${scopedBank.length} original questions are available for ${domains[domainFilter - 1]}. Choose up to ${maxCount} questions per session, in increments of five. This untimed practice is not an official exam or score predictor.`
-          : `Only ${scopedBank.length} original question(s) are available for this domain; at least five are required to start a session. This is untimed practice, not an official exam or score predictor.`;
+      if (selectedModule) {
+        elements.pageDescription.textContent = `${scopedBank.length} original questions are available for Module ${selectedModule}. Choose a five- or ten-question practice session.`;
+      } else if (isMock) {
+        elements.pageDescription.textContent = `The cumulative mock exam includes all ${bank.length} questions, with equal representation from each module. This practice exam is untimed and is not an official assessment.`;
+      } else {
+        elements.pageDescription.textContent = `${bank.length} original questions span all five modules. Choose a session in five-question increments, or start the cumulative mock exam.`;
       }
       elements.count.replaceChildren();
       if (maxCount < 5) {
@@ -396,23 +319,28 @@
         elements.count.append(option);
         elements.count.disabled = true;
         elements.start.disabled = true;
-        elements.limit.textContent = `This bank has ${scopedBank.length} available question(s); at least five are required.`;
+        elements.limit.textContent = `This module has ${scopedBank.length} question(s); at least five are required.`;
       } else {
-        for (let amount = 5; amount <= maxCount; amount += 5) {
+        const firstCount = isMock ? maxCount : 5;
+        const lastCount = isMock ? maxCount : maxCount;
+        for (let amount = firstCount; amount <= lastCount; amount += 5) {
           const option = document.createElement("option");
           option.value = String(amount);
           option.textContent = String(amount);
           elements.count.append(option);
         }
         elements.count.value = String(maxCount);
-        elements.limit.textContent = `${scopedBank.length} available; choose in increments of five.`;
+        elements.count.disabled = isMock;
+        elements.limit.textContent = isMock
+          ? `${scopedBank.length} questions; all five modules are equally represented.`
+          : `${scopedBank.length} questions available; choose in increments of five.`;
       }
       elements.loading.hidden = true;
       showSetup();
     } catch (error) {
-      console.error("Could not initialize practice exam.", error);
+      console.error("Could not initialize course practice.", error);
       elements.loading.hidden = true;
-      setError(`Could not load practice questions. ${error.message} Serve the project over HTTP instead of opening the file directly.`);
+      setError(`Could not load course questions. ${error.message} Serve the project over HTTP instead of opening the file directly.`);
       elements.start.disabled = true;
     }
   }

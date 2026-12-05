@@ -3,83 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Independent study resources for the Claude Certified Developer – Foundations exam.">
-  <title>Claude Developer Foundations | Study Lab</title>
+  <meta name="description" content="A five-module independent study course for developers building production applications with Claude.">
+  <title>Claude Developer Course | Study Lab</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#top">Claude Developer <span>Foundations</span></a>
+    <a class="brand" href="#top">Claude Developer <span>Course</span></a>
     <nav aria-label="Main navigation">
-      <a href="#domains">Study</a>
-      <a href="#practice">Practice</a>
+      <a href="#modules">Modules</a>
+      <a href="#approach">How to study</a>
+      <a href="#assessments">Practice & mock exam</a>
     </nav>
   </header>
   <main id="top">
     <section class="hero">
-      <p class="eyebrow">Independent certification study project</p>
+      <p class="eyebrow">Independent five-module learning path</p>
       <h1>Build Claude-powered software with confidence.</h1>
-      <p class="lede">A hands-on study companion for developers building production applications with Claude. Explore the five-module Developer course and take an original 100-question practice exam.</p>
+      <p class="lede">Start with model foundations, then progress through production prompting and agents, Claude Code and MCP, production engineering, and reusable deployment practices.</p>
       <div class="hero-actions">
-        <a class="button primary" href="#domains">Explore the domains</a>
-        <a class="button secondary" href="#practice">Start practice</a>
-        <a class="button secondary" href="docs/pages/course.html">Developer course</a>
+        <a class="button primary" href="#modules">Explore the modules</a>
+        <a class="button secondary" href="docs/pages/course.html">Open course index</a>
       </div>
-      <p class="notice"><strong>Blueprint update:</strong> The Version 1.1 exam guide is stated to take effect December 7, 2026. Domain cards and the 100-question practice bank follow its published domain weights.</p>
+      <p class="notice">The course is designed to be followed in order. Each module includes study material, practical exercises, and self-check questions.</p>
     </section>
 
-    <section class="section" id="domains">
+    <section class="section" id="modules">
       <div class="section-heading">
-        <div><p class="eyebrow">Exam blueprint</p><h2>Eight domains. One practical skill set.</h2></div>
-        <p>Practice allocation follows the Version 1.1 domain weights; the domain order follows the official guide.</p>
+        <div><p class="eyebrow">Course curriculum</p><h2>Five modules, from foundations to deployment.</h2></div>
+        <p>Choose a module to read its lessons, work through its exercises, and check your understanding.</p>
       </div>
-      <p id="home-loading" role="status">Loading practice links…</p>
-      <div id="domain-list" class="domain-grid" aria-live="polite"></div>
-      <p id="home-error" class="error-state" role="alert" hidden>Practice links could not be initialized. Reload the page or open the practice exam directly.</p>
-      <noscript><p class="error-state">Enable JavaScript to display domain practice links.</p></noscript>
+      <p id="home-loading" role="status">Loading course modules…</p>
+      <div id="module-list" class="module-grid" aria-live="polite"></div>
+      <p id="home-error" class="error-state" role="alert" hidden>Course modules could not be initialized. Open the <a href="docs/pages/course.html">course index</a> directly.</p>
+      <noscript><p class="error-state">Enable JavaScript to display module cards, or <a href="docs/pages/course.html">open the course index</a>.</p></noscript>
     </section>
 
-    <section class="section practice-section" id="practice">
+    <section class="section" id="approach">
       <div class="section-heading">
-        <div><p class="eyebrow">100 original questions</p><h2>Practice by making the call.</h2></div>
-        <p>Choose a session size in multiples of five or practice a single domain. New sessions are shuffled; saved sessions can be resumed on this device.</p>
-      </div>
-      <div class="practice-card">
-        <h3>Start a practice session</h3>
-        <p>The practice exam reports overall and per-domain correct answers after all selected questions have been submitted. Multiple-response answers are scored as exact-set correct or incorrect for this exercise only.</p>
-        <a class="button primary" href="docs/pages/exam.html">Open practice exam</a>
-      </div>
-      <p class="fine-print">Progress is stored in this browser's local storage, not uploaded. Resetting requires confirmation. No separate foundational framework is prescribed in the CCDV-F guide; framework practice is therefore not invented.</p>
-    </section>
-
-    <section class="section" id="plan">
-      <div class="section-heading">
-        <div><p class="eyebrow">Four-week plan</p><h2>Study by building, not just reading.</h2></div>
-        <p>Designed for developers with API, JSON, CLI, and basic LLM experience. Adjust the pace to your schedule.</p>
+        <div><p class="eyebrow">A practical study loop</p><h2>Learn the concept. Make the call. Verify it.</h2></div>
+        <p>Use the same engineering discipline throughout the course: make decisions explicit and test outcomes against requirements.</p>
       </div>
       <div class="plan-grid">
-        <article><span>01</span><h3>Map the platform</h3><p>Review the blueprint. Make a minimal Messages API integration, then inspect request/response structure, streaming, errors, and token usage.</p></article>
-        <article><span>02</span><h3>Design behavior</h3><p>Practice model selection, prompt structure, context boundaries, tool definitions, and the decision between a deterministic workflow and an agent.</p></article>
-        <article><span>03</span><h3>Make it production-ready</h3><p>Add validation, least-privilege tools, human approval for consequential actions, evaluation cases, observability, and recovery paths.</p></article>
-        <article><span>04</span><h3>Review and rehearse</h3><p>Revisit weak domains, explain tradeoffs aloud, build a small Claude Code or MCP exercise, and use official sources to confirm current details.</p></article>
+        <article><span>01</span><h3>Understand</h3><p>Read the lesson and explain the key concept in your own words. Note the constraints and assumptions that matter.</p></article>
+        <article><span>02</span><h3>Apply</h3><p>Complete the exercise. Sketch or build the solution, including relevant boundaries, failure cases, and tradeoffs.</p></article>
+        <article><span>03</span><h3>Verify</h3><p>Use the self-check questions and tests to find gaps. Revisit the lesson or current official documentation where needed.</p></article>
+        <article><span>04</span><h3>Connect</h3><p>Carry your decisions forward. Later modules build on the earlier foundations rather than treating each topic in isolation.</p></article>
       </div>
-      <p class="fine-print"><a href="docs/pages/course.html">Explore the Developer course</a> · <a href="docs/pages/domain.html?guide=exam_strategy_and_study_tracker">Open exam strategy and study tracker</a></p>
+    </section>
+
+    <section class="section practice-section" id="assessments">
+      <div class="section-heading">
+        <div><p class="eyebrow">Course-aligned assessment</p><h2>Practice by module. Then test the full course.</h2></div>
+        <p>Use a focused quiz to revisit a module, or take the cumulative mock exam with equal coverage across all five modules.</p>
+      </div>
+      <div class="practice-card">
+        <h3>Course-wide practice and mock exam</h3>
+        <p>The new question bank contains ten original questions for each course module. The mock exam uses the complete balanced bank; practice sessions can be scoped to one module or selected across the course.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="docs/pages/exam.html?mode=mock">Start cumulative mock exam</a>
+          <a class="button secondary" href="docs/pages/exam.html?mode=practice">Course-wide practice</a>
+        </div>
+      </div>
     </section>
 
     <section class="section" id="sources">
       <p class="eyebrow">Accuracy and scope</p>
-      <h2>Use authoritative, current references.</h2>
-      <p>This project is independent and is not affiliated with or endorsed by Anthropic. It does not reproduce exam questions, promise coverage, or predict an exam result. Confirm the effective guide on your exam date.</p>
+      <h2>Check current technical references.</h2>
+      <p>This independent learning resource is not official Anthropic training. APIs, model capabilities, Claude Code behavior, and MCP specifications can change; consult current references when implementing.</p>
       <ul class="source-list">
-        <li><a href="https://anthropic-partners.skilljar.com/page/partner-certifications">Anthropic partner certification page</a> — official listing, exam guide, and preparation resources. Accessed 2026-12-02.</li>
-        <li><a href="https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf">Exam Guide Version 1.1 (PDF)</a> — stated effective date December 7, 2026, 120-minute time limit, and domain weights. Accessed 2026-12-02.</li>
-        <li><a href="https://docs.anthropic.com/en/docs">Anthropic Claude API and developer documentation</a> — use current API, SDK, model, tools, and Claude Code references.</li>
+        <li><a href="https://docs.anthropic.com/en/docs">Anthropic Claude API and developer documentation</a> — current API, SDK, model, tools, and Claude Code references.</li>
         <li><a href="https://modelcontextprotocol.io/specification/2026-07-28">Model Context Protocol specification</a> — protocol roles and security considerations.</li>
       </ul>
-      <p class="fine-print">The Version 1.1 guide confirms a 120-minute time limit. Its item count, question formats, and passing requirements are not stated here because they were not independently verified. Consult the official guide for exam details.</p>
     </section>
   </main>
-  <footer><span>Claude Developer Foundations Study Lab</span><span>Independent learning resource · Not an official exam product</span></footer>
+  <footer><span>Claude Developer Course Study Lab</span><span>Independent learning resource · Not official training</span></footer>
 </body>
 </html>

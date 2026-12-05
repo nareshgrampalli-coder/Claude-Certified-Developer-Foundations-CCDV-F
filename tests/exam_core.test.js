@@ -6,7 +6,7 @@ const { shuffle, chooseQuestions, createSession, restoreSession, isComplete, isC
 
 const bank = Array.from({ length: 20 }, (_, index) => ({
   id: `q${index}`,
-  domain: index < 10 ? 1 : 2,
+  module: index < 10 ? 1 : 2,
   options: ["a", "b", "c", "d"],
   type: index === 0 ? "multiple" : "single",
   answer: index === 0 ? [0, 2] : [1]
@@ -18,7 +18,7 @@ test("shuffle preserves every item exactly once", () => {
   assert.deepEqual(new Set(result.map(item => item.id)), new Set(bank.map(item => item.id)));
 });
 
-test("exam selection validates five-question increments and domain limits", () => {
+test("exam selection validates five-question increments and module limits", () => {
   assert.equal(chooseQuestions(bank, 10, null, () => 0.4).length, 10);
   assert.equal(chooseQuestions(bank, 10, 1, () => 0.4).length, 10);
   assert.throws(() => chooseQuestions(bank, 7), RangeError);
@@ -54,18 +54,18 @@ test("session completion requires every selected question to be submitted", () =
   assert.equal(isComplete(session), true);
 });
 
-test("score reports rounded overall and per-domain outcomes", () => {
+test("score reports rounded overall and per-module outcomes", () => {
   const questions = [bank[0], bank[1], bank[10]];
   const score = scoreSession(questions, [
     { selected: [0, 2] },
     { selected: [0] },
     { selected: [1] }
-  ], 8);
+  ], 5);
   assert.equal(score.correct, 2);
   assert.equal(score.total, 3);
   assert.equal(score.percent, 67);
-  assert.deepEqual(score.byDomain[0], { correct: 1, total: 2 });
-  assert.deepEqual(score.byDomain[1], { correct: 1, total: 1 });
+  assert.deepEqual(score.byModule[0], { correct: 1, total: 2 });
+  assert.deepEqual(score.byModule[1], { correct: 1, total: 1 });
 });
 
 test("score reports correct and total outcomes by topic", () => {
@@ -78,7 +78,7 @@ test("score reports correct and total outcomes by topic", () => {
     { selected: [0, 2] },
     { selected: [0] },
     { selected: [1] }
-  ], 8);
+  ], 5);
   assert.deepEqual(score.byTopic["Workflow orchestration"], { correct: 1, total: 2, percent: 50 });
   assert.deepEqual(score.byTopic["API integration"], { correct: 1, total: 1, percent: 100 });
 });

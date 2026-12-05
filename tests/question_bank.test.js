@@ -7,14 +7,14 @@ const path = require("node:path");
 
 const bankPath = path.join(__dirname, "..", "docs", "content", "question_bank.json");
 const bank = JSON.parse(fs.readFileSync(bankPath, "utf8"));
-const expectedCounts = [17, 20, 8, 10, 12, 15, 8, 10];
+const expectedCounts = [10, 10, 10, 10, 10];
 
-test("question bank has 100 unique questions allocated to Version 1.1 weights", () => {
-  assert.equal(bank.length, 100);
-  assert.equal(new Set(bank.map(question => question.id)).size, 100);
-  assert.equal(new Set(bank.map(question => question.prompt)).size, 100);
+test("course question bank has ten unique questions for each module", () => {
+  assert.equal(bank.length, 50);
+  assert.equal(new Set(bank.map(question => question.id)).size, 50);
+  assert.equal(new Set(bank.map(question => question.prompt)).size, 50);
   expectedCounts.forEach((expected, index) => {
-    assert.equal(bank.filter(question => question.domain === index + 1).length, expected);
+    assert.equal(bank.filter(question => question.module === index + 1).length, expected);
   });
 });
 

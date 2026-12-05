@@ -11,12 +11,12 @@
     return result;
   }
 
-  function chooseQuestions(bank, count, domain, random) {
-    const candidates = domain === undefined || domain === null
+  function chooseQuestions(bank, count, module, random) {
+    const candidates = module === undefined || module === null
       ? bank
-      : bank.filter(question => question.domain === Number(domain));
+      : bank.filter(question => question.module === Number(module));
     if (!Number.isInteger(count) || count < 5 || count % 5 !== 0 || count > candidates.length) {
-      throw new RangeError("Choose a question count in multiples of five, up to the available bank.");
+      throw new RangeError("Choose a question count in multiples of five, up to the available module bank.");
     }
     return shuffle(candidates, random).slice(0, count);
   }
@@ -63,23 +63,23 @@
       actual.every((value, index) => value === expected[index]);
   }
 
-  function scoreSession(questions, answers, domainCount) {
+  function scoreSession(questions, answers, moduleCount) {
     const summary = {
       correct: 0,
       total: questions.length,
-      byDomain: Array.from({ length: domainCount }, () => ({ correct: 0, total: 0 })),
+      byModule: Array.from({ length: moduleCount }, () => ({ correct: 0, total: 0 })),
       byTopic: {}
     };
     questions.forEach((question, index) => {
-      const domainScore = summary.byDomain[question.domain - 1];
-      if (!domainScore) throw new RangeError("Question domain is outside the configured domain list.");
-      domainScore.total += 1;
+      const moduleScore = summary.byModule[question.module - 1];
+      if (!moduleScore) throw new RangeError("Question module is outside the configured module list.");
+      moduleScore.total += 1;
       if (question.topic) {
         if (!summary.byTopic[question.topic]) summary.byTopic[question.topic] = { correct: 0, total: 0 };
         summary.byTopic[question.topic].total += 1;
       }
       if (answers[index] && isCorrect(question, answers[index].selected)) {
-        domainScore.correct += 1;
+        moduleScore.correct += 1;
         summary.correct += 1;
         if (question.topic) summary.byTopic[question.topic].correct += 1;
       }
