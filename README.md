@@ -4,7 +4,8 @@ An independent study and practice project for developers preparing for Anthropic
 
 ## Start studying
 
-- [Open the home page](index.html)
+- [Open the live home page](https://nareshgrampalli-coder.github.io/Claude-Certified-Developer-Foundations-CCDV-F/)
+- [Open the local home page](index.html)
 - Start with the [quick-start guide](docs/pages/domain.html?guide=quick_start), then the [full study guide](docs/pages/domain.html?guide=ccdv_f_study_guide).
 - Visit any domain card for its study guide and randomized domain practice.
 - Launch a full-bank session at [Practice exam](docs/pages/exam.html).
