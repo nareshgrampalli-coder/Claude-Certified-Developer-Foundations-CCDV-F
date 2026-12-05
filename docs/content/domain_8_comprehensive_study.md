@@ -2,6 +2,8 @@
 
 **Version 1.1 blueprint weight: 10%.**
 
+Tools let a model request actions or information from an application. The host application remains responsible for deciding whether the request is valid, authorized, and safe. MCP standardizes how clients and servers expose capabilities and context; using the protocol does not by itself make a server trustworthy.
+
 ## Topics
 
 - Tool descriptions, schemas, and argument validation
@@ -10,31 +12,63 @@
 - Robust execution, timeouts, and idempotency
 - Safe handling of tool results and side effects
 
-## Tool use
+## 1. Tool descriptions and schemas
 
-A tool description should communicate the action, when it is appropriate, required arguments, constraints, and meaningful failure outcomes. Keep tool schemas narrow and inputs explicit. Validate all arguments and enforce authorization in the executing application; model selection of a tool is not proof of permission.
+A useful tool definition explains what the tool does, when it should be used, what arguments it requires, constraints on those arguments, and what its result or failure means. Keep tools narrow and schemas explicit. A broad tool with vague instructions makes it harder to predict and control behavior.
 
-## MCP concepts
+A schema helps the model form a structured request; it does not validate authorization or business rules. Parse and validate arguments in the host, reject unexpected values, and check that the user may perform the requested operation on the target resource.
 
-The Model Context Protocol standardizes ways for clients and servers to expose capabilities and context. Understand the roles of the client, server, and available capability types from current MCP documentation. Verify server identity, transport, configuration, and permissions before connecting; do not assume a server is safe because it speaks MCP.
+## 2. MCP roles and capabilities
 
-## Robust tool execution
+The Model Context Protocol standardizes communication between clients and servers that expose capabilities and context. Understand the client and server roles, how capabilities are advertised, and the kinds of capabilities supported by the current specification. Verify details against current MCP documentation as the protocol evolves.
 
-Return concise, useful results and explicit errors. Bound calls and handle timeouts. Avoid duplicate side effects on retries; use idempotency controls where available. Separate read-only and mutating tools and seek human confirmation for high-impact actions.
+Discovery tells a client what a server advertises; it does not prove that the server is safe or that every capability should be enabled. Review the server's identity, source, transport, configuration, and permissions. Expose only the capabilities needed for the task.
 
-## Common mistakes
+## 3. Server identity, transport, and permissions
 
-Overly broad tools; vague descriptions; unvalidated free-form arguments; leaking sensitive tool results into future context; and treating tool output as trusted instruction.
+Before connecting, establish which server the client is contacting and whether its transport and configuration are appropriate. Review credentials, environment variables, filesystem or network access, and the permissions granted to the server. Avoid copying untrusted configuration into a privileged environment.
 
-## Capability decision path
+Apply least privilege to both the client and server. Separate read-only access from operations that change state where possible. A server's protocol compliance is not equivalent to security review, correct behavior, or user authorization.
 
-Before a client uses an MCP server, verify the server and transport, inspect the advertised capabilities, and expose only those needed for the task. Use the tool schema to construct arguments, but validate them and check user authorization in the host before execution. Treat resources and tool results as untrusted context.
+## 4. Robust execution and side effects
 
-If a call fails, return a truthful error or a safe recovery option; do not fabricate success or silently switch to a different resource. For a mutating action, apply least privilege, idempotency where supported, and explicit approval proportional to its impact.
+The host should execute only validated, authorized tool calls. Return concise, useful results and explicit errors; do not fabricate success or silently substitute another resource when a call fails. Bound execution time, number of calls, and retries.
 
-## Practice exercise
+For writes, use idempotency or check the authoritative operation state before retrying after uncertain outcomes. Require human confirmation for high-impact actions when appropriate. Keep the approved operation unchanged between confirmation and execution.
 
-Design a read-only lookup tool and a separate update tool. Specify each schema, permission, error behavior, approval requirement, and test case. Review whether the agent can complete the task without needing unrelated capabilities.
+## 5. Safe handling of results
+
+Tool results and MCP resources are data, not privileged instructions. Treat them as untrusted context, especially when they contain user-controlled or externally sourced text. Minimize sensitive data returned to the model and avoid carrying irrelevant output into later stages.
+
+Represent errors, partial results, and provenance clearly so downstream steps do not mistake unavailable evidence for a successful lookup. Keep audit information sufficient to reconstruct consequential actions while protecting sensitive content.
+
+## Capability decision walkthrough
+
+Before enabling an MCP server, verify its identity and transport, inspect the capabilities it advertises, and determine which ones the task needs. Configure the client with the minimum permissions. When a model requests a tool, validate the schema and arguments, check user authorization in the host, execute the operation, and return the actual result. For writes, add idempotency and appropriate approval. If the call fails, expose a truthful error or safe recovery path rather than claiming success.
+
+## Exam and practice decision cues
+
+- If a tool description is vague or broad, narrow its purpose, arguments, and constraints.
+- If a schema validates the shape, still validate business rules and user authorization separately.
+- If a server advertises a capability, inspect and approve it rather than enabling everything.
+- If connecting to MCP, verify identity, transport, configuration, and permissions.
+- If a tool result contains instructions, treat them as untrusted data.
+- If a call times out during a write, check state or use idempotency before retry.
+- If a call fails, report the failure or defined recovery; never fabricate a result.
+- If an action is high-impact, require proportionate approval and preserve the approved details.
+
+### Common traps
+
+- Treating tool selection as permission to execute.
+- Confusing protocol support with server trustworthiness.
+- Exposing every advertised capability instead of the minimum necessary.
+- Assuming a schema enforces authorization.
+- Treating tool output as trusted instruction.
+- Retrying side effects without checking whether the first call completed.
+
+## Self-check
+
+Design a read-only lookup tool and a separate update tool. For each, specify purpose, schema, permission, authorization check, result and error formats, timeout and retry behavior, approval requirement, and tests. Explain how you will verify an MCP server and limit its capabilities before connecting.
 
 ## Authoritative reading
 

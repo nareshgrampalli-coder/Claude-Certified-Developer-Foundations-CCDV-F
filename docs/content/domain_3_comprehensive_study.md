@@ -2,6 +2,8 @@
 
 **Version 1.1 blueprint weight: 8%.**
 
+Claude Code is an agentic coding tool that can inspect a repository, edit files, and run commands according to the task and configured permissions. Use it as a coding assistant whose work still needs engineering judgment, review, and verification.
+
 ## Topics
 
 - Claude Code capabilities and configuration
@@ -10,33 +12,67 @@
 - Permissions, command approval, and safe operation
 - Testing, change review, and reporting validation
 
-## What to know
+## 1. Capabilities and configuration
 
-Claude Code is an agentic coding tool that can inspect a repository, edit files, and run commands according to the user's task and configured permissions. Understand the purpose of project guidance such as `CLAUDE.md`, settings, commands, skills, agents, and session-related workflows from the current product documentation.
+Claude Code can work with code and tools in the context of a development task. Understand the purpose of the current product's project instructions, settings, commands, skills, agents, and session workflows. These mechanisms shape context and workflow; they do not prove that generated changes are correct or replace tests and access controls.
 
-## Safe, useful workflow
+Configuration can apply at different scopes and may have precedence rules. Check the current official documentation for exact behavior rather than assuming a setting or instruction is global. Keep project guidance concise, current, and limited to stable repository facts such as setup steps, tested commands, and conventions.
 
-1. Start with a clear task and repository context.
-2. Inspect relevant files and existing conventions before editing.
-3. Make scoped changes, preserve unrelated work, and explain deviations.
-4. Run targeted tests and inspect failures rather than claiming success prematurely.
-5. Review the resulting changes and avoid exposing secrets to prompts or logs.
+## 2. Project instructions and reusable workflows
 
-Project instructions should be concise, current, and repository-specific. Do not use them as a substitute for tests or access controls. Verify the exact configuration scope and precedence in current Claude Code documentation because product behavior can evolve.
+Use project instructions such as `CLAUDE.md` to provide relevant repository context and expectations. A useful instruction explains where things live, how to validate a change, and what conventions matter. Avoid placing credentials, private user data, or stale temporary task details in project guidance.
 
-## Common mistakes
+Commands, skills, and agents can package repeatable workflows or focused expertise. Use each only when it fits the work: a specialized workflow should have a bounded purpose and should not receive broader permissions than necessary. Verify configuration and feature behavior against current product documentation because product capabilities can evolve.
 
-Granting broad command or filesystem access without need; assuming model-generated code is correct; putting credentials in repository guidance; asking for large, vague changes without acceptance criteria; and ignoring existing user changes.
+## 3. Repository inspection and scoped implementation
 
-## Review checklist
+A reliable coding task begins with understanding the request and repository state:
 
-Before a repository task, capture the working-tree state and identify the files and commands in scope. Give repository instructions the stable project facts—tested commands, setup requirements, and conventions—rather than secrets or temporary user details. After edits, inspect the diff for unrelated files and verify the requested behavior with the narrowest relevant test.
+1. Clarify the requested behavior and acceptance criteria.
+2. Inspect relevant files, tests, instructions, and existing conventions.
+3. Check for unrelated user changes and preserve them.
+4. Make the smallest change that addresses the requirement.
+5. Run the narrowest relevant tests or checks.
+6. Inspect the resulting changes and report what was actually verified.
 
-Treat command approval as a review of the actual command, resolved target, and side effects. A confident summary is not evidence that a command ran; report only checks whose output you observed.
+Give commands concrete goals. For larger tasks, state the expected files or behavior and ask for evidence of completion. Avoid vague requests that encourage broad rewrites without acceptance criteria.
 
-## Hands-on exercise
+## 4. Permissions and safe operation
 
-Use Claude Code on a small, non-sensitive repository task. Ask it to trace a bug, propose a minimal fix, edit the relevant file, run a focused test, and report limitations. Inspect whether it followed repository conventions and whether its validation actually covers the requested behavior.
+Grant only the filesystem, network, and command access needed for the task. Before approving a command, understand what it will execute, which paths it will affect, and whether it has destructive or external side effects. Approval of a command is not a substitute for checking its scope.
+
+Keep secrets out of prompts and repository files. Preserve unrelated work. For risky operations, use a preview or a narrow target and verify the resolved destination. Do not treat generated code or a confident summary as proof that a command succeeded.
+
+## 5. Testing, review, and reporting
+
+Choose tests that exercise the requested behavior. Read failures and distinguish a code regression from a pre-existing or environment issue. After edits, inspect the diff for scope, unintended changes, and consistency with repository conventions. Report the exact checks that ran and their outcome; state limitations instead of implying unperformed validation.
+
+## Example workflow
+
+For a small bug fix, first inspect the failing path and its tests. Identify the expected behavior and add or locate a focused regression case. Make a scoped fix, run that test, then inspect the diff for unrelated edits. If a command fails because a dependency is missing, report that rather than claiming the change passed. This workflow treats Claude Code as a useful collaborator while keeping correctness evidence in the repository and test results.
+
+## Exam and practice decision cues
+
+- If asked to modify a repository, inspect its instructions and relevant files before editing.
+- If instructions conflict with observed project behavior, verify scope and precedence rather than guessing.
+- If a proposed change is broader than acceptance criteria, narrow it and preserve unrelated work.
+- If an operation is destructive or external, understand the exact target and side effect before approval.
+- If code was generated, run relevant checks and inspect the change; generation alone is not validation.
+- If tests fail, report the observed failure and investigate instead of claiming success.
+- If a project instruction contains secrets or temporary personal data, remove that material and keep guidance stable and project-specific.
+
+### Common traps
+
+- Granting broad command or filesystem access by default.
+- Treating `CLAUDE.md` as an access control or test substitute.
+- Assuming configuration scope or precedence without checking current documentation.
+- Asking for large vague changes without acceptance criteria.
+- Ignoring existing user changes or failing to inspect the final diff.
+- Reporting a check as passed when it was not run.
+
+## Self-check
+
+Given a repository task, identify the relevant instructions, files, conventions, and user changes; define the smallest acceptable change; choose a focused validation command; determine what permissions are required; and state what evidence supports the final report.
 
 ## Authoritative reading
 
