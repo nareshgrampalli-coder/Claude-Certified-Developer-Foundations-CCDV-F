@@ -9,6 +9,7 @@ An independent five-module study course for developers building production appli
 - Start at the [course index](docs/pages/course.html) and work through Modules 1–5 in order.
 - Open a [module practice quiz](docs/pages/exam.html?module=1) or take the [cumulative mock exam](docs/pages/exam.html?mode=mock).
 - The mock exam includes 50 original questions, with ten questions from each module.
+- Use the [reusable course-project prompt](developer_course_project_prompt.md) to scaffold a similar project.
 
 ## Course structure
 
@@ -16,6 +17,7 @@ An independent five-module study course for developers building production appli
 index.html                         Course-focused home page
 app.js                             Home-page module navigation
 styles.css
+developer_course_project_prompt.md Reusable prompt for course projects
 docs/
   content/
     developer_course/
