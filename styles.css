@@ -52,9 +52,11 @@ h3 { line-height: 1.25; }
 fieldset { border: 0; margin: 0; padding: 0; }
 .option { align-items: flex-start; border: 1px solid var(--line); border-radius: 5px; cursor: pointer; display: flex; gap: .7rem; margin: .65rem 0; padding: .85rem; }
 .option:has(input:checked) { background: #f8eee9; border-color: var(--accent); }
+.option.correct-selection, .option.correct-selection:has(input:checked) { background: #e8f2ee; border-color: var(--green); color: var(--green); }
 .option input { accent-color: var(--accent); margin-top: .35rem; }
+.option.correct-selection input { accent-color: var(--green); }
 .feedback { min-height: 1.5rem; }
-.feedback.correct { color: var(--green); }
+.feedback.correct { background: #e8f2ee; border-left: 3px solid var(--green); color: var(--green); padding: .75rem; }
 .feedback.incorrect { color: var(--accent-dark); }
 .practice-footer { align-items: center; border-top: 1px solid var(--line); display: flex; justify-content: space-between; padding-top: 1rem; }
 .text-button { background: none; border: 0; color: var(--accent-dark); cursor: pointer; font: inherit; padding: .3rem 0; text-decoration: underline; }

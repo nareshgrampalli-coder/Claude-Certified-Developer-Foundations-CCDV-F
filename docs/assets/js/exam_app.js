@@ -163,10 +163,14 @@
       : "Select one answer.";
     elements.options.querySelectorAll(".option").forEach(option => option.remove());
     const savedAnswer = session.answers[question.id];
+    const submittedCorrectly = savedAnswer?.submitted && ExamCore.isCorrect(question, savedAnswer.selected);
     const checkedValues = savedAnswer?.selected || session.drafts[question.id] || [];
     question.options.forEach((text, index) => {
       const label = document.createElement("label");
       label.className = "option";
+      if (submittedCorrectly && savedAnswer.selected.includes(index)) {
+        label.classList.add("correct-selection");
+      }
       const input = document.createElement("input");
       input.type = question.type === "multiple" ? "checkbox" : "radio";
       input.name = "response";
