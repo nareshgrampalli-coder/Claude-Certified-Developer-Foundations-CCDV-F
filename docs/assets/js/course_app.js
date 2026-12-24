@@ -15,7 +15,8 @@
     2: ["Applications and Integration", "domain-02-applications-integration.md"],
     3: ["Claude Code", "domain-03-claude-code.md"],
     4: ["Eval, Testing, and Debugging", "domain-04-eval-testing-debugging.md"],
-    5: ["Model Selection and Optimization", "domain-05-model-selection-optimization.md"]
+    5: ["Model Selection and Optimization", "domain-05-model-selection-optimization.md"],
+    6: ["Prompt and Context Engineering", "domain-06-prompt-context-engineering.md"]
   };
   const params = new URLSearchParams(window.location.search);
   const requestedModule = params.get("module");
@@ -30,6 +31,7 @@
   const modulePages = Object.fromEntries(modules.map((module, index) => [module[1], `course.html?module=${index + 1}`]));
   modulePages["index.md"] = "course.html";
   modulePages[examPrep[1]] = "course.html?page=exam-prep";
+  modulePages["domain-06-fallback.js"] = "../content/developer_course/domain-06-fallback.js";
   Object.entries(domainGuides).forEach(([number, guide]) => { modulePages[guide[1]] = `course.html?domain=${number}`; });
 
   function addLink(text, href, current) {

@@ -28,6 +28,7 @@ By the end of the course, you should be able to:
 - [Domain 3 guide — Claude Code](domain-03-claude-code.md)
 - [Domain 4 guide — Eval, Testing, and Debugging](domain-04-eval-testing-debugging.md)
 - [Domain 5 guide — Model Selection and Optimization](domain-05-model-selection-optimization.md)
+- [Domain 6 guide — Prompt and Context Engineering](domain-06-prompt-context-engineering.md)
 
 ## Suggested progression
 

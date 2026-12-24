@@ -357,7 +357,31 @@
       "publication_date": null,
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
-        "Structured outputs constrain response format; applications still need to handle incomplete responses and validate business meaning."
+        "JSON output is configured through output_config.format with type json_schema; the JSON is returned in a text content block.",
+        "Parse JSON output only when stop_reason is end_turn; handle refusals and incomplete responses explicitly, and validate business meaning in application code.",
+        "Message prefilling is incompatible with JSON outputs."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Structured outputs schema rules - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "For object schemas, additionalProperties must be false; recursive schemas, oneOf, and numerical constraints such as minimum and maximum are unsupported.",
+        "The API accepts minLength and maxLength but does not enforce them; application code must validate those constraints."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Troubleshooting structured outputs - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "A refusal can return HTTP 200 with stop_reason refusal; a max_tokens stop reason can leave truncated output.",
+        "For schema_enforcement_failed, discard the response, do not run its tool calls, and do not append it as valid conversation history."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
@@ -367,8 +391,62 @@
       "publication_date": null,
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
-        "Citations connect response text to supplied document locations.",
-        "The current documentation says citations on document or search-result blocks cannot be combined with JSON structured output via output_config.format in the same request."
+        "Citation enablement must be consistent across all document blocks in a request; source locations are character offsets for text, page numbers for PDFs, and block indices for custom content.",
+        "Native citations on document or search-result blocks cannot be combined with output_config.format JSON structured output in the same request; the API returns a 400 error."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Prompting best practices - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Guidance recommends clear instructions and context, representative and diverse examples marked with XML tags, and consistent boundaries for mixed prompt content.",
+        "For long-context tasks, place long-form source material before the query and ask for relevant source quotes before analysis; model-specific techniques should be evaluated on the target task."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Context editing - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Context editing is a beta enabled with context-management-2025-06-27 and includes clear_tool_uses_20250919 and clear_thinking_20251015 strategies.",
+        "Server-side context editing changes what the API sends to Claude while the application can retain its full, unmodified conversation history."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Compaction overview - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Compaction replaces older conversation turns with a model-written summary and differs from context editing, which selectively clears content.",
+        "On-demand and token-threshold compaction are separate beta approaches with different request behavior and state handling."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Compaction on demand - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "On-demand compaction is a beta using the compact-2026-09-04 header and top-level compaction parameter.",
+        "The returned signed compaction block replaces the summarized turns; preserve it exactly and put it first in subsequent messages."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Compaction at a token threshold - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Messages API threshold compaction is a separate beta using the compact-2026-01-12 header and compact_20260112 context edit."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },

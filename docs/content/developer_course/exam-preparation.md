@@ -27,7 +27,7 @@ You receive pass or fail, a scaled score, and the percentage correct in each dom
 | D3 Claude Code | 8% | [Domain 3 guide](domain-03-claude-code.md) |
 | D4 Eval, Testing, and Debugging | 10% | [Domain 4 guide](domain-04-eval-testing-debugging.md) |
 | D5 Model Selection and Optimization | 12% | [Domain 5 guide](domain-05-model-selection-optimization.md) |
-| D6 Prompt and Context Engineering | 15% | Being prepared |
+| D6 Prompt and Context Engineering | 15% | [Domain 6 guide](domain-06-prompt-context-engineering.md) |
 | D7 Security and Safety | 8% | Being prepared |
 | D8 Tools and MCP | 10% | Being prepared |
 
@@ -123,6 +123,22 @@ The checked Messages API version `2026-10-21` rejects `temperature`, `top_p`, an
 
 The Domain 5 practice set has 8 local-skill-tagged questions (D5.1: 4; D5.2: 2; D5.3: 2). Review the [Domain 5 guide](domain-05-model-selection-optimization.md) and score at least 80% twice.
 
+## Domain 6 revision: Prompt and Context Engineering
+
+| If the question says | Think |
+| --- | --- |
+| A long task must continue with prior decisions | Preserve a verified checkpoint; prune irrelevant history or use a documented compaction strategy. |
+| The next task is unrelated | Start a fresh session with only the reviewed state it needs. |
+| A prompt fails on missing or conflicting fields | State the intended behavior and compare prompt versions on representative regression cases. |
+| Output must follow a fixed schema | Use a supported structured-output feature, check `stop_reason`, then validate application rules. |
+| The response is refused or stops at `max_tokens` | Do not parse or use it as a complete answer; handle refusal and incomplete output explicitly. |
+| The source set does not answer the question | Say the evidence is missing and request a source or route for review. |
+| A request needs native citations and JSON schema output | The features are incompatible in one request; use a supported cited response or separate steps. |
+
+Use descriptive XML tags and a small set of diverse examples only when they help the measured task. Tags do not enforce permissions, examples consume context, and a citation pointer still needs to be checked against the claim and the caller's access.
+
+The Domain 6 practice set has 10 local-skill-tagged questions (D6.1: 2; D6.2: 3; D6.3: 2; D6.4: 3). Review the [Domain 6 guide](domain-06-prompt-context-engineering.md) and score at least 80% twice.
+
 ## Final checklist
 
 - [ ] I can justify workflow or agent from the requirements.
@@ -141,3 +157,6 @@ The Domain 5 practice set has 8 local-skill-tagged questions (D5.1: 4; D5.2: 2; 
 - [ ] I can compare model configurations using quality, latency, and cost evidence, and apply explicit release and rollback gates.
 - [ ] I can diagnose cache misses from prefix structure and usage fields, calculate token cost, and choose batching only for suitable offline work.
 - [ ] I scored at least 80% on the Domain 5 practice set twice.
+- [ ] I can choose between pruning, compaction, context editing, and a fresh session while preserving authoritative task state.
+- [ ] I can refine prompts with representative examples and regression evidence, validate complete structured responses, and reject unsupported or missing source claims.
+- [ ] I scored at least 80% on the Domain 6 practice set twice.

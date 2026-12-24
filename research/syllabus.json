@@ -588,9 +588,10 @@
           }
         ],
         "illustrative_questions": [
-          "m2v2q08"
+          "m2v2q08",
+          "d6q01"
         ],
-        "remaining_work": "Add a trace comparing compaction, pruning, isolation, and a fresh session."
+        "remaining_work": "Independently review context-management trade-offs and preservation of critical task state."
       },
       {
         "id": "D6.2",
@@ -612,9 +613,10 @@
         ],
         "illustrative_questions": [
           "m1v2q05",
-          "m2v2q01"
+          "m2v2q01",
+          "d6q02"
         ],
-        "remaining_work": "Add a before-and-after prompt regression with documented results."
+        "remaining_work": "Independently review the prompt examples, regression cases, and answer mapping."
       },
       {
         "id": "D6.3",
@@ -629,10 +631,10 @@
           }
         ],
         "illustrative_questions": [
-          "m2v2q01",
-          "m2v2q02"
+          "m2v2q02",
+          "d6q03"
         ],
-        "remaining_work": "Add a runnable defensive free-text fallback example and test incomplete responses."
+        "remaining_work": "Independently review schema constraints, fallback handling, and incomplete-response cases."
       },
       {
         "id": "D6.4",
@@ -646,8 +648,12 @@
             ]
           }
         ],
-        "illustrative_questions": [],
-        "remaining_work": "Add and independently review a bank question on source citation and not-found behavior."
+        "illustrative_questions": [
+          "d6q04",
+          "d6q05",
+          "d6q06"
+        ],
+        "remaining_work": "Independently review citation behavior, source grounding, and answer/distractor alignment."
       },
       {
         "id": "D7.1",

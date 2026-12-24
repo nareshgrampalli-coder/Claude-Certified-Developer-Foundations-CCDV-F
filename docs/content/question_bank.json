@@ -81,15 +81,16 @@
     "prompt": "A simple extraction task already works zero-shot, but an uncommon output shape is sometimes missed. Which two statements should guide adding examples? Select two responses.",
     "options": [
       "Examples can demonstrate the precise input-output pattern",
-      "Examples permanently train the model for future requests",
+      "Examples permanently train the model so later requests improve without them",
       "More examples always reduce latency and token cost",
-      "Each example adds tokens to the request, so use the smallest set that improves evaluation results"
+      "Keep only examples that improve evaluated results; each adds tokens"
     ],
     "answer": [
       0,
       3
     ],
-    "explanation": "Examples illustrate a format within the prompt, not persistent training, and increase per-request context and token use."
+    "explanation": "Examples illustrate a format within the prompt, not persistent training, and increase per-request context and token use.",
+    "skill": "D6.2"
   },
   {
     "id": "m1v2q06",
@@ -387,16 +388,17 @@
     "type": "multiple",
     "prompt": "A prompt returns the right classification but sometimes returns prose instead of the exact label expected by a parser. Which two changes best target this failure? Select two responses.",
     "options": [
-      "Specify an output constraint with the permitted labels and exact response shape",
-      "Add several paragraphs about unrelated business context",
-      "Show representative input-output examples with the required label form",
-      "Increase the maximum response length"
+      "Specify the allowed labels and the exact output contract",
+      "Add unrelated policy history that cannot change the parser's required output shape",
+      "Show varied examples of each label",
+      "Raise max_tokens even though every label is short"
     ],
     "answer": [
       0,
       2
     ],
-    "explanation": "An explicit output contract and examples of the required format directly address shape drift; unrelated context and a larger response limit do not."
+    "explanation": "An explicit output contract and examples of the required format directly address shape drift; unrelated context and a larger response limit do not.",
+    "skill": "D6.2"
   },
   {
     "id": "m2v2q02",
@@ -405,15 +407,16 @@
     "type": "single",
     "prompt": "A model returns JSON-shaped text, but a required field is missing. What must the application do before using it?",
     "options": [
-      "Assume that the prompt makes the structure valid",
-      "Parse and validate the response against the required schema, then handle invalid output explicitly",
-      "Silently invent a value for the missing field",
-      "Treat a successful HTTP response as proof that the data is valid"
+      "Trust the prompt to guarantee the schema",
+      "Parse the result and validate required fields and types before use",
+      "Invent a plausible value for each missing field",
+      "Treat valid JSON syntax as proof that the schema and business rules passed"
     ],
     "answer": [
       1
     ],
-    "explanation": "Prompt instructions can guide output but do not replace application-side parsing and validation of generated data."
+    "explanation": "Prompt instructions can guide output but do not replace application-side parsing and validation of generated data.",
+    "skill": "D6.3"
   },
   {
     "id": "m2v2q04",
@@ -494,15 +497,16 @@
     "type": "single",
     "prompt": "A long session is near its context limit, but the agent must continue the same task with prior decisions. Which action is most appropriate?",
     "options": [
-      "Compact the conversation into a checked summary of decisions, constraints, evidence, and open work",
+      "Compact the task into a verified checkpoint",
       "Clear all history without preserving needed state",
-      "Keep every tool result forever, regardless of relevance",
+      "Keep every tool result forever, regardless of relevance, so no detail can be lost",
       "Start an unrelated new task in the same context"
     ],
     "answer": [
       0
     ],
-    "explanation": "Compaction can preserve task continuity at lower context cost, but critical details should be checked against authoritative state because summaries can omit information."
+    "explanation": "Compaction can preserve task continuity at lower context cost, but critical details should be checked against authoritative state because summaries can omit information.",
+    "skill": "D6.1"
   },
   {
     "id": "m2v2q09",
@@ -1370,5 +1374,114 @@
     ],
     "explanation": "Cache matching uses the full prefix, so changing content before the breakpoint can prevent a hit. Check the exact stable prefix, model-specific minimum and TTL, then inspect cache-read and cache-creation usage; input_tokens covers only tokens after the last breakpoint.",
     "skill": "D5.3"
+  },
+  {
+    "id": "d6q01",
+    "module": 2,
+    "topic": "Context Management",
+    "type": "single",
+    "prompt": "A long-running agent must continue a task after context fills, but key decisions and source identifiers must survive. What should the orchestrator do?",
+    "options": [
+      "Clear earlier turns and continue without carrying forward any case facts",
+      "Start a fresh context from a verified checkpoint of decisions, source IDs, constraints, and open work",
+      "Keep every message, tool result, draft, and stale decision in each request so no source detail can ever be lost",
+      "Add a system instruction to remember everything, but keep no separate task state"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "A reviewed checkpoint preserves the state the next context needs, while a fresh context removes irrelevant history. Keeping every result wastes context and a prompt cannot replace authoritative state.",
+    "skill": "D6.1"
+  },
+  {
+    "id": "d6q02",
+    "module": 2,
+    "topic": "Prompt Refinement",
+    "type": "single",
+    "prompt": "A prompt works on ordinary tickets but mislabels cases where a required field is absent. What is the best next iteration?",
+    "options": [
+      "Add many examples of ordinary tickets even though failures occur only when required fields are missing",
+      "Specify missing-field behavior and compare prompt versions on a representative regression set",
+      "Change the prompt, model, and scoring rubric at once, then attribute any score change to the prompt",
+      "Raise max_tokens because more output space will recover information absent from the input"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Address the observed missing-field behavior, then compare versioned prompts on the same representative cases. Changing several variables at once prevents a useful diagnosis.",
+    "skill": "D6.2"
+  },
+  {
+    "id": "d6q03",
+    "module": 2,
+    "topic": "Structured Responses",
+    "type": "single",
+    "prompt": "A JSON-mode response has stop_reason max_tokens; its text parses but ends mid-record. What should the application do?",
+    "options": [
+      "Reject the result as incomplete; adjust the output budget, then retry or escalate",
+      "Accept parsed fields because the HTTP status is 200",
+      "Fill missing fields with defaults and continue the workflow",
+      "Treat HTTP 200 as proof of completion and pass the partial record directly to downstream services"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "A max_tokens stop reason means the response is incomplete even when the HTTP request succeeded. Do not use partial output; retry with a suitable budget or escalate explicitly.",
+    "skill": "D6.3"
+  },
+  {
+    "id": "d6q04",
+    "module": 2,
+    "topic": "Source Grounding",
+    "type": "single",
+    "prompt": "The retrieved policy pages do not address whether a customer is eligible. The prompt requires answers only from those pages. What should the assistant do?",
+    "options": [
+      "State that the supplied sources do not establish eligibility and request clarification or escalation",
+      "Infer the result from industry norms and omit a citation",
+      "Cite a nearby passage that discusses a different customer type",
+      "Search unrelated documents without authorization checks and confidently present an inference as sourced"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "When the authorized evidence does not answer the question, say so and request a suitable source or review. A nearby or unauthorized passage cannot justify an unsupported claim.",
+    "skill": "D6.4"
+  },
+  {
+    "id": "d6q05",
+    "module": 2,
+    "topic": "Source Grounding",
+    "type": "multiple",
+    "prompt": "An assistant must support factual claims with citations to supplied documents. Which two practices are appropriate? Select two responses.",
+    "options": [
+      "Enable citations on every citable document in the request",
+      "Treat citation presence as proof that the cited text supports the claim",
+      "Check each cited source and span against its claim; abstain if none supports it",
+      "Mix cited and uncited documents in one request to increase coverage while preserving citation output"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "The citations feature requires consistent enablement across documents. Verify the source and cited span for each claim; citation metadata does not replace checking support or access.",
+    "skill": "D6.4"
+  },
+  {
+    "id": "d6q06",
+    "module": 2,
+    "topic": "Structured Responses and Citations",
+    "type": "single",
+    "prompt": "A response needs both JSON from output_config.format and native citation blocks for each document claim. What is the safe design?",
+    "options": [
+      "Split the task into supported steps and validate each claim-to-source link",
+      "Enable both in the same request; the API will automatically merge citation blocks into JSON output",
+      "Put the source IDs in JSON and treat them as equivalent to native citations",
+      "Ask for JSON and citations in the prompt without enabling either API feature"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Native citations and output_config.format structured JSON are incompatible in one request. Use a supported citation-friendly response or separate steps, then preserve and validate the mapping between claims and sources.",
+    "skill": "D6.4"
   }
 ]

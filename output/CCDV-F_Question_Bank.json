@@ -169,9 +169,9 @@
     "prompt": "A simple extraction task already works zero-shot, but an uncommon output shape is sometimes missed. Which two statements should guide adding examples? Select two responses.",
     "options": [
       "Examples can demonstrate the precise input-output pattern",
-      "Examples permanently train the model for future requests",
+      "Examples permanently train the model so later requests improve without them",
       "More examples always reduce latency and token cost",
-      "Each example adds tokens to the request, so use the smallest set that improves evaluation results"
+      "Keep only examples that improve evaluated results; each adds tokens"
     ],
     "answer": [
       0,
@@ -183,7 +183,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D6",
     "examDomain": "Prompt and Context Engineering",
-    "syllabusObjective": "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
+    "syllabusObjective": "D6.2 - Revise prompts using evaluated instructions, examples, constraints, and input handling.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -191,13 +191,14 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "In-context examples guide the current request; they do not permanently train the model."
+        "whyIncorrect": "Examples guide the current request; they do not permanently train the model."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Examples consume tokens, so adding them does not always reduce cost or latency."
+        "whyIncorrect": "Examples consume context, so adding them does not guarantee lower latency or cost."
       }
-    ]
+    ],
+    "skill": "D6.2"
   },
   {
     "id": "m1v2q06",
@@ -326,6 +327,462 @@
     "skill": "D2.1"
   },
   {
+    "id": "m2v2q03",
+    "module": 2,
+    "topic": "Extended Thinking",
+    "type": "single",
+    "prompt": "A tool-use conversation includes a signed thinking block returned by the API. What should the client do on a later turn when the API requires that block to be carried forward?",
+    "options": [
+      "Delete the block to reduce context size",
+      "Rewrite the block as a short summary",
+      "Pass it back unchanged",
+      "Convert it to plain assistant text"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "When required by the API contract, thinking blocks are structured content and must be passed back unchanged rather than edited or omitted.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Deleting a block that the API requires for continuation can break the conversation contract."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Summarizing a signed block changes content that the API requires to be preserved exactly."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Converting structured thinking content to plain text loses its original block type and signature."
+      }
+    ],
+    "skill": "D2.1"
+  },
+  {
+    "id": "m2v2q10",
+    "module": 2,
+    "topic": "Multimodal and Batch Ingestion",
+    "type": "single",
+    "prompt": "A batch job ingests images and PDFs, and some files fail validation while others succeed. What should the application report?",
+    "options": [
+      "Mark the entire batch successful and omit failed-file details from the final report",
+      "Retry all inputs indefinitely",
+      "Track each result, retry eligible failures only, and report partial completion",
+      "Merge failed inputs into successful outputs without labeling them"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Multimodal and batch ingestion needs validation, traceable per-item outcomes, bounded retries, and honest partial-completion status.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Marking the whole job successful hides invalid files and prevents accurate partial-completion reporting."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Unbounded retries waste resources and can repeat failures indefinitely."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Merging failures into successful outputs loses per-input traceability and misrepresents results."
+      }
+    ],
+    "skill": "D2.4"
+  },
+  {
+    "id": "m3v2q09",
+    "module": 3,
+    "topic": "Enterprise Authentication",
+    "type": "single",
+    "prompt": "An external service authorizes individual employees, rather than a shared backend service identity. Which authentication pattern should the integration evaluate?",
+    "options": [
+      "An approved user-delegated OAuth flow",
+      "One shared administrator key embedded in project settings",
+      "A credential copied into each prompt",
+      "No authentication because MCP supplies identity"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "User-delegated access commonly uses OAuth so the service can authorize each user's identity; the exact flow must be approved and configured for the environment.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A shared administrator key does not represent each employee and grants broader access than needed."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A prompt is not a secure credential store or a user-delegated authentication flow."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "MCP standardizes capability exchange but does not automatically authenticate each employee to the external service."
+      }
+    ],
+    "skill": "D2.2"
+  },
+  {
+    "id": "m5v2q06",
+    "module": 5,
+    "topic": "Deployment and Versioning",
+    "type": "multiple",
+    "prompt": "A prompt and model update is ready for production. Which two practices preserve a deliberate, recoverable release? Select two responses.",
+    "options": [
+      "Version the code, prompt, and model or dependency IDs",
+      "Assume a moving alias guarantees identical behavior over time",
+      "Gate promotion on evaluations and keep a rollback version",
+      "Delete the previous configuration before measuring the candidate"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Versioned artifacts, evaluation gates, and a retained rollback target make changes reproducible and recoverable.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A moving alias can point to changed behavior and does not guarantee reproducibility."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Deleting the previous configuration removes the known-good state needed for rollback and comparison."
+      }
+    ],
+    "skill": "D2.3"
+  },
+  {
+    "id": "d2q01",
+    "module": 2,
+    "topic": "Stop Reasons",
+    "type": "single",
+    "prompt": "A Messages response has HTTP 200 but stop_reason is max_tokens. How should the client handle it?",
+    "options": [
+      "Treat the answer as complete because the HTTP request succeeded",
+      "Flag it as incomplete and raise the limit or continue safely",
+      "Retry the identical request until the stop reason changes",
+      "Convert it to invalid_request_error and discard the response"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "A successful HTTP response can still be truncated; inspect stop_reason and do not present max_tokens output as complete.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "HTTP 200 confirms request delivery, not that generation reached a complete end_turn."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Repeating an identical request does not address the output limit that caused truncation."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "max_tokens is a successful stop reason, not an invalid-request error."
+      }
+    ],
+    "skill": "D2.1"
+  },
+  {
+    "id": "d2q02",
+    "module": 1,
+    "topic": "API Versioning",
+    "type": "single",
+    "prompt": "A POST /v1/messages request uses anthropic-version 2026-10-21 and returns 400 after including temperature: 0.2. What should the integration do?",
+    "options": [
+      "Remove them; guide output through prompting",
+      "Send the same request with a higher max_tokens value",
+      "Wait for retry-after and resend; every HTTP 400 is transient",
+      "Move temperature into the user's last message"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "API version 2026-10-21 rejects temperature, top_p, and top_k; remove them and use prompting rather than retrying the invalid request.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Changing max_tokens does not make a rejected sampling parameter valid."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A deterministic HTTP 400 is not a transient condition; retrying the same request will fail again."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Moving a value into user text does not change the API parameter contract and can confuse the request."
+      }
+    ],
+    "skill": "D2.1"
+  },
+  {
+    "id": "d2q03",
+    "module": 3,
+    "topic": "Application Boundaries",
+    "type": "single",
+    "prompt": "A team rule is in the repo's CLAUDE.md, but a server makes direct Messages API calls and Claude ignores it. What is the correct fix?",
+    "options": [
+      "Add a longer rule to CLAUDE.md and restart every API worker that serves the application",
+      "Send the needed instruction in the API request's system field",
+      "Raise max_tokens to make more room for project instructions",
+      "Use the same workspace key as Claude Code"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "A direct Messages API call does not load project files; include the instruction in the request or load it in application code.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A direct Messages API request does not read repository CLAUDE.md files."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Increasing the output limit cannot load an instruction that was never sent."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A workspace credential provides authentication, not project instructions."
+      }
+    ],
+    "skill": "D2.2"
+  },
+  {
+    "id": "d2q04",
+    "module": 3,
+    "topic": "File Ownership",
+    "type": "single",
+    "prompt": "A multi-tenant app stores customer PDFs in one workspace. What should the server use when an authenticated customer requests a file?",
+    "options": [
+      "Take a file_id from the request and trust the submitted user ID",
+      "Use a client-provided file_id if its string prefix looks valid",
+      "Search every workspace file after each request to infer ownership",
+      "Use the server-side file mapping for the authenticated customer"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Files are workspace-scoped, not end-user-scoped; keep the customer-to-file mapping on the server and never trust a client-supplied file_id.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A client-supplied identifier and user ID are not proof that the authenticated customer owns the file."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A string prefix is not an authorization check and can be forged or guessed."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Searching every tenant file on demand risks cross-customer disclosure and still does not establish ownership."
+      }
+    ],
+    "skill": "D2.2"
+  },
+  {
+    "id": "d2q05",
+    "module": 4,
+    "topic": "CI Configuration",
+    "type": "multiple",
+    "prompt": "A CI job reviews pull requests from external contributors. Which two safeguards should be applied? Select two responses.",
+    "options": [
+      "Expose production credentials so the job can run with the full capability set",
+      "Withhold production secrets from untrusted pull-request runs",
+      "Grant only needed tools and read permissions; cap turns and budget",
+      "Ask the model to decide whether a pull request should receive production secrets"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Untrusted pull-request code should not receive production credentials; limit the job's permissions and tool access, and cap its execution budget.",
+    "certification": "CCDV-F",
+    "difficulty": "HARD",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Untrusted pull-request code must not receive production credentials."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Model instructions cannot safely decide whether an untrusted workflow receives a secret."
+      }
+    ],
+    "skill": "D2.3"
+  },
+  {
+    "id": "d2q06",
+    "module": 2,
+    "topic": "Files API",
+    "type": "single",
+    "prompt": "A Messages request returns 404 for a file_id that was uploaded earlier. What should the integration check first?",
+    "options": [
+      "Check workspace scope and whether the file was deleted",
+      "Retry the request every few minutes without checking the file's workspace or status",
+      "Replace the PDF document block with an image block",
+      "Increase max_tokens without changing the file reference"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "A file ID can return 404 when it is missing, deleted, or belongs to another workspace; resolve the server-side file mapping and workspace first.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Blind retries do not fix a missing, deleted, or cross-workspace file reference."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Changing the content block type does not resolve file identity or workspace scope."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The output limit does not affect whether the referenced file exists or is accessible."
+      }
+    ],
+    "skill": "D2.4"
+  },
+  {
+    "id": "d2q07",
+    "module": 2,
+    "topic": "Streaming Errors",
+    "type": "single",
+    "prompt": "A stream returns HTTP 200, then sends an error event before message_stop. What should a direct Messages client do?",
+    "options": [
+      "Treat it as success because the initial HTTP status was 200",
+      "Render partial text as final and continue the user's workflow",
+      "Record the stream error and mark the response incomplete",
+      "Assume the SDK retries errors inside a stream automatically"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "A streaming error can arrive after HTTP 200; surface the error, mark output incomplete, and apply an explicit retry policy because SDKs do not retry errors inside streams.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D2",
+    "examDomain": "Applications and Integration",
+    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An initial HTTP 200 does not override an error event received later in the stream."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Partial streamed text is not a complete response and must not be used as final output."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "SDKs do not retry errors that arrive inside an active stream automatically."
+      }
+    ],
+    "skill": "D2.4"
+  },
+  {
     "id": "m1v2q09",
     "module": 1,
     "topic": "Model Selection",
@@ -415,10 +872,10 @@
     "type": "multiple",
     "prompt": "A prompt returns the right classification but sometimes returns prose instead of the exact label expected by a parser. Which two changes best target this failure? Select two responses.",
     "options": [
-      "Specify an output constraint with the permitted labels and exact response shape",
-      "Add several paragraphs about unrelated business context",
-      "Show representative input-output examples with the required label form",
-      "Increase the maximum response length"
+      "Specify the allowed labels and the exact output contract",
+      "Add unrelated policy history that cannot change the parser's required output shape",
+      "Show varied examples of each label",
+      "Raise max_tokens even though every label is short"
     ],
     "answer": [
       0,
@@ -430,7 +887,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D6",
     "examDomain": "Prompt and Context Engineering",
-    "syllabusObjective": "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
+    "syllabusObjective": "D6.2 - Revise prompts using evaluated instructions, examples, constraints, and input handling.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -438,13 +895,14 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Unrelated business context does not constrain the required output label or response shape."
+        "whyIncorrect": "Unrelated policy history does not constrain the required output label or shape."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A larger response limit does not require the model to return an exact permitted label."
+        "whyIncorrect": "Raising max_tokens does not require the model to return an exact permitted label."
       }
-    ]
+    ],
+    "skill": "D6.2"
   },
   {
     "id": "m2v2q02",
@@ -453,10 +911,10 @@
     "type": "single",
     "prompt": "A model returns JSON-shaped text, but a required field is missing. What must the application do before using it?",
     "options": [
-      "Assume that the prompt makes the structure valid",
-      "Parse and validate the response against the required schema, then handle invalid output explicitly",
-      "Silently invent a value for the missing field",
-      "Treat a successful HTTP response as proof that the data is valid"
+      "Trust the prompt to guarantee the schema",
+      "Parse the result and validate required fields and types before use",
+      "Invent a plausible value for each missing field",
+      "Treat valid JSON syntax as proof that the schema and business rules passed"
     ],
     "answer": [
       1
@@ -467,7 +925,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D6",
     "examDomain": "Prompt and Context Engineering",
-    "syllabusObjective": "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
+    "syllabusObjective": "D6.3 - Validate structured responses and defensively parse fallbacks before downstream use.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -475,7 +933,7 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Prompt instructions can guide output but cannot validate that a required field is present and well-formed."
+        "whyIncorrect": "Prompt wording cannot validate that a required field is present and well-formed."
       },
       {
         "optionIndex": 2,
@@ -483,51 +941,10 @@
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A successful HTTP response only shows that the request completed at the API boundary, not that the application schema is satisfied."
-      }
-    ]
-  },
-  {
-    "id": "m2v2q03",
-    "module": 2,
-    "topic": "Extended Thinking",
-    "type": "single",
-    "prompt": "A tool-use conversation includes a signed thinking block returned by the API. What should the client do on a later turn when the API requires that block to be carried forward?",
-    "options": [
-      "Delete the block to reduce context size",
-      "Rewrite the block as a short summary",
-      "Pass it back unchanged",
-      "Convert it to plain assistant text"
-    ],
-    "answer": [
-      2
-    ],
-    "explanation": "When required by the API contract, thinking blocks are structured content and must be passed back unchanged rather than edited or omitted.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 0,
-        "whyIncorrect": "Deleting a block that the API requires for continuation can break the conversation contract."
-      },
-      {
-        "optionIndex": 1,
-        "whyIncorrect": "Summarizing a signed block changes content that the API requires to be preserved exactly."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "Converting structured thinking content to plain text loses its original block type and signature."
+        "whyIncorrect": "Valid JSON syntax does not prove that the schema or business rules passed."
       }
     ],
-    "skill": "D2.1"
+    "skill": "D6.3"
   },
   {
     "id": "m2v2q04",
@@ -696,9 +1113,9 @@
     "type": "single",
     "prompt": "A long session is near its context limit, but the agent must continue the same task with prior decisions. Which action is most appropriate?",
     "options": [
-      "Compact the conversation into a checked summary of decisions, constraints, evidence, and open work",
+      "Compact the task into a verified checkpoint",
       "Clear all history without preserving needed state",
-      "Keep every tool result forever, regardless of relevance",
+      "Keep every tool result forever, regardless of relevance, so no detail can be lost",
       "Start an unrelated new task in the same context"
     ],
     "answer": [
@@ -710,7 +1127,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D6",
     "examDomain": "Prompt and Context Engineering",
-    "syllabusObjective": "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
+    "syllabusObjective": "D6.1 - Manage context bloat and drift in extended sessions and agents.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -718,17 +1135,18 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Clearing history without preserving state discards decisions required to continue the same task."
+        "whyIncorrect": "Clearing history without preserving state discards decisions needed to continue."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Keeping every result consumes context with irrelevant or stale data instead of curating what is useful."
+        "whyIncorrect": "Keeping every tool result consumes context with stale or irrelevant material."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "An unrelated task adds noise and does not preserve the current task's required state."
+        "whyIncorrect": "An unrelated task does not preserve continuity and can add more context drift."
       }
-    ]
+    ],
+    "skill": "D6.1"
   },
   {
     "id": "m2v2q09",
@@ -770,48 +1188,6 @@
     "skill": "D1.1"
   },
   {
-    "id": "m2v2q10",
-    "module": 2,
-    "topic": "Multimodal and Batch Ingestion",
-    "type": "single",
-    "prompt": "A batch job ingests images and PDFs, and some files fail validation while others succeed. What should the application report?",
-    "options": [
-      "Mark the entire batch successful and omit failed-file details from the final report",
-      "Retry all inputs indefinitely",
-      "Track each result, retry eligible failures only, and report partial completion",
-      "Merge failed inputs into successful outputs without labeling them"
-    ],
-    "answer": [
-      2
-    ],
-    "explanation": "Multimodal and batch ingestion needs validation, traceable per-item outcomes, bounded retries, and honest partial-completion status.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 0,
-        "whyIncorrect": "Marking the whole job successful hides invalid files and prevents accurate partial-completion reporting."
-      },
-      {
-        "optionIndex": 1,
-        "whyIncorrect": "Unbounded retries waste resources and can repeat failures indefinitely."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "Merging failures into successful outputs loses per-input traceability and misrepresents results."
-      }
-    ],
-    "skill": "D2.4"
-  },
-  {
     "id": "m3v2q01",
     "module": 3,
     "topic": "Claude Code Permissions",
@@ -850,7 +1226,8 @@
         "optionIndex": 3,
         "whyIncorrect": "Accept-edits mode approves edits in scope instead of holding file changes for review."
       }
-    ]
+    ],
+    "skill": "D3.1"
   },
   {
     "id": "m3v2q02",
@@ -888,7 +1265,8 @@
         "optionIndex": 2,
         "whyIncorrect": "Bypass mode reduces prompts and does not provide the required path restriction."
       }
-    ]
+    ],
+    "skill": "D3.1"
   },
   {
     "id": "m3v2q03",
@@ -929,7 +1307,8 @@
         "optionIndex": 3,
         "whyIncorrect": "A settings file controls Claude Code configuration; use instruction files for this prose and path-specific guidance."
       }
-    ]
+    ],
+    "skill": "D3.1"
   },
   {
     "id": "m3v2q04",
@@ -970,7 +1349,8 @@
         "optionIndex": 2,
         "whyIncorrect": "A post-run summary happens after the tool action."
       }
-    ]
+    ],
+    "skill": "D3.2"
   },
   {
     "id": "m3v2q05",
@@ -1008,7 +1388,89 @@
         "optionIndex": 3,
         "whyIncorrect": "Credentials in a distributed manifest can be exposed; inject secrets at runtime."
       }
-    ]
+    ],
+    "skill": "D3.2"
+  },
+  {
+    "id": "d3q01",
+    "module": 3,
+    "topic": "Claude Code CLI",
+    "type": "single",
+    "prompt": "A CI step must send a new prompt to the latest conversation in the current directory and exit without an interactive UI. Which invocation matches the documented CLI pattern?",
+    "options": [
+      "Run `claude --continue` without a prompt",
+      "Use `claude -c -p \"Check for type errors\"`",
+      "Run `/resume` as a shell command",
+      "Use `claude -r -p \"Check for type errors\"` without a session ID"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "`-c` continues the most recent conversation in the current directory and `-p` runs non-interactively. Resuming by ID requires a session identifier, and `/resume` is an in-session command.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://code.claude.com/docs/en/cli-reference",
+    "examDomainId": "D3",
+    "examDomain": "Claude Code",
+    "syllabusObjective": "Operate Claude Code surfaces, sessions, instructions, settings, modes, and commands.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
+    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "This continues a session interactively and supplies no new prompt to a non-interactive run."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A slash command is entered inside a Claude Code session, not as the CLI invocation for this job."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Resuming by ID or name requires a session identifier; -c is the latest-conversation form."
+      }
+    ],
+    "skill": "D3.1"
+  },
+  {
+    "id": "d3q02",
+    "module": 3,
+    "topic": "Plugin Packaging",
+    "type": "multiple",
+    "prompt": "A developer wants to validate a local plugin and load it for a one-session smoke test without publishing it. Which two commands should they use? Select two responses.",
+    "options": [
+      "Run `claude plugin validate --strict ./my-plugin`",
+      "Start with `claude --plugin-dir ./my-plugin`",
+      "Publish it to a marketplace before any local test",
+      "Put `plugin.json` in `skills/` and run that directory"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "The plugin CLI can validate a local directory and `--plugin-dir` loads that plugin for one session. A marketplace is not required for local testing, and the manifest belongs under `.claude-plugin/`.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://code.claude.com/docs/en/plugins/create",
+    "examDomainId": "D3",
+    "examDomain": "Claude Code",
+    "syllabusObjective": "Select, author, validate, and package appropriate Claude Code extension mechanisms.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
+    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Marketplace publication is for distribution and is not required for local validation or loading."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The manifest belongs under .claude-plugin/; the skill file belongs under the plugin root in skills/."
+      }
+    ],
+    "skill": "D3.2"
   },
   {
     "id": "m3v2q06",
@@ -1131,48 +1593,6 @@
     ]
   },
   {
-    "id": "m3v2q09",
-    "module": 3,
-    "topic": "Enterprise Authentication",
-    "type": "single",
-    "prompt": "An external service authorizes individual employees, rather than a shared backend service identity. Which authentication pattern should the integration evaluate?",
-    "options": [
-      "An approved user-delegated OAuth flow",
-      "One shared administrator key embedded in project settings",
-      "A credential copied into each prompt",
-      "No authentication because MCP supplies identity"
-    ],
-    "answer": [
-      0
-    ],
-    "explanation": "User-delegated access commonly uses OAuth so the service can authorize each user's identity; the exact flow must be approved and configured for the environment.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 1,
-        "whyIncorrect": "A shared administrator key does not represent each employee and grants broader access than needed."
-      },
-      {
-        "optionIndex": 2,
-        "whyIncorrect": "A prompt is not a secure credential store or a user-delegated authentication flow."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "MCP standardizes capability exchange but does not automatically authenticate each employee to the external service."
-      }
-    ],
-    "skill": "D2.2"
-  },
-  {
     "id": "m3v2q10",
     "module": 3,
     "topic": "Course Integration",
@@ -1249,7 +1669,8 @@
         "optionIndex": 3,
         "whyIncorrect": "Shipping to all users before defining criteria leaves no useful release gate."
       }
-    ]
+    ],
+    "skill": "D4.1"
   },
   {
     "id": "m4v2q02",
@@ -1287,7 +1708,8 @@
         "optionIndex": 2,
         "whyIncorrect": "A fixed label is deterministic and should be checked with code or an exact comparison, not only a model judge."
       }
-    ]
+    ],
+    "skill": "D4.1"
   },
   {
     "id": "m4v2q03",
@@ -1325,7 +1747,8 @@
         "optionIndex": 3,
         "whyIncorrect": "Changing several variables together prevents attributing a result to one change."
       }
-    ]
+    ],
+    "skill": "D4.1"
   },
   {
     "id": "m4v2q04",
@@ -1366,7 +1789,8 @@
         "optionIndex": 3,
         "whyIncorrect": "A monthly aggregate without request-level identifiers cannot correlate the repeated calls."
       }
-    ]
+    ],
+    "skill": "D4.2"
   },
   {
     "id": "m4v2q05",
@@ -1407,7 +1831,8 @@
         "optionIndex": 2,
         "whyIncorrect": "Changing models without correcting the malformed request preserves the cause of the failure."
       }
-    ]
+    ],
+    "skill": "D4.2"
   },
   {
     "id": "m4v2q06",
@@ -1490,7 +1915,8 @@
         "optionIndex": 3,
         "whyIncorrect": "One manual success is too narrow to estimate performance on representative difficult cases."
       }
-    ]
+    ],
+    "skill": "D4.1"
   },
   {
     "id": "m4v2q08",
@@ -1570,7 +1996,8 @@
         "optionIndex": 3,
         "whyIncorrect": "Recording success without reconciling the operation hides an ambiguous outcome."
       }
-    ]
+    ],
+    "skill": "D4.2"
   },
   {
     "id": "m4v2q10",
@@ -1810,45 +2237,6 @@
     ]
   },
   {
-    "id": "m5v2q06",
-    "module": 5,
-    "topic": "Deployment and Versioning",
-    "type": "multiple",
-    "prompt": "A prompt and model update is ready for production. Which two practices preserve a deliberate, recoverable release? Select two responses.",
-    "options": [
-      "Version the code, prompt, and model or dependency IDs",
-      "Assume a moving alias guarantees identical behavior over time",
-      "Gate promotion on evaluations and keep a rollback version",
-      "Delete the previous configuration before measuring the candidate"
-    ],
-    "answer": [
-      0,
-      2
-    ],
-    "explanation": "Versioned artifacts, evaluation gates, and a retained rollback target make changes reproducible and recoverable.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 1,
-        "whyIncorrect": "A moving alias can point to changed behavior and does not guarantee reproducibility."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "Deleting the previous configuration removes the known-good state needed for rollback and comparison."
-      }
-    ],
-    "skill": "D2.3"
-  },
-  {
     "id": "m5v2q07",
     "module": 5,
     "topic": "Platform Comparison",
@@ -1978,7 +2366,7 @@
       "Define graded success cases, treat retrieved text as untrusted, validate tool actions, require approval for ticket creation, instrument budgets, and version the deployable package",
       "Let retrieved policy text authorize ticket creation, then rely on a successful demo before release",
       "Package the prompt with a shared administrator credential and use a moving model alias",
-      "Choose a deployment platform first and define quality, security, and rollback requirements afterward"
+      "Choose a deployment platform first and define quality, security, and   rollback requirements afterward"
     ],
     "answer": [
       0
@@ -2404,376 +2792,6 @@
     "referenceScope": "Exam guide reference supports the skill mapping only."
   },
   {
-    "id": "d2q01",
-    "module": 2,
-    "topic": "Stop Reasons",
-    "type": "single",
-    "prompt": "A Messages response has HTTP 200 but stop_reason is max_tokens. How should the client handle it?",
-    "options": [
-      "Treat the answer as complete because the HTTP request succeeded",
-      "Flag it as incomplete and raise the limit or continue safely",
-      "Retry the identical request until the stop reason changes",
-      "Convert it to invalid_request_error and discard the response"
-    ],
-    "answer": [
-      1
-    ],
-    "explanation": "A successful HTTP response can still be truncated; inspect stop_reason and do not present max_tokens output as complete.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 0,
-        "whyIncorrect": "HTTP 200 confirms request delivery, not that generation reached a complete end_turn."
-      },
-      {
-        "optionIndex": 2,
-        "whyIncorrect": "Repeating an identical request does not address the output limit that caused truncation."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "max_tokens is a successful stop reason, not an invalid-request error."
-      }
-    ],
-    "skill": "D2.1"
-  },
-  {
-    "id": "d2q02",
-    "module": 1,
-    "topic": "API Versioning",
-    "type": "single",
-    "prompt": "A POST /v1/messages request uses anthropic-version 2026-10-21 and returns 400 after including temperature: 0.2. What should the integration do?",
-    "options": [
-      "Remove them; guide output through prompting",
-      "Send the same request with a higher max_tokens value",
-      "Wait for retry-after and resend; every HTTP 400 is transient",
-      "Move temperature into the user's last message"
-    ],
-    "answer": [
-      0
-    ],
-    "explanation": "API version 2026-10-21 rejects temperature, top_p, and top_k; remove them and use prompting rather than retrying the invalid request.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 1,
-        "whyIncorrect": "Changing max_tokens does not make a rejected sampling parameter valid."
-      },
-      {
-        "optionIndex": 2,
-        "whyIncorrect": "A deterministic HTTP 400 is not a transient condition; retrying the same request will fail again."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "Moving a value into user text does not change the API parameter contract and can confuse the request."
-      }
-    ],
-    "skill": "D2.1"
-  },
-  {
-    "id": "d2q03",
-    "module": 3,
-    "topic": "Application Boundaries",
-    "type": "single",
-    "prompt": "A team rule is in the repo's CLAUDE.md, but a server makes direct Messages API calls and Claude ignores it. What is the correct fix?",
-    "options": [
-      "Add a longer rule to CLAUDE.md and restart every API worker that serves the application",
-      "Send the needed instruction in the API request's system field",
-      "Raise max_tokens to make more room for project instructions",
-      "Use the same workspace key as Claude Code"
-    ],
-    "answer": [
-      1
-    ],
-    "explanation": "A direct Messages API call does not load project files; include the instruction in the request or load it in application code.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 0,
-        "whyIncorrect": "A direct Messages API request does not read repository CLAUDE.md files."
-      },
-      {
-        "optionIndex": 2,
-        "whyIncorrect": "Increasing the output limit cannot load an instruction that was never sent."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "A workspace credential provides authentication, not project instructions."
-      }
-    ],
-    "skill": "D2.2"
-  },
-  {
-    "id": "d2q04",
-    "module": 3,
-    "topic": "File Ownership",
-    "type": "single",
-    "prompt": "A multi-tenant app stores customer PDFs in one workspace. What should the server use when an authenticated customer requests a file?",
-    "options": [
-      "Take a file_id from the request and trust the submitted user ID",
-      "Use a client-provided file_id if its string prefix looks valid",
-      "Search every workspace file after each request to infer ownership",
-      "Use the server-side file mapping for the authenticated customer"
-    ],
-    "answer": [
-      3
-    ],
-    "explanation": "Files are workspace-scoped, not end-user-scoped; keep the customer-to-file mapping on the server and never trust a client-supplied file_id.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 0,
-        "whyIncorrect": "A client-supplied identifier and user ID are not proof that the authenticated customer owns the file."
-      },
-      {
-        "optionIndex": 1,
-        "whyIncorrect": "A string prefix is not an authorization check and can be forged or guessed."
-      },
-      {
-        "optionIndex": 2,
-        "whyIncorrect": "Searching every tenant file on demand risks cross-customer disclosure and still does not establish ownership."
-      }
-    ],
-    "skill": "D2.2"
-  },
-  {
-    "id": "d2q05",
-    "module": 4,
-    "topic": "CI Configuration",
-    "type": "multiple",
-    "prompt": "A CI job reviews pull requests from external contributors. Which two safeguards should be applied? Select two responses.",
-    "options": [
-      "Expose production credentials so the job can run with the full capability set",
-      "Withhold production secrets from untrusted pull-request runs",
-      "Grant only needed tools and read permissions; cap turns and budget",
-      "Ask the model to decide whether a pull request should receive production secrets"
-    ],
-    "answer": [
-      1,
-      2
-    ],
-    "explanation": "Untrusted pull-request code should not receive production credentials; limit the job's permissions and tool access, and cap its execution budget.",
-    "certification": "CCDV-F",
-    "difficulty": "HARD",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 0,
-        "whyIncorrect": "Untrusted pull-request code must not receive production credentials."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "Model instructions cannot safely decide whether an untrusted workflow receives a secret."
-      }
-    ],
-    "skill": "D2.3"
-  },
-  {
-    "id": "d2q06",
-    "module": 2,
-    "topic": "Files API",
-    "type": "single",
-    "prompt": "A Messages request returns 404 for a file_id that was uploaded earlier. What should the integration check first?",
-    "options": [
-      "Check workspace scope and whether the file was deleted",
-      "Retry the request every few minutes without checking the file's workspace or status",
-      "Replace the PDF document block with an image block",
-      "Increase max_tokens without changing the file reference"
-    ],
-    "answer": [
-      0
-    ],
-    "explanation": "A file ID can return 404 when it is missing, deleted, or belongs to another workspace; resolve the server-side file mapping and workspace first.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 1,
-        "whyIncorrect": "Blind retries do not fix a missing, deleted, or cross-workspace file reference."
-      },
-      {
-        "optionIndex": 2,
-        "whyIncorrect": "Changing the content block type does not resolve file identity or workspace scope."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "The output limit does not affect whether the referenced file exists or is accessible."
-      }
-    ],
-    "skill": "D2.4"
-  },
-  {
-    "id": "d2q07",
-    "module": 2,
-    "topic": "Streaming Errors",
-    "type": "single",
-    "prompt": "A stream returns HTTP 200, then sends an error event before message_stop. What should a direct Messages client do?",
-    "options": [
-      "Treat it as success because the initial HTTP status was 200",
-      "Render partial text as final and continue the user's workflow",
-      "Record the stream error and mark the response incomplete",
-      "Assume the SDK retries errors inside a stream automatically"
-    ],
-    "answer": [
-      2
-    ],
-    "explanation": "A streaming error can arrive after HTTP 200; surface the error, mark output incomplete, and apply an explicit retry policy because SDKs do not retry errors inside streams.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D2",
-    "examDomain": "Applications and Integration",
-    "syllabusObjective": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 0,
-        "whyIncorrect": "An initial HTTP 200 does not override an error event received later in the stream."
-      },
-      {
-        "optionIndex": 1,
-        "whyIncorrect": "Partial streamed text is not a complete response and must not be used as final output."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "SDKs do not retry errors that arrive inside an active stream automatically."
-      }
-    ],
-    "skill": "D2.4"
-  },
-  {
-    "id": "d3q01",
-    "module": 3,
-    "topic": "Claude Code CLI",
-    "type": "single",
-    "prompt": "A CI step must send a new prompt to the latest conversation in the current directory and exit without an interactive UI. Which invocation matches the documented CLI pattern?",
-    "options": [
-      "Run `claude --continue` without a prompt",
-      "Use `claude -c -p \"Check for type errors\"`",
-      "Run `/resume` as a shell command",
-      "Use `claude -r -p \"Check for type errors\"` without a session ID"
-    ],
-    "answer": [
-      1
-    ],
-    "explanation": "`-c` continues the most recent conversation in the current directory and `-p` runs non-interactively. Resuming by ID requires a session identifier, and `/resume` is an in-session command.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://code.claude.com/docs/en/cli-reference",
-    "examDomainId": "D3",
-    "examDomain": "Claude Code",
-    "syllabusObjective": "Operate Claude Code surfaces, sessions, instructions, settings, modes, and commands.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
-    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 0,
-        "whyIncorrect": "This continues a session interactively and supplies no new prompt to a non-interactive run."
-      },
-      {
-        "optionIndex": 2,
-        "whyIncorrect": "A slash command is entered inside a Claude Code session, not as the CLI invocation for this job."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "Resuming by ID or name requires a session identifier; -c is the latest-conversation form."
-      }
-    ]
-  },
-  {
-    "id": "d3q02",
-    "module": 3,
-    "topic": "Plugin Packaging",
-    "type": "multiple",
-    "prompt": "A developer wants to validate a local plugin and load it for a one-session smoke test without publishing it. Which two commands should they use? Select two responses.",
-    "options": [
-      "Run `claude plugin validate --strict ./my-plugin`",
-      "Start with `claude --plugin-dir ./my-plugin`",
-      "Publish it to a marketplace before any local test",
-      "Put `plugin.json` in `skills/` and run that directory"
-    ],
-    "answer": [
-      0,
-      1
-    ],
-    "explanation": "The plugin CLI can validate a local directory and `--plugin-dir` loads that plugin for one session. A marketplace is not required for local testing, and the manifest belongs under `.claude-plugin/`.",
-    "certification": "CCDV-F",
-    "difficulty": "MEDIUM",
-    "officialReference": "https://code.claude.com/docs/en/plugins/create",
-    "examDomainId": "D3",
-    "examDomain": "Claude Code",
-    "syllabusObjective": "Select, author, validate, and package appropriate Claude Code extension mechanisms.",
-    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
-    "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
-    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
-    "distractorExplanations": [
-      {
-        "optionIndex": 2,
-        "whyIncorrect": "Marketplace publication is for distribution and is not required for local validation or loading."
-      },
-      {
-        "optionIndex": 3,
-        "whyIncorrect": "The manifest belongs under .claude-plugin/; the skill file belongs under the plugin root in skills/."
-      }
-    ]
-  },
-  {
     "id": "d5q01",
     "module": 5,
     "topic": "Model Release Controls",
@@ -2856,5 +2874,254 @@
         "whyIncorrect": "input_tokens excludes cached reads and writes; inspect cache_read_input_tokens and cache_creation_input_tokens."
       }
     ]
+  },
+  {
+    "id": "d6q01",
+    "module": 2,
+    "topic": "Context Management",
+    "type": "single",
+    "prompt": "A long-running agent must continue a task after context fills, but key decisions and source identifiers must survive. What should the orchestrator do?",
+    "options": [
+      "Clear earlier turns and continue without carrying forward any case facts",
+      "Start a fresh context from a verified checkpoint of decisions, source IDs, constraints, and open work",
+      "Keep every message, tool result, draft, and stale decision in each request so no source detail can ever be lost",
+      "Add a system instruction to remember everything, but keep no separate task state"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "A reviewed checkpoint preserves the state the next context needs, while a fresh context removes irrelevant history. Keeping every result wastes context and a prompt cannot replace authoritative state.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D6",
+    "examDomain": "Prompt and Context Engineering",
+    "syllabusObjective": "D6.1 - Manage context bloat and drift in extended sessions and agents.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Clearing without a handoff discards decisions and source identifiers required to continue."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Keeping every result wastes context and retains irrelevant material."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A system instruction cannot replace durable, verified task state."
+      }
+    ],
+    "skill": "D6.1"
+  },
+  {
+    "id": "d6q02",
+    "module": 2,
+    "topic": "Prompt Refinement",
+    "type": "single",
+    "prompt": "A prompt works on ordinary tickets but mislabels cases where a required field is absent. What is the best next iteration?",
+    "options": [
+      "Add many examples of ordinary tickets even though failures occur only when required fields are missing",
+      "Specify missing-field behavior and compare prompt versions on a representative regression set",
+      "Change the prompt, model, and scoring rubric at once, then attribute any score change to the prompt",
+      "Raise max_tokens because more output space will recover information absent from the input"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "Address the observed missing-field behavior, then compare versioned prompts on the same representative cases. Changing several variables at once prevents a useful diagnosis.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D6",
+    "examDomain": "Prompt and Context Engineering",
+    "syllabusObjective": "D6.2 - Revise prompts using evaluated instructions, examples, constraints, and input handling.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Ordinary examples do not target the observed missing-field failure."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Changing several variables at once prevents attribution and diagnosis."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "More output tokens cannot recover information missing from the input."
+      }
+    ],
+    "skill": "D6.2"
+  },
+  {
+    "id": "d6q03",
+    "module": 2,
+    "topic": "Structured Responses",
+    "type": "single",
+    "prompt": "A JSON-mode response has stop_reason max_tokens; its text parses but ends mid-record. What should the application do?",
+    "options": [
+      "Reject the result as incomplete; adjust the output budget, then retry or escalate",
+      "Accept parsed fields because the HTTP status is 200",
+      "Fill missing fields with defaults and continue the workflow",
+      "Treat HTTP 200 as proof of completion and pass the partial record directly to downstream services"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "A max_tokens stop reason means the response is incomplete even when the HTTP request succeeded. Do not use partial output; retry with a suitable budget or escalate explicitly.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D6",
+    "examDomain": "Prompt and Context Engineering",
+    "syllabusObjective": "D6.3 - Validate structured responses and defensively parse fallbacks before downstream use.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "HTTP success does not establish that generation completed."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Filling missing fields silently fabricates data and hides incompleteness."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The max_tokens stop reason marks the response incomplete even if a prefix parses."
+      }
+    ],
+    "skill": "D6.3"
+  },
+  {
+    "id": "d6q04",
+    "module": 2,
+    "topic": "Source Grounding",
+    "type": "single",
+    "prompt": "The retrieved policy pages do not address whether a customer is eligible. The prompt requires answers only from those pages. What should the assistant do?",
+    "options": [
+      "State that the supplied sources do not establish eligibility and request clarification or escalation",
+      "Infer the result from industry norms and omit a citation",
+      "Cite a nearby passage that discusses a different customer type",
+      "Search unrelated documents without authorization checks and confidently present an inference as sourced"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "When the authorized evidence does not answer the question, say so and request a suitable source or review. A nearby or unauthorized passage cannot justify an unsupported claim.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D6",
+    "examDomain": "Prompt and Context Engineering",
+    "syllabusObjective": "D6.4 - Ground answers in supplied or retrieved sources, cite evidence, and handle missing answers.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Industry norms are outside the authorized evidence and do not establish eligibility."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A passage about a different customer type does not support this claim."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Searching unrelated sources without permission violates access boundaries and still does not justify a sourced conclusion."
+      }
+    ],
+    "skill": "D6.4"
+  },
+  {
+    "id": "d6q05",
+    "module": 2,
+    "topic": "Source Grounding",
+    "type": "multiple",
+    "prompt": "An assistant must support factual claims with citations to supplied documents. Which two practices are appropriate? Select two responses.",
+    "options": [
+      "Enable citations on every citable document in the request",
+      "Treat citation presence as proof that the cited text supports the claim",
+      "Check each cited source and span against its claim; abstain if none supports it",
+      "Mix cited and uncited documents in one request to increase coverage while preserving citation output"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "The citations feature requires consistent enablement across documents. Verify the source and cited span for each claim; citation metadata does not replace checking support or access.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D6",
+    "examDomain": "Prompt and Context Engineering",
+    "syllabusObjective": "D6.4 - Ground answers in supplied or retrieved sources, cite evidence, and handle missing answers.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Citation presence alone does not show that the cited text supports the claim."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Citation enablement must be consistent across citable documents in the request."
+      }
+    ],
+    "skill": "D6.4"
+  },
+  {
+    "id": "d6q06",
+    "module": 2,
+    "topic": "Structured Responses and Citations",
+    "type": "single",
+    "prompt": "A response needs both JSON from output_config.format and native citation blocks for each document claim. What is the safe design?",
+    "options": [
+      "Split the task into supported steps and validate each claim-to-source link",
+      "Enable both in the same request; the API will automatically merge citation blocks into JSON output",
+      "Put the source IDs in JSON and treat them as equivalent to native citations",
+      "Ask for JSON and citations in the prompt without enabling either API feature"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Native citations and output_config.format structured JSON are incompatible in one request. Use a supported citation-friendly response or separate steps, then preserve and validate the mapping between claims and sources.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D6",
+    "examDomain": "Prompt and Context Engineering",
+    "syllabusObjective": "D6.4 - Ground answers in supplied or retrieved sources, cite evidence, and handle missing answers.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Native citations and output_config.format JSON structured output are incompatible in one request."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "JSON source IDs are not native citation metadata and do not verify claim support."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Prompt wording alone does not enable API citation or structured-output features."
+      }
+    ],
+    "skill": "D6.4"
   }
 ]
