@@ -104,8 +104,47 @@ The review is complete only when each requirement has evidence and each known li
 
 ## Self-check
 
-1. When is exact matching appropriate, when should code grade an output, and when is a calibrated judge useful?
-2. How should a team check judge agreement and investigate a stable average with a severe per-case regression?
-3. Which failures are plausibly retriable, and why is a timed-out side effect different?
-4. What trace fields support diagnosis while minimizing sensitive-content retention?
-5. How do application authorization, least privilege, output encoding, and human approval complement prompt-injection defenses?
+**1.** When is exact matching appropriate, when should code grade an output, and when is a calibrated judge useful?
+
+<details>
+<summary>Show answer</summary>
+
+Use exact matching for a single required form, code checks for deterministic structure, and a calibrated judge for open-ended qualities.
+
+</details>
+
+**2.** How should a team check judge agreement and investigate a stable average with a severe per-case regression?
+
+<details>
+<summary>Show answer</summary>
+
+Compare judge results with human-labeled cases, inspect per-case failures and categories, and refine the rubric when disagreement is material.
+
+</details>
+
+**3.** Which failures are plausibly retriable, and why is a timed-out side effect different?
+
+<details>
+<summary>Show answer</summary>
+
+Retry bounded transient failures when another attempt can plausibly succeed. A timeout after a side effect is ambiguous, so check operation state or use idempotency before retrying.
+
+</details>
+
+**4.** What trace fields support diagnosis while minimizing sensitive-content retention?
+
+<details>
+<summary>Show answer</summary>
+
+Use correlation and configuration IDs, timing, usage, tool events, retry counts, outcomes, and safe error metadata; redact or omit secrets and sensitive payloads.
+
+</details>
+
+**5.** How do application authorization, least privilege, output encoding, and human approval complement prompt-injection defenses?
+
+<details>
+<summary>Show answer</summary>
+
+Treat external content as untrusted, enforce authorization and least privilege in application code, encode output for its destination, and require human approval for consequential actions.
+
+</details>

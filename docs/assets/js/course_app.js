@@ -53,7 +53,29 @@
       unordered = [];
       ordered = [];
     }
-    markdown.split(/\r?\n/).forEach(line => {
+    const lines = markdown.split(/\r?\n/);
+    for (let index = 0; index < lines.length; index += 1) {
+      const line = lines[index];
+      if (/^\s*<details>\s*$/i.test(line)) {
+        flushParagraph();
+        flushLists();
+        const detailContent = [];
+        let summary = null;
+        let end = index + 1;
+        while (end < lines.length && !/^\s*<\/details>\s*$/i.test(lines[end])) {
+          const summaryMatch = /^\s*<summary>(.*?)<\/summary>\s*$/i.exec(lines[end]);
+          if (summaryMatch && summary === null) summary = summaryMatch[1];
+          else detailContent.push(lines[end]);
+          end += 1;
+        }
+        if (end < lines.length && summary !== null) {
+          result.push(`<details class="course-answer-key"><summary>${inlineMarkdown(summary)}</summary>${renderMarkdown(detailContent.join("\n"))}</details>`);
+          index = end;
+        } else {
+          paragraph.push(line);
+        }
+        continue;
+      }
       const heading = /^(#{1,3})\s+(.+)$/.exec(line);
       const unorderedItem = /^\s*[-*]\s+(.+)$/.exec(line);
       const orderedItem = /^\s*\d+\.\s+(.+)$/.exec(line);
@@ -77,7 +99,7 @@
         flushLists();
         paragraph.push(line.trim());
       }
-    });
+    }
     flushParagraph();
     flushLists();
     return result.join("\n");

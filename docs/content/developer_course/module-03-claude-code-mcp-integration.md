@@ -112,8 +112,47 @@ You are ready to move on when you can explain how the local execution environmen
 
 ## Self-check
 
-1. When should you inspect and approve a plan before allowing an agent to edit or execute commands?
-2. How do CLAUDE.md, path-scoped rules, hooks, and subagents differ in scope and enforcement?
-3. What makes a skill or plugin portable across teammates and execution environments?
-4. When would you choose stdio or HTTP for an MCP server, and who should own its configuration?
-5. Where should MCP credentials live, and how should a compromised integration be contained and revoked?
+**1.** When should you inspect and approve a plan before allowing an agent to edit or execute commands?
+
+<details>
+<summary>Show answer</summary>
+
+Inspect first and use a read-only planning step on unfamiliar or high-impact work; review the proposed scope before edits or commands run.
+
+</details>
+
+**2.** How do CLAUDE.md, path-scoped rules, hooks, and subagents differ in scope and enforcement?
+
+<details>
+<summary>Show answer</summary>
+
+CLAUDE.md holds concise project-wide guidance, path-scoped rules apply narrowly, hooks enforce deterministic lifecycle checks, and subagents work with isolated context that must be supplied explicitly.
+
+</details>
+
+**3.** What makes a skill or plugin portable across teammates and execution environments?
+
+<details>
+<summary>Show answer</summary>
+
+Use portable paths, include or document dependencies, validate required environment variables, and verify how each runtime loads the skill and what tools it provides.
+
+</details>
+
+**4.** When would you choose stdio or HTTP for an MCP server, and who should own its configuration?
+
+<details>
+<summary>Show answer</summary>
+
+Use stdio for a local process and HTTP for a remote server; choose local, user, project, or administrator-managed configuration based on who needs the server and who owns it.
+
+</details>
+
+**5.** Where should MCP credentials live, and how should a compromised integration be contained and revoked?
+
+<details>
+<summary>Show answer</summary>
+
+Keep secret values out of source-controlled configuration and inject them from an environment or secret store. On exposure, rotate the credential, disable or revoke access, and review audit records.
+
+</details>

@@ -111,8 +111,47 @@ Use the evaluation and security decisions from Module 4 as promotion gates: the 
 
 ## Self-check
 
-1. What should be parameterized and bundled in an agent template, MCP server package, or portable evaluation suite?
-2. What rights, tests, runnable example, and assumptions should be cleared before a contribution?
-3. How do functional requirements differ from infrastructure requirements, and when do they constrain platform choice?
-4. What should be versioned and evaluated before a rollout, and what does a tested rollback need to restore?
-5. Which data, identity, permission, and audit questions must be answered at every platform or server boundary?
+**1.** What should be parameterized and bundled in an agent template, MCP server package, or portable evaluation suite?
+
+<details>
+<summary>Show answer</summary>
+
+Parameterize engagement-specific settings. An agent template packages prompts, schemas, and loop; an MCP package exposes configured capabilities; an eval suite bundles cases and its rubric.
+
+</details>
+
+**2.** What rights, tests, runnable example, and assumptions should be cleared before a contribution?
+
+<details>
+<summary>Show answer</summary>
+
+Confirm contribution rights, provenance, and license; provide a focused test, runnable example, assumptions, and compatibility information.
+
+</details>
+
+**3.** How do functional requirements differ from infrastructure requirements, and when do they constrain platform choice?
+
+<details>
+<summary>Show answer</summary>
+
+Functional requirements describe behavior; infrastructure requirements constrain how and where it runs, including latency, scale, identity, and residency. Capture them before choosing a platform.
+
+</details>
+
+**4.** What should be versioned and evaluated before a rollout, and what does a tested rollback need to restore?
+
+<details>
+<summary>Show answer</summary>
+
+Version code, prompts/configuration, and model or dependency identifiers; evaluate the candidate against a baseline and retain the prior known-good version and its configuration for rollback.
+
+</details>
+
+**5.** Which data, identity, permission, and audit questions must be answered at every platform or server boundary?
+
+<details>
+<summary>Show answer</summary>
+
+Identify what data crosses, which identity and permissions apply, what is logged or retained, and who owns and can disable the connection. Review every boundary independently.
+
+</details>

@@ -160,8 +160,47 @@ Choose a workflow or agent based on uncertainty and control needs. Validate tool
 
 ## Self-check
 
-1. Which prompt change fits wrong output shape, scope drift, or invented formatting?
-2. What must be preserved and paired when the assistant requests a tool?
-3. When is a streamed tool call complete enough to parse and add to conversation history?
-4. How do pruning, compaction, clearing, and a subagent handoff differ in the context they preserve?
-5. What termination, budget, approval, and per-item status controls belong in an agent or batch workflow?
+**1.** Which prompt change fits wrong output shape, scope drift, or invented formatting?
+
+<details>
+<summary>Show answer</summary>
+
+Use output constraints for wrong shape, clearer persistent instructions for scope drift, examples for invented formatting, and explicit edge cases for variant failures.
+
+</details>
+
+**2.** What must be preserved and paired when the assistant requests a tool?
+
+<details>
+<summary>Show answer</summary>
+
+Validate and authorize the request, preserve the complete assistant content, and return a matching tool-result ID in the next user turn. Surface failures instead of returning success-shaped empty data.
+
+</details>
+
+**3.** When is a streamed tool call complete enough to parse and add to conversation history?
+
+<details>
+<summary>Show answer</summary>
+
+Parse a tool input after its content block closes; add the assistant turn to history only after the terminal message-complete event.
+
+</details>
+
+**4.** How do pruning, compaction, clearing, and a subagent handoff differ in the context they preserve?
+
+<details>
+<summary>Show answer</summary>
+
+Pruning removes a later branch, compaction summarizes a continuing task, clearing starts without prior conversation, and a subagent handoff returns only the explicitly supplied task context and result.
+
+</details>
+
+**5.** What termination, budget, approval, and per-item status controls belong in an agent or batch workflow?
+
+<details>
+<summary>Show answer</summary>
+
+Enforce stop and resource limits in application code, constrain tools, gate consequential writes with human approval, and report each batch item's status with bounded retries.
+
+</details>

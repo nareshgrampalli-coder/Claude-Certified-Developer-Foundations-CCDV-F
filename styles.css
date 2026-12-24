@@ -89,6 +89,11 @@ footer { border-top: 1px solid var(--line); color: var(--muted); display: flex; 
 .course-modules { display: grid; gap: .55rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 1.5rem 0 2rem; }
 .course-module-link { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: .7rem .85rem; text-decoration: none; }
 .course-module-link:hover { border-color: var(--accent); }
+.markdown-content > p:has(+ details.course-answer-key) { background: var(--card); border: 1px solid var(--line); border-bottom: 0; border-left: 3px solid var(--accent); border-radius: 5px 5px 0 0; margin: 1.15rem 0 0; padding: .8rem .9rem .25rem; }
+.markdown-content details.course-answer-key { background: var(--card); border: 1px solid var(--line); border-top: 0; border-left: 3px solid var(--accent); border-radius: 0 0 5px 5px; margin: 0 0 1.1rem; padding: .15rem .9rem .75rem; }
+.markdown-content details.course-answer-key summary { color: var(--accent-dark); cursor: pointer; font-weight: 700; }
+.markdown-content details.course-answer-key summary:hover { text-decoration: underline; }
+.markdown-content details.course-answer-key[open] > p { margin: .6rem 0 0; }
 @media (max-width: 850px) { .module-grid, .plan-grid { grid-template-columns: repeat(2, 1fr); } .section-heading { align-items: start; flex-direction: column; gap: .5rem; } }
 @media (max-width: 560px) { .site-header { align-items: flex-start; flex-direction: column; gap: .6rem; } nav { flex-wrap: wrap; gap: .5rem 1rem; } .module-grid, .plan-grid { grid-template-columns: 1fr; } .hero h1 { font-size: clamp(1.25rem, 6vw, 2rem); } footer { flex-direction: column; gap: .4rem; } }
 @media (max-width: 560px) { .practice-card .controls { align-items: stretch; flex-direction: column; } .practice-card .controls .button { text-align: center; } .question-actions { align-items: stretch; flex-direction: column; } .question-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .question-submit-actions { align-items: stretch; flex-direction: column; } }

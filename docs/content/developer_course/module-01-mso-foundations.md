@@ -124,8 +124,47 @@ You should now be able to explain why fluent output is not guaranteed truth, why
 
 ## Self-check
 
-1. Which parts of a request consume context-window capacity, and what should the application do when the response is incomplete?
-2. Why should a test usually check required properties instead of one exact sentence?
-3. How are model selection and a per-request reasoning configuration different decisions?
-4. When does adding a one-shot or few-shot example justify its extra token cost?
-5. When would you choose streaming, asynchronous calls, or an offline batch instead of a synchronous response?
+**1.** Which parts of a request consume context-window capacity, and what should the application do when the response is incomplete?
+
+<details>
+<summary>Show answer</summary>
+
+Instructions, messages, tool definitions and results, supplied content, and generated output all use context. Inspect completion metadata and manage history or output when a response stops early.
+
+</details>
+
+**2.** Why should a test usually check required properties instead of one exact sentence?
+
+<details>
+<summary>Show answer</summary>
+
+Sampling can produce different valid wording, so test the required meaning, structure, or permitted values rather than incidental phrasing.
+
+</details>
+
+**3.** How are model selection and a per-request reasoning configuration different decisions?
+
+<details>
+<summary>Show answer</summary>
+
+Model selection chooses the model for the workload; reasoning is a separate request configuration where supported.
+
+</details>
+
+**4.** When does adding a one-shot or few-shot example justify its extra token cost?
+
+<details>
+<summary>Show answer</summary>
+
+Add examples when they measurably clarify a format, convention, or edge case; their token cost is paid on each request.
+
+</details>
+
+**5.** When would you choose streaming, asynchronous calls, or an offline batch instead of a synchronous response?
+
+<details>
+<summary>Show answer</summary>
+
+Stream for interactive incremental output, use async calls for concurrent real-time work, and use batches for independent offline work where delayed results are acceptable.
+
+</details>
