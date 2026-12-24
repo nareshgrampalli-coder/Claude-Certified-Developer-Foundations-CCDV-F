@@ -2,7 +2,7 @@
 
 To resume in another VS Code instance or device: clone or pull the repository, open it, and tell the assistant:
 
-> Read HANDOFF.md. Finish the Domain 2 release commit and push, then ask me to review it before starting Domain 3.
+> Read HANDOFF.md. Domain 2 is released; ask me to review and confirm before starting Domain 3.
 
 ## Goal
 
@@ -16,14 +16,14 @@ One domain per cycle:
 2. Commit and push all changes.
 3. Stop for user review; do not start the next domain until the user explicitly agrees.
 
-The current review gate is **Domain 2**. Do not start Domain 3 until the Domain 2 changes are pushed and the user confirms.
+The current review gate is **Domain 2**. Do not start Domain 3 until the user reviews the pushed changes and explicitly confirms.
 
 ## Current state
 
 | Domain | Weight | State |
 | --- | --- | --- |
 | D1 Agents and Workflows | 17% | Released (`6af2784`): guide, 18 tagged questions, domain quiz, revision notes, records, Office files |
-| D2 Applications and Integration | 20% | Complete and validated; release commit/push pending. Includes guide, 15 tagged questions, reader and practice routes, research records, and Office files |
+| D2 Applications and Integration | 20% | Released (`437011e`): guide, 15 tagged questions, reader and practice routes, research records, and Office files; all tests pass and routes checked in the integrated browser |
 | D3 Claude Code | 8% | Not written |
 | D4 Eval, Testing, and Debugging | 10% | Not written |
 | D5 Model Selection and Optimization | 12% | Not written |
