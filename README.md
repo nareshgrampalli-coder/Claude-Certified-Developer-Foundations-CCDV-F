@@ -84,3 +84,24 @@ The site uses plain HTML, CSS, JavaScript, and JSON and requires no compilation.
 3. Wait for GitHub Pages to publish, then open the live course home page linked above.
 
 The `.nojekyll` file disables Jekyll processing so Markdown content remains available to the course reader. Subsequent pushes to `main` deploy updates automatically.
+
+## CCDV-F certification preparation
+
+The CCDV-F preparation folders live at the repository root alongside the course site:
+
+```text
+input/                              Source documents (when provided)
+research/
+  syllabus.json                    Draft course-aligned syllabus
+  verified_sources.json            Verified references and provenance
+output/                             Reviewed preparation deliverables
+config.json                         CCDV-F preparation settings
+agents/                             CCDV-F-scoped agent instructions
+docs/
+  course/CCDV-F.docx                Existing course source document
+  content/developer_course/         Published course lessons
+```
+
+The existing source document remains at `docs/course/CCDV-F.docx`; it has not been moved or copied. Add future source files to `input/`, cited research to `research/`, and generated or revised study deliverables to `output/`.
+
+The question-bank DOCX and official exam guide are not currently in the repository. Add them to `input/` when available and record their provenance before treating their contents as authoritative. The CCDV-F syllabus is marked as a draft until it can be verified against an official guide. Keep this structure focused on CCDV-F rather than adding generic multi-certification orchestration.

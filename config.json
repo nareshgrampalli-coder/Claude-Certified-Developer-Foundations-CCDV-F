@@ -1,0 +1,16 @@
+{
+  "certification": "CCDV-F",
+  "scope": "single-certification preparation",
+  "source_material": "docs/course/CCDV-F.docx",
+  "inputs": {
+    "question_bank": null,
+    "official_exam_guide": null
+  },
+  "outputs": [
+    "Updated_Course_Material.docx",
+    "Updated_Question_Bank.docx",
+    "Mock_Examinations.docx",
+    "Syllabus_Coverage.xlsx",
+    "Change_Log.xlsx"
+  ]
+}
