@@ -10,7 +10,9 @@ Generated study deliverables are stored here. They are provisional study aids, n
 - `CCDV-F_Research_Report.docx` — sources, verified guide facts, coverage analysis, and open verification work.
 - `CCDV-F_Change_Log.xlsx` — record of changes and review status.
 
-Research was refreshed on 2026-12-24. Direct PDF extraction identified version 1.0, effective July 2026, linked by the Partner Academy's static table, and version 1.1, effective December 7, 2026, referenced in its page-script data. The page does not reconcile which edition governs the exam. Version 1.0 states 53 items; version 1.1 states 70 items, including 60 scored and 10 unscored. Both state 120 minutes and a passing score of 720 on a 100–1,000 scale, but their domain weights differ.
+Research was refreshed on 2026-12-24. The certification page, rendered in a browser, links exam guide version 1.1 (effective December 7, 2026): 70 items, 120 minutes, passing score 720 on a 100–1,000 scale. Version 1.0 is superseded.
+
+Domain 1 has been added to the course material, question bank, revision guide, research report, coverage workbook and change log. The mock examinations document has not been rebuilt yet.
 
 The official Messages API documentation now identifies API version `2026-10-21`; that version rejects `temperature`, `top_p`, and `top_k` request parameters. The updated lesson notes this compatibility change. Refer to `research/verified_sources.json` for source URLs and verification details; do not treat domain mapping as independent validation of keyed answers or distractors.
 

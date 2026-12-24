@@ -20,6 +20,11 @@ By the end of the course, you should be able to:
 4. [Module 4 — Production Engineering, Evals, and Security](module-04-production-engineering-evals-security.md)
 5. [Module 5 — Accelerators and IP Contribution](module-05-accelerators-ip-contribution.md)
 
+## Exam preparation
+
+- [Exam guide and revision](exam-preparation.md)
+- [Domain 1 guide — Agents and Workflows](domain-01-agents-workflows.md)
+
 ## Suggested progression
 
 Work through the modules in order. For each topic, write down the decision being made, the constraints that matter, and how you would verify the result. Complete the practical exercise before moving on; later modules assume you can explain and apply the earlier foundations.

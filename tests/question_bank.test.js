@@ -7,14 +7,23 @@ const path = require("node:path");
 
 const bankPath = path.join(__dirname, "..", "docs", "content", "question_bank.json");
 const bank = JSON.parse(fs.readFileSync(bankPath, "utf8"));
-const expectedCounts = [10, 10, 10, 10, 10];
+const releasedDomains = { D1: 12 };
 
-test("course question bank has ten unique questions for each module", () => {
-  assert.equal(bank.length, 50);
-  assert.equal(new Set(bank.map(question => question.id)).size, 50);
-  assert.equal(new Set(bank.map(question => question.prompt)).size, 50);
-  expectedCounts.forEach((expected, index) => {
-    assert.equal(bank.filter(question => question.module === index + 1).length, expected);
+test("question bank is unique and has at least ten questions for each module", () => {
+  assert.equal(new Set(bank.map(question => question.id)).size, bank.length);
+  assert.equal(new Set(bank.map(question => question.prompt)).size, bank.length);
+  for (let module = 1; module <= 5; module += 1) {
+    assert.ok(bank.filter(question => question.module === module).length >= 10);
+  }
+});
+
+test("released domains have enough tagged questions and every tag is a known skill", () => {
+  const syllabusPath = path.join(__dirname, "..", "research", "syllabus.json");
+  const { skills } = JSON.parse(fs.readFileSync(syllabusPath, "utf8")).objective_traceability;
+  const skillIds = new Set(skills.map(skill => skill.id));
+  bank.filter(question => question.skill).forEach(question => assert.ok(skillIds.has(question.skill), question.id));
+  Object.entries(releasedDomains).forEach(([domain, minimum]) => {
+    assert.ok(bank.filter(question => question.skill?.startsWith(`${domain}.`)).length >= minimum, domain);
   });
 });
 

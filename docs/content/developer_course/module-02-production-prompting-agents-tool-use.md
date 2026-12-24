@@ -136,6 +136,8 @@ Do not let a model grant itself permissions, expand its own tools, or declare an
 
 Place human-in-the-loop checks where the cost of an unchecked action is highest: before destructive or external writes, after a plan that changes sensitive scope, or when a tool returns an unexpected result. Keep read-only and state-changing tools distinct, and have the application—not model confidence—enforce the approval requirement.
 
+For a deeper, exam-focused treatment, see the [Domain 1 guide](domain-01-agents-workflows.md).
+
 **Exercise:** Implement or pseudocode a bounded agent for a read-only research task. Include a termination rule, tool-call limit, error path, and final evidence summary.
 
 ## 8. Agent Memory

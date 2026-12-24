@@ -9,10 +9,13 @@
     ["Accelerators and IP Contribution", "module-05-accelerators-ip-contribution.md"]
   ];
   const examPrep = ["Exam Guide & Revision", "exam-preparation.md"];
+  // Add a domain guide here when it is released.
+  const domainGuides = { 1: ["Agents and Workflows", "domain-01-agents-workflows.md"] };
   const params = new URLSearchParams(window.location.search);
   const requestedModule = params.get("module");
   const moduleNumber = requestedModule && /^[1-5]$/.test(requestedModule) ? Number(requestedModule) : null;
-  const showExamPrep = !moduleNumber && params.get("page") === "exam-prep";
+  const domainNumber = !moduleNumber && domainGuides[params.get("domain")] ? Number(params.get("domain")) : null;
+  const showExamPrep = !moduleNumber && !domainNumber && params.get("page") === "exam-prep";
   const title = document.querySelector("#course-title");
   const content = document.querySelector("#course-content");
   const error = document.querySelector("#course-error");
@@ -21,29 +24,40 @@
   const modulePages = Object.fromEntries(modules.map((module, index) => [module[1], `course.html?module=${index + 1}`]));
   modulePages["index.md"] = "course.html";
   modulePages[examPrep[1]] = "course.html?page=exam-prep";
+  Object.entries(domainGuides).forEach(([number, guide]) => { modulePages[guide[1]] = `course.html?domain=${number}`; });
+
+  function addLink(text, href, current) {
+    const link = document.createElement("a");
+    link.className = "course-module-link";
+    link.href = href;
+    link.textContent = text;
+    if (current) link.setAttribute("aria-current", "page");
+    navigation.append(link);
+  }
 
   async function load() {
     modules.forEach((module, index) => {
-      const link = document.createElement("a");
-      link.className = "course-module-link";
-      link.href = `course.html?module=${index + 1}`;
-      link.textContent = `${index + 1}. ${module[0]}`;
-      if (moduleNumber === index + 1) link.setAttribute("aria-current", "page");
-      navigation.append(link);
+      addLink(`${index + 1}. ${module[0]}`, `course.html?module=${index + 1}`, moduleNumber === index + 1);
     });
+    Object.entries(domainGuides).forEach(([number, guide]) => {
+      addLink(`Exam domain ${number}: ${guide[0]}`, modulePages[guide[1]], domainNumber === Number(number));
+    });
+    addLink(examPrep[0], modulePages[examPrep[1]], showExamPrep);
 
     const selected = moduleNumber ? modules[moduleNumber - 1] : null;
-    const fileName = selected ? selected[1] : showExamPrep ? examPrep[1] : "index.md";
+    const domain = domainNumber ? domainGuides[domainNumber] : null;
+    const page = selected || domain || (showExamPrep ? examPrep : ["Claude Developer Course", "index.md"]);
+    const fileName = page[1];
     title.textContent = selected
       ? `Module ${moduleNumber} — ${selected[0]}`
-      : showExamPrep ? examPrep[0] : "Claude Developer Course";
+      : domain ? `Domain ${domainNumber} — ${domain[0]}` : page[0];
     document.title = `${title.textContent} | Study Lab`;
     assessmentLink.href = selected
       ? `exam.html?module=${moduleNumber}`
-      : "exam.html?mode=mock";
+      : domain ? `exam.html?domain=${domainNumber}` : "exam.html?mode=mock";
     assessmentLink.textContent = selected
       ? `Practice Module ${moduleNumber}`
-      : "Take the cumulative mock exam";
+      : domain ? `Practice Domain ${domainNumber}` : "Take the cumulative mock exam";
 
     try {
       const response = await fetch(`../content/developer_course/${fileName}`);

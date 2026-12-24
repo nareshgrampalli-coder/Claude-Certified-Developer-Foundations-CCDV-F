@@ -9,6 +9,7 @@ An independent five-module study course for developers building production appli
 - Start at the [course index](docs/pages/course.html) and work through Modules 1–5 in order.
 - Open a [module practice quiz](docs/pages/exam.html?module=1) or take the [cumulative mock exam](docs/pages/exam.html?mode=mock).
 - The mock exam includes 50 original questions, with ten questions from each module.
+- Read the [exam guide and revision page](docs/pages/course.html?page=exam-prep) and the [Domain 1 guide](docs/pages/course.html?domain=1), then [practise Domain 1](docs/pages/exam.html?domain=1).
 - Anthropic's [Partner Academy CCDV-F prep course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) is a separate, free official resource; this repository remains independent.
 - Use the [CCDV-F preparation main prompt](developer_course_project_prompt.md) to coordinate the [Research Agent](agents/research-agent.md), [Content Agent](agents/content-agent.md), and [Quality Assurance Agent](agents/quality-assurance-agent.md).
 
@@ -53,7 +54,7 @@ Open `http://localhost:8000/`. Opening the HTML files directly with `file://` pr
 
 ## Practice and mock exam
 
-The question bank contains ten questions for each of the five course modules. Module practice supports focused sessions; course-wide practice can sample across all modules; the cumulative mock exam uses the complete balanced bank. Sessions are untimed. Multiple-response answers are correct only when the exact answer set is selected. Scores are for independent study and do not represent an official exam result.
+The question bank has at least ten questions for each of the five modules, plus exam-domain tags on released domains (65 questions in total). Module practice and domain practice support focused sessions; course-wide practice samples all modules; the mock exam draws ten questions from each module (50). Sessions are untimed. Multiple-response answers are correct only when the exact answer set is selected. Scores are for independent study and do not represent an official exam result.
 
 Saved question order, draft selections, and submitted answers are stored in this browser's local storage under `claude-developer-course-session-v1`; they are not sent to a server. Pause and resume work on the same browser/device. Clearing browser site data also deletes saved progress.
 
@@ -108,45 +109,30 @@ docs/
 
 The existing source document remains at `docs/course/CCDV-F.docx`; it has not been moved or copied. Add future source files to `input/`, cited research to `research/`, and generated or revised study deliverables to `output/`.
 
-No source question-bank DOCX is present in `input/`; the generated question-bank documents are in `output/`. The Partner Academy page's static table links guide version 1.0, while its page-script data also references version 1.1. Both PDFs have been read directly, but the page does not resolve which edition governs the current exam. See [verified sources](research/verified_sources.json) and the [output notes](output/README.md) for the caveat.
+The CCDV-F folders also hold the research records and generated study files described below.
 
-| Guide edition | Effective date | Items | Duration |
-| --- | --- | --- | --- |
-| Version 1.0, linked by the static table | July 2026 | 53 | 120 minutes |
-| Version 1.1, referenced in page-script data | December 7, 2026 | 70, including 60 scored and 10 unscored | 120 minutes |
+The certification page links exam guide **version 1.1** (effective December 7, 2026) when opened in a browser, so the course follows it. Version 1.0 is superseded.
 
-Both guides state a scaled passing score of **720 on a 100–1,000 scale**. Their domain weights differ; confirm the governing edition with Anthropic before relying on an exam pattern or weighting.
+| Item | Version 1.1 |
+| --- | --- |
+| Questions | 70, including 60 scored and 10 unscored |
+| Duration | 120 minutes |
+| Passing score | 720 on a 100–1,000 scale |
 
-### Three-agent workflow and current execution
+No source question-bank DOCX is present in `input/`; the generated question-bank documents are in `output/`.
 
-Run the roles sequentially: Research -> Content -> Quality Assurance. The [Research Agent](agents/research-agent.md) verifies official requirements and hands off sources and gaps; the [Content Agent](agents/content-agent.md) updates lessons and creates questions and learner materials from that handoff; the [Quality Assurance Agent](agents/quality-assurance-agent.md) independently checks accuracy, coverage, answer keys, references, and release criteria. The [main prompt](developer_course_project_prompt.md) coordinates the handoffs. If separate agent execution is unavailable, keep the phases distinct and do not claim separate agents were run.
+### Three-agent workflow
 
-**Prior three-role execution (2026-12-24):**
+The [main prompt](developer_course_project_prompt.md) coordinates the [Research Agent](agents/research-agent.md), [Content Agent](agents/content-agent.md), and [Quality Assurance Agent](agents/quality-assurance-agent.md) roles. The content so far has not had independent quality assurance.
 
-- Research identified the two guide links and the $125 USD listed exam price; content changes were deferred until the guide text could be read.
-- Quality assurance checked structure, distribution, and 10 Module 1 keys against the lesson; the remaining keys, distractors, and mappings were not independently reviewed. A follow-up UTF-8 check confirmed two flagged explanations matched the source. A standalone Node.js executable was unavailable during that execution.
+### Exam domain progress
 
-**Coverage update (2026-12-24):** Direct PDF extraction established the versions, exam details, and 24 detailed version 1.1 skills. The [syllabus](research/syllabus.json) now maps each skill to lesson sections and, where identified, illustrative practice items. The IDs are local traceability labels, not official objective IDs. Modules 1–4 now include focused additions on reasoning, grounding and citations, configuration precedence, MCP development, caching, credentials, and layered defenses. This update was performed in phases, not by separately executed agents; its mappings and question answers still need independent QA.
+Domain guides are being added one at a time.
 
-Validation for this update: all 12 JavaScript regression tests passed using VS Code's embedded Node runtime; the lesson mappings, Office package XML, and course-reader self-check were also checked. These checks do not validate the answer keys or replace independent QA.
+| Domain | Status |
+| --- | --- |
+| D1 Agents and Workflows | [Guide](docs/content/developer_course/domain-01-agents-workflows.md) released with 18 practice questions; independent review pending |
+| D2 Applications and Integration | Draft guide written, not yet released |
+| D3–D8 | Not yet written |
 
-### Provisional coverage gaps
-
-All eight domains remain **PARTIALLY COVERED**. The 24 version 1.1 skills are mapped to lesson sections, but those mappings do not establish complete coverage. The version 1.0 objectives have not been mapped, and the governing guide edition is unresolved.
-
-The skill IDs below are **local traceability labels**, not official Anthropic objective IDs.
-
-| Domain | Local skills | Remaining work |
-| --- | --- | --- |
-| D1 — Agents and Workflows | D1.1–D1.3 | Add an audit-constrained orchestrator/subagent example, a runnable SDK/hook exercise, and isolation/termination failure traces. |
-| D2 — Applications and Integration | D2.1–D2.4 | Exercise Messages and Files API contracts and failures; compare application surfaces and sessions; add an environment-specific CI example. |
-| D3 — Claude Code | D3.1–D3.2 | Add a version-specific CLI/headless and built-in-command lab, plus a runnable extension-packaging exercise. |
-| D4 — Eval, Testing, and Debugging | D4.1–D4.2 | Calibrate a judge against reviewed labels and add traces for under-acting, refusal, and context loss. |
-| D5 — Model Selection and Optimization | D5.1–D5.3 | Exercise model and effort settings, compare releases and rollback thresholds, and diagnose layered/rolling cache usage and cost. |
-| D6 — Prompt and Context Engineering | D6.1–D6.4 | Compare context-management traces, document prompt regression, test defensive parsing, and add a citation/not-found bank question. |
-| D7 — Security and Safety | D7.1–D7.3 | Test synthetic adversarial cases and allowed/denied hooks; add a scenario covering service, admin, and client-exposed credentials. |
-| D8 — Tools and MCP | D8.1–D8.3 | Exercise tool response shaping, build and test an MCP server/client lab, and add a capability-selection bank question. |
-
-**Cross-cutting review:** Reconcile the guide editions and map the version 1.0 objectives. Of the 50 bank items, 47 have provisional domain tags and three are supplemental; all keyed answers, distractor rationales, and mappings still require independent review. No direct illustrative bank item was identified for D6.4 or D8.3 in the current mapping pass.
-
-See the [24-skill traceability matrix](research/syllabus.json), [coverage workbook](output/CCDV-F_Syllabus_Coverage.xlsx), and [source notes](research/verified_sources.json). Illustrative question mappings are not exhaustive or answer validation.
+See the [24-skill traceability matrix](research/syllabus.json), [coverage workbook](output/CCDV-F_Syllabus_Coverage.xlsx), and [source notes](research/verified_sources.json). Skill IDs such as D1.1 are local labels, not official Anthropic IDs.
