@@ -9,6 +9,19 @@
     "Production Engineering, Evals, and Security",
     "Accelerators and IP Contribution"
   ];
+  const domains = {
+    D1: "Agents and Workflows",
+    D2: "Applications and Integration",
+    D3: "Claude Code",
+    D4: "Eval, Testing, and Debugging",
+    D5: "Model Selection and Optimization",
+    D6: "Prompt and Context Engineering",
+    D7: "Security and Safety",
+    D8: "Tools and MCP"
+  };
+  // 70 items in proportion to the exam guide v1.1 domain weights (17/20/8/10/12/15/8/10%).
+  const mockBlueprint = { D1: 12, D2: 14, D3: 6, D4: 7, D5: 8, D6: 10, D7: 6, D8: 7 };
+  const mockSize = Object.values(mockBlueprint).reduce((sum, count) => sum + count, 0);
   const params = new URLSearchParams(window.location.search);
   const requestedModule = params.get("module");
   const selectedModule = requestedModule && /^[1-5]$/.test(requestedModule) ? Number(requestedModule) : null;
@@ -34,6 +47,8 @@
   let bank = [];
   let session = null;
   let reviewMode = false;
+  // False until the bank has enough domain-tagged questions; the mock then uses the whole bank.
+  let weighted = false;
 
   if (selectedModule) {
     elements.pageTitle.textContent = `Module ${selectedModule} practice`;
@@ -41,7 +56,7 @@
     document.title = `Module ${selectedModule} practice | Claude Developer Course`;
   } else if (isMock) {
     elements.pageTitle.textContent = "Cumulative course mock exam";
-    elements.pageDescription.textContent = "A comprehensive, untimed mock exam with equal representation from all five course modules.";
+    elements.pageDescription.textContent = "An untimed mock exam covering the whole course.";
     document.title = "Cumulative mock exam | Claude Developer Course";
     elements.start.textContent = "Start mock exam";
   } else {
@@ -105,7 +120,9 @@
     const count = Number(elements.count.value);
     let selected;
     try {
-      selected = ExamCore.chooseQuestions(bank, count, selectedModule);
+      selected = weighted
+        ? ExamCore.chooseByDomain(bank, mockBlueprint)
+        : ExamCore.chooseQuestions(bank, count, selectedModule);
     } catch (error) {
       setError(error.message);
       return;
@@ -179,10 +196,12 @@
       const correctOptions = question.answer.map(index =>
         `${String.fromCharCode(65 + index)}. ${question.options[index]}`
       ).join("; ");
+      const domain = ExamCore.domainOf(question);
       const feedbackLines = [
         `${correct ? "Correct." : "Incorrect."} Correct answer: ${correctOptions}`,
         `Module: ${modules[question.module - 1]}`,
         `Topic: ${question.topic}`,
+        ...(domain ? [`Exam domain: ${domains[domain]} (skill ${question.skill})`] : []),
         `Explanation: ${question.explanation}`
       ];
       elements.feedback.replaceChildren(...feedbackLines.flatMap((line, index) =>
@@ -213,26 +232,30 @@
     elements.resultsTitle.textContent = isMock ? "Mock exam feedback" : "Practice feedback";
     elements.overall.textContent = `${score.correct} of ${score.total} correct (${score.percent}%)${scopeLabel}. This is independent study feedback, not an official score.`;
     elements.moduleResults.replaceChildren();
-    const moduleHeading = document.createElement("h3");
-    moduleHeading.className = "score-section-title";
-    moduleHeading.textContent = "Results by module";
-    elements.moduleResults.append(moduleHeading);
-    score.byModule.forEach((result, index) => {
-      if (!result.total) return;
+    const addHeading = text => {
+      const heading = document.createElement("h3");
+      heading.className = "score-section-title";
+      heading.textContent = text;
+      elements.moduleResults.append(heading);
+    };
+    const addLine = text => {
       const line = document.createElement("p");
       line.className = "score-line";
-      line.textContent = `Module ${index + 1}: ${modules[index]} — ${result.correct} of ${result.total} correct`;
+      line.textContent = text;
       elements.moduleResults.append(line);
+    };
+    addHeading("Results by exam domain");
+    Object.keys(domains).forEach(domain => {
+      const result = score.byDomain[domain];
+      if (result) addLine(`${domains[domain]} — ${result.correct} of ${result.total} correct (${result.percent}%)`);
     });
-    const topicHeading = document.createElement("h3");
-    topicHeading.className = "score-section-title";
-    topicHeading.textContent = "Results by topic";
-    elements.moduleResults.append(topicHeading);
+    addHeading("Results by module");
+    score.byModule.forEach((result, index) => {
+      if (result.total) addLine(`Module ${index + 1}: ${modules[index]} — ${result.correct} of ${result.total} correct`);
+    });
+    addHeading("Results by topic");
     Object.entries(score.byTopic).forEach(([topic, result]) => {
-      const line = document.createElement("p");
-      line.className = "score-line";
-      line.textContent = `${topic} — ${result.correct} of ${result.total} correct (${result.percent}%)`;
-      elements.moduleResults.append(line);
+      addLine(`${topic} — ${result.correct} of ${result.total} correct (${result.percent}%)`);
     });
   }
 
@@ -297,19 +320,20 @@
       bank = await response.json();
       if (!Array.isArray(bank) || bank.length === 0) throw new Error("Course question bank is empty or invalid.");
       const scopedBank = selectedModule ? bank.filter(question => question.module === selectedModule) : bank;
-      if (isMock && modules.some((_, index) => bank.filter(question => question.module === index + 1).length !== bank.length / modules.length)) {
-        throw new Error("The cumulative mock exam bank must have equal question counts for all five modules.");
-      }
+      weighted = isMock && Object.entries(mockBlueprint).every(([domain, needed]) =>
+        bank.filter(question => ExamCore.domainOf(question) === domain).length >= needed);
       elements.filterLabel.textContent = selectedModule
         ? `Module ${selectedModule} · ${modules[selectedModule - 1]}`
-        : isMock ? "Cumulative mock exam · all five modules" : "Course-wide practice · all five modules";
-      const maxCount = Math.floor(scopedBank.length / 5) * 5;
+        :         isMock ? "Cumulative mock exam · all five modules" : "Course-wide practice · all five modules";
+              const maxCount = weighted ? mockSize :  Math.floor(scopedBank.length / 5) * 5;
       if (selectedModule) {
-        elements.pageDescription.textContent = `${scopedBank.length} original questions are available for Module ${selectedModule}. Choose a five- or ten-question practice session.`;
+        elements.pageDescription.textContent = `${scopedBank.length} original questions are available for Module ${selectedModule}. Choose a session in five-question increments.`;
+      } else if (isMock && !weighted) {
+        elements.pageDescription.textContent = `The cumulative mock exam includes all ${bank.length} questions. This practice exam is untimed and is not an official assessment.`;
       } else if (isMock) {
-        elements.pageDescription.textContent = `The cumulative mock exam includes all ${bank.length} questions, with equal representation from each module. This practice exam is untimed and is not an official assessment.`;
+        elements.pageDescription.textContent = `The mock exam draws ${mockSize} questions from the bank in proportion to the official domain weights. The real exam allows 120 minutes; this practice exam is untimed and is not an official assessment.`;
       } else {
-        elements.pageDescription.textContent = `${bank.length} original questions span all five modules. Choose a session in five-question increments, or start the cumulative mock exam.`;
+        elements.pageDescription.textContent = `${bank.length} original questions span all five modules. Choose a session in five-question increments, or start the exam-length mock.`;
       }
       elements.count.replaceChildren();
       if (maxCount < 5) {
@@ -322,8 +346,7 @@
         elements.limit.textContent = `This module has ${scopedBank.length} question(s); at least five are required.`;
       } else {
         const firstCount = isMock ? maxCount : 5;
-        const lastCount = isMock ? maxCount : maxCount;
-        for (let amount = firstCount; amount <= lastCount; amount += 5) {
+        for (let amount = firstCount; amount <= maxCount; amount += 5) {
           const option = document.createElement("option");
           option.value = String(amount);
           option.textContent = String(amount);
@@ -332,7 +355,9 @@
         elements.count.value = String(maxCount);
         elements.count.disabled = isMock;
         elements.limit.textContent = isMock
-          ? `${scopedBank.length} questions; all five modules are equally represented.`
+          ? weighted
+            ? `${mockSize} questions per attempt, drawn from ${bank.length}; each attempt follows the domain weights.`
+            : `${bank.length} questions per attempt.`
           : `${scopedBank.length} questions available; choose in increments of five.`;
       }
       elements.loading.hidden = true;

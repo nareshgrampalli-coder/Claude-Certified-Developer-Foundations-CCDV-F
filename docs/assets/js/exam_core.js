@@ -21,6 +21,21 @@
     return shuffle(candidates, random).slice(0, count);
   }
 
+  function domainOf(question) {
+    return /^D\d+/.exec(question.skill || "")?.[0] || null;
+  }
+
+  function chooseByDomain(bank, blueprint, random) {
+    const selected = Object.entries(blueprint).flatMap(([domain, count]) => {
+      const candidates = bank.filter(question => domainOf(question) === domain);
+      if (candidates.length < count) {
+        throw new RangeError(`The bank has only ${candidates.length} questions for ${domain}; ${count} are required.`);
+      }
+      return shuffle(candidates, random).slice(0, count);
+    });
+    return shuffle(selected, random);
+  }
+
   function createSession(questions, scope) {
     return {
       scope,
@@ -68,30 +83,37 @@
       correct: 0,
       total: questions.length,
       byModule: Array.from({ length: moduleCount }, () => ({ correct: 0, total: 0 })),
-      byTopic: {}
+      byTopic: {},
+      byDomain: {}
     };
     questions.forEach((question, index) => {
       const moduleScore = summary.byModule[question.module - 1];
       if (!moduleScore) throw new RangeError("Question module is outside the configured module list.");
-      moduleScore.total += 1;
+      const buckets = [moduleScore];
       if (question.topic) {
-        if (!summary.byTopic[question.topic]) summary.byTopic[question.topic] = { correct: 0, total: 0 };
-        summary.byTopic[question.topic].total += 1;
+        summary.byTopic[question.topic] ||= { correct: 0, total: 0 };
+        buckets.push(summary.byTopic[question.topic]);
       }
-      if (answers[index] && isCorrect(question, answers[index].selected)) {
-        moduleScore.correct += 1;
-        summary.correct += 1;
-        if (question.topic) summary.byTopic[question.topic].correct += 1;
+      const domain = domainOf(question);
+      if (domain) {
+        summary.byDomain[domain] ||= { correct: 0, total: 0 };
+        buckets.push(summary.byDomain[domain]);
       }
+      const correct = Boolean(answers[index] && isCorrect(question, answers[index].selected));
+      buckets.forEach(bucket => {
+        bucket.total += 1;
+        if (correct) bucket.correct += 1;
+      });
+      if (correct) summary.correct += 1;
     });
     summary.percent = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
-    Object.values(summary.byTopic).forEach(topicScore => {
-      topicScore.percent = Math.round((topicScore.correct / topicScore.total) * 100);
-    });
+    [summary.byTopic, summary.byDomain].forEach(group => Object.values(group).forEach(score => {
+      score.percent = Math.round((score.correct / score.total) * 100);
+    }));
     return summary;
   }
 
-  const api = { shuffle, chooseQuestions, createSession, restoreSession, isComplete, isCorrect, scoreSession };
+  const api = { shuffle, chooseQuestions, chooseByDomain, domainOf, createSession, restoreSession, isComplete, isCorrect, scoreSession };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.ExamCore = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);
