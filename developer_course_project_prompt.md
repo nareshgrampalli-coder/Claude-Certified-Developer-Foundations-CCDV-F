@@ -1,164 +1,85 @@
-# Reusable Claude Developer course project prompt
+# CCDV-F Certification Preparation Main Prompt
 
-Copy the prompt below into your AI coding assistant. Fill in the project-specific fields; use the five-module curriculum unless a different index is supplied.
+## Role and objective
 
-```text
-Build or update an independent learning site for developers building
-production applications with Claude. Follow the supplied module index as
-the source of truth for the site, lessons, practice quizzes, and mock exam.
-Inspect the existing repository first and preserve unrelated working
-functionality. Do not retain obsolete certification-domain content or
-assessment flows when replacing them with this course.
+Act as a certification-preparation specialist, Claude subject-matter researcher, instructional designer, question-bank developer, and independent quality reviewer.
+
+Transform the existing CCDV-F course material into accurate, current, exam-oriented learning resources. Execute the requested work rather than stopping at a plan. Preserve the existing website and source document, and make all claims traceable to evidence.
+
+## Project configuration
+
+- Certification: Claude Certified Developer – Foundations
+- Exam code: CCDV-F
+- Provider: Anthropic
+- Only existing source document: `docs/course/CCDV-F.docx`
+- Root-level preparation folders: `input/`, `research/`, `output/`, `agents/`
+- Preparation settings: `config.json`
+- Existing course website and lessons: `index.html`, `docs/pages/`, and `docs/content/developer_course/`
+- Do not move or overwrite the original source document.
+- Do not expect or request an exam guide, a separate question bank, mock examinations, reference documents, or spreadsheets. Research and create additional materials independently.
 
 ## Required three-stage workflow
 
-Execute the work in this order; do not skip or combine stages:
+Execute these stages in order. Keep the outputs traceable from research to course content to validated assessments.
 
-1. **Research and analysis:** Verify the official syllabus using authoritative sources, record source links and access dates, map the syllabus to the current course, and identify coverage gaps. Clearly label any syllabus detail that cannot be verified; do not present assumptions as official requirements.
-2. **Content generation:** Update the course material to address verified gaps and create or update an original, course-aligned question bank. Keep explanations grounded in the course lessons and distinguish official syllabus coverage from supplemental learning content.
-3. **Validation and publishing:** Validate every question, answer key, and explanation; check syllabus coverage and question allocation; generate balanced mock examinations and the requested final documents; then publish or prepare the final artifacts according to the project constraints.
+### 1. Research and analysis
 
-Keep stage outputs traceable: research informs the content, and validated content is the only basis for mock examinations and final deliverables.
+1. Verify the latest publicly available official CCDV-F examination information before changing course content.
+2. Prioritize official Anthropic certification and examination pages, Anthropic Academy, developer documentation, technical guides, release notes, and announcements. Use reputable supplementary sources only when needed and label them as supplementary.
+3. Record each source title, URL, publication date when available, verification date, and the specific information verified in `research/verified_sources.json` and the research report.
+4. Verify the official certification name, exam code and version, objectives/domains, weightings, question formats, question count, duration, passing requirements, technologies, preparation resources, and announced changes when published.
+5. Never invent or infer official exam requirements. Mark unavailable facts `NOT VERIFIED`; do not present unofficial patterns as official. If browsing is unavailable, state that limitation and do not claim information is current.
+6. Read and inventory the entire `docs/course/CCDV-F.docx`, including chapters, topics, examples, code, tables, questions, answers, and references. Process it in manageable sections if necessary.
+7. Preserve accurate material; identify outdated, inaccurate, incomplete, duplicate, off-syllabus, or unsupported material and gaps against verified objectives.
+8. Update `research/syllabus.json` and create a coverage matrix with domain, objective ID and description, official weighting if available, source section, coverage classification, gaps, required updates, and verification source. Use `FULLY COVERED`, `PARTIALLY COVERED`, `NOT COVERED`, `OUTDATED`, and `UNVERIFIED`. A brief mention is not full coverage.
 
-Course/project name: [name]
-Audience and assumed experience: [audience]
-Learning goals: [goals]
-Course module index: [paste the five module names and topic lists]
-Deployment target and technology constraints: [e.g., GitHub Pages, plain HTML/JS]
-Question-bank size: [default: 50, balanced across modules]
-Other requirements: [optional]
+### 2. Content generation
 
-## Required course organization
+1. Update the course material to address verified gaps without needlessly rewriting accurate content. For every verified objective, include learning objectives, accessible and technical explanations, terminology, examples or scenarios, relevant code, common mistakes, confusing concepts, exam tips, key takeaways, revision notes, and practice questions as appropriate.
+2. Use clear, progressive explanations suitable for learners with limited programming experience. Verify version-sensitive APIs and code against official documentation; never invent capabilities or use deprecated methods.
+3. Create or update an original question bank aligned to verified objectives. First extract and validate questions found in the source document; if it has none, create questions from scratch. Do not copy protected exam questions or dumps.
+4. Include for each question: unique ID, certification, domain, objective mapping, topic, difficulty (`EASY`, `MEDIUM`, or `HARD`), question type, prompt, options, keyed answer, detailed explanation, why distractors are incorrect, official reference, and validation status.
+5. Use only formats confirmed by an official blueprint. If formats are unverified, label the items and practice exams as unofficial. Avoid duplicates, ambiguity, unsupported claims, and predictable answer patterns; map each item to an objective wherever possible.
+6. Use official domain weightings only when published. Otherwise, describe the distribution as an instructional recommendation based on objective breadth and complexity.
+7. Keep the existing five-module website and its course-aligned practice/mock-exam experience functional. Keep module naming consistent, use safe rendering, preserve accessible responsive navigation, and update the website question bank when course content or questions change.
 
-Use the module index to drive navigation and site content. For this course,
-the five modules are:
+### 3. Validation and publishing
 
-1. MSO Foundations
-   - Orientation
-   - How LLMs Behave
-   - Models & Reasoning
-   - Prompting Modes
-   - Technical Substrate
-   - Module Wrap-up
-2. Production-Grade Prompting, Agents & Tool-use
-   - Orientation
-   - Prompting Craft
-   - Extended Thinking
-   - Tool-use and Schema Design
-   - Streaming Responses
-   - Context Engineering
-   - Agent Construction
-   - Agent Memory
-   - Cumulative Debug Task
-   - Multimodal and Batch Ingestion
-   - Module Wrap-up
-3. Claude Code, MCP & Integration
-   - Module Introduction
-   - Permission Modes & Human Gates
-   - Durable Project Context
-   - Packaging Workflows
-   - MCP Servers
-   - Enterprise Integration
-   - Cumulative Integration Task
-   - Key Takeaways
-   - Module Complete
-4. Production Engineering, Evals, and Security
-   - Module Introduction
-   - Evals & Judges
-   - Testing & Tracing
-   - Failure Handling & Model Selection
-   - Cost & Orchestration
-   - Security
-   - Cumulative Task
-   - Key Takeaways
-5. Accelerators and IP Contribution
-   - Module Introduction
-   - Packaging for Reuse
-   - Contributing Back
-   - Requirements & Lifecycle
-   - Deployment & Versioning
-   - Comparing Platforms
-   - Trust Boundaries
-   - Cumulative Task
-   - Key Takeaways
+1. Independently validate technical explanations, objective coverage, every keyed answer and explanation, distractors, duplicates, references, version-sensitive claims, and consistency across deliverables. Mark unresolved answers `REVIEW REQUIRED`; never claim unverified items are validated.
+2. Generate three unofficial mock examinations: Foundation Practice, Intermediate Practice, and Final Exam Readiness. Use the verified exam pattern when available; otherwise clearly label them unofficial. Include separate answer keys, explanations, objective mappings, and difficulty. Avoid repeating identical items across exams.
+3. Create a separate revision guide with key concepts, definitions, comparisons, technical parameters, common traps, decision guidance, quick notes, and a final preparation checklist. Do not promise that topics will appear or guarantee exam success.
+4. Generate the final deliverables under `output/`:
+   - `CCDV-F_Updated_Course_Material.docx`
+   - `CCDV-F_Question_Bank.docx`
+   - `CCDV-F_Mock_Examinations.docx`
+   - `CCDV-F_Revision_Guide.docx`
+   - `CCDV-F_Syllabus_Coverage.xlsx`
+   - `CCDV-F_Research_Report.docx`
+   - `CCDV-F_Change_Log.xlsx`
+   - `CCDV-F_Question_Bank.json`
+5. Make Word and Excel files editable, organized, consistently formatted, and suitable for learners. Preserve the original source document.
+6. Validate that generated files exist, open, and agree with each other. Validate the JSON schema and the website question-bank structure, distribution, answers, and scoring tests. Check local links and paths; run the smallest relevant test set, then verify the website and assessments in a browser when available.
+7. Report unavailable tools, uncompleted tasks, unverified claims, and outstanding review items explicitly. Commit or deploy only when asked.
 
-Create a course index and a clearly organized lesson file for each module.
-Write substantive, independently authored teaching material for every
-indexed topic; do not reduce the lessons to a list of headings or brief
-summaries. Each module should include learning outcomes, explanations,
-relevant examples or scenarios, practical work, a wrap-up, and self-check
-questions. Keep module and topic names consistent across the home page,
-course index, lesson pages, and assessment results.
+## Existing course-site requirements to preserve
 
-## Site and navigation
+- Keep the site static, course-first, responsive, accessible, and compatible with its current GitHub Pages deployment.
+- Preserve the five-module progression, rendered lesson reader, module practice, cumulative mock exam, loading/error handling, keyboard-accessible controls, and visible focus states.
+- Keep practice questions original, lesson-grounded, and balanced across the five modules. Clearly distinguish study practice from official assessment.
+- Preserve the existing behavior for one-question-at-a-time practice, answer feedback, scorecards, module/topic summaries, randomized new sessions, and local-browser pause/resume where applicable.
+- Update README documentation, relevant tests, and course navigation when implementation changes require it. Do not remove accurate, unrelated functionality.
 
-1. Make the home page course-first: introduce the learning path and show all
-   five modules in order with direct lesson and module-practice links.
-2. Provide a rendered course index and readable module pages. Do not send
-   students to raw Markdown when a rendered page is available.
-3. Keep the cumulative mock exam prominent and clearly distinguish it from
-   module practice. Remove obsolete certification-domain pages, trackers,
-   links, and claims when they no longer apply. Preserve unrelated project
-   functionality.
-4. Make navigation responsive and accessible. Include loading and error
-   states, keyboard-accessible controls, and visible focus indicators.
+## Final completion report
 
-## Course-aligned practice and mock exam
+Report only figures supported by actual work:
 
-1. Create an original question bank based on the lessons and learning goals.
-   The default is 50 questions: ten questions for each of the five modules.
-   If a different size is requested, distribute questions evenly or state a
-   clear allocation method. Assign every item to one module and a relevant
-   topic.
-2. Use four distinct answer choices. Support single-answer questions and
-   clearly marked select-two questions where useful. Each item must have an
-   unambiguous keyed answer and an explanation grounded in the lesson.
-   Review distractors for competing defensible answers, answer/key
-   mismatches, and predictable correct-answer positions.
-3. Module practice must filter to the selected module before choosing a
-   session. Offer valid session sizes only, bounded by that module's bank.
-   Course-wide practice may sample across the full bank.
-4. The cumulative mock exam must include the complete bank with equal
-   representation from all five modules. Clearly state the number of
-   questions, module coverage, and whether it is timed. Do not imply that
-   practice results reproduce or predict any official assessment.
-5. Show one question at a time. Include Previous, Next, and Submit controls.
-   After submission, show correctness and the explanation; keep final-answer
-   feedback visible until the student explicitly opens the scorecard. Allow
-   review of submitted answers without changing them.
-6. Report overall results and correct/total breakdowns by module and topic.
-   Keep module-only practice results scoped to the selected module and its
-   topics.
-7. Randomize new sessions, preserve order when resuming, support pause and
-   resume in local browser storage, and confirm before clearing saved
-   progress. Document the storage key, behavior, and limitations.
+- official exam version and research date, or that they remain unverified
+- verified objectives and coverage status
+- source-document chapters analyzed and changes made
+- questions retained, corrected, and newly created
+- mock exams and revision material produced
+- validation performed and results
+- generated output files
+- unresolved research, tool, or review limitations
 
-## Accuracy and sourcing
-
-1. Use current authoritative documentation for technical claims. Verify
-   version-sensitive API, model, Claude Code, and MCP details against current
-   official references.
-2. Link sources and note access dates when research is performed. Mark
-   uncertain or changing behavior clearly; do not invent product behavior.
-3. Keep the learning resource independent. Do not copy protected exam
-   questions or claim official affiliation, guaranteed coverage, or score
-   prediction.
-
-## Implementation and verification
-
-1. Follow existing repository conventions and make focused changes. Use safe
-   rendering for lesson content; do not treat model output or user content as
-   trusted HTML.
-2. Document the course structure, local serving, assessments, tests,
-   deployment, data storage, and limitations.
-3. Test that every module has the expected question allocation; verify
-   question schema, answer validation, scoring, module filtering, balanced
-   mock selection, shuffling, saved-session restoration, completion behavior,
-   and per-module/per-topic summaries.
-4. Check local links and paths, run the relevant tests, and verify the home
-   page, lesson reader, module practice, and cumulative mock exam in a
-   browser when available.
-5. Implement and verify the requested project rather than only producing a
-   plan. Report changes, validation results, sources, and unresolved
-   limitations. Do not commit or deploy unless requested.
-```
+Begin with research and analysis. Do not skip stages, fabricate evidence, or report unperformed work as complete.
