@@ -10,7 +10,7 @@ An independent five-module study course for developers building production appli
 - Open a [module practice quiz](docs/pages/exam.html?module=1) or take the [cumulative mock exam](docs/pages/exam.html?mode=mock).
 - The mock exam includes 50 original questions, with ten questions from each module.
 - Anthropic's [Partner Academy CCDV-F prep course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) is a separate, free official resource; this repository remains independent.
-- Use the [CCDV-F preparation main prompt](developer_course_project_prompt.md) for the staged research, content, and validation workflow.
+- Use the [CCDV-F preparation main prompt](developer_course_project_prompt.md) to coordinate the [Research Agent](agents/research-agent.md), [Content Agent](agents/content-agent.md), and [Quality Assurance Agent](agents/quality-assurance-agent.md).
 
 ## Course structure
 
