@@ -17,6 +17,8 @@ By the end, you should be able to:
 
 A finished feature is not automatically reusable or deployable. Reuse requires explicit contracts, dependencies, documentation, tests, and ownership. Deployment requires an operating model that addresses upgrades, monitoring, support, and data handling.
 
+This module provides supplemental engineering practice for the broader course. Its topics are not presented as official CCDV-F exam domains; use the verified examination guide and the syllabus mapping in the project research files as the authority for exam coverage.
+
 **Checkpoint:** Pick a small tool or workflow you have built. List what another team would need to understand before adopting it.
 
 ## 2. Packaging for Reuse

@@ -111,6 +111,10 @@ An agent combines model decisions with tools and a control loop. Build a bounded
 
 Choose the pattern before writing the loop. Use a workflow when steps and branches are enumerable; use an agent when the path depends on results that are not known in advance and the available actions can still be constrained. A raw API loop gives the application direct control but also makes it responsible for iterations, context, retries, and stopping. An SDK or hosted runtime can own more of that machinery, so compare control, data handling, operational dependencies, and compliance needs before selecting one.
 
+The Claude Agent SDK is one option for building an agent with managed loop and tool behavior; a custom harness is appropriate when the application needs explicit control over orchestration or execution boundaries. Compare capabilities against the task rather than selecting a runtime by name: check supported tools, state handling, isolation, observability, policy controls, deployment model, and data handling. Managed or sandboxed execution does not remove the need to define permissions, validate results, budget work, or review consequential actions.
+
+Use deterministic hooks or equivalent application controls for required actions such as policy checks, approval gates, audit events, and cleanup. Keep model-selectable behavior separate from controls that must happen on every execution. For an agent failure, inspect the task state, tool request/result history, hook or policy outcomes, termination condition, and resource budget to locate the failed boundary before changing the prompt.
+
 ### Core loop
 
 1. Provide the task and permitted capabilities.

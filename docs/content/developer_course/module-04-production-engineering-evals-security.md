@@ -27,6 +27,8 @@ Make each decision concrete enough to check later: what result is acceptable, wh
 
 An evaluation set represents tasks and edge cases that matter to users. Define expected properties and scoring rules before comparing systems. Include normal cases, boundary cases, adversarial inputs, and known failure examples while respecting data governance.
 
+Keep a small, versioned golden set of representative cases for regression checks, and add cases when incidents or user feedback reveal new failure modes. A case should specify the input, expected behavior or acceptable range, severity, and a grading method. Use deterministic checks for exact requirements and structured output; reserve model judges for qualities that code cannot reliably measure. Calibrate a judge against human-reviewed labels and inspect disagreement and per-case errors rather than relying on one aggregate score.
+
 Automated judges can help assess open-ended output, but are themselves fallible. Calibrate them against human-reviewed examples, track disagreement, and use deterministic checks for properties that can be tested exactly. Do not let a single aggregate score hide a serious failure category.
 
 Match grading to the output: use exact matching when there is only one acceptable form, code checks for properties such as valid JSON or required fields, and a calibrated model judge for open-ended qualities such as faithfulness. Keep the underlying cases and rubric fixed when comparing changes, and use human-reviewed examples to measure judge agreement.
@@ -46,6 +48,8 @@ Traces should help reconstruct a request lifecycle: configuration identifiers, t
 Cover the behavior at the appropriate level, from unit checks of deterministic helpers through functional and integration tests to end-to-end workflows. Record enough safe per-call information to identify where a regression occurred without turning traces into a repository of raw prompts or customer data.
 
 Useful trace fields include a request correlation ID, model and prompt/config identifiers, timing, token usage, tool names and outcomes, retry counts, and the final status. Redact or omit prompt content, credentials, and sensitive tool payloads unless a narrowly justified retention policy requires them. Link trace events so an operator can see which agent step or external tool produced a failure.
+
+Diagnose a failure from the earliest evidence available: request validation and configuration, transport/provider response, stream completeness, model finish reason, tool dispatch and result, output parsing, then application-side policy or state changes. This separates integration-layer faults from model behavior such as refusal, unsupported claims, lost context, or format drift. Fix the cause at the boundary that failed and add a focused regression case.
 
 **Exercise:** Define a trace record that can diagnose a repeated tool call without storing raw confidential prompts. Add a regression test for the discovered behavior.
 

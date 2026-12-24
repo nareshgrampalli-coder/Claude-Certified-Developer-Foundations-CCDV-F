@@ -60,6 +60,10 @@ Claude Code skills, custom commands, and plugins are ways to package repeatable 
 
 Skills are on-demand procedures with a description that helps determine when they apply. A plugin can bundle skills and other reusable configuration for distribution. Prefer paths relative to the project or plugin, document required environment variables, and include scripts and assets that the workflow needs. A skill that assumes the author's home directory or shell environment may install successfully and still fail for every teammate.
 
+Claude Code may be used through more than one surface, and available controls can differ by environment and release. Before automating it in a development or CI workflow, verify the current CLI invocation, non-interactive behavior, streaming/output mode, permission settings, and extension-loading rules in the official reference. Keep project context and settings under version control only when they contain shareable instructions and safe defaults; inject credentials at runtime and test the setup in a clean environment.
+
+Choose an extension mechanism by responsibility: use project instructions for durable guidance, rules for scoped guidance, skills for on-demand procedures, plugins for distributing a package, hooks for deterministic lifecycle actions, and subagents for bounded work with isolated context. These mechanisms do not replace tool authorization or OS-level isolation.
+
 The same workflow can run in different environments, but its loading and available tools may differ. Verify how project settings and skills are loaded in Claude Code, the Messages API, and the Agent SDK; do not assume that a filesystem or local command exists in a hosted execution environment.
 
 **Exercise:** Turn a common maintenance activity into a reusable checklist or workflow. Include preconditions, execution steps, validation, and recovery guidance.

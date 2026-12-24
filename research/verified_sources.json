@@ -1,5 +1,55 @@
 {
   "certification": "CCDV-F",
-  "status": "not-populated",
-  "sources": []
+  "verified_date": "2026-12-24",
+  "sources": [
+    {
+      "title": "Claude Certification Program by Anthropic - Pearson VUE",
+      "url": "https://www.pearsonvue.com/us/en/anthropic.html",
+      "publication_date": null,
+      "source_type": "Official exam delivery provider",
+      "verified_information": [
+        "Anthropic offers Claude Certified Developer - Foundations (CCDV-F).",
+        "The program routes candidates through Anthropic Partner Academy for registration and Pearson VUE for scheduling."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Certification Program - Anthropic Partner Academy",
+      "url": "https://anthropic-partners.skilljar.com/page/partner-certifications",
+      "publication_date": null,
+      "source_type": "Official Anthropic Partner Academy",
+      "verified_information": [
+        "The program lists Claude Certified Developer - Foundations as an Anthropic certification.",
+        "The listing links the CCDV-F certification page and the exam guide."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Certified Developer - Foundations Certification Examination",
+      "url": "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
+      "publication_date": null,
+      "source_type": "Official Anthropic Partner Academy course page",
+      "verified_information": [
+        "The course page identifies the CCDV-F examination and states that exam details, guides, and policies are on the official certifications page."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Certified Developer - Foundations Exam Guide (updated Dec 7, 2026)",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "publication_date": "Updated Dec 7, 2026 (as identified in the published file name)",
+      "source_type": "Exam guide distributed through the Anthropic Partner Academy content CDN",
+      "verified_information": [
+        "The search-indexed guide reports 70 items: 60 scored and 10 unscored.",
+        "The search-indexed guide reports a 120-minute duration and multiple-choice/multiple-response items.",
+        "The eight updated domains and weights are Agents and Workflows 17%, Applications and Integration 20%, Claude Code 8%, Eval, Testing, and Debugging 10%, Model Selection and Optimization 12%, Prompt and Context Engineering 15%, Security and Safety 8%, and Tools and MCP 10%."
+      ],
+      "verification_status": "Domain-level facts checked against search-indexed guide text and the official Academy guide listing. Full PDF text extraction failed; use the PDF directly to verify detailed objectives before making objective-level claims."
+    }
+  ],
+  "unverified_information": [
+    "The updated guide's exact version string was not confirmed from extracted PDF text.",
+    "The updated guide's exact individual skill/objective statements were not exhaustively extracted.",
+    "The 720 scaled passing score and 100-1000 scale were found in indexed results but were not independently confirmed from readable official PDF text; treat as REVIEW REQUIRED until the guide can be read directly."
+  ]
 }

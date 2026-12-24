@@ -1,27 +1,106 @@
 {
-  "certification": "CCDV-F",
-  "status": "draft",
-  "source": "Existing course materials; not yet verified against an official exam guide",
-  "modules": [
+  "certification": "Claude Certified Developer - Foundations",
+  "exam_code": "CCDV-F",
+  "guide": {
+    "title": "Claude Certified Developer - Foundations Exam Guide (updated Dec 7, 2026)",
+    "version": "Not confirmed from extracted guide text",
+    "effective_date": "2026-12-07",
+    "verified_date": "2026-12-24",
+    "status": "Official guide located; domain weights and exam format verified from its published search-indexed text. Full sub-objective extraction remains incomplete."
+  },
+  "exam_format": {
+    "items_total": 70,
+    "items_scored": 60,
+    "items_unscored": 10,
+    "duration_minutes": 120,
+    "item_types": [
+      "multiple-choice",
+      "multiple-response; the number of required selections is stated per item"
+    ],
+    "passing_score": null,
+    "passing_score_status": "NOT VERIFIED from readable official guide text. Search-indexed results report 720 on a 100-1000 scale; confirm directly in the current guide before exam-day use.",
+    "status": "Item counts, duration, and item types were checked against search-indexed updated-guide text; confirm directly against the current official guide before exam-day use."
+  },
+  "domain_weights": "Official weights for the updated guide; sum to 100%.",
+  "domains": [
     {
-      "id": "module-01",
-      "title": "MSO Foundations"
+      "id": "D1",
+      "title": "Agents and Workflows",
+      "weight_percent": 17,
+      "verified_scope_summary": "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
+      "existing_course_coverage": ["module-02-production-prompting-agents-tool-use.md"],
+      "coverage": "PARTIALLY COVERED",
+      "gaps": "Existing module covers bounded loops and workflow-versus-agent selection, but not the updated guide's specific Agent SDK construction, runtime selection, hook configuration, and diagnosis breadth."
     },
     {
-      "id": "module-02",
-      "title": "Production-Grade Prompting, Agents & Tool-use"
+      "id": "D2",
+      "title": "Applications and Integration",
+      "weight_percent": 20,
+      "verified_scope_summary": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+      "existing_course_coverage": ["module-01-mso-foundations.md", "module-02-production-prompting-agents-tool-use.md"],
+      "coverage": "PARTIALLY COVERED",
+      "gaps": "SDK/REST, streaming, batch, and tool cycles are covered; coverage needs a direct Messages API integration treatment of prompt caching, vision/files, stop reasons, and configuration/error diagnosis."
     },
     {
-      "id": "module-03",
-      "title": "Claude Code, MCP & Integration"
+      "id": "D3",
+      "title": "Claude Code",
+      "weight_percent": 8,
+      "verified_scope_summary": "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+      "existing_course_coverage": ["module-03-claude-code-mcp-integration.md"],
+      "coverage": "PARTIALLY COVERED",
+      "gaps": "Permissions, CLAUDE.md, hooks, skills, plugins, and subagents are introduced; current surface coverage, non-interactive/streaming operation, and extension-selection detail need review against the guide."
     },
     {
-      "id": "module-04",
-      "title": "Production Engineering, Evals, and Security"
+      "id": "D4",
+      "title": "Eval, Testing, and Debugging",
+      "weight_percent": 10,
+      "verified_scope_summary": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+      "existing_course_coverage": ["module-04-production-engineering-evals-security.md"],
+      "coverage": "PARTIALLY COVERED",
+      "gaps": "Evals, judge calibration, tracing, failure handling, and regression tests are present; map the revised objectives explicitly and add failure-origin diagnosis cases."
     },
     {
-      "id": "module-05",
-      "title": "Accelerators and IP Contribution"
+      "id": "D5",
+      "title": "Model Selection and Optimization",
+      "weight_percent": 12,
+      "verified_scope_summary": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+      "existing_course_coverage": ["module-01-mso-foundations.md", "module-04-production-engineering-evals-security.md"],
+      "coverage": "PARTIALLY COVERED",
+      "gaps": "Model selection, tokens, reasoning, and budgeting are covered; align examples with the current guide's specific optimization expectations and current official product docs."
+    },
+    {
+      "id": "D6",
+      "title": "Prompt and Context Engineering",
+      "weight_percent": 15,
+      "verified_scope_summary": "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
+      "existing_course_coverage": ["module-02-production-prompting-agents-tool-use.md"],
+      "coverage": "PARTIALLY COVERED",
+      "gaps": "Prompt design, retrieval boundaries, compaction, and context limits are covered; map to the updated objectives explicitly, including output handling and grounded/cited answers where specified."
+    },
+    {
+      "id": "D7",
+      "title": "Security and Safety",
+      "weight_percent": 8,
+      "verified_scope_summary": "Protect Claude applications from prompt injection and unsafe actions through untrusted-input handling, least privilege, guardrails, identity, and credential controls.",
+      "existing_course_coverage": ["module-03-claude-code-mcp-integration.md", "module-04-production-engineering-evals-security.md"],
+      "coverage": "PARTIALLY COVERED",
+      "gaps": "Prompt injection, authorization, least privilege, human approval, secret handling, and revocation are covered; systematically map credential scope, environment separation, monitoring, and jailbreak defenses."
+    },
+    {
+      "id": "D8",
+      "title": "Tools and MCP",
+      "weight_percent": 10,
+      "verified_scope_summary": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+      "existing_course_coverage": ["module-02-production-prompting-agents-tool-use.md", "module-03-claude-code-mcp-integration.md"],
+      "coverage": "PARTIALLY COVERED",
+      "gaps": "Tool schemas, result pairing, MCP primitives, transports, and trust boundaries are covered; map updated server and tool construction/diagnosis objectives explicitly."
     }
+  ],
+  "supplemental_course_material": [
+    "Module 5: Accelerators and IP Contribution is valuable supplemental learning; do not imply that it is an official exam domain unless a verified guide objective maps to it."
+  ],
+  "limitations": [
+    "The public Anthropic Partner Academy page links the CCDV-F guide, and an updated Dec 7 guide copy was located on its published content CDN.",
+    "The updated guide PDF could not be fully text-extracted in this environment. The eight domain names, weights, item counts, duration, and broad scope are recorded from the PDF's search-indexed content; fine-grained sub-objectives are not claimed as exhaustively verified."
   ]
 }

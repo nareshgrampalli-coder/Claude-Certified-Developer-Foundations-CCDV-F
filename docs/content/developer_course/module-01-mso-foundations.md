@@ -114,6 +114,14 @@ These request patterns solve different needs:
 - **Async concurrency:** issue real-time calls without blocking the application while they wait.
 - **Batch processing:** submit independent offline work and collect results later; design for per-item status and delayed completion.
 
+### Messages API integration decisions
+
+The Messages API request is a structured exchange, not a single prompt string. Build and validate the message list, system instructions, tool definitions, and request options in the application. Parse the response by content block and inspect its stop reason before deciding whether the turn is complete, needs another tool cycle, or ended for another documented reason.
+
+Features such as structured outputs, vision/PDF input, prompt caching, and reusable file handling have distinct request shapes and constraints. Use the current API documentation for supported content blocks, cache breakpoints, file lifetimes, limits, and model compatibility. Validate structured responses against the application's schema; do not treat a format request as a substitute for parsing and validation. Choose real-time calls for interactive work and batches for independent offline work where delayed results are acceptable.
+
+When diagnosing an integration, separate request-construction and transport failures from model outcomes. Record the request configuration, safe usage and timing metadata, tool outcomes, and finish/stop reason; keep secrets and unnecessary user content out of logs.
+
 ### Practical exercise
 
 Sketch a minimal request lifecycle for a small feature. Identify where input validation, credential access, timeout handling, response validation, user-facing errors, and usage logging belong.

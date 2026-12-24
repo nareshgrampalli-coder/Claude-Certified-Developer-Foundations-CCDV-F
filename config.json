@@ -3,14 +3,17 @@
   "scope": "single-certification preparation",
   "source_material": "docs/course/CCDV-F.docx",
   "inputs": {
-    "question_bank": null,
-    "official_exam_guide": null
+    "question_bank": "docs/content/question_bank.json",
+    "official_exam_guide": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
   },
   "outputs": [
-    "Updated_Course_Material.docx",
-    "Updated_Question_Bank.docx",
-    "Mock_Examinations.docx",
-    "Syllabus_Coverage.xlsx",
-    "Change_Log.xlsx"
+    "output/CCDV-F_Updated_Course_Material.docx",
+    "output/CCDV-F_Question_Bank.docx",
+    "output/CCDV-F_Mock_Examinations.docx",
+    "output/CCDV-F_Revision_Guide.docx",
+    "output/CCDV-F_Syllabus_Coverage.xlsx",
+    "output/CCDV-F_Research_Report.docx",
+    "output/CCDV-F_Change_Log.xlsx",
+    "output/CCDV-F_Question_Bank.json"
   ]
 }
