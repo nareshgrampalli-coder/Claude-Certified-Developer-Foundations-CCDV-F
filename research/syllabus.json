@@ -25,78 +25,87 @@
     "status": "Item counts, duration, and item types are supported by search-indexed text from the updated-file candidate. The current official listing links a different PDF, so confirm the current edition and pattern directly before exam-day use."
   },
   "domain_weights": "Weights reported by search-indexed text from the updated-file candidate; sum to 100%. Current-edition reconciliation remains open.",
+  "coverage_assessment_basis": "Coverage classifications are provisional comparisons to broad topics visible in search-indexed text from the separately located updated-file candidate. They are not verified coverage claims against the currently linked exam guide or a complete objective list.",
+  "source_material_inventory": {
+    "file": "docs/course/CCDV-F.docx",
+    "nonempty_paragraphs": 2728,
+    "tables": 36,
+    "observed_content": "Five course modules with lesson screens, quizzes, exercises, recaps, and references.",
+    "version_sensitive_note": "The preserved source includes sampling-control guidance that predates Messages API version 2026-10-21. That version rejects temperature, top_p, and top_k for all models; use the updated Module 1 and current migration guide for requests on this version.",
+    "status": "Inventoried; original source preserved unchanged."
+  },
   "domains": [
     {
       "id": "D1",
       "title": "Agents and Workflows",
       "weight_percent": 17,
-      "verified_scope_summary": "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
+      "candidate_scope_summary": "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
       "existing_course_coverage": ["module-02-production-prompting-agents-tool-use.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Existing module covers bounded loops and workflow-versus-agent selection, but not the updated guide's specific Agent SDK construction, runtime selection, hook configuration, and diagnosis breadth."
+      "gaps": "Course additions now address workflow-versus-agent selection, Agent SDK versus custom harness, deterministic hooks, and agent-failure diagnosis. Remaining work: compare each topic against complete current exam objectives when the guide edition is reconciled, then validate item-level mapping and answers."
     },
     {
       "id": "D2",
       "title": "Applications and Integration",
       "weight_percent": 20,
-      "verified_scope_summary": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+      "candidate_scope_summary": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
       "existing_course_coverage": ["module-01-mso-foundations.md", "module-02-production-prompting-agents-tool-use.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "SDK/REST, streaming, batch, and tool cycles are covered; coverage needs a direct Messages API integration treatment of prompt caching, vision/files, stop reasons, and configuration/error diagnosis."
+      "gaps": "Course additions now address Messages API structure, streaming, batch, vision/PDF and file reuse, prompt caching, structured-output validation, stop reasons, and integration diagnosis. Remaining work: verify exact objective coverage and question mappings against the reconciled guide."
     },
     {
       "id": "D3",
       "title": "Claude Code",
       "weight_percent": 8,
-      "verified_scope_summary": "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+      "candidate_scope_summary": "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
       "existing_course_coverage": ["module-03-claude-code-mcp-integration.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Permissions, CLAUDE.md, hooks, skills, plugins, and subagents are introduced; current surface coverage, non-interactive/streaming operation, and extension-selection detail need review against the guide."
+      "gaps": "Course additions now address Claude Code surfaces, permission/configuration scope, non-interactive/streaming operation, and extension selection. Product behavior is version-sensitive; verify exact exam objectives and current CLI details against official documentation and the reconciled guide."
     },
     {
       "id": "D4",
       "title": "Eval, Testing, and Debugging",
       "weight_percent": 10,
-      "verified_scope_summary": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+      "candidate_scope_summary": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
       "existing_course_coverage": ["module-04-production-engineering-evals-security.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Evals, judge calibration, tracing, failure handling, and regression tests are present; map the revised objectives explicitly and add failure-origin diagnosis cases."
+      "gaps": "Course additions now address golden cases, judge calibration, trace-based failure localization, and integration-versus-model diagnosis. Remaining work: map these topics to complete official objectives and independently review keyed answers and distractors."
     },
     {
       "id": "D5",
       "title": "Model Selection and Optimization",
       "weight_percent": 12,
-      "verified_scope_summary": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+      "candidate_scope_summary": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
       "existing_course_coverage": ["module-01-mso-foundations.md", "module-04-production-engineering-evals-security.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Model selection, tokens, reasoning, and budgeting are covered; align examples with the current guide's specific optimization expectations and current official product docs."
+      "gaps": "Course covers measured model/reasoning selection, tokens, latency/cost, and API-version-specific sampling changes. Remaining work: verify any model-specific optimization objective against current official documentation and the reconciled guide."
     },
     {
       "id": "D6",
       "title": "Prompt and Context Engineering",
       "weight_percent": 15,
-      "verified_scope_summary": "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
+      "candidate_scope_summary": "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
       "existing_course_coverage": ["module-02-production-prompting-agents-tool-use.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Prompt design, retrieval boundaries, compaction, and context limits are covered; map to the updated objectives explicitly, including output handling and grounded/cited answers where specified."
+      "gaps": "Course additions now address output contracts and validation, retrieval provenance/grounding, context curation, compaction, and memory boundaries. Detailed objective mapping and question-level source/answer review remain open."
     },
     {
       "id": "D7",
       "title": "Security and Safety",
       "weight_percent": 8,
-      "verified_scope_summary": "Protect Claude applications from prompt injection and unsafe actions through untrusted-input handling, least privilege, guardrails, identity, and credential controls.",
+      "candidate_scope_summary": "Protect Claude applications from prompt injection and unsafe actions through untrusted-input handling, least privilege, guardrails, identity, and credential controls.",
       "existing_course_coverage": ["module-03-claude-code-mcp-integration.md", "module-04-production-engineering-evals-security.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Prompt injection, authorization, least privilege, human approval, secret handling, and revocation are covered; systematically map credential scope, environment separation, monitoring, and jailbreak defenses."
+      "gaps": "Course covers prompt injection, untrusted inputs, least privilege, approval gates, identity, environment separation, logging, secret handling, and revocation. Explicit guide-level treatment of jailbreak defenses and objective mapping remains unverified."
     },
     {
       "id": "D8",
       "title": "Tools and MCP",
       "weight_percent": 10,
-      "verified_scope_summary": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+      "candidate_scope_summary": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
       "existing_course_coverage": ["module-02-production-prompting-agents-tool-use.md", "module-03-claude-code-mcp-integration.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Tool schemas, result pairing, MCP primitives, transports, and trust boundaries are covered; map updated server and tool construction/diagnosis objectives explicitly."
+      "gaps": "Course additions now cover tool schemas and result pairing, explicit error handling, MCP tools/resources/prompts, transports, configuration scope, and server trust. Detailed official server/tool construction objectives and answer/source mapping remain pending guide reconciliation."
     }
   ],
   "supplemental_course_material": [
