@@ -21,7 +21,7 @@
       "verified_information": [
         "The program lists Claude Certified Developer - Foundations as an Anthropic certification.",
         "The listing links the CCDV-F certification page, the official prep course, and an exam-guide PDF.",
-        "As fetched on 2026-12-24, the guide PDF linked by this page is a different file from the separately located PDF labeled updated Dec 7, 2026."
+        "As fetched on 2026-12-24, the guide PDF linked by the static HTML table row is a different file from the PDF labeled updated Dec 7, 2026.","Re-check on 2026-12-24: the same page source also embeds the Dec 7 PDF as examGuideUrl in page script data for CCDV-F (label begins 'Claude Certified Developer'), so the page itself references two different guide files; the page lists the exam price as $125 USD. Which is authoritative is still unresolved."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },

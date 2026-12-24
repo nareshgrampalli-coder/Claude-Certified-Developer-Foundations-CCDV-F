@@ -108,7 +108,17 @@ docs/
 
 The existing source document remains at `docs/course/CCDV-F.docx`; it has not been moved or copied. Add future source files to `input/`, cited research to `research/`, and generated or revised study deliverables to `output/`.
 
-No source question-bank DOCX is present in `input/`; the generated question-bank documents are in `output/`. The official Partner Academy certifications page currently links an exam-guide PDF, while a separately located December 7 updated PDF candidate is not linked from that page. The syllabus therefore remains provisional: domain-level information is recorded, but the current guide edition, detailed objectives, and passing score still need direct reconciliation. See `research/verified_sources.json` and `output/README.md` for the source caveat. Keep this structure focused on CCDV-F rather than adding generic multi-certification orchestration.
+No source question-bank DOCX is present in `input/`; the generated question-bank documents are in `output/`. The Partner Academy page's static table links the older exam-guide PDF, while its page-script data also embeds a December 7 updated-file candidate. The page does not identify which file is authoritative. The syllabus therefore remains provisional: domain-level information is recorded, but the current guide edition, detailed objectives, and passing score still need direct reconciliation. See `research/verified_sources.json` and `output/README.md` for the source caveat. Keep this structure focused on CCDV-F rather than adding generic multi-certification orchestration.
+
+### Three-agent workflow and current execution
+
+Run the roles sequentially: Research -> Content -> Quality Assurance. The [Research Agent](agents/research-agent.md) verifies official requirements and hands off sources and gaps; the [Content Agent](agents/content-agent.md) updates lessons and creates questions and learner materials from that handoff; the [Quality Assurance Agent](agents/quality-assurance-agent.md) independently checks accuracy, coverage, answer keys, references, and release criteria. The [main prompt](developer_course_project_prompt.md) coordinates the handoffs. If separate agent execution is unavailable, keep the phases distinct and do not claim separate agents were run.
+
+**Latest execution (2026-12-24):**
+
+- **Research:** The Partner Academy page exposes two different CCDV-F guide URLs; neither is identified as authoritative. The listing shows a $125 USD exam price. Detailed objectives, the passing score, and the current guide edition remain unverified.
+- **Content:** No course or question edits were warranted because the research handoff established no new verified learning objectives. Existing candidate-based material remains provisional.
+- **Quality assurance:** Structural and distribution checks passed, and 10 Module 1 answer keys were checked against the lesson. The other 40 keys, distractors, and mappings remain review-required. Node.js tests could not run because Node.js is unavailable. A follow-up UTF-8 check confirmed the two flagged explanations match the source in both the generated JSON and Word bank.
 
 ### Provisional coverage gaps
 
