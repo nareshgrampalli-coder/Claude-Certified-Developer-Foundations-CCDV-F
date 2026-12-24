@@ -2,7 +2,7 @@
 
 To resume in another VS Code instance or device: clone or pull the repository, open it, and tell the assistant:
 
-> Read HANDOFF.md and continue with Domain 2.
+> Read HANDOFF.md. Finish the Domain 2 release commit and push, then ask me to review it before starting Domain 3.
 
 ## Goal
 
@@ -14,16 +14,16 @@ One domain per cycle:
 
 1. Complete every step for that domain.
 2. Commit and push all changes.
-3. Review with the user, and continue only after they agree.
+3. Stop for user review; do not start the next domain until the user explicitly agrees.
 
-The last answer at review was **Stop here** (after Domain 1).
+The current review gate is **Domain 2**. Do not start Domain 3 until the Domain 2 changes are pushed and the user confirms.
 
 ## Current state
 
 | Domain | Weight | State |
 | --- | --- | --- |
 | D1 Agents and Workflows | 17% | Released (`6af2784`): guide, 18 tagged questions, domain quiz, revision notes, records, Office files |
-| D2 Applications and Integration | 20% | Guide written (`domain-02-applications-integration.md`), **not linked or released** |
+| D2 Applications and Integration | 20% | Complete and validated; release commit/push pending. Includes guide, 15 tagged questions, reader and practice routes, research records, and Office files |
 | D3 Claude Code | 8% | Not written |
 | D4 Eval, Testing, and Debugging | 10% | Not written |
 | D5 Model Selection and Optimization | 12% | Not written |
@@ -35,7 +35,7 @@ Lesson files are in `docs/content/developer_course/`.
 
 ## Checklist for releasing a domain
 
-1. Guide `domain-0N-<name>.md`, with a skill table, examples, exam traps and self-check answers. The D2 guide already links to the planned names `domain-05-models-optimization.md`, `domain-06-prompt-context.md` and `domain-08-tools-mcp.md`.
+1. Guide `domain-0N-<name>.md`, with a skill table, examples, exam traps and self-check answers. Verify cross-links resolve to existing lessons or official sources.
 2. Questions in `docs/content/question_bank.json` with a `skill` such as `D2.1`. Tag suitable existing items too. Do not let the correct option be the longest one, and vary its position.
 3. Add the domain to `domainGuides` in `docs/assets/js/course_app.js`, and to `releasedDomains` in `tests/question_bank.test.js`.
 4. Update `exam-preparation.md` (weights table and revision notes) and `index.md` in the lessons folder.
@@ -46,9 +46,9 @@ Lesson files are in `docs/content/developer_course/`.
 ## Open items
 
 - No independent review of content, answer keys or distractors.
-- Python examples in the guides have never been run.
-- Pages were tested with a simulated DOM, not viewed in a real browser.
-- `output/CCDV-F_Mock_Examinations.docx` has not been rebuilt.
+- Guide examples have not been independently executed.
+- The Domain 2 course-reader page and practice setup were checked in the integrated browser; other pages have not been visually reviewed.
+- The mock-examinations document now includes Domain 1 and Domain 2 practice sets; its Office package XML was parsed, but it has not been visually or independently content-reviewed.
 - Older text in some Office files still says the guide edition is unresolved.
 - Modules 1–5 have not been rechecked against the facts below.
 - The mock exam switches to domain weighting by itself once every domain has enough tagged questions: D1 12, D2 14, D3 6, D4 7, D5 8, D6 10, D7 6, D8 7.

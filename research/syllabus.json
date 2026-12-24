@@ -72,14 +72,15 @@
       "weight_percent": 20,
       "candidate_scope_summary": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
       "existing_course_coverage": [
+        "domain-02-applications-integration.md",
         "module-01-mso-foundations.md",
         "module-02-production-prompting-agents-tool-use.md",
         "module-03-claude-code-mcp-integration.md",
         "module-04-production-engineering-evals-security.md",
         "module-05-accelerators-ip-contribution.md"
       ],
-      "coverage": "PARTIALLY COVERED",
-      "gaps": "The mapped lessons need more hands-on surface/session and Files API examples, plus independent review of integration-error questions and current API behavior."
+      "coverage": "FULLY COVERED",
+      "gaps": "Independent review of the guide, question keys and distractors is pending; code examples and current API behavior still need verification."
     },
     {
       "id": "D3",
@@ -285,10 +286,10 @@
           "m1v2q07",
           "m1v2q08",
           "m2v2q03",
-          "m2v2q07",
-          "m2v2q10"
+          "d2q01",
+          "d2q02"
         ],
-        "remaining_work": "Add exercised requests covering current provider contracts and file lifecycles."
+        "remaining_work": "Independent review of current provider contracts and file-lifecycle questions."
       },
       {
         "id": "D2.2",
@@ -311,9 +312,12 @@
           }
         ],
         "illustrative_questions": [
-          "m2v2q02"
+          "m2v2q02",
+          "m3v2q09",
+          "d2q03",
+          "d2q04"
         ],
-        "remaining_work": "Add concrete surface/session comparison scenarios and review the schema example's scope."
+        "remaining_work": "Independent review of surface, tenancy, and schema scenarios."
       },
       {
         "id": "D2.3",
@@ -335,9 +339,10 @@
           }
         ],
         "illustrative_questions": [
-          "m5v2q06"
+          "m5v2q06",
+          "d2q05"
         ],
-        "remaining_work": "Add an end-to-end CI configuration example with environment-specific checks."
+        "remaining_work": "Independent review of environment-specific configuration and CI scenarios."
       },
       {
         "id": "D2.4",
@@ -360,11 +365,14 @@
         ],
         "illustrative_questions": [
           "m2v2q07",
+          "m2v2q10",
           "m4v2q05",
           "m4v2q06",
-          "m4v2q09"
+          "m4v2q09",
+          "d2q06",
+          "d2q07"
         ],
-        "remaining_work": "Add concrete Files API failures and version-specific provider error examples."
+        "remaining_work": "Independent review of Files API failures, retries, and version-specific error examples."
       },
       {
         "id": "D3.1",

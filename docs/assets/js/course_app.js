@@ -10,7 +10,10 @@
   ];
   const examPrep = ["Exam Guide & Revision", "exam-preparation.md"];
   // Add a domain guide here when it is released.
-  const domainGuides = { 1: ["Agents and Workflows", "domain-01-agents-workflows.md"] };
+  const domainGuides = {
+    1: ["Agents and Workflows", "domain-01-agents-workflows.md"],
+    2: ["Applications and Integration", "domain-02-applications-integration.md"]
+  };
   const params = new URLSearchParams(window.location.search);
   const requestedModule = params.get("module");
   const moduleNumber = requestedModule && /^[1-5]$/.test(requestedModule) ? Number(requestedModule) : null;

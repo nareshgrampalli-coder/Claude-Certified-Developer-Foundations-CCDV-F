@@ -11,7 +11,7 @@ This is the largest domain. It tests Messages API mechanics, what different surf
 
 ## D2.1 The request and response
 
-A request goes to `POST /v1/messages` with an API key (`x-api-key` or `Authorization: Bearer`), the header `anthropic-version: 2026-10-21`, and three required fields: `model`, `max_tokens`, and `messages`.
+A request goes to `POST /v1/messages` with an API key, the header `anthropic-version: 2026-10-21`, and three required fields: `model`, `max_tokens`, and `messages`. Current SDK major versions send the key as `Authorization: Bearer`; direct HTTP can also use the legacy `x-api-key` header. Send only one.
 
 ```json
 {
@@ -27,7 +27,7 @@ A request goes to `POST /v1/messages` with an API key (`x-api-key` or `Authoriza
 - The API is **stateless**. Your application stores the history and resends it on every turn.
 - `system` is a top-level field. Content is a string or a list of blocks: `text`, `image`, `document`, `search_result`, `tool_use`, `tool_result`, `thinking`, and `redacted_thinking`.
 - **Prefill is not supported** on Claude 4.6 and later: a request whose last message is a partial assistant turn returns 400. Use structured outputs or instructions instead.
-- A response contains `content`, `stop_reason`, `stop_details`, and `usage`.
+- A response includes `content`, `stop_reason`, `stop_sequence`, and `usage`; `stop_details` can be `null`.
 
 ### What changed in API version 2026-10-21
 
@@ -36,7 +36,7 @@ A request goes to `POST /v1/messages` with an API key (`x-api-key` or `Authoriza
 | `temperature`, `top_p`, or `top_k` sent | 400 error, even at the default value |
 | `document` block placed directly in an assistant message | 400 error |
 | `citations` on a `text` block in a user message | 400 error |
-| Newest SDK major versions | Send the key as `Authorization: Bearer`; update proxies that read `X-Api-Key` |
+| SDK authentication | Current SDK major versions send the key as `Authorization: Bearer`; direct HTTP also accepts legacy `x-api-key`. Update proxies that read `X-Api-Key`, and do not send both headers. |
 
 ## D2.1 Stop reasons
 
@@ -52,15 +52,16 @@ A stop reason is part of a **successful** response. An error is a 4xx or 5xx sta
 | `refusal` | Declined | Read `stop_details`; do not treat it as a transient error |
 | `model_context_window_exceeded` | Output filled the context window | Treat as truncated; trim or compact history |
 | `schema_enforcement_failed` | Output did not match a strict schema | Discard it and do not run its tool calls |
+| `server_timeout` (Resumable Messages beta) | The server-side timeout ended the request | Treat as incomplete; resume only when `stop_details.resumption` says it is available |
 
 If the **input alone** exceeds the context window, the request fails with a 400 "prompt is too long". If input fits but generation reaches the window, the response stops with `model_context_window_exceeded`.
 
 ## D2.1 Tool use, thinking, and structured output
 
-- **Tools:** send definitions in `tools`; run requested calls; return every result in the next user message. See [Domain 8](domain-08-tools-mcp.md).
-- **Thinking:** `{"type": "adaptive"}` lets the model decide how much to think. Return thinking blocks unchanged during a tool loop. See [Domain 5](domain-05-models-optimization.md).
-- **Caching:** add `cache_control` to reuse a stable prefix. See [Domain 5](domain-05-models-optimization.md).
-- **Structured output:** set `output_config.format` to a JSON schema and still validate. See [Domain 6](domain-06-prompt-context.md).
+- **Tools:** send definitions in `tools`; run requested calls; return every result in the next user message. See [Module 2](module-02-production-prompting-agents-tool-use.md) for tool-use and schema design.
+- **Thinking:** `{"type": "adaptive"}` lets the model decide how much to think. Return thinking blocks unchanged during a tool loop. See [Module 2](module-02-production-prompting-agents-tool-use.md) for extended thinking.
+- **Caching:** add `cache_control` to reuse a stable prefix; measure cache reads and writes before claiming savings.
+- **Structured output:** set `output_config.format` to a JSON schema and still validate the result in application code.
 
 ## D2.1 and D2.4 Streaming
 
@@ -68,7 +69,7 @@ With `"stream": true` the response arrives as server-sent events in this order:
 
 1. `message_start` with an empty message.
 2. For each content block: `content_block_start`, many `content_block_delta`, then `content_block_stop`.
-3. `message_delta` carrying `stop_reason` and **cumulative** usage.
+3. One or more `message_delta` events carrying `stop_reason` and **cumulative** usage.
 4. `message_stop`, the only terminal event.
 
 | Delta type | Contains |
@@ -125,7 +126,7 @@ Batch facts:
 
 ## D2.1 and D2.4 Vision, PDFs, and the Files API
 
-**Images:** JPEG, PNG, GIF, or WebP (only the first frame of an animation). Maximum 8000 x 8000 px and 10 MB per image on the Claude API (5 MB on Amazon Bedrock). Up to 600 images per request, or 100 on 200k-context models; more than 20 images applies a stricter size limit to each. Cost is about `ceil(width/28) * ceil(height/28)` visual tokens, after downscaling to the model's maximum.
+**Images:** JPEG, PNG, GIF, or WebP (only the first frame of an animation). Maximum 8000 x 8000 px and 10 MB per image (base64-encoded) on the Claude API (5 MB on Amazon Bedrock). Up to 600 images per request, or 100 on 200k-context models; more than 20 images applies a stricter size limit to each. Cost is about `ceil(width/28) * ceil(height/28)` visual tokens, after downscaling to the model's maximum.
 
 **PDFs:** each page is processed as extracted text **and** an image. Limits are 128 MB per request and 600 pages (100 when the context window is under 1M). No password-protected files. Put documents before the question.
 
@@ -212,7 +213,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: staging
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -310,3 +311,11 @@ A deterministic invalid request is being treated as transient. Do not retry it; 
 Local settings are personal and uncommitted, so CI never receives them. Move shared rules to `.claude/settings.json` or managed settings.
 
 </details>
+
+## Official references
+
+- [Messages API and stop reasons](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) and [API version 2026-10-21 migration](https://platform.claude.com/docs/en/api/migration-2026-10-21)
+- [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming) and [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing)
+- [Files API](https://platform.claude.com/docs/en/build-with-claude/files), [Vision](https://platform.claude.com/docs/en/build-with-claude/vision), and [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support)
+- [API authentication](https://platform.claude.com/docs/en/manage-claude/api-keys) and [error handling](https://platform.claude.com/docs/en/api/errors)
+- [Claude Code settings](https://code.claude.com/docs/en/settings), [Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), and [GitHub Actions](https://code.claude.com/docs/en/github-actions)

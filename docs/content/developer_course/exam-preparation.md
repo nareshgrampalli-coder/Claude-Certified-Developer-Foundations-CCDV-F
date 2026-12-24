@@ -23,7 +23,7 @@ You receive pass or fail, a scaled score, and the percentage correct in each dom
 | Domain | Weight | Study guide |
 | --- | --- | --- |
 | D1 Agents and Workflows | 17% | [Domain 1 guide](domain-01-agents-workflows.md) |
-| D2 Applications and Integration | 20% | Being prepared |
+| D2 Applications and Integration | 20% | [Domain 2 guide](domain-02-applications-integration.md) |
 | D3 Claude Code | 8% | Being prepared |
 | D4 Eval, Testing, and Debugging | 10% | Being prepared |
 | D5 Model Selection and Optimization | 12% | Being prepared |
@@ -58,6 +58,21 @@ Until a domain guide is released, study that domain through the five course modu
 
 Order of permission checks in the SDK: hooks, deny, ask, mode, allow, `canUseTool`.
 
+## Domain 2 revision: Applications and Integration
+
+| If the question says | Think |
+| --- | --- |
+| HTTP 200 but `max_tokens` | Read `stop_reason`; the response may be incomplete |
+| A stream ends after a content block | Wait for `message_stop`; handle `error` events even after HTTP 200 |
+| Many independent requests can finish later | Use Message Batches; match unordered results by `custom_id` |
+| API version `2026-10-21` with `temperature`, `top_p`, or `top_k` | Remove the parameters; the request returns 400 |
+| A `CLAUDE.md` rule is ignored by direct API calls | Include it in the request; Messages API does not load project files |
+| A `file_id` comes from a browser or another tenant | Resolve the file through a server-side, authenticated mapping |
+| A retry follows a timeout after a side effect | Check state or use idempotency before repeating the action |
+| CI runs on an untrusted pull request | Withhold production secrets and grant only the needed permissions |
+
+Current SDK major versions send the API key as `Authorization: Bearer`; direct HTTP can use that or the legacy `x-api-key` header. Error retries are bounded, follow `retry-after` and `x-should-retry`, and never turn a refusal or invalid request into success.
+
 ## Final checklist
 
 - [ ] I can justify workflow or agent from the requirements.
@@ -65,3 +80,5 @@ Order of permission checks in the SDK: hooks, deny, ask, mode, allow, `canUseToo
 - [ ] I know which hook decisions and exit codes block.
 - [ ] I can name the missing pattern from a trace.
 - [ ] I scored at least 80% on the Domain 1 practice set twice.
+- [ ] I can choose real-time versus batch, handle incomplete responses, and explain which application surface loads each instruction.
+- [ ] I scored at least 80% on the Domain 2 practice set twice.

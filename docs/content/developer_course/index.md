@@ -24,6 +24,7 @@ By the end of the course, you should be able to:
 
 - [Exam guide and revision](exam-preparation.md)
 - [Domain 1 guide — Agents and Workflows](domain-01-agents-workflows.md)
+- [Domain 2 guide — Applications and Integration](domain-02-applications-integration.md)
 
 ## Suggested progression
 

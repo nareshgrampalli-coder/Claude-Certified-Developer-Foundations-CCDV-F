@@ -96,12 +96,102 @@
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
     {
+      "title": "Streaming messages - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "publication_date": null,
+      "source_type": "Official Anthropic API documentation",
+      "verified_information": [
+        "A stream uses message and content-block events; message_delta can occur more than once, and message_stop is the terminal event.",
+        "An error event can arrive after HTTP 200, and SDKs do not retry errors that occur inside a stream.",
+        "Tool input arrives incrementally and must be assembled before parsing; incomplete tool-use blocks must not be executed."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Message Batches - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "publication_date": null,
+      "source_type": "Official Anthropic API documentation",
+      "verified_information": [
+        "Message Batches support asynchronous independent requests with unique custom_id values; result lines can arrive in any order.",
+        "The documented limits include 100,000 requests or 256 MB, a 24-hour processing window, and result availability for 29 days.",
+        "Per-request results distinguish succeeded, errored, canceled, and expired; the discount applies to input and output tokens."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Files API - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/files",
+      "publication_date": null,
+      "source_type": "Official Anthropic API documentation",
+      "verified_information": [
+        "Files can be uploaded once and referenced by file_id; they are scoped to a workspace and visible to its keys.",
+        "The documented limits include 500 MB per file and 1 TB per organization; uploaded files persist until deleted or expired.",
+        "A missing, deleted, or cross-workspace file ID can return 404, so end-user file authorization must be enforced by the application."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Vision - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/vision",
+      "publication_date": null,
+      "source_type": "Official Anthropic API documentation",
+      "verified_information": [
+        "The vision documentation describes supported image media types, request limits, image sizing, and visual-token estimation.",
+        "Animated GIF inputs use only the first frame; image handling and limits depend on the API surface."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "PDF support - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/pdf-support",
+      "publication_date": null,
+      "source_type": "Official Anthropic API documentation",
+      "verified_information": [
+        "PDF pages are processed as both extracted text and page images.",
+        "The documentation describes page-count and request-size limits and notes that password-protected PDFs are unsupported."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
       "title": "Claude Code Overview - Claude Code Docs",
       "url": "https://code.claude.com/docs/en/overview",
       "publication_date": null,
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
         "The current documentation covers Claude Code across terminal, IDE, desktop, browser, and other supported surfaces."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Agent SDK overview",
+      "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The Agent SDK provides a programmatic interface to Claude Code's agent loop and tools.",
+        "Filesystem settings are loaded by default unless setting_sources is configured to exclude them."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Code GitHub Actions",
+      "url": "https://code.claude.com/docs/en/github-actions",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The guide documents the official Claude Code GitHub Action and its pull-request workflow configuration.",
+        "For untrusted pull requests, credentials and permissions must be restricted by the workflow rather than delegated to model instructions."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "actions/checkout releases",
+      "url": "https://github.com/actions/checkout/releases",
+      "publication_date": "Checked 2026-12-24",
+      "source_type": "Official GitHub repository release history",
+      "verified_information": [
+        "Version 7 was the current actions/checkout release when this guide's CI example was verified."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
@@ -194,7 +284,8 @@
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
         "Developer API keys and organization-administration keys have distinct purposes; service-account keys are appropriate for shared or unattended workloads that require a key.",
-        "Keys must not be embedded in source control, client-side code, or prompts."
+        "Keys must not be embedded in source control, client-side code, or prompts.",
+        "Current SDK major versions use Authorization: Bearer for the API key; direct HTTP also accepts the legacy x-api-key header."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
