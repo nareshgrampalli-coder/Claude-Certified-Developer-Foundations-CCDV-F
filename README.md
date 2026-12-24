@@ -77,7 +77,7 @@ With Node.js installed, run the dependency-free regression tests:
 node --test
 ```
 
-The tests cover question-bank size and module distribution, answer schema, shuffling, count validation, single-/multiple-response scoring, saved-order restoration, session completion, and per-module and per-topic scoring.
+The tests cover question-bank size and module distribution, answer schema, shuffling, count validation, single-/multiple-response scoring, saved-order restoration, session completion, per-module and per-topic scoring, and provisional skill-to-lesson and question references.
 
 ## GitHub Pages
 
@@ -96,7 +96,7 @@ The CCDV-F preparation folders live at the repository root alongside the course 
 ```text
 input/                              Source documents (when provided)
 research/
-  syllabus.json                    Provisional domain-level syllabus and coverage
+  syllabus.json                    Guide facts and provisional 24-skill traceability
   verified_sources.json            Verified references and provenance
 output/                             Generated preparation deliverables and review status
 config.json                         CCDV-F preparation settings
@@ -108,29 +108,39 @@ docs/
 
 The existing source document remains at `docs/course/CCDV-F.docx`; it has not been moved or copied. Add future source files to `input/`, cited research to `research/`, and generated or revised study deliverables to `output/`.
 
-No source question-bank DOCX is present in `input/`; the generated question-bank documents are in `output/`. The Partner Academy page's static table links the older exam-guide PDF, while its page-script data also embeds a December 7 updated-file candidate. The page does not identify which file is authoritative. The syllabus therefore remains provisional: domain-level information is recorded, but the current guide edition, detailed objectives, and passing score still need direct reconciliation. See `research/verified_sources.json` and `output/README.md` for the source caveat. Keep this structure focused on CCDV-F rather than adding generic multi-certification orchestration.
+No source question-bank DOCX is present in `input/`; the generated question-bank documents are in `output/`. The Partner Academy page's static table links guide version 1.0, while its page-script data also references version 1.1. Both PDFs have been read directly, but the page does not resolve which edition governs the current exam. See [verified sources](research/verified_sources.json) and the [output notes](output/README.md) for the caveat.
+
+| Guide edition | Effective date | Items | Duration |
+| --- | --- | --- | --- |
+| Version 1.0, linked by the static table | July 2026 | 53 | 120 minutes |
+| Version 1.1, referenced in page-script data | December 7, 2026 | 70, including 60 scored and 10 unscored | 120 minutes |
+
+Both guides state a scaled passing score of **720 on a 100–1,000 scale**. Their domain weights differ; confirm the governing edition with Anthropic before relying on an exam pattern or weighting.
 
 ### Three-agent workflow and current execution
 
 Run the roles sequentially: Research -> Content -> Quality Assurance. The [Research Agent](agents/research-agent.md) verifies official requirements and hands off sources and gaps; the [Content Agent](agents/content-agent.md) updates lessons and creates questions and learner materials from that handoff; the [Quality Assurance Agent](agents/quality-assurance-agent.md) independently checks accuracy, coverage, answer keys, references, and release criteria. The [main prompt](developer_course_project_prompt.md) coordinates the handoffs. If separate agent execution is unavailable, keep the phases distinct and do not claim separate agents were run.
 
-**Latest execution (2026-12-24):**
+**Prior three-role execution (2026-12-24):**
 
-- **Research:** The Partner Academy page exposes two different CCDV-F guide URLs; neither is identified as authoritative. The listing shows a $125 USD exam price. Detailed objectives, the passing score, and the current guide edition remain unverified.
-- **Content:** No course or question edits were warranted because the research handoff established no new verified learning objectives. Existing candidate-based material remains provisional.
-- **Quality assurance:** Structural and distribution checks passed, and 10 Module 1 answer keys were checked against the lesson. The other 40 keys, distractors, and mappings remain review-required. Node.js tests could not run because Node.js is unavailable. A follow-up UTF-8 check confirmed the two flagged explanations match the source in both the generated JSON and Word bank.
+- Research identified the two guide links and the $125 USD listed exam price; content changes were deferred until the guide text could be read.
+- Quality assurance checked structure, distribution, and 10 Module 1 keys against the lesson; the remaining keys, distractors, and mappings were not independently reviewed. A follow-up UTF-8 check confirmed two flagged explanations matched the source. A standalone Node.js executable was unavailable during that execution.
+
+**Coverage update (2026-12-24):** Direct PDF extraction established the versions, exam details, and 24 detailed version 1.1 skills. The [syllabus](research/syllabus.json) now maps each skill to lesson sections and, where identified, illustrative practice items. The IDs are local traceability labels, not official objective IDs. Modules 1–4 now include focused additions on reasoning, grounding and citations, configuration precedence, MCP development, caching, credentials, and layered defenses. This update was performed in phases, not by separately executed agents; its mappings and question answers still need independent QA.
+
+Validation for this update: all 12 JavaScript regression tests passed using VS Code's embedded Node runtime; the lesson mappings, Office package XML, and course-reader self-check were also checked. These checks do not validate the answer keys or replace independent QA.
 
 ### Provisional coverage gaps
 
-Modules 1–4 now address the topics found in the first coverage pass. All eight domains remain **PARTIALLY COVERED** because the current guide edition and complete official objectives have not been reconciled. The remaining work is primarily objective-level traceability and independent item review, not a claim that the listed topics are absent from the course:
+All eight domains remain **PARTIALLY COVERED**. The version 1.1 skills now have lesson mappings, but the different version 1.0 objectives have not been mapped and the governing edition is unresolved. The most useful remaining work is:
 
-- **D1 — Agents and Workflows:** Confirm exact Agent SDK/custom-harness, runtime selection, deterministic hooks, and failure-diagnosis objectives; validate question mappings.
-- **D2 — Applications and Integration:** Verify objective coverage and item mappings for Messages API structure, streaming, batch, vision/files, caching, structured output, stop reasons, and integration diagnosis.
-- **D3 — Claude Code:** Check current surfaces, configuration, non-interactive/streaming operation, and extension-selection details against current documentation and the reconciled guide.
-- **D4 — Eval, Testing, and Debugging:** Trace golden cases, judge calibration, and trace-based failure diagnosis to official objectives; independently review answers and distractors.
-- **D5 — Model Selection and Optimization:** Verify model/reasoning and model-specific optimization expectations against current documentation; retain version-specific sampling guidance.
-- **D6 — Prompt and Context Engineering:** Confirm detailed objectives for output validation, grounding/provenance, context curation, compaction, and memory; review item-level sources.
-- **D7 — Security and Safety:** Confirm guide-level treatment of jailbreak defenses and map identity, credential, environment, monitoring, and approval controls to exact objectives.
-- **D8 — Tools and MCP:** Verify official tool/server construction and diagnosis objectives, plus answer and source mappings.
+- **D1 — Agents and Workflows:** Add runnable SDK/hook and trace-diagnosis exercises.
+- **D2 — Applications and Integration:** Add surface/session and Files API examples, and review integration-error scenarios.
+- **D3 — Claude Code:** Add a version-specific CLI/headless and extension-packaging lab.
+- **D4 — Eval, Testing, and Debugging:** Add worked traces for under-acting, refusal, and context loss.
+- **D5 — Model Selection and Optimization:** Add layered/rolling-cache diagnostics using measured usage and current pricing.
+- **D6 — Prompt and Context Engineering:** Add defensive-parsing practice and a question-bank item on citations and missing evidence.
+- **D7 — Security and Safety:** Add synthetic adversarial and credential-handling scenarios.
+- **D8 — Tools and MCP:** Add a runnable MCP server lab and a question-bank item comparing capability mechanisms.
 
-The eight candidate-domain weights total 100%, but remain provisional until the guide discrepancy is resolved. The passing score is unverified. See [the syllabus coverage data](research/syllabus.json) and [verified source notes](research/verified_sources.json) for details; keyed answers, distractor rationales, and item-level mappings still require independent review.
+See the [24-skill traceability matrix](research/syllabus.json) and [source notes](research/verified_sources.json). Illustrative question mappings are not exhaustive or answer validation; all keyed answers and distractor rationales still require independent review.

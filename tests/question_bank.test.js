@@ -46,3 +46,27 @@ test("multiple-response items state the selection count and answer positions var
   });
   positions.forEach(count => assert.ok(count > 0));
 });
+
+test("version 1.1 skill mappings reference lesson sections and existing questions", () => {
+  const syllabusPath = path.join(__dirname, "..", "research", "syllabus.json");
+  const { lesson_root: lessonRoot, skills } = JSON.parse(fs.readFileSync(syllabusPath, "utf8")).objective_traceability;
+  const questionIds = new Set(bank.map(question => question.id));
+  const expectedPerDomain = [3, 4, 2, 2, 3, 4, 3, 3];
+
+  assert.equal(skills.length, 24);
+  assert.equal(new Set(skills.map(skill => skill.id)).size, skills.length);
+  expectedPerDomain.forEach((count, index) => {
+    assert.equal(skills.filter(skill => skill.id.startsWith(`D${index + 1}.`)).length, count);
+  });
+  skills.forEach(skill => {
+    assert.ok(skill.lessons.length > 0, skill.id);
+    skill.lessons.forEach(lesson => {
+      const lessonPath = path.join(__dirname, "..", lessonRoot, lesson.file);
+      const lines = fs.readFileSync(lessonPath, "utf8").split(/\r?\n/);
+      lesson.sections.forEach(section => {
+        assert.ok(lines.includes(`## ${section}`), `${skill.id}: ${lesson.file} / ${section}`);
+      });
+    });
+    skill.illustrative_questions.forEach(id => assert.ok(questionIds.has(id), `${skill.id}: ${id}`));
+  });
+});

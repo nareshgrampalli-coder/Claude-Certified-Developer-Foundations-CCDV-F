@@ -59,6 +59,8 @@ Plan for timeouts, network failures, rate limits, invalid requests, unavailable 
 
 Classify each error by whether the same request could plausibly succeed later. Transient service or network failures may be retriable with bounded backoff and the provider's retry guidance; malformed input, missing permissions, and invalid credentials require correction rather than repetition. Check what retries the SDK already performs before adding another retry loop. When a tool fails, return an explicit error result to the model and the caller instead of silently substituting empty data. A timeout after a write is ambiguous: use an idempotency key or check operation state before attempting it again.
 
+For example, an invalid request needs correction; a rate-limit or temporary service-overload response may warrant bounded backoff and any provider-specified delay. A network timeout does not establish whether an external action completed. Consult the current [API error reference](https://platform.claude.com/docs/en/api/errors), inspect the actual error and SDK behavior, and avoid retrying solely because a status looks familiar.
+
 Select models by measured quality, latency, context needs, and cost for the task. Re-evaluate when models, prompts, or upstream dependencies change. Keep a safe fallback only when its behavior is understood and tested; do not silently downgrade in a way that violates the task's quality or safety requirements.
 
 **Exercise:** Write a failure matrix with detection signal, retryability, recovery behavior, user-facing status, and telemetry for five failure types.
@@ -71,6 +73,10 @@ Reduce unnecessary work through context selection, appropriately sized outputs, 
 
 Instrument every model and tool step with token usage, latency, and outcome so a cost or latency spike can be traced to a particular part of the workflow. Set per-request limits and a total budget that includes retries, retrieval, tools, and orchestration. Parallel agents are not automatically faster or cheaper: use them for independent work, then include coordination, duplicated context, and merge/review costs in the estimate.
 
+For repeated requests, place a cache breakpoint at the end of the stable prefix, before request-specific content. Layered breakpoints can preserve an earlier reusable prefix when a later section changes; each cache entry still depends on the entire preceding prefix. For a growing conversation, automatic caching moves a breakpoint forward, while explicit checkpoints offer control over stable layers and lookback behavior. The current API allows four breakpoint slots, including the automatic one when combined with explicit breakpoints. Confirm model eligibility, minimum lengths, cache lifetime, and the documented lookback window in the [caching reference](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
+
+**Cache-cost example:** Assume ten sequential requests each use the same eligible 10,000-token prefix, the first cache write completes before the other requests, and all nine subsequent requests hit within the cache lifetime. Without caching, the shared prefix accounts for 100,000 input tokens. With caching, it accounts for 10,000 cache-write tokens and 90,000 cache-read tokens. At purely hypothetical rates of $2.00, $2.50, and $0.20 per million ordinary input, cache-write, and cache-read tokens respectively, the prefix costs $0.200 without caching and $0.043 with caching. Output and changing input are excluded from both totals. Actual eligibility, lifetime, prices, and hit rates vary; check [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) and measure usage before forecasting savings.
+
 **Exercise:** Estimate the cost drivers for an agent that performs several tool steps. Identify caps and the behavior when the budget is exhausted.
 
 ## 6. Security
@@ -82,6 +88,8 @@ Apply least privilege to tools and integrations. Separate read and write capabil
 Prompt injection can appear in user input, retrieved documents, or tool results. Instruction hierarchy and delimiters help communicate intent but are not security controls by themselves. Restrict capabilities and verify every action at the application boundary.
 
 Use defense in depth: authenticate the caller, authorize data and actions in trusted application code, validate tool arguments, encode output for its rendering context, and separate read capabilities from writes. Require a human decision for high-impact actions and verify the external result before reporting success. Treat retrieved text and tool output as untrusted data even when the source is useful; never let a model instruction grant itself access or bypass a policy.
+
+Distinguish a direct jailbreak attempt in a user's request from indirect prompt injection embedded in retrieved content or a tool response. Test both against an explicit safety policy. Input and output screening, clear instruction boundaries, least-privilege tools, independent authorization, and approval for consequential actions provide layers of defense; none makes untrusted text safe by itself. Review failures and false positives using the current [guardrail guidance](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks).
 
 **Exercise:** Threat-model a feature that summarizes retrieved documents and can create a ticket. Identify assets, trust boundaries, abuse cases, controls, and residual risks.
 
@@ -150,5 +158,14 @@ Use correlation and configuration IDs, timing, usage, tool events, retry counts,
 <summary>Show answer</summary>
 
 Treat external content as untrusted, enforce authorization and least privilege in application code, encode output for its destination, and require human approval for consequential actions.
+
+</details>
+
+**6.** In the cache-cost example, what must happen for the nine later requests to be billed as cache reads?
+
+<details>
+<summary>Show answer</summary>
+
+The shared prefix must be eligible and unchanged, the first write must finish, and the later requests must hit the cache before it expires. Verify actual usage and pricing rather than assuming every request is a hit.
 
 </details>

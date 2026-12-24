@@ -2,14 +2,14 @@
   "certification": "Claude Certified Developer - Foundations",
   "exam_code": "CCDV-F",
   "guide": {
-    "title": "Claude Certified Developer - Foundations Exam Guide (Dec 7, 2026 updated-file candidate)",
-    "version": "NOT VERIFIED; no version string confirmed from complete PDF text",
-    "effective_date": "Not independently confirmed; the candidate filename says updated Dec 7, 2026",
+    "title": "Claude Certified Developer - Foundations Exam Guide (updated-file candidate)",
+    "version": "1.1",
+    "effective_date": "2026-12-07",
     "verified_date": "2026-12-24",
     "official_listing_url": "https://anthropic-partners.skilljar.com/page/partner-certifications",
     "currently_listed_pdf_url": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1783542875/Claude+Certified+Developer+%E2%80%93+Foundations+Exam+Guide.pdf",
     "updated_file_candidate_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "status": "The current Partner Academy certification table links a different PDF from the separately located file labeled updated Dec 7, 2026. Search-indexed text from the updated-file candidate supports the recorded exam format and domain weights, but the current edition and complete objective text remain unresolved."
+    "status": "The certification table links version 1.0, while the same page's script data references version 1.1. Both PDF texts were extracted directly on 2026-12-24. The page does not reconcile which edition governs the current exam."
   },
   "exam_format": {
     "items_total": 70,
@@ -20,12 +20,31 @@
       "multiple-choice",
       "multiple-response; the number of required selections is stated per item"
     ],
-    "passing_score": null,
-    "passing_score_status": "NOT VERIFIED from readable official guide text. Third-party search results report 720 on a 100-1000 scale, but this was not confirmed in an accessible official source.",
-    "status": "Item counts, duration, and item types are supported by search-indexed text from the updated-file candidate. The current official listing links a different PDF, so confirm the current edition and pattern directly before exam-day use."
+    "passing_score": 720,
+    "score_scale": "100-1000",
+    "passing_score_status": "Both directly extracted guide editions state a scaled passing score of 720 on a 100-1000 scale.",
+    "status": "Item counts, duration, and item types are from version 1.1; the Academy page also links version 1.0. Confirm the governing edition and exam pattern before exam-day use."
   },
-  "domain_weights": "Weights reported by search-indexed text from the updated-file candidate; sum to 100%. Current-edition reconciliation remains open.",
-  "coverage_assessment_basis": "Coverage classifications are provisional comparisons to broad topics visible in search-indexed text from the separately located updated-file candidate. They are not verified coverage claims against the currently linked exam guide or a complete objective list.",
+  "listed_guide_exam_format": {
+    "version": "1.0",
+    "effective_date": "July 2026",
+    "items_total": 53,
+    "duration_minutes": 120,
+    "passing_score": 720,
+    "score_scale": "100-1000",
+    "domain_weights_percent": {
+      "D1": 14.7,
+      "D2": 33.1,
+      "D3": 3.1,
+      "D4": 2.6,
+      "D5": 16.8,
+      "D6": 11.0,
+      "D7": 8.1,
+      "D8": 10.6
+    }
+  },
+  "domain_weights": "The domain weights below are from version 1.1 and sum to 100%; the separate version 1.0 weights are recorded above. The governing edition remains unresolved.",
+  "coverage_assessment_basis": "The local traceability matrix below maps all 24 skill descriptions in version 1.1 to lesson sections. It is a provisional content comparison, not independent QA, a question-answer validation, or a claim that version 1.1 governs the current exam.",
   "source_material_inventory": {
     "file": "docs/course/CCDV-F.docx",
     "nonempty_paragraphs": 2728,
@@ -42,16 +61,16 @@
       "candidate_scope_summary": "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
       "existing_course_coverage": ["module-02-production-prompting-agents-tool-use.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Course additions now address workflow-versus-agent selection, Agent SDK versus custom harness, deterministic hooks, and agent-failure diagnosis. Remaining work: compare each topic against complete current exam objectives when the guide edition is reconciled, then validate item-level mapping and answers."
+      "gaps": "Workflow, runtime, hooks, and diagnosis are mapped, but runnable SDK/hook examples and independently reviewed scenario questions are still needed."
     },
     {
       "id": "D2",
       "title": "Applications and Integration",
       "weight_percent": 20,
       "candidate_scope_summary": "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
-      "existing_course_coverage": ["module-01-mso-foundations.md", "module-02-production-prompting-agents-tool-use.md"],
+      "existing_course_coverage": ["module-01-mso-foundations.md", "module-02-production-prompting-agents-tool-use.md", "module-03-claude-code-mcp-integration.md", "module-04-production-engineering-evals-security.md", "module-05-accelerators-ip-contribution.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Course additions now address Messages API structure, streaming, batch, vision/PDF and file reuse, prompt caching, structured-output validation, stop reasons, and integration diagnosis. Remaining work: verify exact objective coverage and question mappings against the reconciled guide."
+      "gaps": "The mapped lessons need more hands-on surface/session and Files API examples, plus independent review of integration-error questions and current API behavior."
     },
     {
       "id": "D3",
@@ -60,7 +79,7 @@
       "candidate_scope_summary": "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
       "existing_course_coverage": ["module-03-claude-code-mcp-integration.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Course additions now address Claude Code surfaces, permission/configuration scope, non-interactive/streaming operation, and extension selection. Product behavior is version-sensitive; verify exact exam objectives and current CLI details against official documentation and the reconciled guide."
+      "gaps": "Settings precedence and instruction loading are now explained; a version-specific hands-on lab for CLI/headless operation, built-in commands, and extension packaging is still needed."
     },
     {
       "id": "D4",
@@ -69,7 +88,7 @@
       "candidate_scope_summary": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
       "existing_course_coverage": ["module-04-production-engineering-evals-security.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Course additions now address golden cases, judge calibration, trace-based failure localization, and integration-versus-model diagnosis. Remaining work: map these topics to complete official objectives and independently review keyed answers and distractors."
+      "gaps": "Evaluation design and trace diagnosis are mapped; add worked traces for under-acting, refusal, and context loss and independently review answer keys and distractors."
     },
     {
       "id": "D5",
@@ -78,7 +97,7 @@
       "candidate_scope_summary": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
       "existing_course_coverage": ["module-01-mso-foundations.md", "module-04-production-engineering-evals-security.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Course covers measured model/reasoning selection, tokens, latency/cost, and API-version-specific sampling changes. Remaining work: verify any model-specific optimization objective against current official documentation and the reconciled guide."
+      "gaps": "Adaptive thinking, effort, breakpoint strategies, and a hypothetical cache-cost calculation are covered; worked layered/rolling-cache diagnostics and review of model-specific practice remain."
     },
     {
       "id": "D6",
@@ -87,7 +106,7 @@
       "candidate_scope_summary": "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
       "existing_course_coverage": ["module-02-production-prompting-agents-tool-use.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Course additions now address output contracts and validation, retrieval provenance/grounding, context curation, compaction, and memory boundaries. Detailed objective mapping and question-level source/answer review remain open."
+      "gaps": "Grounding, not-found behavior, citations, and output validation are covered, but the existing question bank lacks a directly mapped grounding/citation item and needs defensive-parsing practice."
     },
     {
       "id": "D7",
@@ -96,7 +115,7 @@
       "candidate_scope_summary": "Protect Claude applications from prompt injection and unsafe actions through untrusted-input handling, least privilege, guardrails, identity, and credential controls.",
       "existing_course_coverage": ["module-03-claude-code-mcp-integration.md", "module-04-production-engineering-evals-security.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Course covers prompt injection, untrusted inputs, least privilege, approval gates, identity, environment separation, logging, secret handling, and revocation. Explicit guide-level treatment of jailbreak defenses and objective mapping remains unverified."
+      "gaps": "Jailbreak and injection defenses, least privilege, and credential handling are mapped; synthetic adversarial exercises and independent security-scenario review remain."
     },
     {
       "id": "D8",
@@ -105,9 +124,268 @@
       "candidate_scope_summary": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
       "existing_course_coverage": ["module-02-production-prompting-agents-tool-use.md", "module-03-claude-code-mcp-integration.md"],
       "coverage": "PARTIALLY COVERED",
-      "gaps": "Course additions now cover tool schemas and result pairing, explicit error handling, MCP tools/resources/prompts, transports, configuration scope, and server trust. Detailed official server/tool construction objectives and answer/source mapping remain pending guide reconciliation."
+      "gaps": "Tool result shaping, MCP development steps, and capability selection are covered conceptually; a runnable server lab and a directly mapped mechanism-selection bank item remain."
     }
   ],
+  "objective_traceability": {
+    "guide_version": "1.1",
+    "guide_section": "Exam Content Outline, detailed objectives, PDF pages 4-8",
+    "id_policy": "D1.1-D8.3 are local traceability IDs assigned by this repository, not official Anthropic objective IDs. Summaries are paraphrases.",
+    "lesson_root": "docs/content/developer_course/",
+    "mapping_status": "Lesson links and illustrative question IDs are provisional content mappings, not independent validation of coverage, answers, distractors, or an item's existing domain tag. Question examples can relate to more than one skill; empty lists mean no direct example was identified in this pass.",
+    "skills": [
+      {
+        "id": "D1.1",
+        "guide_page": 4,
+        "summary": "Choose a workflow or agent architecture and runtime against task, audit, and operating constraints.",
+        "lessons": [
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["7. Agent Construction"]},
+          {"file": "module-05-accelerators-ip-contribution.md", "sections": ["6. Comparing Platforms"]}
+        ],
+        "illustrative_questions": ["m2v2q09", "m5v2q08"],
+        "remaining_work": "Add a worked orchestrator/subagent decomposition under explicit audit constraints."
+      },
+      {
+        "id": "D1.2",
+        "guide_page": 4,
+        "summary": "Construct agent loops and hooks that perform required controls deterministically.",
+        "lessons": [
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["7. Agent Construction"]},
+          {"file": "module-03-claude-code-mcp-integration.md", "sections": ["3. Durable Project Context"]}
+        ],
+        "illustrative_questions": ["m3v2q04"],
+        "remaining_work": "Add a runnable SDK/hook exercise and independently review the question mapping."
+      },
+      {
+        "id": "D1.3",
+        "guide_page": 5,
+        "summary": "Diagnose missing or misapplied agent patterns from behavior and traces.",
+        "lessons": [
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["6. Context Engineering", "7. Agent Construction", "9. Cumulative Debug Task"]}
+        ],
+        "illustrative_questions": ["m2v2q08", "m4v2q06"],
+        "remaining_work": "Add trace-based cases for isolation and termination failures."
+      },
+      {
+        "id": "D2.1",
+        "guide_page": 5,
+        "summary": "Use Messages API features and select real-time or batch integration patterns.",
+        "lessons": [
+          {"file": "module-01-mso-foundations.md", "sections": ["5. Technical Substrate"]},
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["3. Extended Thinking", "4. Tool-use and Schema Design", "5. Streaming Responses", "10. Multimodal and Batch Ingestion"]}
+        ],
+        "illustrative_questions": ["m1v2q06", "m1v2q07", "m1v2q08", "m2v2q03", "m2v2q07", "m2v2q10"],
+        "remaining_work": "Add exercised requests covering current provider contracts and file lifecycles."
+      },
+      {
+        "id": "D2.2",
+        "guide_page": 5,
+        "summary": "Evaluate application boundaries, instruction surfaces, schemas, and sessions against requirements.",
+        "lessons": [
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["2. Prompting Craft", "6. Context Engineering"]},
+          {"file": "module-03-claude-code-mcp-integration.md", "sections": ["4. Packaging Workflows", "6. Enterprise Integration"]}
+        ],
+        "illustrative_questions": ["m2v2q02"],
+        "remaining_work": "Add concrete surface/session comparison scenarios and review the schema example's scope."
+      },
+      {
+        "id": "D2.3",
+        "guide_page": 5,
+        "summary": "Assess configuration artifacts and software-lifecycle changes across environments.",
+        "lessons": [
+          {"file": "module-03-claude-code-mcp-integration.md", "sections": ["3. Durable Project Context", "4. Packaging Workflows"]},
+          {"file": "module-05-accelerators-ip-contribution.md", "sections": ["5. Deployment & Versioning"]}
+        ],
+        "illustrative_questions": ["m5v2q06"],
+        "remaining_work": "Add an end-to-end CI configuration example with environment-specific checks."
+      },
+      {
+        "id": "D2.4",
+        "guide_page": 5,
+        "summary": "Diagnose integration failures, retry behavior, streaming, and ingestion errors.",
+        "lessons": [
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["5. Streaming Responses", "10. Multimodal and Batch Ingestion"]},
+          {"file": "module-04-production-engineering-evals-security.md", "sections": ["4. Failure Handling & Model Selection"]}
+        ],
+        "illustrative_questions": ["m2v2q07", "m4v2q05", "m4v2q06", "m4v2q09"],
+        "remaining_work": "Add concrete Files API failures and version-specific provider error examples."
+      },
+      {
+        "id": "D3.1",
+        "guide_page": 5,
+        "summary": "Operate Claude Code surfaces, sessions, instructions, settings, modes, and commands.",
+        "lessons": [
+          {"file": "module-03-claude-code-mcp-integration.md", "sections": ["1. Module Introduction", "2. Permission Modes & Human Gates", "3. Durable Project Context", "4. Packaging Workflows"]}
+        ],
+        "illustrative_questions": ["m3v2q01", "m3v2q02", "m3v2q03"],
+        "remaining_work": "Add a version-specific CLI/headless and built-in-command lab."
+      },
+      {
+        "id": "D3.2",
+        "guide_page": 6,
+        "summary": "Select, author, and package appropriate Claude Code extension mechanisms.",
+        "lessons": [
+          {"file": "module-03-claude-code-mcp-integration.md", "sections": ["3. Durable Project Context", "4. Packaging Workflows"]}
+        ],
+        "illustrative_questions": ["m3v2q03", "m3v2q04", "m3v2q05"],
+        "remaining_work": "Add a runnable extension-packaging and distribution exercise."
+      },
+      {
+        "id": "D4.1",
+        "guide_page": 6,
+        "summary": "Design representative evaluations, calibrated judges, regression cases, and metrics.",
+        "lessons": [
+          {"file": "module-04-production-engineering-evals-security.md", "sections": ["2. Evals & Judges", "3. Testing & Tracing"]}
+        ],
+        "illustrative_questions": ["m4v2q01", "m4v2q02", "m4v2q03"],
+        "remaining_work": "Add a hands-on judge-calibration example with reviewed labels."
+      },
+      {
+        "id": "D4.2",
+        "guide_page": 6,
+        "summary": "Localize model-output versus integration failures and select cause-specific recovery.",
+        "lessons": [
+          {"file": "module-04-production-engineering-evals-security.md", "sections": ["3. Testing & Tracing", "4. Failure Handling & Model Selection"]}
+        ],
+        "illustrative_questions": ["m4v2q04", "m4v2q06"],
+        "remaining_work": "Add worked traces for under-acting, refusal, and context loss."
+      },
+      {
+        "id": "D5.1",
+        "guide_page": 6,
+        "summary": "Explain token, context, sampling, model, and supported reasoning-option behavior.",
+        "lessons": [
+          {"file": "module-01-mso-foundations.md", "sections": ["2. How LLMs Behave", "3. Models & Reasoning"]}
+        ],
+        "illustrative_questions": ["m1v2q01", "m1v2q02", "m1v2q03", "m1v2q04"],
+        "remaining_work": "Exercise model-specific thinking and effort behavior against current documentation."
+      },
+      {
+        "id": "D5.2",
+        "guide_page": 6,
+        "summary": "Select model configurations under quality, latency, and cost constraints and plan releases.",
+        "lessons": [
+          {"file": "module-01-mso-foundations.md", "sections": ["3. Models & Reasoning"]},
+          {"file": "module-05-accelerators-ip-contribution.md", "sections": ["5. Deployment & Versioning"]}
+        ],
+        "illustrative_questions": ["m1v2q09", "m4v2q07"],
+        "remaining_work": "Add a model-release comparison with explicit acceptance and rollback thresholds."
+      },
+      {
+        "id": "D5.3",
+        "guide_page": 6,
+        "summary": "Diagnose and quantify cost drivers using caching, batching, and token budgets.",
+        "lessons": [
+          {"file": "module-04-production-engineering-evals-security.md", "sections": ["5. Cost & Orchestration"]},
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["10. Multimodal and Batch Ingestion"]}
+        ],
+        "illustrative_questions": ["m1v2q07", "m4v2q08"],
+        "remaining_work": "Add layered and rolling breakpoint diagnostics using measured usage; existing examples do not test the cache calculation."
+      },
+      {
+        "id": "D6.1",
+        "guide_page": 7,
+        "summary": "Manage context bloat and drift in extended sessions and agents.",
+        "lessons": [
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["6. Context Engineering", "8. Agent Memory"]}
+        ],
+        "illustrative_questions": ["m2v2q08"],
+        "remaining_work": "Add a trace comparing compaction, pruning, isolation, and a fresh session."
+      },
+      {
+        "id": "D6.2",
+        "guide_page": 7,
+        "summary": "Revise prompts using evaluated instructions, examples, constraints, and input handling.",
+        "lessons": [
+          {"file": "module-01-mso-foundations.md", "sections": ["4. Prompting Modes"]},
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["2. Prompting Craft"]}
+        ],
+        "illustrative_questions": ["m1v2q05", "m2v2q01"],
+        "remaining_work": "Add a before-and-after prompt regression with documented results."
+      },
+      {
+        "id": "D6.3",
+        "guide_page": 7,
+        "summary": "Validate structured responses and defensively parse fallbacks before downstream use.",
+        "lessons": [
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["2. Prompting Craft"]}
+        ],
+        "illustrative_questions": ["m2v2q01", "m2v2q02"],
+        "remaining_work": "Add a runnable defensive free-text fallback example and test incomplete responses."
+      },
+      {
+        "id": "D6.4",
+        "guide_page": 7,
+        "summary": "Ground answers in supplied or retrieved sources, cite evidence, and handle missing answers.",
+        "lessons": [
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["6. Context Engineering"]}
+        ],
+        "illustrative_questions": [],
+        "remaining_work": "Add and independently review a bank question on source citation and not-found behavior."
+      },
+      {
+        "id": "D7.1",
+        "guide_page": 7,
+        "summary": "Layer defenses against jailbreaks and untrusted-content prompt injection.",
+        "lessons": [
+          {"file": "module-04-production-engineering-evals-security.md", "sections": ["6. Security"]}
+        ],
+        "illustrative_questions": ["m4v2q10"],
+        "remaining_work": "Add synthetic adversarial cases and independently review the cross-domain mapping."
+      },
+      {
+        "id": "D7.2",
+        "guide_page": 7,
+        "summary": "Apply least privilege and deterministic guardrails to consequential actions.",
+        "lessons": [
+          {"file": "module-03-claude-code-mcp-integration.md", "sections": ["2. Permission Modes & Human Gates", "3. Durable Project Context"]},
+          {"file": "module-04-production-engineering-evals-security.md", "sections": ["6. Security"]}
+        ],
+        "illustrative_questions": ["m3v2q02", "m3v2q04", "m4v2q10"],
+        "remaining_work": "Exercise both allowed and denied actions and review hook-specific scenarios."
+      },
+      {
+        "id": "D7.3",
+        "guide_page": 7,
+        "summary": "Scope, protect, rotate, and monitor application and administrative credentials.",
+        "lessons": [
+          {"file": "module-03-claude-code-mcp-integration.md", "sections": ["6. Enterprise Integration"]}
+        ],
+        "illustrative_questions": ["m3v2q08"],
+        "remaining_work": "Add a bank scenario distinguishing Claude API service credentials, admin credentials, and client-side exposure."
+      },
+      {
+        "id": "D8.1",
+        "guide_page": 8,
+        "summary": "Design tool schemas, execution and approval boundaries, results, and errors.",
+        "lessons": [
+          {"file": "module-02-production-prompting-agents-tool-use.md", "sections": ["4. Tool-use and Schema Design"]}
+        ],
+        "illustrative_questions": ["m2v2q04", "m2v2q05", "m2v2q06"],
+        "remaining_work": "Add a worked response-shaping and server/client execution-side exercise."
+      },
+      {
+        "id": "D8.2",
+        "guide_page": 8,
+        "summary": "Develop and integrate MCP servers with appropriate capabilities, transport, and authentication.",
+        "lessons": [
+          {"file": "module-03-claude-code-mcp-integration.md", "sections": ["5. MCP Servers", "6. Enterprise Integration"]}
+        ],
+        "illustrative_questions": ["m3v2q06", "m3v2q07", "m3v2q08"],
+        "remaining_work": "Add and test a runnable MCP server and client integration lab."
+      },
+      {
+        "id": "D8.3",
+        "guide_page": 8,
+        "summary": "Choose among built-in tools, custom tools, skills, and MCP based on the use case.",
+        "lessons": [
+          {"file": "module-03-claude-code-mcp-integration.md", "sections": ["4. Packaging Workflows", "5. MCP Servers"]}
+        ],
+        "illustrative_questions": [],
+        "remaining_work": "Add and independently review a bank scenario comparing all four capability mechanisms."
+      }
+    ]
+  },
   "supplemental_course_material": [
     "Module 5: Accelerators and IP Contribution is valuable supplemental learning; do not imply that it is an official exam domain unless a verified guide objective maps to it."
   ],
@@ -128,7 +406,7 @@
   ],
   "limitations": [
     "The Partner Academy certification table currently links a PDF different from the separately located Dec 7 updated-file candidate. Reconcile this source conflict before claiming the candidate is the current exam guide.",
-    "The updated-file candidate could not be fully text-extracted. The eight domain names, weights, item counts, duration, and broad scope are recorded from its search-indexed content; fine-grained sub-objectives are not claimed as exhaustively verified.",
-    "The passing score is not verified from readable official guide text."
+    "The 24-skill matrix maps the directly extracted version 1.1 blueprint only; the version 1.0 detailed objectives and their different weights have not been mapped to lessons.",
+    "Coverage status, illustrative question mappings, answer keys, and distractor rationales remain provisional until independent review. The directly extracted editions both report a 720 scaled passing score on a 100-1000 scale."
   ]
 }

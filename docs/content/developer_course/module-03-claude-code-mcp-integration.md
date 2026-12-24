@@ -31,6 +31,8 @@ Use human gates for operations with meaningful external impact, irreversible cha
 
 Separate the session-wide default from the action-specific rule. User settings can hold personal defaults, project settings can carry team conventions, local project settings can hold unshared overrides, and administrator-managed settings can apply organization-wide controls. A deny rule for a sensitive path or command should be placed at the level that matches the required governance. Never assume a convenient mode protects paths or commands unless that behavior has been verified.
 
+For the same ordinary settings key, the documented order from highest to lowest is managed settings, command-line `--settings`, local project settings, shared project settings, and user settings. List settings can merge, environment variables are resolved separately, and some security-sensitive settings have exceptions. Diagnose the effective configuration using the current [settings precedence reference](https://code.claude.com/docs/en/settings#settings-precedence); do not apply this simple ordering to `CLAUDE.md` instructions or assume that a lower-level file can weaken managed policy.
+
 **Exercise:** For a repository maintenance task, define which actions may run without approval, which require confirmation, and which must be prohibited.
 
 ## 3. Durable Project Context
@@ -48,6 +50,8 @@ Use each mechanism for its intended lifetime and scope:
 
 Keep always-loaded guidance concise. Move task-specific procedures into on-demand workflows, and test hooks and rules against both allowed and denied cases.
 
+`CLAUDE.md` files have their own instruction-loading hierarchy, separate from settings precedence: files in parent directories of the working directory load at session start, while relevant subdirectory files load on demand. Managed, user, and project instructions have different scopes. Consult the current [memory and instruction reference](https://code.claude.com/docs/en/memory) and test the effective instructions; prose guidance is not deterministic access control.
+
 **Exercise:** Draft a brief project context file containing build/test commands, architectural constraints, and coding conventions. Exclude credentials and temporary task details.
 
 ## 4. Packaging Workflows
@@ -63,6 +67,8 @@ Skills are on-demand procedures with a description that helps determine when the
 Claude Code may be used through more than one surface, and available controls can differ by environment and release. Before automating it in a development or CI workflow, verify the current CLI invocation, non-interactive behavior, streaming/output mode, permission settings, and extension-loading rules in the [official Claude Code documentation](https://code.claude.com/docs/en/overview). Keep project context and settings under version control only when they contain shareable instructions and safe defaults; inject credentials at runtime and test the setup in a clean environment.
 
 Choose an extension mechanism by responsibility: use project instructions for durable guidance, rules for scoped guidance, skills for on-demand procedures, plugins for distributing a package, hooks for deterministic lifecycle actions, and subagents for bounded work with isolated context. These mechanisms do not replace tool authorization or OS-level isolation.
+
+For capabilities, use a built-in tool when it already provides the necessary action within policy; write a custom tool when application-specific behavior is needed; use a skill to package a procedure; and use MCP to expose interoperable tools, resources, or prompts across a client/server boundary. A skill is guidance, not a replacement for the tool or permission that actually performs an action.
 
 The same workflow can run in different environments, but its loading and available tools may differ. Verify how project settings and skills are loaded in Claude Code, the Messages API, and the Agent SDK; do not assume that a filesystem or local command exists in a hosted execution environment.
 
@@ -80,6 +86,8 @@ Use an MCP tool for an action the client can invoke, a resource for data the cli
 
 The server list is also a capability and context decision: connect only what the task needs, and use per-tool allow/deny or exposure controls where available. A project configuration can be shared, but credentials must remain outside committed files—use an environment reference or a managed secret store. Review server provenance, scopes, returned data, updates, and revocation independently of protocol compatibility.
 
+To build a small server, start with one narrowly scoped capability: define its input schema, validate requests, call an authorized backend, and return a compact result or explicit error. Register the capability using a maintained MCP SDK, then test valid input, invalid input, backend failure, and access denial with a client. For a local stdio server, keep protocol messages on stdout and send diagnostic logs to stderr; for remote HTTP, configure and test authentication and deployment controls. Follow the [MCP server-building guide](https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server) and current client documentation rather than assuming transport or SDK behavior.
+
 **Exercise:** Create an MCP integration checklist covering identity, transport, authentication, least privilege, data handling, logging, updates, and revocation.
 
 ## 6. Enterprise Integration
@@ -91,6 +99,8 @@ Use organization-approved authentication and narrowly scoped identities for ente
 Test in a controlled environment before broad rollout. Capture enough operational evidence to investigate failures while minimizing sensitive content in logs. Provide a clear incident and rollback path.
 
 Match authentication to the identity model: user-delegated access commonly uses an approved OAuth flow, while a service identity may use a narrowly scoped key injected at runtime. Keep configuration separate from secret values, rotate exposed credentials immediately, and validate environment-specific settings such as redirect registrations before production cutover. For regulated work, establish the allowed endpoint, region, logging path, and data-retention requirements with the responsible organization before implementation.
+
+For an unattended Claude API workload that requires a key, prefer an appropriately scoped service-account key rather than a personal key; legacy workspace keys and organization-administration keys have different purposes. Never embed a shared API key in browser or mobile client code: use a controlled server-side service that authenticates and authorizes callers. Use a secret manager or approved identity mechanism, separate environments, and review rotation and revocation procedures. See [Developer API keys](https://platform.claude.com/docs/en/manage-claude/api-keys).
 
 **Exercise:** Sketch an architecture for a team integration. Mark identity boundaries, data flows, secret locations, approval points, audit events, and emergency disablement.
 
@@ -158,5 +168,23 @@ Use stdio for a local process and HTTP for a remote server; choose local, user, 
 <summary>Show answer</summary>
 
 Keep secret values out of source-controlled configuration and inject them from an environment or secret store. On exposure, rotate the credential, disable or revoke access, and review audit records.
+
+</details>
+
+**6.** If the same ordinary Claude Code setting is specified at multiple levels, what is the precedence order?
+
+<details>
+<summary>Show answer</summary>
+
+From highest to lowest: managed, command-line `--settings`, local project, shared project, and user. Check the documentation for merged lists, environment variables, and security-sensitive exceptions.
+
+</details>
+
+**7.** How do a custom tool, a skill, and an MCP server differ when extending an application?
+
+<details>
+<summary>Show answer</summary>
+
+A custom tool implements an application capability, a skill packages a reusable procedure, and an MCP server exposes capabilities across a client/server boundary. Select based on ownership, discovery, execution, and permissions.
 
 </details>

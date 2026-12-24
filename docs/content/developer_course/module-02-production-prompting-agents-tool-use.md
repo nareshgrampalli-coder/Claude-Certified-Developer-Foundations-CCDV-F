@@ -31,6 +31,8 @@ Use examples to clarify conventions and edge cases. If downstream code needs a s
 
 Diagnose the failure before lengthening a prompt: wrong shape calls for an output constraint, scope drift calls for a clearer persistent instruction, and a correctly understood task with invented formatting may need examples. Use explicit boundaries such as descriptive XML tags when instructions and supplied data appear together. Treat structured-output features as an additional API contract, not a replacement for validating results.
 
+[Structured output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) constrains representation, not whether a claim is true. Check completion and refusal metadata, parse the returned block, and validate both the schema and the application's business rules before taking action. A truncated, refused, or otherwise incomplete response needs an explicit failure or recovery path.
+
 ### Iterate from failures
 
 Keep representative inputs and observed failure cases. Change one prompt element at a time where practical, and compare outputs against a rubric rather than selecting the most appealing response.
@@ -65,6 +67,8 @@ Tool definitions need a specific name, a description that says when to use the t
 
 The application—not the model—executes the tool. A tool-use block contains the requested tool and arguments; the application authorizes and validates that request, executes it, and returns a tool-result block linked by the original ID. Preserve any text or other content blocks in the assistant turn as well as the tool-use block. Return tool failures explicitly as errors so the model cannot mistake a missing result for successful data.
 
+Shape successful results to include the fields, identifiers, and provenance needed for the next step without returning unnecessary sensitive data. Test empty results, invalid arguments, upstream failures, and oversized responses; do not disguise an unavailable service as a successful empty lookup.
+
 ### Least privilege
 
 Expose only actions necessary for the task. Separate read-only capabilities from actions that change state. For consequential operations, require policy checks or human confirmation outside the model.
@@ -94,6 +98,10 @@ Context should contain information useful to the current task: instructions, use
 Retrieve relevant source material when appropriate and preserve enough provenance to verify claims. Clearly separate retrieved or user-supplied content from trusted instructions. Apply access controls before retrieval; the model is not an authorization layer.
 
 Retrieval has three failure points: the source can be chunked so context is lost or diluted, search can return a semantically related but incorrect passage, or assembly can omit the retrieved evidence from the prompt. Test retrieval separately from generation and retain enough source identifiers to check what the answer was based on. For exact identifiers, lexical search may complement semantic search.
+
+For a small authorized source set that fits the request budget, supplying the relevant documents directly may avoid a separate retrieval step; for larger or frequently changing collections, evaluate retrieval quality and permissions independently. Ask the assistant to distinguish supported claims from missing evidence and to say when the supplied material does not answer the question. Where supported, [citations](https://platform.claude.com/docs/en/build-with-claude/citations) connect an answer to source locations, but the application must still check that the cited text supports the claim and that the caller may access it.
+
+As of the cited documentation, enabling citations on a supplied document or search result cannot be combined with JSON structured output via `output_config.format` in the same request; the API returns an error. If both are needed, design separate steps or defensively parse a cited response, preserving and validating the link between each claim and its source.
 
 ### Compaction and summarization
 
@@ -206,5 +214,14 @@ Pruning removes a later branch, compaction summarizes a continuing task, clearin
 <summary>Show answer</summary>
 
 Enforce stop and resource limits in application code, constrain tools, gate consequential writes with human approval, and report each batch item's status with bounded retries.
+
+</details>
+
+**6.** What should an application do when retrieved sources do not support an answer?
+
+<details>
+<summary>Show answer</summary>
+
+Report the missing evidence rather than inventing a claim. Preserve source identifiers, verify any citations, and enforce access checks independently of the model.
 
 </details>

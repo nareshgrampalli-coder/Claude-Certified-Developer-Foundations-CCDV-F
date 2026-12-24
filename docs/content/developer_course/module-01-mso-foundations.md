@@ -63,6 +63,8 @@ Some tasks benefit from allowing more deliberate reasoning, but a detailed expla
 
 Model selection and reasoning settings are separate decisions: select the model against the task's quality, latency, context, and cost needs, then enable supported reasoning depth only when the task benefits from it. Check current model and API documentation before relying on specific model tiers or request parameters.
 
+On models that support [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive), the model decides whether and how much to think for each request. The supported [effort](https://platform.claude.com/docs/en/build-with-claude/effort) setting influences the quality and token-efficiency tradeoff; it is not a correctness guarantee or a fixed per-request spending cap. Compare configurations on representative cases and enforce operational budgets in the application.
+
 ### Selection exercise
 
 For three tasks—classification, summarizing a long document, and planning a multi-step operation—list the quality bar, latency tolerance, context needs, and how you would measure success. Use those constraints to justify a model/configuration choice, then verify it with a small evaluation set.

@@ -21,7 +21,8 @@
       "verified_information": [
         "The program lists Claude Certified Developer - Foundations as an Anthropic certification.",
         "The listing links the CCDV-F certification page, the official prep course, and an exam-guide PDF.",
-        "As fetched on 2026-12-24, the guide PDF linked by the static HTML table row is a different file from the PDF labeled updated Dec 7, 2026.","Re-check on 2026-12-24: the same page source also embeds the Dec 7 PDF as examGuideUrl in page script data for CCDV-F (label begins 'Claude Certified Developer'), so the page itself references two different guide files; the page lists the exam price as $125 USD. Which is authoritative is still unresolved."
+        "As fetched on 2026-12-24, the static HTML table links version 1.0, while the page script data embeds the version 1.1 PDF as examGuideUrl for CCDV-F. Which edition governs the current exam is unresolved.",
+        "The page lists the exam price as $125 USD."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
@@ -41,10 +42,11 @@
       "publication_date": null,
       "source_type": "PDF linked by the official Anthropic Partner Academy certification table",
       "verified_information": [
-        "The current certification table links to this PDF URL.",
-        "The PDF response metadata reports a creation date of 2026-07-08; the PDF body was not text-extracted."
+        "The static certification table links this directly extracted PDF, which identifies itself as version 1.0, effective July 2026.",
+        "Version 1.0 states 53 items, 120 minutes, and a passing score of 720 on a 100-1000 scale.",
+        "Its domain weights are 14.7%, 33.1%, 3.1%, 2.6%, 16.8%, 11.0%, 8.1%, and 10.6% for domains 1-8 respectively."
       ],
-      "verification_status": "Link and PDF metadata checked on 2026-12-24; exam content not verified"
+      "verification_status": "PDF text directly extracted and checked on 2026-12-24; current governing edition remains unresolved"
     },
     {
       "title": "Claude Certified Developer - Foundations Prep Course",
@@ -61,14 +63,15 @@
     {
       "title": "Claude Certified Developer - Foundations Exam Guide (PDF labeled updated Dec 7, 2026; edition not reconciled)",
       "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-      "publication_date": "The filename says updated Dec 7, 2026; PDF metadata reports creation on 2026-11-17.",
-      "source_type": "PDF on the Anthropic Partner Academy content CDN; not linked by the certification table fetched on 2026-12-24",
+      "publication_date": "Version 1.1, effective 2026-12-07; PDF metadata reports creation on 2026-11-17.",
+      "source_type": "PDF on the Anthropic Partner Academy content CDN, referenced by page script data but not the static certification table",
       "verified_information": [
-        "Search-indexed text from this PDF reports 70 items: 60 scored and 10 unscored, a 120-minute duration, and multiple-choice/multiple-response items.",
-        "Search-indexed text reports eight domains and weights: Agents and Workflows 17%, Applications and Integration 20%, Claude Code 8%, Eval, Testing, and Debugging 10%, Model Selection and Optimization 12%, Prompt and Context Engineering 15%, Security and Safety 8%, and Tools and MCP 10%.",
-        "Search-indexed extracts contain domain-level objective language, but do not establish that the current certification-table PDF has been replaced by this file."
+        "The directly extracted PDF identifies itself as version 1.1, effective December 7, 2026.",
+        "It states 70 items, including 60 scored and 10 unscored; 120 minutes; scenario-based multiple-choice items that specify the required number of selections; and a passing score of 720 on a 100-1000 scale.",
+        "It specifies eight domain weights: Agents and Workflows 17%, Applications and Integration 20%, Claude Code 8%, Eval, Testing, and Debugging 10%, Model Selection and Optimization 12%, Prompt and Context Engineering 15%, Security and Safety 8%, and Tools and MCP 10%.",
+        "Its detailed blueprint contains 24 skill descriptions across the eight domains. The repository's D1.1-D8.3 identifiers are local traceability labels, not identifiers supplied by the guide."
       ],
-      "verification_status": "The direct PDF URL and metadata were retrieved; content was available only through search-indexed extracts. The current Academy certification table links a different PDF. Treat edition, fine-grained objectives, and exam facts as provisional until the files are reconciled."
+      "verification_status": "PDF text directly extracted and checked on 2026-12-24; current governing edition remains unresolved"
     },
     {
       "title": "Using the Messages API - Claude Platform Docs",
@@ -103,6 +106,120 @@
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
     {
+      "title": "Settings files and precedence - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/settings",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Ordinary settings precedence is managed, command-line --settings, local project, shared project, then user; lists, environment variables, and certain security-sensitive settings have separate rules or exceptions."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "How Claude remembers your project - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/memory",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "CLAUDE.md instruction loading and scope are distinct from settings precedence; parent-directory instructions and subdirectory instructions have different loading behavior."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Adaptive thinking - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "On supported models, adaptive thinking lets the model determine whether and how much to think for each request."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Effort - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Supported effort settings trade response thoroughness against token efficiency; availability and defaults vary by product and model."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Prompt caching - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Prompt caching supports automatic and explicit breakpoints, eligibility constraints, cache-write and cache-read usage, and different lifetimes; the automatic breakpoint uses one of four available slots.",
+        "Cache matches depend on the full prefix, and the documentation describes layered and growing-conversation breakpoint placement and lookback behavior."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Structured outputs - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Structured outputs constrain response format; applications still need to handle incomplete responses and validate business meaning."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Citations - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Citations connect response text to supplied document locations.",
+        "The current documentation says citations on document or search-result blocks cannot be combined with JSON structured output via output_config.format in the same request."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Mitigate jailbreaks - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The guardrail guidance discusses layered mitigations and evaluation against jailbreak attempts."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Developer API keys - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/manage-claude/api-keys",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Developer API keys and organization-administration keys have distinct purposes; service-account keys are appropriate for shared or unattended workloads that require a key.",
+        "Keys must not be embedded in source control, client-side code, or prompts."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Errors - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/api/errors",
+      "publication_date": null,
+      "source_type": "Official Anthropic API documentation",
+      "verified_information": [
+        "The API documents distinct invalid-request, rate-limit, overload, and other error classes; retry decisions need error-specific handling."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Build an MCP server",
+      "url": "https://modelcontextprotocol.io/docs/2026-07-28/develop/build-server",
+      "publication_date": null,
+      "source_type": "Official Model Context Protocol developer documentation",
+      "verified_information": [
+        "The guide demonstrates an MCP server and distinguishes tools, resources, and prompts.",
+        "For stdio servers, diagnostic logging must not corrupt protocol messages on stdout."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
       "title": "Model Context Protocol Specification",
       "url": "https://modelcontextprotocol.io/specification/2026-07-28",
       "publication_date": "2026-07-28",
@@ -115,7 +232,7 @@
   ],
   "unverified_information": [
     "The Academy certification table links a different exam-guide PDF than the separately located file labeled updated Dec 7, 2026; which file is the current exam authority is unresolved.",
-    "The candidate updated guide's exact version string and full objective text were not confirmed by complete PDF extraction.",
-    "The 720 scaled passing score and 100-1000 scale appear in third-party search results but were not confirmed in readable official guide text; do not rely on them until verified directly with Anthropic."
+    "The version 1.0 detailed objectives have not been mapped to the course; the 24 local skill mappings cover version 1.1 only.",
+    "Lesson coverage, illustrative question mappings, keyed answers, and distractor rationales remain provisional until independent review."
   ]
 }
