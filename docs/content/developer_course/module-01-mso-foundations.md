@@ -41,9 +41,9 @@ The context window is a token budget for the complete request, not just the user
 
 ### Variability and reliability
 
-Generation settings and the task itself influence variation. Even when a request appears deterministic, ambiguous instructions, incomplete context, and model updates can change results. For critical outputs, constrain the task, validate the response, and test representative cases instead of relying on a single successful example.
+Generation behavior and the task itself influence variation. Even when a request appears deterministic, ambiguous instructions, incomplete context, and model updates can change results. For critical outputs, constrain the task, validate the response, and test representative cases instead of relying on a single successful example.
 
-Sampling means the same request can produce different wording or choices on different runs. A lower sampling setting can make output more repeatable where the selected model supports that setting, but it does not turn generation into a correctness guarantee. Prefer tests of required properties—such as a valid field, permitted label, or grounded claim—over exact-text comparisons when multiple answers are acceptable.
+Sampling is one source of variation: the same request can produce different wording or choices on different runs. Sampling controls are API-version-specific. As checked on 2026-12-24, the Messages API version `2026-10-21` rejects `temperature`, `top_p`, and `top_k` with HTTP 400 for all models; omit them for requests using that version and consult the [migration guide](https://platform.claude.com/docs/en/api/migration-2026-10-21) before copying older examples. The migration guide documents no replacement parameter, so test legacy behavior before upgrading requests that depended on non-default sampling values. Prompting and evaluation can guide and measure behavior, but no setting guarantees correctness. Prefer tests of required properties—such as a valid field, permitted label, or grounded claim—over exact-text comparisons when multiple answers are acceptable.
 
 ### Practical exercise
 
@@ -105,13 +105,13 @@ The official SDK and a direct REST client reach the same API. An SDK can reduce 
 - Track usage and latency with privacy-conscious metadata.
 - Validate any structured output before it affects application state.
 
-An official SDK and a direct REST client reach the same API; the SDK generally handles request construction and response parsing. Use a synchronous response when waiting for the complete result is acceptable, stream when a person benefits from seeing long output arrive incrementally, and use async/await for non-blocking real-time concurrency. For offline bulk work where users can wait, a batch API can be a better fit than a synchronous call loop.
+An official SDK and a direct REST client reach the same API; the SDK generally handles request construction and response parsing. Use a synchronous response when waiting for the complete result is acceptable, stream when a person benefits from seeing long output arrive incrementally, and use asynchronous client calls when the application must serve concurrent real-time work. Async/await is an application-language concurrency pattern, not a separate Messages API response mode. For offline bulk work where users can wait, a batch API can be a better fit than a synchronous call loop.
 
 These request patterns solve different needs:
 
 - **Synchronous:** wait for one complete response; simplest for short work and backend jobs.
 - **Streaming:** receive response events incrementally; useful for interactive output, but the client must assemble and validate the final message.
-- **Async concurrency:** issue real-time calls without blocking the application while they wait.
+- **Async concurrency:** issue real-time calls without blocking the application while they wait; this is a client/runtime design choice.
 - **Batch processing:** submit independent offline work and collect results later; design for per-item status and delayed completion.
 
 ### Messages API integration decisions

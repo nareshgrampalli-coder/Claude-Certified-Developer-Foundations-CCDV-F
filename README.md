@@ -9,6 +9,7 @@ An independent five-module study course for developers building production appli
 - Start at the [course index](docs/pages/course.html) and work through Modules 1–5 in order.
 - Open a [module practice quiz](docs/pages/exam.html?module=1) or take the [cumulative mock exam](docs/pages/exam.html?mode=mock).
 - The mock exam includes 50 original questions, with ten questions from each module.
+- Anthropic's [Partner Academy CCDV-F prep course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) is a separate, free official resource; this repository remains independent.
 - Use the [CCDV-F preparation main prompt](developer_course_project_prompt.md) for the staged research, content, and validation workflow.
 
 ## Course structure
@@ -60,10 +61,13 @@ Saved question order, draft selections, and submitted answers are stored in this
 
 This course is independent and is not affiliated with or endorsed by Anthropic. It is not official training or a guarantee of exam coverage. API features, model capabilities, and product behavior change; consult current references when implementing:
 
-- [Anthropic Claude API and developer documentation](https://docs.anthropic.com/en/docs)
+- [Claude Platform documentation](https://platform.claude.com/docs/en/home)
+- [Messages API migration guide for version 2026-10-21](https://platform.claude.com/docs/en/api/migration-2026-10-21)
+- [Claude Code documentation](https://code.claude.com/docs/en/overview)
+- [Anthropic Partner Academy certification listing](https://anthropic-partners.skilljar.com/page/partner-certifications) — check its current exam-guide link and edition.
 - [Model Context Protocol specification](https://modelcontextprotocol.io/specification/2026-07-28)
 
-The course question bank is original study material.
+The course question bank is original study material. Links to the latest reviewed official sources and the current exam-guide verification status are maintained in [research/verified_sources.json](research/verified_sources.json).
 
 ## Tests
 
@@ -92,9 +96,9 @@ The CCDV-F preparation folders live at the repository root alongside the course 
 ```text
 input/                              Source documents (when provided)
 research/
-  syllabus.json                    Draft course-aligned syllabus
+  syllabus.json                    Provisional domain-level syllabus and coverage
   verified_sources.json            Verified references and provenance
-output/                             Reviewed preparation deliverables
+output/                             Generated preparation deliverables and review status
 config.json                         CCDV-F preparation settings
 agents/                             CCDV-F-scoped agent instructions
 docs/
@@ -104,4 +108,4 @@ docs/
 
 The existing source document remains at `docs/course/CCDV-F.docx`; it has not been moved or copied. Add future source files to `input/`, cited research to `research/`, and generated or revised study deliverables to `output/`.
 
-The question-bank DOCX and official exam guide are not currently in the repository. Add them to `input/` when available and record their provenance before treating their contents as authoritative. The CCDV-F syllabus is marked as a draft until it can be verified against an official guide. Keep this structure focused on CCDV-F rather than adding generic multi-certification orchestration.
+No source question-bank DOCX is present in `input/`; the generated question-bank documents are in `output/`. The official Partner Academy certifications page currently links an exam-guide PDF, while a separately located December 7 updated PDF candidate is not linked from that page. The syllabus therefore remains provisional: domain-level information is recorded, but the current guide edition, detailed objectives, and passing score still need direct reconciliation. See `research/verified_sources.json` and `output/README.md` for the source caveat. Keep this structure focused on CCDV-F rather than adding generic multi-certification orchestration.

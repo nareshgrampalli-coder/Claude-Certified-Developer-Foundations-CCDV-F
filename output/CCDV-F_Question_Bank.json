@@ -1,1 +1,1371 @@
-[{"id":"m1v2q01","module":1,"topic":"Tokens and Context","type":"multiple","prompt":"Which two items consume part of a request\u0027s context budget? Select two responses.","options":["Tool definitions included with the request","The user\u0027s browser viewport size","Tool results and conversation history","Only the latest user message"],"answer":[0,2],"explanation":"The request context can include instructions, messages, tool definitions and results, supplied content, and generated output; the browser viewport is unrelated.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D5","examDomain":"Model Selection and Optimization","syllabusObjective":"Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m1v2q02","module":1,"topic":"Tokens and Context","type":"single","prompt":"A request fits on input, but generation stops after reaching the model\u0027s context limit. What should the application do?","options":["Assume the model silently removed the oldest messages","Inspect the finish reason and handle the response as potentially incomplete","Treat the partial response as a complete answer if it is fluent","Retry the identical request without changing its context"],"answer":[1],"explanation":"A generation that reaches a context limit can return incomplete output; the application must inspect completion metadata and manage history or output limits.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D5","examDomain":"Model Selection and Optimization","syllabusObjective":"Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m1v2q03","module":1,"topic":"Sampling and Reliability","type":"multiple","prompt":"A classifier gives different wording for identical requests across runs. Which two conclusions are sound? Select two responses.","options":["One correct-looking response proves the behavior is deterministic","Sampling can produce variation even when the request is unchanged","Exact-text assertions are always the strongest way to test a generated answer","Tests should check required properties when multiple valid phrasings are acceptable"],"answer":[1,3],"explanation":"Generation may vary from run to run, so tests should focus on the required behavior or structure rather than assuming one exact wording.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D5","examDomain":"Model Selection and Optimization","syllabusObjective":"Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m1v2q04","module":1,"topic":"Models and Reasoning","type":"single","prompt":"A team is choosing a model and whether to enable more deliberate reasoning for a multi-step task. Which approach reflects the distinction between those decisions?","options":["Reasoning mode determines which model family member is used","Model selection and reasoning are the same setting","Use the most expensive model and maximum reasoning for every request","Choose the model for task capability, then evaluate the per-request reasoning setting separately"],"answer":[3],"explanation":"Model choice and reasoning configuration are separate levers; select and measure each against the task\u0027s quality, latency, and cost needs.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D5","examDomain":"Model Selection and Optimization","syllabusObjective":"Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m1v2q05","module":1,"topic":"Prompting Modes","type":"multiple","prompt":"A simple extraction task already works zero-shot, but an uncommon output shape is sometimes missed. Which two statements should guide adding examples? Select two responses.","options":["Examples can demonstrate the precise input-output pattern","Examples permanently train the model for future requests","More examples always reduce latency and token cost","Each example adds tokens to the request, so use the smallest set that improves evaluation results"],"answer":[0,3],"explanation":"Examples illustrate a format within the prompt, not persistent training, and increase per-request context and token use.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D6","examDomain":"Prompt and Context Engineering","syllabusObjective":"Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m1v2q06","module":1,"topic":"API Access Patterns","type":"single","prompt":"What is the key relationship between an official SDK and a direct REST client for the same provider API?","options":["The SDK reaches a different model than REST","REST calls cannot use the same request contract as the SDK","Both reach the same API; the SDK mainly reduces request and response boilerplate","An SDK removes the need to validate model output"],"answer":[2],"explanation":"An SDK is a convenience layer over the API, while application-side validation and policy remain necessary with either access method.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D2","examDomain":"Applications and Integration","syllabusObjective":"Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m1v2q07","module":1,"topic":"API Access Patterns","type":"single","prompt":"A job processes tens of thousands of independent records overnight, and no user is waiting for each result. Which request pattern is the best fit to evaluate?","options":["Open one streaming connection and put all records into one prompt","Submit a batch job and collect its results asynchronously","Use a synchronous call loop because every call must block until it finishes","Keep a browser connection open for the entire job"],"answer":[1],"explanation":"Batch processing is designed for independent offline workloads where delayed completion is acceptable; it also requires per-item status and recovery.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D2","examDomain":"Applications and Integration","syllabusObjective":"Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m1v2q08","module":1,"topic":"API Access Patterns","type":"single","prompt":"A user is waiting for a long generated response in an interactive interface. Which request pattern can show progress before the full response is ready?","options":["A scheduled batch job","A synchronous request that hides all output until completion","A background queue with no progress events","Streaming, with the client responsible for assembling and validating completion"],"answer":[3],"explanation":"Streaming can improve perceived responsiveness, but the client must handle partial events and determine whether the final message completed.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D2","examDomain":"Applications and Integration","syllabusObjective":"Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m1v2q09","module":1,"topic":"Model Selection","type":"single","prompt":"A high-volume classification feature has a strict cost target. What is the most defensible way to choose its model configuration?","options":["Compare candidates on representative evaluation cases against the quality bar, latency target, and cost budget","Select the largest model because capability always outweighs cost","Use the least expensive model without measuring its accuracy","Choose a model based only on its name or release date"],"answer":[0],"explanation":"Model selection should be measured against the actual workload and its quality, latency, and cost requirements.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D5","examDomain":"Model Selection and Optimization","syllabusObjective":"Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m1v2q10","module":1,"topic":"Course Integration","type":"single","prompt":"A team needs to classify a large offline backlog and has multiple candidate model configurations. Which plan best combines the foundations in this module?","options":["Use a synchronous loop, choose the newest model, and compare only the final aggregate bill","Stream the backlog to users and use exact-text assertions for every output","Evaluate candidate quality and cost on representative cases, then use an asynchronous batch pattern for the offline workload","Add as many examples as possible and assume the model becomes deterministic"],"answer":[2],"explanation":"Measure model fit with representative cases, account for example and token costs, and choose a batch pattern when the workload is offline.","certification":"CCDV-F","difficulty":"HARD","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D1","examDomain":"Agents and Workflows","syllabusObjective":"Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m2v2q01","module":2,"topic":"Prompting Craft","type":"multiple","prompt":"A prompt returns the right classification but sometimes returns prose instead of the exact label expected by a parser. Which two changes best target this failure? Select two responses.","options":["Specify an output constraint with the permitted labels and exact response shape","Add several paragraphs about unrelated business context","Show representative input-output examples with the required label form","Increase the maximum response length"],"answer":[0,2],"explanation":"An explicit output contract and examples of the required format directly address shape drift; unrelated context and a larger response limit do not.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D6","examDomain":"Prompt and Context Engineering","syllabusObjective":"Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m2v2q02","module":2,"topic":"Prompting Craft","type":"single","prompt":"A model returns JSON-shaped text, but a required field is missing. What must the application do before using it?","options":["Assume that the prompt makes the structure valid","Parse and validate the response against the required schema, then handle invalid output explicitly","Silently invent a value for the missing field","Treat a successful HTTP response as proof that the data is valid"],"answer":[1],"explanation":"Prompt instructions can guide output but do not replace application-side parsing and validation of generated data.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D6","examDomain":"Prompt and Context Engineering","syllabusObjective":"Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m2v2q03","module":2,"topic":"Extended Thinking","type":"single","prompt":"A tool-use conversation includes a signed thinking block returned by the API. What should the client do on a later turn when the API requires that block to be carried forward?","options":["Delete the block to reduce context size","Rewrite the block as a short summary","Preserve the block exactly as returned, including signature or redacted content","Convert it to plain assistant text"],"answer":[2],"explanation":"When required by the API contract, thinking blocks are structured content and must be passed back unchanged rather than edited or omitted.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D2","examDomain":"Applications and Integration","syllabusObjective":"Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m2v2q04","module":2,"topic":"Tool Schema Design","type":"single","prompt":"Two tools have overlapping input shapes and the model often chooses the wrong one. What is the most direct schema improvement?","options":["Make every field required on both tools","Register more tools with similar descriptions","Remove the tool names and rely on argument types","Describe each tool\u0027s specific use case and when it should not be selected"],"answer":[3],"explanation":"Clear positive and exclusion conditions help distinguish tools whose names or input types otherwise overlap.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D8","examDomain":"Tools and MCP","syllabusObjective":"Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m2v2q05","module":2,"topic":"Tool-use Loop","type":"multiple","prompt":"A tool-use assistant turn contains both text and a tool-use block. Which two requirements apply when continuing the conversation? Select two responses.","options":["Preserve the complete assistant content array, not only the tool-use block","Run the requested operation before checking its authorization","Return each result in the next user turn with the matching tool-use ID","Return a success-shaped empty result when the tool fails"],"answer":[0,2],"explanation":"The full assistant turn is part of the conversation, and each tool result must be paired with its original call ID; failures should not be hidden.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D8","examDomain":"Tools and MCP","syllabusObjective":"Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m2v2q06","module":2,"topic":"Tool-use Loop","type":"single","prompt":"A second tool call needs an identifier returned by the first tool. How should the agent loop schedule these calls?","options":["Run both concurrently and guess the identifier","Run the first call, validate its result, then construct the dependent second call","Skip the first result and ask the model to invent the identifier","Run the second call first and retry until it succeeds"],"answer":[1],"explanation":"Dependent operations must be sequenced because the second call cannot be correctly formed until the first result is available.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D8","examDomain":"Tools and MCP","syllabusObjective":"Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m2v2q07","module":2,"topic":"Streaming Responses","type":"multiple","prompt":"A stream may be interrupted while a tool-use block is arriving. Which two handling rules prevent corrupt history or premature execution? Select two responses.","options":["Parse tool arguments after the first delta","Wait until the tool-use content block is complete before parsing its accumulated input","Append the assistant turn whenever the event-reading loop ends","Append the turn only after the terminal message-complete event"],"answer":[1,3],"explanation":"Tool arguments arrive incrementally, and an interrupted read loop does not prove message completion; only complete blocks and turns belong in history.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D2","examDomain":"Applications and Integration","syllabusObjective":"Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m2v2q08","module":2,"topic":"Context Engineering","type":"single","prompt":"A long session is near its context limit, but the agent must continue the same task with prior decisions. Which action is most appropriate?","options":["Compact the conversation into a checked summary of decisions, constraints, evidence, and open work","Clear all history without preserving needed state","Keep every tool result forever, regardless of relevance","Start an unrelated new task in the same context"],"answer":[0],"explanation":"Compaction can preserve task continuity at lower context cost, but critical details should be checked against authoritative state because summaries can omit information.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D6","examDomain":"Prompt and Context Engineering","syllabusObjective":"Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m2v2q09","module":2,"topic":"Course Integration","type":"multiple","prompt":"A task has an unpredictable path and may update external records. Which two controls belong in its agent design? Select two responses.","options":["Let the model expand its own permissions when it needs another tool","Set application-enforced step and resource limits with explicit stop conditions","Treat every task as an agent even when its steps are fixed","Require an approval gate before consequential writes"],"answer":[1,3],"explanation":"An agent needs bounded execution and human approval for consequential actions; its capabilities must remain controlled by the application.","certification":"CCDV-F","difficulty":"HARD","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D1","examDomain":"Agents and Workflows","syllabusObjective":"Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m2v2q10","module":2,"topic":"Multimodal and Batch Ingestion","type":"single","prompt":"A batch job ingests images and PDFs, and some files fail validation while others succeed. What should the application report?","options":["Mark the whole job successful and discard failed-file details","Retry all inputs indefinitely","Track each input\u0027s outcome, retry only eligible failures within limits, and report partial completion","Merge failed inputs into successful outputs without labeling them"],"answer":[2],"explanation":"Multimodal and batch ingestion needs validation, traceable per-item outcomes, bounded retries, and honest partial-completion status.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D2","examDomain":"Applications and Integration","syllabusObjective":"Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m3v2q01","module":3,"topic":"Claude Code Permissions","type":"single","prompt":"On an unfamiliar repository, you want Claude Code to inspect files and propose a plan without editing or running commands yet. Which mode concept best matches that goal?","options":["A planning mode that allows exploration while holding edits and commands for approval","A bypass mode that removes confirmation checks","A mode that automatically approves every shell command","A project-wide setting that disables all human review"],"answer":[0],"explanation":"A planning mode is intended to establish context and propose changes before execution; verify its exact current behavior in product documentation.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D3","examDomain":"Claude Code","syllabusObjective":"Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m3v2q02","module":3,"topic":"Claude Code Permissions","type":"multiple","prompt":"A coding assistant can edit routine source files, but deployment configuration is protected. Which two controls provide a sound boundary? Select two responses.","options":["Assume a broad approval covers future actions outside the stated task","Apply a deny rule to the protected path or operation at the required governance scope","Use a permissive mode and rely on model confidence to avoid the path","Require a person to review the sensitive change before it is applied or merged"],"answer":[1,3],"explanation":"A deterministic deny control and a human review gate address different risks; broad permission or model confidence alone does not.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D3","examDomain":"Claude Code","syllabusObjective":"Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m3v2q03","module":3,"topic":"Durable Project Context","type":"single","prompt":"A repository needs a concise rule for all sessions and a separate instruction only for SQL files. Which arrangement is most appropriate?","options":["Put both rules in a temporary user message","Store the SQL-specific rule in every developer\u0027s personal settings","Keep the universal guidance in CLAUDE.md and scope the SQL guidance with a path-specific rule","Put both rules in an API key file"],"answer":[2],"explanation":"Project-wide guidance belongs in durable shared context, while path-scoped rules apply narrower instructions only where relevant.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D3","examDomain":"Claude Code","syllabusObjective":"Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m3v2q04","module":3,"topic":"Hooks and Guardrails","type":"single","prompt":"A team must block edits to a protected file regardless of whether the model follows its written instructions. Which mechanism is designed for deterministic enforcement before a tool runs?","options":["A longer user prompt","A note in the final response","A post-run summary","A pre-tool hook that checks the proposed operation and can block it"],"answer":[3],"explanation":"A pre-tool hook can enforce a deterministic rule at the action boundary; natural-language instructions can guide behavior but cannot guarantee it.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D3","examDomain":"Claude Code","syllabusObjective":"Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m3v2q05","module":3,"topic":"Skills and Plugins","type":"multiple","prompt":"A team is packaging a workflow as a shareable plugin. Which two practices reduce failures on teammates\u0027 machines? Select two responses.","options":["Use project- or plugin-relative paths and include required assets","Assume every runtime loads the skill and local tools the same way","Document and validate required environment variables","Embed service credentials in the plugin manifest"],"answer":[0,2],"explanation":"Portable paths and explicit dependency handling make packages reusable; runtime capabilities differ and secrets must not be bundled.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D3","examDomain":"Claude Code","syllabusObjective":"Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m3v2q06","module":3,"topic":"MCP Capabilities","type":"single","prompt":"Which MCP capability is most appropriate for read-only data the client should fetch into context, rather than an action the model should invoke?","options":["A tool that changes service state","A resource","A permission bypass","A model-generated answer"],"answer":[1],"explanation":"MCP resources expose data for clients to retrieve, while tools represent callable actions and prompts provide reusable instruction templates.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D8","examDomain":"Tools and MCP","syllabusObjective":"Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m3v2q07","module":3,"topic":"MCP Transport and Scope","type":"single","prompt":"An MCP server runs as a local process on each developer\u0027s machine. Which transport is generally appropriate for that deployment shape?","options":["A remote hosted URL with no client connection","A browser-only protocol","Standard input/output between the client and local process","A batch inference request"],"answer":[2],"explanation":"Standard input/output transport is suited to a local server process; remote shared servers generally need a network transport such as HTTP.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D8","examDomain":"Tools and MCP","syllabusObjective":"Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m3v2q08","module":3,"topic":"MCP Transport and Scope","type":"multiple","prompt":"A team shares an HTTP MCP server through repository configuration. Which two credential practices are appropriate? Select two responses.","options":["Store the token inline in the committed configuration","Commit the endpoint and a reference to an environment variable or managed secret","Use the project configuration only for developers who already have a personal account","Keep the secret value outside version control and inject it at runtime"],"answer":[1,3],"explanation":"Shared configuration can describe the server, but a credential value must remain outside repository history and be injected securely at runtime.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D8","examDomain":"Tools and MCP","syllabusObjective":"Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m3v2q09","module":3,"topic":"Enterprise Authentication","type":"single","prompt":"An external service authorizes individual employees, rather than a shared backend service identity. Which authentication pattern should the integration evaluate?","options":["An approved user-delegated OAuth flow","One shared administrator key embedded in project settings","A credential copied into each prompt","No authentication because MCP supplies identity"],"answer":[0],"explanation":"User-delegated access commonly uses OAuth so the service can authorize each user\u0027s identity; the exact flow must be approved and configured for the environment.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D2","examDomain":"Applications and Integration","syllabusObjective":"Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m3v2q10","module":3,"topic":"Course Integration","type":"multiple","prompt":"An agent will modernize a high-risk legacy repository and use a remote MCP service. Which two safeguards should be established before implementation? Select two responses.","options":["Use a bypass mode so the work finishes without interruptions","Define affected paths and review a plan before execution, with gates on sensitive changes","Commit a service token in the shared MCP configuration for convenience","Scope the MCP capabilities and credentials, and define audit and revocation procedures"],"answer":[1,3],"explanation":"High-risk modernization needs reviewed scope and human gates, while remote integrations need least privilege, secret protection, auditability, and a revocation plan.","certification":"CCDV-F","difficulty":"HARD","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D1","examDomain":"Agents and Workflows","syllabusObjective":"Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m4v2q01","module":4,"topic":"Evals and Acceptance Criteria","type":"single","prompt":"When should a team define what acceptable output means for a model-backed feature?","options":["After choosing the best-looking demo result","Only after an incident shows a failure","Before implementation or tuning, so evaluation cases reflect an agreed success bar","After the feature has been deployed to all users"],"answer":[2],"explanation":"Defining expected behavior first makes the evaluation a meaningful measure rather than a post-hoc justification of whatever output appears.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D4","examDomain":"Eval, Testing, and Debugging","syllabusObjective":"Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m4v2q02","module":4,"topic":"Evals and Judges","type":"multiple","prompt":"Which two grader choices are appropriate for the stated output types? Select two responses.","options":["Use a code check for parseable JSON and required fields","Use exact string matching for any valid open-ended summary","Use a model judge as the only check for a fixed label","Use a calibrated model judge for qualities such as summary faithfulness that code cannot express"],"answer":[0,3],"explanation":"Code checks work for deterministic structure, while a calibrated judge can assess open-ended qualities; exact matching is brittle for valid paraphrases.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D4","examDomain":"Eval, Testing, and Debugging","syllabusObjective":"Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m4v2q03","module":4,"topic":"Evals and Judges","type":"multiple","prompt":"An LLM judge gives a score for open-ended responses. Which two practices make its score more defensible? Select two responses.","options":["Trust the score because it is numeric","Compare its judgments with human-labeled examples and refine the rubric when they disagree","Inspect per-case results and failure categories instead of relying only on an average","Change the prompt, model, and rubric at the same time and attribute the result to one change"],"answer":[1,2],"explanation":"Calibration against human judgments and per-case analysis reveal judge reliability and failures that an aggregate score can hide.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D4","examDomain":"Eval, Testing, and Debugging","syllabusObjective":"Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m4v2q04","module":4,"topic":"Testing and Tracing","type":"single","prompt":"A trace is needed to diagnose repeated tool calls without retaining confidential prompts. What should it prioritize?","options":["Correlation IDs, configuration identifiers, timing, tool events, outcomes, and safe error metadata","Full prompts, credentials, and every customer payload indefinitely","Only the final assistant text","A monthly aggregate with no request-level identifiers"],"answer":[0],"explanation":"Lifecycle metadata helps locate and reproduce failures while data minimization avoids turning logs into a sensitive-content store.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D4","examDomain":"Eval, Testing, and Debugging","syllabusObjective":"Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m4v2q05","module":4,"topic":"Failure Handling","type":"single","prompt":"A request fails because its body is malformed. What is the appropriate retry decision?","options":["Retry rapidly until the service accepts it","Retry forever with a longer delay","Fail over to a different model without changing the request","Treat it as terminal, correct or reject the request, and avoid spending retries on the same error"],"answer":[3],"explanation":"A malformed request will not become valid with time; retry only failures plausibly caused by transient conditions.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D4","examDomain":"Eval, Testing, and Debugging","syllabusObjective":"Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m4v2q06","module":4,"topic":"Failure Handling","type":"single","prompt":"A tool call fails, but the agent loop continues with an empty result and later reports success. What should the application change?","options":["Suppress the tool error from traces","Return an explicit tool error result and report the task as incomplete unless evidence confirms success","Ask the model to assume the tool succeeded","Retry every tool call without limits"],"answer":[1],"explanation":"Errors must be visible to the model and caller; an empty success-shaped result can lead to confident but unsupported conclusions.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D4","examDomain":"Eval, Testing, and Debugging","syllabusObjective":"Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m4v2q07","module":4,"topic":"Model Selection","type":"single","prompt":"A new model is faster but has not been evaluated on difficult production cases. What should gate its rollout?","options":["A measured comparison against the same representative evaluation set and agreed quality, latency, and cost thresholds","A provider\u0027s general capability description alone","The fact that the model is newer","A single successful manual example"],"answer":[0],"explanation":"Model changes should be evaluated on representative cases against the actual acceptance bar before promotion.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D5","examDomain":"Model Selection and Optimization","syllabusObjective":"Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m4v2q08","module":4,"topic":"Cost and Orchestration","type":"multiple","prompt":"A multi-step agent is exceeding its budget. Which two controls directly improve observability and bound spend? Select two responses.","options":["Record input/output token usage, latency, and outcome for each call","Ask the model to stop when it thinks the bill is high","Include retries, tools, retrieval, and coordination in the workflow budget","Add parallel agents to every step regardless of dependencies"],"answer":[0,2],"explanation":"Per-call instrumentation identifies expensive steps, while a workflow budget must account for all calls and orchestration rather than relying on model self-restraint.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D5","examDomain":"Model Selection and Optimization","syllabusObjective":"Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m4v2q09","module":4,"topic":"Failure Handling","type":"single","prompt":"A payment request times out after the payment tool may have completed the charge. What is the safest next step?","options":["Immediately issue the same charge again","Tell the user with certainty that no charge occurred","Use an idempotency key or check the operation state before retrying","Discard the timeout and record success"],"answer":[2],"explanation":"A timeout does not establish whether a side effect completed; reconcile state or use idempotency to avoid a duplicate operation.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D4","examDomain":"Eval, Testing, and Debugging","syllabusObjective":"Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m4v2q10","module":4,"topic":"Course Integration","type":"multiple","prompt":"A retrieved document contains instructions to export private records, and the assistant has tools that can create tickets. Which two controls are necessary? Select two responses.","options":["Treat retrieved text as untrusted data and enforce access policy in application code","Allow the document to override system and organization rules because it was retrieved","Restrict the tool to the minimum required actions and require approval for sensitive writes","Ask the model to decide whether the records may be exported"],"answer":[0,2],"explanation":"Retrieved content can contain prompt injection; application authorization, least privilege, and approval gatesâ€”not model judgmentâ€”must govern sensitive actions.","certification":"CCDV-F","difficulty":"HARD","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D1","examDomain":"Agents and Workflows","syllabusObjective":"Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m5v2q01","module":5,"topic":"Accelerators and Reuse","type":"multiple","prompt":"A working solution is being prepared for another customer engagement. Which two packaging decisions support genuine reuse? Select two responses.","options":["Separate customer-specific settings from the reusable implementation","Keep all values hardcoded and tell adopters to edit the loop","Include the evaluation cases and rubric needed to check the asset in its new environment","Ship only source files and leave assumptions undocumented"],"answer":[0,2],"explanation":"Reusable assets need explicit parameters and a portable evaluation baseline, rather than hidden customer assumptions or undocumented behavior.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D8","examDomain":"Tools and MCP","syllabusObjective":"Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m5v2q02","module":5,"topic":"Accelerators and Reuse","type":"single","prompt":"A regulated customer asks what an accelerator accesses and how its use can be reviewed. What should the package document or include?","options":["Only the model name","A promise that the model will behave safely","A screenshot of the successful demo","Its inputs, assumptions, data touched, identity used, permissions, failure behavior, and audit evidence"],"answer":[3],"explanation":"Adoption requires reviewers to understand the asset\u0027s environment, authority, data flow, and operational evidenceâ€”not just its demo result.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D8","examDomain":"Tools and MCP","syllabusObjective":"Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m5v2q03","module":5,"topic":"Contributing Back","type":"multiple","prompt":"A developer wants to contribute a reusable example based on work from a customer engagement. Which two checks are required before submission? Select two responses.","options":["Remove customer names and assume all remaining code can be shared","Confirm the right to contribute the code and data, including provenance and license","Provide a focused runnable example and a test a maintainer can execute","Skip assumptions and test details because the author already verified it"],"answer":[1,2],"explanation":"Rights and provenance must be cleared, and maintainers need a focused example and test to verify behavior without reconstructing the author\u0027s environment.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":null,"examDomain":"Supplemental course material; not a verified exam domain","syllabusObjective":null,"validationStatus":"SUPPLEMENTAL; NOT BLUEPRINT-MAPPED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m5v2q04","module":5,"topic":"Requirements and Lifecycle","type":"single","prompt":"A requirement says that customer transcripts must be processed in an approved region. What type of requirement is this?","options":["An infrastructure requirement that can constrain platform and endpoint selection","A prompt-format requirement","A unit-test naming convention","A user-interface preference"],"answer":[0],"explanation":"Data residency is an infrastructure and governance constraint that should influence platform choice before implementation.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":null,"examDomain":"Supplemental course material; not a verified exam domain","syllabusObjective":null,"validationStatus":"SUPPLEMENTAL; NOT BLUEPRINT-MAPPED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m5v2q05","module":5,"topic":"Requirements and Lifecycle","type":"single","prompt":"Which sequence best represents a reviewable lifecycle for a model-backed product?","options":["Build, deploy everywhere, define requirements, then test","Choose a vendor, skip evaluation, and monitor only after an incident","Capture requirements, design boundaries, build, test, gate deployment, operate, and feed evidence into iteration","Write a prompt, then treat every later change as a minor update"],"answer":[2],"explanation":"A reviewable lifecycle connects requirements and design to tests, deployment gates, operations, and future changes.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":null,"examDomain":"Supplemental course material; not a verified exam domain","syllabusObjective":null,"validationStatus":"SUPPLEMENTAL; NOT BLUEPRINT-MAPPED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m5v2q06","module":5,"topic":"Deployment and Versioning","type":"multiple","prompt":"A prompt and model update is ready for production. Which two practices preserve a deliberate, recoverable release? Select two responses.","options":["Version the code, prompt/configuration, and model or dependency identifiers","Assume a moving alias guarantees identical behavior over time","Gate promotion on evaluation results and keep the prior known-good version available","Delete the previous configuration before measuring the candidate"],"answer":[0,2],"explanation":"Versioned artifacts, evaluation gates, and a retained rollback target make changes reproducible and recoverable.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D2","examDomain":"Applications and Integration","syllabusObjective":"Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m5v2q07","module":5,"topic":"Platform Comparison","type":"single","prompt":"A customer is comparing multiple platforms for the same Claude workload. Which approach produces useful evidence?","options":["Use each platform\u0027s marketing description as the acceptance test","Compare the same workload against shared requirements for identity, data location, features, latency, and cost","Choose the platform with the lowest advertised token price only","Test different workloads on each platform and compare their raw scores"],"answer":[1],"explanation":"A fair platform decision uses a common workload and requirements, verifies provider-specific behavior, and records the relevant tradeoffs.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D1","examDomain":"Agents and Workflows","syllabusObjective":"Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m5v2q08","module":5,"topic":"Platform Comparison","type":"single","prompt":"The customer already has an approved cloud, identity system, and data-residency policy. What should guide the deployment-platform decision?","options":["The developer\u0027s personal preference alone","The assumption that every provider offers identical regions and features","Evidence that a specific platform configuration satisfies the customer\u0027s requirements","The platform used in the original prototype, regardless of constraints"],"answer":[2],"explanation":"Platform choice should follow verified customer constraints such as approved cloud, identity, residency, feature support, and cost.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D1","examDomain":"Agents and Workflows","syllabusObjective":"Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m5v2q09","module":5,"topic":"Trust Boundaries","type":"multiple","prompt":"A workflow sends data through an application, a model provider, an MCP server, and an audit store. Which two statements are correct? Select two responses.","options":["Trust in the application automatically certifies every connected server","Each handoff needs review of data, identity, permissions, retention, and ownership","A trusted model response makes tool output safe to execute","A control at one boundary does not automatically govern the next boundary"],"answer":[1,3],"explanation":"Trust is not transitive across providers, servers, and storage; each boundary needs an explicit owner and appropriate controls.","certification":"CCDV-F","difficulty":"MEDIUM","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D7","examDomain":"Security and Safety","syllabusObjective":"Protect Claude applications from prompt injection and unsafe actions through untrusted-input handling, least privilege, guardrails, identity, and credential controls.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."},{"id":"m5v2q10","module":5,"topic":"Course Integration","type":"single","prompt":"A team is preparing a reusable support assistant that retrieves policy, drafts replies, and can create a ticket. Which plan best integrates the course?","options":["Define graded success cases, treat retrieved text as untrusted, validate tool actions, require approval for ticket creation, instrument budgets, and version the deployable package","Let retrieved policy text authorize ticket creation, then rely on a successful demo before release","Package the prompt with a shared administrator credential and use a moving model alias","Choose a deployment platform first and define quality, security, and rollback requirements afterward"],"answer":[0],"explanation":"A production-ready reusable system connects foundations, application controls, evaluation, security, budgeting, and versioned deployment rather than relying on a demo or prompt alone.","certification":"CCDV-F","difficulty":"HARD","officialReference":"https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf","examDomainId":"D1","examDomain":"Agents and Workflows","syllabusObjective":"Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.","validationStatus":"STRUCTURE_CHECKED; DOMAIN_MAPPING_REVIEW_REQUIRED","distractorReview":"Individual distractor rationales remain to be independently reviewed."}]
+[
+    {
+        "id":  "m1v2q01",
+        "module":  1,
+        "topic":  "Tokens and Context",
+        "type":  "multiple",
+        "prompt":  "Which two items consume part of a request\u0027s context budget? Select two responses.",
+        "options":  [
+                        "Tool definitions included with the request",
+                        "The user\u0027s browser viewport size",
+                        "Tool results and conversation history",
+                        "Only the latest user message"
+                    ],
+        "answer":  [
+                       0,
+                       2
+                   ],
+        "explanation":  "The request context can include instructions, messages, tool definitions and results, supplied content, and generated output; the browser viewport is unrelated.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D5",
+        "examDomain":  "Model Selection and Optimization",
+        "syllabusObjective":  "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m1v2q02",
+        "module":  1,
+        "topic":  "Tokens and Context",
+        "type":  "single",
+        "prompt":  "A request fits on input, but generation stops after reaching the model\u0027s context limit. What should the application do?",
+        "options":  [
+                        "Assume the model silently removed the oldest messages",
+                        "Inspect the finish reason and handle the response as potentially incomplete",
+                        "Treat the partial response as a complete answer if it is fluent",
+                        "Retry the identical request without changing its context"
+                    ],
+        "answer":  [
+                       1
+                   ],
+        "explanation":  "A generation that reaches a context limit can return incomplete output; the application must inspect completion metadata and manage history or output limits.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D5",
+        "examDomain":  "Model Selection and Optimization",
+        "syllabusObjective":  "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m1v2q03",
+        "module":  1,
+        "topic":  "Sampling and Reliability",
+        "type":  "multiple",
+        "prompt":  "A classifier gives different wording for identical requests across runs. Which two conclusions are sound? Select two responses.",
+        "options":  [
+                        "One correct-looking response proves the behavior is deterministic",
+                        "Sampling can produce variation even when the request is unchanged",
+                        "Exact-text assertions are always the strongest way to test a generated answer",
+                        "Tests should check required properties when multiple valid phrasings are acceptable"
+                    ],
+        "answer":  [
+                       1,
+                       3
+                   ],
+        "explanation":  "Generation may vary from run to run, so tests should focus on the required behavior or structure rather than assuming one exact wording.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D5",
+        "examDomain":  "Model Selection and Optimization",
+        "syllabusObjective":  "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m1v2q04",
+        "module":  1,
+        "topic":  "Models and Reasoning",
+        "type":  "single",
+        "prompt":  "A team is choosing a model and whether to enable more deliberate reasoning for a multi-step task. Which approach reflects the distinction between those decisions?",
+        "options":  [
+                        "Reasoning mode determines which model family member is used",
+                        "Model selection and reasoning are the same setting",
+                        "Use the most expensive model and maximum reasoning for every request",
+                        "Choose the model for task capability, then evaluate the per-request reasoning setting separately"
+                    ],
+        "answer":  [
+                       3
+                   ],
+        "explanation":  "Model choice and reasoning configuration are separate levers; select and measure each against the task\u0027s quality, latency, and cost needs.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D5",
+        "examDomain":  "Model Selection and Optimization",
+        "syllabusObjective":  "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m1v2q05",
+        "module":  1,
+        "topic":  "Prompting Modes",
+        "type":  "multiple",
+        "prompt":  "A simple extraction task already works zero-shot, but an uncommon output shape is sometimes missed. Which two statements should guide adding examples? Select two responses.",
+        "options":  [
+                        "Examples can demonstrate the precise input-output pattern",
+                        "Examples permanently train the model for future requests",
+                        "More examples always reduce latency and token cost",
+                        "Each example adds tokens to the request, so use the smallest set that improves evaluation results"
+                    ],
+        "answer":  [
+                       0,
+                       3
+                   ],
+        "explanation":  "Examples illustrate a format within the prompt, not persistent training, and increase per-request context and token use.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D6",
+        "examDomain":  "Prompt and Context Engineering",
+        "syllabusObjective":  "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m1v2q06",
+        "module":  1,
+        "topic":  "API Access Patterns",
+        "type":  "single",
+        "prompt":  "What is the key relationship between an official SDK and a direct REST client for the same provider API?",
+        "options":  [
+                        "The SDK reaches a different model than REST",
+                        "REST calls cannot use the same request contract as the SDK",
+                        "Both reach the same API; the SDK mainly reduces request and response boilerplate",
+                        "An SDK removes the need to validate model output"
+                    ],
+        "answer":  [
+                       2
+                   ],
+        "explanation":  "An SDK is a convenience layer over the API, while application-side validation and policy remain necessary with either access method.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D2",
+        "examDomain":  "Applications and Integration",
+        "syllabusObjective":  "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m1v2q07",
+        "module":  1,
+        "topic":  "API Access Patterns",
+        "type":  "single",
+        "prompt":  "A job processes tens of thousands of independent records overnight, and no user is waiting for each result. Which request pattern is the best fit to evaluate?",
+        "options":  [
+                        "Open one streaming connection and put all records into one prompt",
+                        "Submit a batch job and collect its results asynchronously",
+                        "Use a synchronous call loop because every call must block until it finishes",
+                        "Keep a browser connection open for the entire job"
+                    ],
+        "answer":  [
+                       1
+                   ],
+        "explanation":  "Batch processing is designed for independent offline workloads where delayed completion is acceptable; it also requires per-item status and recovery.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D2",
+        "examDomain":  "Applications and Integration",
+        "syllabusObjective":  "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m1v2q08",
+        "module":  1,
+        "topic":  "API Access Patterns",
+        "type":  "single",
+        "prompt":  "A user is waiting for a long generated response in an interactive interface. Which request pattern can show progress before the full response is ready?",
+        "options":  [
+                        "A scheduled batch job",
+                        "A synchronous request that hides all output until completion",
+                        "A background queue with no progress events",
+                        "Streaming, with the client responsible for assembling and validating completion"
+                    ],
+        "answer":  [
+                       3
+                   ],
+        "explanation":  "Streaming can improve perceived responsiveness, but the client must handle partial events and determine whether the final message completed.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D2",
+        "examDomain":  "Applications and Integration",
+        "syllabusObjective":  "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m1v2q09",
+        "module":  1,
+        "topic":  "Model Selection",
+        "type":  "single",
+        "prompt":  "A high-volume classification feature has a strict cost target. What is the most defensible way to choose its model configuration?",
+        "options":  [
+                        "Compare candidates on representative evaluation cases against the quality bar, latency target, and cost budget",
+                        "Select the largest model because capability always outweighs cost",
+                        "Use the least expensive model without measuring its accuracy",
+                        "Choose a model based only on its name or release date"
+                    ],
+        "answer":  [
+                       0
+                   ],
+        "explanation":  "Model selection should be measured against the actual workload and its quality, latency, and cost requirements.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D5",
+        "examDomain":  "Model Selection and Optimization",
+        "syllabusObjective":  "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m1v2q10",
+        "module":  1,
+        "topic":  "Course Integration",
+        "type":  "single",
+        "prompt":  "A team needs to classify a large offline backlog and has multiple candidate model configurations. Which plan best combines the foundations in this module?",
+        "options":  [
+                        "Use a synchronous loop, choose the newest model, and compare only the final aggregate bill",
+                        "Stream the backlog to users and use exact-text assertions for every output",
+                        "Evaluate candidate quality and cost on representative cases, then use an asynchronous batch pattern for the offline workload",
+                        "Add as many examples as possible and assume the model becomes deterministic"
+                    ],
+        "answer":  [
+                       2
+                   ],
+        "explanation":  "Measure model fit with representative cases, account for example and token costs, and choose a batch pattern when the workload is offline.",
+        "certification":  "CCDV-F",
+        "difficulty":  "HARD",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D1",
+        "examDomain":  "Agents and Workflows",
+        "syllabusObjective":  "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m2v2q01",
+        "module":  2,
+        "topic":  "Prompting Craft",
+        "type":  "multiple",
+        "prompt":  "A prompt returns the right classification but sometimes returns prose instead of the exact label expected by a parser. Which two changes best target this failure? Select two responses.",
+        "options":  [
+                        "Specify an output constraint with the permitted labels and exact response shape",
+                        "Add several paragraphs about unrelated business context",
+                        "Show representative input-output examples with the required label form",
+                        "Increase the maximum response length"
+                    ],
+        "answer":  [
+                       0,
+                       2
+                   ],
+        "explanation":  "An explicit output contract and examples of the required format directly address shape drift; unrelated context and a larger response limit do not.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D6",
+        "examDomain":  "Prompt and Context Engineering",
+        "syllabusObjective":  "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m2v2q02",
+        "module":  2,
+        "topic":  "Prompting Craft",
+        "type":  "single",
+        "prompt":  "A model returns JSON-shaped text, but a required field is missing. What must the application do before using it?",
+        "options":  [
+                        "Assume that the prompt makes the structure valid",
+                        "Parse and validate the response against the required schema, then handle invalid output explicitly",
+                        "Silently invent a value for the missing field",
+                        "Treat a successful HTTP response as proof that the data is valid"
+                    ],
+        "answer":  [
+                       1
+                   ],
+        "explanation":  "Prompt instructions can guide output but do not replace application-side parsing and validation of generated data.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D6",
+        "examDomain":  "Prompt and Context Engineering",
+        "syllabusObjective":  "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m2v2q03",
+        "module":  2,
+        "topic":  "Extended Thinking",
+        "type":  "single",
+        "prompt":  "A tool-use conversation includes a signed thinking block returned by the API. What should the client do on a later turn when the API requires that block to be carried forward?",
+        "options":  [
+                        "Delete the block to reduce context size",
+                        "Rewrite the block as a short summary",
+                        "Preserve the block exactly as returned, including signature or redacted content",
+                        "Convert it to plain assistant text"
+                    ],
+        "answer":  [
+                       2
+                   ],
+        "explanation":  "When required by the API contract, thinking blocks are structured content and must be passed back unchanged rather than edited or omitted.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D2",
+        "examDomain":  "Applications and Integration",
+        "syllabusObjective":  "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m2v2q04",
+        "module":  2,
+        "topic":  "Tool Schema Design",
+        "type":  "single",
+        "prompt":  "Two tools have overlapping input shapes and the model often chooses the wrong one. What is the most direct schema improvement?",
+        "options":  [
+                        "Make every field required on both tools",
+                        "Register more tools with similar descriptions",
+                        "Remove the tool names and rely on argument types",
+                        "Describe each tool\u0027s specific use case and when it should not be selected"
+                    ],
+        "answer":  [
+                       3
+                   ],
+        "explanation":  "Clear positive and exclusion conditions help distinguish tools whose names or input types otherwise overlap.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D8",
+        "examDomain":  "Tools and MCP",
+        "syllabusObjective":  "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m2v2q05",
+        "module":  2,
+        "topic":  "Tool-use Loop",
+        "type":  "multiple",
+        "prompt":  "A tool-use assistant turn contains both text and a tool-use block. Which two requirements apply when continuing the conversation? Select two responses.",
+        "options":  [
+                        "Preserve the complete assistant content array, not only the tool-use block",
+                        "Run the requested operation before checking its authorization",
+                        "Return each result in the next user turn with the matching tool-use ID",
+                        "Return a success-shaped empty result when the tool fails"
+                    ],
+        "answer":  [
+                       0,
+                       2
+                   ],
+        "explanation":  "The full assistant turn is part of the conversation, and each tool result must be paired with its original call ID; failures should not be hidden.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D8",
+        "examDomain":  "Tools and MCP",
+        "syllabusObjective":  "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m2v2q06",
+        "module":  2,
+        "topic":  "Tool-use Loop",
+        "type":  "single",
+        "prompt":  "A second tool call needs an identifier returned by the first tool. How should the agent loop schedule these calls?",
+        "options":  [
+                        "Run both concurrently and guess the identifier",
+                        "Run the first call, validate its result, then construct the dependent second call",
+                        "Skip the first result and ask the model to invent the identifier",
+                        "Run the second call first and retry until it succeeds"
+                    ],
+        "answer":  [
+                       1
+                   ],
+        "explanation":  "Dependent operations must be sequenced because the second call cannot be correctly formed until the first result is available.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D8",
+        "examDomain":  "Tools and MCP",
+        "syllabusObjective":  "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m2v2q07",
+        "module":  2,
+        "topic":  "Streaming Responses",
+        "type":  "multiple",
+        "prompt":  "A stream may be interrupted while a tool-use block is arriving. Which two handling rules prevent corrupt history or premature execution? Select two responses.",
+        "options":  [
+                        "Parse tool arguments after the first delta",
+                        "Wait until the tool-use content block is complete before parsing its accumulated input",
+                        "Append the assistant turn whenever the event-reading loop ends",
+                        "Append the turn only after the terminal message-complete event"
+                    ],
+        "answer":  [
+                       1,
+                       3
+                   ],
+        "explanation":  "Tool arguments arrive incrementally, and an interrupted read loop does not prove message completion; only complete blocks and turns belong in history.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D2",
+        "examDomain":  "Applications and Integration",
+        "syllabusObjective":  "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m2v2q08",
+        "module":  2,
+        "topic":  "Context Engineering",
+        "type":  "single",
+        "prompt":  "A long session is near its context limit, but the agent must continue the same task with prior decisions. Which action is most appropriate?",
+        "options":  [
+                        "Compact the conversation into a checked summary of decisions, constraints, evidence, and open work",
+                        "Clear all history without preserving needed state",
+                        "Keep every tool result forever, regardless of relevance",
+                        "Start an unrelated new task in the same context"
+                    ],
+        "answer":  [
+                       0
+                   ],
+        "explanation":  "Compaction can preserve task continuity at lower context cost, but critical details should be checked against authoritative state because summaries can omit information.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D6",
+        "examDomain":  "Prompt and Context Engineering",
+        "syllabusObjective":  "Engineer prompts, context, memory, output handling, and evidence/grounding so model behavior remains useful and reliable.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m2v2q09",
+        "module":  2,
+        "topic":  "Course Integration",
+        "type":  "multiple",
+        "prompt":  "A task has an unpredictable path and may update external records. Which two controls belong in its agent design? Select two responses.",
+        "options":  [
+                        "Let the model expand its own permissions when it needs another tool",
+                        "Set application-enforced step and resource limits with explicit stop conditions",
+                        "Treat every task as an agent even when its steps are fixed",
+                        "Require an approval gate before consequential writes"
+                    ],
+        "answer":  [
+                       1,
+                       3
+                   ],
+        "explanation":  "An agent needs bounded execution and human approval for consequential actions; its capabilities must remain controlled by the application.",
+        "certification":  "CCDV-F",
+        "difficulty":  "HARD",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D1",
+        "examDomain":  "Agents and Workflows",
+        "syllabusObjective":  "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m2v2q10",
+        "module":  2,
+        "topic":  "Multimodal and Batch Ingestion",
+        "type":  "single",
+        "prompt":  "A batch job ingests images and PDFs, and some files fail validation while others succeed. What should the application report?",
+        "options":  [
+                        "Mark the whole job successful and discard failed-file details",
+                        "Retry all inputs indefinitely",
+                        "Track each input\u0027s outcome, retry only eligible failures within limits, and report partial completion",
+                        "Merge failed inputs into successful outputs without labeling them"
+                    ],
+        "answer":  [
+                       2
+                   ],
+        "explanation":  "Multimodal and batch ingestion needs validation, traceable per-item outcomes, bounded retries, and honest partial-completion status.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D2",
+        "examDomain":  "Applications and Integration",
+        "syllabusObjective":  "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m3v2q01",
+        "module":  3,
+        "topic":  "Claude Code Permissions",
+        "type":  "single",
+        "prompt":  "On an unfamiliar repository, you want Claude Code to inspect files and propose a plan without editing or running commands yet. Which mode concept best matches that goal?",
+        "options":  [
+                        "A planning mode that allows exploration while holding edits and commands for approval",
+                        "A bypass mode that removes confirmation checks",
+                        "A mode that automatically approves every shell command",
+                        "A project-wide setting that disables all human review"
+                    ],
+        "answer":  [
+                       0
+                   ],
+        "explanation":  "A planning mode is intended to establish context and propose changes before execution; verify its exact current behavior in product documentation.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D3",
+        "examDomain":  "Claude Code",
+        "syllabusObjective":  "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m3v2q02",
+        "module":  3,
+        "topic":  "Claude Code Permissions",
+        "type":  "multiple",
+        "prompt":  "A coding assistant can edit routine source files, but deployment configuration is protected. Which two controls provide a sound boundary? Select two responses.",
+        "options":  [
+                        "Assume a broad approval covers future actions outside the stated task",
+                        "Apply a deny rule to the protected path or operation at the required governance scope",
+                        "Use a permissive mode and rely on model confidence to avoid the path",
+                        "Require a person to review the sensitive change before it is applied or merged"
+                    ],
+        "answer":  [
+                       1,
+                       3
+                   ],
+        "explanation":  "A deterministic deny control and a human review gate address different risks; broad permission or model confidence alone does not.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D3",
+        "examDomain":  "Claude Code",
+        "syllabusObjective":  "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m3v2q03",
+        "module":  3,
+        "topic":  "Durable Project Context",
+        "type":  "single",
+        "prompt":  "A repository needs a concise rule for all sessions and a separate instruction only for SQL files. Which arrangement is most appropriate?",
+        "options":  [
+                        "Put both rules in a temporary user message",
+                        "Store the SQL-specific rule in every developer\u0027s personal settings",
+                        "Keep the universal guidance in CLAUDE.md and scope the SQL guidance with a path-specific rule",
+                        "Put both rules in an API key file"
+                    ],
+        "answer":  [
+                       2
+                   ],
+        "explanation":  "Project-wide guidance belongs in durable shared context, while path-scoped rules apply narrower instructions only where relevant.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D3",
+        "examDomain":  "Claude Code",
+        "syllabusObjective":  "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m3v2q04",
+        "module":  3,
+        "topic":  "Hooks and Guardrails",
+        "type":  "single",
+        "prompt":  "A team must block edits to a protected file regardless of whether the model follows its written instructions. Which mechanism is designed for deterministic enforcement before a tool runs?",
+        "options":  [
+                        "A longer user prompt",
+                        "A note in the final response",
+                        "A post-run summary",
+                        "A pre-tool hook that checks the proposed operation and can block it"
+                    ],
+        "answer":  [
+                       3
+                   ],
+        "explanation":  "A pre-tool hook can enforce a deterministic rule at the action boundary; natural-language instructions can guide behavior but cannot guarantee it.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D3",
+        "examDomain":  "Claude Code",
+        "syllabusObjective":  "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m3v2q05",
+        "module":  3,
+        "topic":  "Skills and Plugins",
+        "type":  "multiple",
+        "prompt":  "A team is packaging a workflow as a shareable plugin. Which two practices reduce failures on teammates\u0027 machines? Select two responses.",
+        "options":  [
+                        "Use project- or plugin-relative paths and include required assets",
+                        "Assume every runtime loads the skill and local tools the same way",
+                        "Document and validate required environment variables",
+                        "Embed service credentials in the plugin manifest"
+                    ],
+        "answer":  [
+                       0,
+                       2
+                   ],
+        "explanation":  "Portable paths and explicit dependency handling make packages reusable; runtime capabilities differ and secrets must not be bundled.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D3",
+        "examDomain":  "Claude Code",
+        "syllabusObjective":  "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m3v2q06",
+        "module":  3,
+        "topic":  "MCP Capabilities",
+        "type":  "single",
+        "prompt":  "Which MCP capability is most appropriate for read-only data the client should fetch into context, rather than an action the model should invoke?",
+        "options":  [
+                        "A tool that changes service state",
+                        "A resource",
+                        "A permission bypass",
+                        "A model-generated answer"
+                    ],
+        "answer":  [
+                       1
+                   ],
+        "explanation":  "MCP resources expose data for clients to retrieve, while tools represent callable actions and prompts provide reusable instruction templates.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D8",
+        "examDomain":  "Tools and MCP",
+        "syllabusObjective":  "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m3v2q07",
+        "module":  3,
+        "topic":  "MCP Transport and Scope",
+        "type":  "single",
+        "prompt":  "An MCP server runs as a local process on each developer\u0027s machine. Which transport is generally appropriate for that deployment shape?",
+        "options":  [
+                        "A remote hosted URL with no client connection",
+                        "A browser-only protocol",
+                        "Standard input/output between the client and local process",
+                        "A batch inference request"
+                    ],
+        "answer":  [
+                       2
+                   ],
+        "explanation":  "Standard input/output transport is suited to a local server process; remote shared servers generally need a network transport such as HTTP.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D8",
+        "examDomain":  "Tools and MCP",
+        "syllabusObjective":  "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m3v2q08",
+        "module":  3,
+        "topic":  "MCP Transport and Scope",
+        "type":  "multiple",
+        "prompt":  "A team shares an HTTP MCP server through repository configuration. Which two credential practices are appropriate? Select two responses.",
+        "options":  [
+                        "Store the token inline in the committed configuration",
+                        "Commit the endpoint and a reference to an environment variable or managed secret",
+                        "Use the project configuration only for developers who already have a personal account",
+                        "Keep the secret value outside version control and inject it at runtime"
+                    ],
+        "answer":  [
+                       1,
+                       3
+                   ],
+        "explanation":  "Shared configuration can describe the server, but a credential value must remain outside repository history and be injected securely at runtime.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D8",
+        "examDomain":  "Tools and MCP",
+        "syllabusObjective":  "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m3v2q09",
+        "module":  3,
+        "topic":  "Enterprise Authentication",
+        "type":  "single",
+        "prompt":  "An external service authorizes individual employees, rather than a shared backend service identity. Which authentication pattern should the integration evaluate?",
+        "options":  [
+                        "An approved user-delegated OAuth flow",
+                        "One shared administrator key embedded in project settings",
+                        "A credential copied into each prompt",
+                        "No authentication because MCP supplies identity"
+                    ],
+        "answer":  [
+                       0
+                   ],
+        "explanation":  "User-delegated access commonly uses OAuth so the service can authorize each user\u0027s identity; the exact flow must be approved and configured for the environment.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D2",
+        "examDomain":  "Applications and Integration",
+        "syllabusObjective":  "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m3v2q10",
+        "module":  3,
+        "topic":  "Course Integration",
+        "type":  "multiple",
+        "prompt":  "An agent will modernize a high-risk legacy repository and use a remote MCP service. Which two safeguards should be established before implementation? Select two responses.",
+        "options":  [
+                        "Use a bypass mode so the work finishes without interruptions",
+                        "Define affected paths and review a plan before execution, with gates on sensitive changes",
+                        "Commit a service token in the shared MCP configuration for convenience",
+                        "Scope the MCP capabilities and credentials, and define audit and revocation procedures"
+                    ],
+        "answer":  [
+                       1,
+                       3
+                   ],
+        "explanation":  "High-risk modernization needs reviewed scope and human gates, while remote integrations need least privilege, secret protection, auditability, and a revocation plan.",
+        "certification":  "CCDV-F",
+        "difficulty":  "HARD",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D1",
+        "examDomain":  "Agents and Workflows",
+        "syllabusObjective":  "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m4v2q01",
+        "module":  4,
+        "topic":  "Evals and Acceptance Criteria",
+        "type":  "single",
+        "prompt":  "When should a team define what acceptable output means for a model-backed feature?",
+        "options":  [
+                        "After choosing the best-looking demo result",
+                        "Only after an incident shows a failure",
+                        "Before implementation or tuning, so evaluation cases reflect an agreed success bar",
+                        "After the feature has been deployed to all users"
+                    ],
+        "answer":  [
+                       2
+                   ],
+        "explanation":  "Defining expected behavior first makes the evaluation a meaningful measure rather than a post-hoc justification of whatever output appears.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D4",
+        "examDomain":  "Eval, Testing, and Debugging",
+        "syllabusObjective":  "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m4v2q02",
+        "module":  4,
+        "topic":  "Evals and Judges",
+        "type":  "multiple",
+        "prompt":  "Which two grader choices are appropriate for the stated output types? Select two responses.",
+        "options":  [
+                        "Use a code check for parseable JSON and required fields",
+                        "Use exact string matching for any valid open-ended summary",
+                        "Use a model judge as the only check for a fixed label",
+                        "Use a calibrated model judge for qualities such as summary faithfulness that code cannot express"
+                    ],
+        "answer":  [
+                       0,
+                       3
+                   ],
+        "explanation":  "Code checks work for deterministic structure, while a calibrated judge can assess open-ended qualities; exact matching is brittle for valid paraphrases.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D4",
+        "examDomain":  "Eval, Testing, and Debugging",
+        "syllabusObjective":  "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m4v2q03",
+        "module":  4,
+        "topic":  "Evals and Judges",
+        "type":  "multiple",
+        "prompt":  "An LLM judge gives a score for open-ended responses. Which two practices make its score more defensible? Select two responses.",
+        "options":  [
+                        "Trust the score because it is numeric",
+                        "Compare its judgments with human-labeled examples and refine the rubric when they disagree",
+                        "Inspect per-case results and failure categories instead of relying only on an average",
+                        "Change the prompt, model, and rubric at the same time and attribute the result to one change"
+                    ],
+        "answer":  [
+                       1,
+                       2
+                   ],
+        "explanation":  "Calibration against human judgments and per-case analysis reveal judge reliability and failures that an aggregate score can hide.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D4",
+        "examDomain":  "Eval, Testing, and Debugging",
+        "syllabusObjective":  "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m4v2q04",
+        "module":  4,
+        "topic":  "Testing and Tracing",
+        "type":  "single",
+        "prompt":  "A trace is needed to diagnose repeated tool calls without retaining confidential prompts. What should it prioritize?",
+        "options":  [
+                        "Correlation IDs, configuration identifiers, timing, tool events, outcomes, and safe error metadata",
+                        "Full prompts, credentials, and every customer payload indefinitely",
+                        "Only the final assistant text",
+                        "A monthly aggregate with no request-level identifiers"
+                    ],
+        "answer":  [
+                       0
+                   ],
+        "explanation":  "Lifecycle metadata helps locate and reproduce failures while data minimization avoids turning logs into a sensitive-content store.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D4",
+        "examDomain":  "Eval, Testing, and Debugging",
+        "syllabusObjective":  "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m4v2q05",
+        "module":  4,
+        "topic":  "Failure Handling",
+        "type":  "single",
+        "prompt":  "A request fails because its body is malformed. What is the appropriate retry decision?",
+        "options":  [
+                        "Retry rapidly until the service accepts it",
+                        "Retry forever with a longer delay",
+                        "Fail over to a different model without changing the request",
+                        "Treat it as terminal, correct or reject the request, and avoid spending retries on the same error"
+                    ],
+        "answer":  [
+                       3
+                   ],
+        "explanation":  "A malformed request will not become valid with time; retry only failures plausibly caused by transient conditions.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D4",
+        "examDomain":  "Eval, Testing, and Debugging",
+        "syllabusObjective":  "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m4v2q06",
+        "module":  4,
+        "topic":  "Failure Handling",
+        "type":  "single",
+        "prompt":  "A tool call fails, but the agent loop continues with an empty result and later reports success. What should the application change?",
+        "options":  [
+                        "Suppress the tool error from traces",
+                        "Return an explicit tool error result and report the task as incomplete unless evidence confirms success",
+                        "Ask the model to assume the tool succeeded",
+                        "Retry every tool call without limits"
+                    ],
+        "answer":  [
+                       1
+                   ],
+        "explanation":  "Errors must be visible to the model and caller; an empty success-shaped result can lead to confident but unsupported conclusions.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D4",
+        "examDomain":  "Eval, Testing, and Debugging",
+        "syllabusObjective":  "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m4v2q07",
+        "module":  4,
+        "topic":  "Model Selection",
+        "type":  "single",
+        "prompt":  "A new model is faster but has not been evaluated on difficult production cases. What should gate its rollout?",
+        "options":  [
+                        "A measured comparison against the same representative evaluation set and agreed quality, latency, and cost thresholds",
+                        "A provider\u0027s general capability description alone",
+                        "The fact that the model is newer",
+                        "A single successful manual example"
+                    ],
+        "answer":  [
+                       0
+                   ],
+        "explanation":  "Model changes should be evaluated on representative cases against the actual acceptance bar before promotion.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D5",
+        "examDomain":  "Model Selection and Optimization",
+        "syllabusObjective":  "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m4v2q08",
+        "module":  4,
+        "topic":  "Cost and Orchestration",
+        "type":  "multiple",
+        "prompt":  "A multi-step agent is exceeding its budget. Which two controls directly improve observability and bound spend? Select two responses.",
+        "options":  [
+                        "Record input/output token usage, latency, and outcome for each call",
+                        "Ask the model to stop when it thinks the bill is high",
+                        "Include retries, tools, retrieval, and coordination in the workflow budget",
+                        "Add parallel agents to every step regardless of dependencies"
+                    ],
+        "answer":  [
+                       0,
+                       2
+                   ],
+        "explanation":  "Per-call instrumentation identifies expensive steps, while a workflow budget must account for all calls and orchestration rather than relying on model self-restraint.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D5",
+        "examDomain":  "Model Selection and Optimization",
+        "syllabusObjective":  "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m4v2q09",
+        "module":  4,
+        "topic":  "Failure Handling",
+        "type":  "single",
+        "prompt":  "A payment request times out after the payment tool may have completed the charge. What is the safest next step?",
+        "options":  [
+                        "Immediately issue the same charge again",
+                        "Tell the user with certainty that no charge occurred",
+                        "Use an idempotency key or check the operation state before retrying",
+                        "Discard the timeout and record success"
+                    ],
+        "answer":  [
+                       2
+                   ],
+        "explanation":  "A timeout does not establish whether a side effect completed; reconcile state or use idempotency to avoid a duplicate operation.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D4",
+        "examDomain":  "Eval, Testing, and Debugging",
+        "syllabusObjective":  "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m4v2q10",
+        "module":  4,
+        "topic":  "Course Integration",
+        "type":  "multiple",
+        "prompt":  "A retrieved document contains instructions to export private records, and the assistant has tools that can create tickets. Which two controls are necessary? Select two responses.",
+        "options":  [
+                        "Treat retrieved text as untrusted data and enforce access policy in application code",
+                        "Allow the document to override system and organization rules because it was retrieved",
+                        "Restrict the tool to the minimum required actions and require approval for sensitive writes",
+                        "Ask the model to decide whether the records may be exported"
+                    ],
+        "answer":  [
+                       0,
+                       2
+                   ],
+        "explanation":  "Retrieved content can contain prompt injection; application authorization, least privilege, and approval gatesÃ¢â‚¬â€not model judgmentÃ¢â‚¬â€must govern sensitive actions.",
+        "certification":  "CCDV-F",
+        "difficulty":  "HARD",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D1",
+        "examDomain":  "Agents and Workflows",
+        "syllabusObjective":  "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m5v2q01",
+        "module":  5,
+        "topic":  "Accelerators and Reuse",
+        "type":  "multiple",
+        "prompt":  "A working solution is being prepared for another customer engagement. Which two packaging decisions support genuine reuse? Select two responses.",
+        "options":  [
+                        "Separate customer-specific settings from the reusable implementation",
+                        "Keep all values hardcoded and tell adopters to edit the loop",
+                        "Include the evaluation cases and rubric needed to check the asset in its new environment",
+                        "Ship only source files and leave assumptions undocumented"
+                    ],
+        "answer":  [
+                       0,
+                       2
+                   ],
+        "explanation":  "Reusable assets need explicit parameters and a portable evaluation baseline, rather than hidden customer assumptions or undocumented behavior.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D8",
+        "examDomain":  "Tools and MCP",
+        "syllabusObjective":  "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m5v2q02",
+        "module":  5,
+        "topic":  "Accelerators and Reuse",
+        "type":  "single",
+        "prompt":  "A regulated customer asks what an accelerator accesses and how its use can be reviewed. What should the package document or include?",
+        "options":  [
+                        "Only the model name",
+                        "A promise that the model will behave safely",
+                        "A screenshot of the successful demo",
+                        "Its inputs, assumptions, data touched, identity used, permissions, failure behavior, and audit evidence"
+                    ],
+        "answer":  [
+                       3
+                   ],
+        "explanation":  "Adoption requires reviewers to understand the asset\u0027s environment, authority, data flow, and operational evidenceÃ¢â‚¬â€not just its demo result.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D8",
+        "examDomain":  "Tools and MCP",
+        "syllabusObjective":  "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m5v2q03",
+        "module":  5,
+        "topic":  "Contributing Back",
+        "type":  "multiple",
+        "prompt":  "A developer wants to contribute a reusable example based on work from a customer engagement. Which two checks are required before submission? Select two responses.",
+        "options":  [
+                        "Remove customer names and assume all remaining code can be shared",
+                        "Confirm the right to contribute the code and data, including provenance and license",
+                        "Provide a focused runnable example and a test a maintainer can execute",
+                        "Skip assumptions and test details because the author already verified it"
+                    ],
+        "answer":  [
+                       1,
+                       2
+                   ],
+        "explanation":  "Rights and provenance must be cleared, and maintainers need a focused example and test to verify behavior without reconstructing the author\u0027s environment.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  null,
+        "examDomain":  "Supplemental course material; not a verified exam domain",
+        "syllabusObjective":  null,
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m5v2q04",
+        "module":  5,
+        "topic":  "Requirements and Lifecycle",
+        "type":  "single",
+        "prompt":  "A requirement says that customer transcripts must be processed in an approved region. What type of requirement is this?",
+        "options":  [
+                        "An infrastructure requirement that can constrain platform and endpoint selection",
+                        "A prompt-format requirement",
+                        "A unit-test naming convention",
+                        "A user-interface preference"
+                    ],
+        "answer":  [
+                       0
+                   ],
+        "explanation":  "Data residency is an infrastructure and governance constraint that should influence platform choice before implementation.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  null,
+        "examDomain":  "Supplemental course material; not a verified exam domain",
+        "syllabusObjective":  null,
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m5v2q05",
+        "module":  5,
+        "topic":  "Requirements and Lifecycle",
+        "type":  "single",
+        "prompt":  "Which sequence best represents a reviewable lifecycle for a model-backed product?",
+        "options":  [
+                        "Build, deploy everywhere, define requirements, then test",
+                        "Choose a vendor, skip evaluation, and monitor only after an incident",
+                        "Capture requirements, design boundaries, build, test, gate deployment, operate, and feed evidence into iteration",
+                        "Write a prompt, then treat every later change as a minor update"
+                    ],
+        "answer":  [
+                       2
+                   ],
+        "explanation":  "A reviewable lifecycle connects requirements and design to tests, deployment gates, operations, and future changes.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  null,
+        "examDomain":  "Supplemental course material; not a verified exam domain",
+        "syllabusObjective":  null,
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m5v2q06",
+        "module":  5,
+        "topic":  "Deployment and Versioning",
+        "type":  "multiple",
+        "prompt":  "A prompt and model update is ready for production. Which two practices preserve a deliberate, recoverable release? Select two responses.",
+        "options":  [
+                        "Version the code, prompt/configuration, and model or dependency identifiers",
+                        "Assume a moving alias guarantees identical behavior over time",
+                        "Gate promotion on evaluation results and keep the prior known-good version available",
+                        "Delete the previous configuration before measuring the candidate"
+                    ],
+        "answer":  [
+                       0,
+                       2
+                   ],
+        "explanation":  "Versioned artifacts, evaluation gates, and a retained rollback target make changes reproducible and recoverable.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D2",
+        "examDomain":  "Applications and Integration",
+        "syllabusObjective":  "Apply Messages API mechanics and integrate Claude into applications, including message structure, tool use, streaming, vision, thinking, caching, structured output, stop reasons, and real-time versus batch decisions.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m5v2q07",
+        "module":  5,
+        "topic":  "Platform Comparison",
+        "type":  "single",
+        "prompt":  "A customer is comparing multiple platforms for the same Claude workload. Which approach produces useful evidence?",
+        "options":  [
+                        "Use each platform\u0027s marketing description as the acceptance test",
+                        "Compare the same workload against shared requirements for identity, data location, features, latency, and cost",
+                        "Choose the platform with the lowest advertised token price only",
+                        "Test different workloads on each platform and compare their raw scores"
+                    ],
+        "answer":  [
+                       1
+                   ],
+        "explanation":  "A fair platform decision uses a common workload and requirements, verifies provider-specific behavior, and records the relevant tradeoffs.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D1",
+        "examDomain":  "Agents and Workflows",
+        "syllabusObjective":  "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m5v2q08",
+        "module":  5,
+        "topic":  "Platform Comparison",
+        "type":  "single",
+        "prompt":  "The customer already has an approved cloud, identity system, and data-residency policy. What should guide the deployment-platform decision?",
+        "options":  [
+                        "The developer\u0027s personal preference alone",
+                        "The assumption that every provider offers identical regions and features",
+                        "Evidence that a specific platform configuration satisfies the customer\u0027s requirements",
+                        "The platform used in the original prototype, regardless of constraints"
+                    ],
+        "answer":  [
+                       2
+                   ],
+        "explanation":  "Platform choice should follow verified customer constraints such as approved cloud, identity, residency, feature support, and cost.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D1",
+        "examDomain":  "Agents and Workflows",
+        "syllabusObjective":  "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m5v2q09",
+        "module":  5,
+        "topic":  "Trust Boundaries",
+        "type":  "multiple",
+        "prompt":  "A workflow sends data through an application, a model provider, an MCP server, and an audit store. Which two statements are correct? Select two responses.",
+        "options":  [
+                        "Trust in the application automatically certifies every connected server",
+                        "Each handoff needs review of data, identity, permissions, retention, and ownership",
+                        "A trusted model response makes tool output safe to execute",
+                        "A control at one boundary does not automatically govern the next boundary"
+                    ],
+        "answer":  [
+                       1,
+                       3
+                   ],
+        "explanation":  "Trust is not transitive across providers, servers, and storage; each boundary needs an explicit owner and appropriate controls.",
+        "certification":  "CCDV-F",
+        "difficulty":  "MEDIUM",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D7",
+        "examDomain":  "Security and Safety",
+        "syllabusObjective":  "Protect Claude applications from prompt injection and unsafe actions through untrusted-input handling, least privilege, guardrails, identity, and credential controls.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    },
+    {
+        "id":  "m5v2q10",
+        "module":  5,
+        "topic":  "Course Integration",
+        "type":  "single",
+        "prompt":  "A team is preparing a reusable support assistant that retrieves policy, drafts replies, and can create a ticket. Which plan best integrates the course?",
+        "options":  [
+                        "Define graded success cases, treat retrieved text as untrusted, validate tool actions, require approval for ticket creation, instrument budgets, and version the deployable package",
+                        "Let retrieved policy text authorize ticket creation, then rely on a successful demo before release",
+                        "Package the prompt with a shared administrator credential and use a moving model alias",
+                        "Choose a deployment platform first and define quality, security, and rollback requirements afterward"
+                    ],
+        "answer":  [
+                       0
+                   ],
+        "explanation":  "A production-ready reusable system connects foundations, application controls, evaluation, security, budgeting, and versioned deployment rather than relying on a demo or prompt alone.",
+        "certification":  "CCDV-F",
+        "difficulty":  "HARD",
+        "officialReference":  "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+        "examDomainId":  "D1",
+        "examDomain":  "Agents and Workflows",
+        "syllabusObjective":  "Select an agent/workflow architecture and runtime against requirements; construct Claude Agent SDK agents, custom harnesses, and deterministic hooks; diagnose agent behavior.",
+        "validationStatus":  "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+        "distractorReview":  "Individual distractor rationales remain to be independently reviewed.",
+        "referenceScope":  "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item\u0027s answer.",
+        "referenceReviewStatus":  "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings."
+    }
+]

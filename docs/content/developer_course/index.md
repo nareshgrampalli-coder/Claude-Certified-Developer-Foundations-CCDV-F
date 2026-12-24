@@ -37,3 +37,9 @@ Design a support assistant that retrieves policy material, drafts a response, an
 The cumulative mock exam draws from all five module banks with equal representation, including course-integration scenarios. Use it after the capstone to check both individual concepts and their connections across design, implementation, production readiness, and reuse.
 
 This material is an independent learning resource, not official Anthropic training or a guarantee of exam coverage. API features, model capabilities, and product behavior change; use current official documentation when implementing.
+
+## Official preparation and technical references
+
+Anthropic's [Partner Academy CCDV-F prep course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) is a separate official resource. Its current page describes five lessons corresponding to these broad topics and lists recommended prerequisite courses. This repository is independently authored and does not replace that course or the official exam guide. The current guide links and any unresolved version mismatch are tracked in the repository's [verified source record](https://github.com/nareshgrampalli-coder/Claude-Certified-Developer-Foundations-CCDV-F/blob/main/research/verified_sources.json).
+
+For implementation, use the [Claude Platform documentation](https://platform.claude.com/docs/en/home), the [Claude Code documentation](https://code.claude.com/docs/en/overview), and the [Model Context Protocol specification](https://modelcontextprotocol.io/specification/2026-07-28). Check migration notes for version-specific API behavior.

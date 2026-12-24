@@ -4,7 +4,11 @@
   "source_material": "docs/course/CCDV-F.docx",
   "inputs": {
     "question_bank": "docs/content/question_bank.json",
-    "official_exam_guide": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf"
+    "official_exam_guide_listing": "https://anthropic-partners.skilljar.com/page/partner-certifications",
+    "currently_listed_exam_guide": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1783542875/Claude+Certified+Developer+%E2%80%93+Foundations+Exam+Guide.pdf",
+    "updated_exam_guide_candidate": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "official_prep_course": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations",
+    "messages_api_migration_guide": "https://platform.claude.com/docs/en/api/migration-2026-10-21"
   },
   "outputs": [
     "output/CCDV-F_Updated_Course_Material.docx",

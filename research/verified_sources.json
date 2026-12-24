@@ -20,7 +20,8 @@
       "source_type": "Official Anthropic Partner Academy",
       "verified_information": [
         "The program lists Claude Certified Developer - Foundations as an Anthropic certification.",
-        "The listing links the CCDV-F certification page and the exam guide."
+        "The listing links the CCDV-F certification page, the official prep course, and an exam-guide PDF.",
+        "As fetched on 2026-12-24, the guide PDF linked by this page is a different file from the separately located PDF labeled updated Dec 7, 2026."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
@@ -35,21 +36,86 @@
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
     {
-      "title": "Claude Certified Developer - Foundations Exam Guide (updated Dec 7, 2026)",
-      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-      "publication_date": "Updated Dec 7, 2026 (as identified in the published file name)",
-      "source_type": "Exam guide distributed through the Anthropic Partner Academy content CDN",
+      "title": "Claude Certified Developer - Foundations Exam Guide (PDF currently linked by the Academy table)",
+      "url": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1783542875/Claude+Certified+Developer+%E2%80%93+Foundations+Exam+Guide.pdf",
+      "publication_date": null,
+      "source_type": "PDF linked by the official Anthropic Partner Academy certification table",
       "verified_information": [
-        "The search-indexed guide reports 70 items: 60 scored and 10 unscored.",
-        "The search-indexed guide reports a 120-minute duration and multiple-choice/multiple-response items.",
-        "The eight updated domains and weights are Agents and Workflows 17%, Applications and Integration 20%, Claude Code 8%, Eval, Testing, and Debugging 10%, Model Selection and Optimization 12%, Prompt and Context Engineering 15%, Security and Safety 8%, and Tools and MCP 10%."
+        "The current certification table links to this PDF URL.",
+        "The PDF response metadata reports a creation date of 2026-07-08; the PDF body was not text-extracted."
       ],
-      "verification_status": "Domain-level facts checked against search-indexed guide text and the official Academy guide listing. Full PDF text extraction failed; use the PDF directly to verify detailed objectives before making objective-level claims."
+      "verification_status": "Link and PDF metadata checked on 2026-12-24; exam content not verified"
+    },
+    {
+      "title": "Claude Certified Developer - Foundations Prep Course",
+      "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations",
+      "publication_date": null,
+      "source_type": "Official Anthropic Partner Academy course page",
+      "verified_information": [
+        "The page describes five lessons corresponding to MSO Foundations; Production-Grade Prompting, Agents and Tool Use; Claude Code, MCP and Integration; Production Engineering, Evals and Security; and Accelerators and IP Contribution.",
+        "The page lists eight course learning outcomes and recommends prerequisite Partner Academy courses; these are preparation-course details, not a substitute for the exam blueprint.",
+        "The page describes this as a free prep course."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Certified Developer - Foundations Exam Guide (PDF labeled updated Dec 7, 2026; edition not reconciled)",
+      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "publication_date": "The filename says updated Dec 7, 2026; PDF metadata reports creation on 2026-11-17.",
+      "source_type": "PDF on the Anthropic Partner Academy content CDN; not linked by the certification table fetched on 2026-12-24",
+      "verified_information": [
+        "Search-indexed text from this PDF reports 70 items: 60 scored and 10 unscored, a 120-minute duration, and multiple-choice/multiple-response items.",
+        "Search-indexed text reports eight domains and weights: Agents and Workflows 17%, Applications and Integration 20%, Claude Code 8%, Eval, Testing, and Debugging 10%, Model Selection and Optimization 12%, Prompt and Context Engineering 15%, Security and Safety 8%, and Tools and MCP 10%.",
+        "Search-indexed extracts contain domain-level objective language, but do not establish that the current certification-table PDF has been replaced by this file."
+      ],
+      "verification_status": "The direct PDF URL and metadata were retrieved; content was available only through search-indexed extracts. The current Academy certification table links a different PDF. Treat edition, fine-grained objectives, and exam facts as provisional until the files are reconciled."
+    },
+    {
+      "title": "Using the Messages API - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The Messages API is stateless by default; clients send conversation history and preserve returned assistant content blocks when continuing a turn.",
+        "The current documentation identifies API version 2026-10-21 and documents response stop reasons."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Migrating to API version 2026-10-21 - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/api/migration-2026-10-21",
+      "publication_date": "API version 2026-10-21",
+      "source_type": "Official Anthropic API migration documentation",
+      "verified_information": [
+        "The migration guide documents breaking changes and upgrade requirements for the Messages API and supported SDKs.",
+        "The Messages API documentation states that requests using version 2026-10-21 must omit temperature, top_p, and top_k; sending any of these parameters returns HTTP 400 for every model."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Code Overview - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/overview",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The current documentation covers Claude Code across terminal, IDE, desktop, browser, and other supported surfaces."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Model Context Protocol Specification",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28",
+      "publication_date": "2026-07-28",
+      "source_type": "Official Model Context Protocol specification",
+      "verified_information": [
+        "The specification version is 2026-07-28 and describes MCP hosts, clients, servers, resources, prompts, tools, and security considerations."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
     }
   ],
   "unverified_information": [
-    "The updated guide's exact version string was not confirmed from extracted PDF text.",
-    "The updated guide's exact individual skill/objective statements were not exhaustively extracted.",
-    "The 720 scaled passing score and 100-1000 scale were found in indexed results but were not independently confirmed from readable official PDF text; treat as REVIEW REQUIRED until the guide can be read directly."
+    "The Academy certification table links a different exam-guide PDF than the separately located file labeled updated Dec 7, 2026; which file is the current exam authority is unresolved.",
+    "The candidate updated guide's exact version string and full objective text were not confirmed by complete PDF extraction.",
+    "The 720 scaled passing score and 100-1000 scale appear in third-party search results but were not confirmed in readable official guide text; do not rely on them until verified directly with Anthropic."
   ]
 }

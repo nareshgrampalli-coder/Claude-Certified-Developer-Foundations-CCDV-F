@@ -2,11 +2,14 @@
   "certification": "Claude Certified Developer - Foundations",
   "exam_code": "CCDV-F",
   "guide": {
-    "title": "Claude Certified Developer - Foundations Exam Guide (updated Dec 7, 2026)",
-    "version": "Not confirmed from extracted guide text",
-    "effective_date": "2026-12-07",
+    "title": "Claude Certified Developer - Foundations Exam Guide (Dec 7, 2026 updated-file candidate)",
+    "version": "NOT VERIFIED; no version string confirmed from complete PDF text",
+    "effective_date": "Not independently confirmed; the candidate filename says updated Dec 7, 2026",
     "verified_date": "2026-12-24",
-    "status": "Official guide located; domain weights and exam format verified from its published search-indexed text. Full sub-objective extraction remains incomplete."
+    "official_listing_url": "https://anthropic-partners.skilljar.com/page/partner-certifications",
+    "currently_listed_pdf_url": "https://everpath-course-content.s3-accelerate.amazonaws.com/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1783542875/Claude+Certified+Developer+%E2%80%93+Foundations+Exam+Guide.pdf",
+    "updated_file_candidate_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "status": "The current Partner Academy certification table links a different PDF from the separately located file labeled updated Dec 7, 2026. Search-indexed text from the updated-file candidate supports the recorded exam format and domain weights, but the current edition and complete objective text remain unresolved."
   },
   "exam_format": {
     "items_total": 70,
@@ -18,10 +21,10 @@
       "multiple-response; the number of required selections is stated per item"
     ],
     "passing_score": null,
-    "passing_score_status": "NOT VERIFIED from readable official guide text. Search-indexed results report 720 on a 100-1000 scale; confirm directly in the current guide before exam-day use.",
-    "status": "Item counts, duration, and item types were checked against search-indexed updated-guide text; confirm directly against the current official guide before exam-day use."
+    "passing_score_status": "NOT VERIFIED from readable official guide text. Third-party search results report 720 on a 100-1000 scale, but this was not confirmed in an accessible official source.",
+    "status": "Item counts, duration, and item types are supported by search-indexed text from the updated-file candidate. The current official listing links a different PDF, so confirm the current edition and pattern directly before exam-day use."
   },
-  "domain_weights": "Official weights for the updated guide; sum to 100%.",
+  "domain_weights": "Weights reported by search-indexed text from the updated-file candidate; sum to 100%. Current-edition reconciliation remains open.",
   "domains": [
     {
       "id": "D1",
@@ -99,8 +102,24 @@
   "supplemental_course_material": [
     "Module 5: Accelerators and IP Contribution is valuable supplemental learning; do not imply that it is an official exam domain unless a verified guide objective maps to it."
   ],
+  "official_preparation_course": {
+    "title": "Claude Certified Developer - Foundations Prep Course",
+    "url": "https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations",
+    "verified_date": "2026-12-24",
+    "status": "The official Partner Academy page describes five lessons corresponding to the broad topics in this independent course and lists recommended prerequisites. These are preparation-course details, not a replacement for the exam blueprint."
+  },
+  "technical_compatibility_notes": [
+    {
+      "topic": "Messages API sampling parameters",
+      "api_version": "2026-10-21",
+      "verified_date": "2026-12-24",
+      "status": "Requests using this API version must omit temperature, top_p, and top_k; the current documentation says these parameters return HTTP 400 for every model.",
+      "source": "https://platform.claude.com/docs/en/api/migration-2026-10-21"
+    }
+  ],
   "limitations": [
-    "The public Anthropic Partner Academy page links the CCDV-F guide, and an updated Dec 7 guide copy was located on its published content CDN.",
-    "The updated guide PDF could not be fully text-extracted in this environment. The eight domain names, weights, item counts, duration, and broad scope are recorded from the PDF's search-indexed content; fine-grained sub-objectives are not claimed as exhaustively verified."
+    "The Partner Academy certification table currently links a PDF different from the separately located Dec 7 updated-file candidate. Reconcile this source conflict before claiming the candidate is the current exam guide.",
+    "The updated-file candidate could not be fully text-extracted. The eight domain names, weights, item counts, duration, and broad scope are recorded from its search-indexed content; fine-grained sub-objectives are not claimed as exhaustively verified.",
+    "The passing score is not verified from readable official guide text."
   ]
 }

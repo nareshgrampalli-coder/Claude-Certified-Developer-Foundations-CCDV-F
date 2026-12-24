@@ -26,12 +26,13 @@ Execute these stages in order. Keep the outputs traceable from research to cours
 
 1. Verify the latest publicly available official CCDV-F examination information before changing course content.
 2. Prioritize official Anthropic certification and examination pages, Anthropic Academy, developer documentation, technical guides, release notes, and announcements. Use reputable supplementary sources only when needed and label them as supplementary.
-3. Record each source title, URL, publication date when available, verification date, and the specific information verified in `research/verified_sources.json` and the research report.
-4. Verify the official certification name, exam code and version, objectives/domains, weightings, question formats, question count, duration, passing requirements, technologies, preparation resources, and announced changes when published.
-5. Never invent or infer official exam requirements. Mark unavailable facts `NOT VERIFIED`; do not present unofficial patterns as official. If browsing is unavailable, state that limitation and do not claim information is current.
-6. Read and inventory the entire `docs/course/CCDV-F.docx`, including chapters, topics, examples, code, tables, questions, answers, and references. Process it in manageable sections if necessary.
-7. Preserve accurate material; identify outdated, inaccurate, incomplete, duplicate, off-syllabus, or unsupported material and gaps against verified objectives.
-8. Update `research/syllabus.json` and create a coverage matrix with domain, objective ID and description, official weighting if available, source section, coverage classification, gaps, required updates, and verification source. Use `FULLY COVERED`, `PARTIALLY COVERED`, `NOT COVERED`, `OUTDATED`, and `UNVERIFIED`. A brief mention is not full coverage.
+3. Use the official Partner Academy certification listing and prep-course pages as current references. If the listing links a different guide from a separately located updated copy, record both URLs and the discrepancy; do not call either the current version until the evidence reconciles them.
+4. Record each source title, URL, publication date when available, verification date, and the specific information verified in `research/verified_sources.json` and the research report.
+5. Verify the official certification name, exam code and version, objectives/domains, weightings, question formats, question count, duration, passing requirements, technologies, preparation resources, and announced changes when published.
+6. Never invent or infer official exam requirements. Mark unavailable facts `NOT VERIFIED`; do not present unofficial patterns as official. If browsing is unavailable, state that limitation and do not claim information is current.
+7. Read and inventory the entire `docs/course/CCDV-F.docx`, including chapters, topics, examples, code, tables, questions, answers, and references. Process it in manageable sections if necessary.
+8. Preserve accurate material; identify outdated, inaccurate, incomplete, duplicate, off-syllabus, or unsupported material and gaps against verified objectives. Check current API migration guides before reusing version-sensitive request parameters or examples.
+9. Update `research/syllabus.json` and create a coverage matrix with domain, objective ID and description, official weighting if available, source section, coverage classification, gaps, required updates, and verification source. Use `FULLY COVERED`, `PARTIALLY COVERED`, `NOT COVERED`, `OUTDATED`, and `UNVERIFIED`. A brief mention is not full coverage.
 
 ### 2. Content generation
 
