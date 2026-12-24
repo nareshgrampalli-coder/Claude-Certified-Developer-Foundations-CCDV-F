@@ -132,15 +132,21 @@ Validation for this update: all 12 JavaScript regression tests passed using VS C
 
 ### Provisional coverage gaps
 
-All eight domains remain **PARTIALLY COVERED**. The version 1.1 skills now have lesson mappings, but the different version 1.0 objectives have not been mapped and the governing edition is unresolved. The most useful remaining work is:
+All eight domains remain **PARTIALLY COVERED**. The 24 version 1.1 skills are mapped to lesson sections, but those mappings do not establish complete coverage. The version 1.0 objectives have not been mapped, and the governing guide edition is unresolved.
 
-- **D1 — Agents and Workflows:** Add runnable SDK/hook and trace-diagnosis exercises.
-- **D2 — Applications and Integration:** Add surface/session and Files API examples, and review integration-error scenarios.
-- **D3 — Claude Code:** Add a version-specific CLI/headless and extension-packaging lab.
-- **D4 — Eval, Testing, and Debugging:** Add worked traces for under-acting, refusal, and context loss.
-- **D5 — Model Selection and Optimization:** Add layered/rolling-cache diagnostics using measured usage and current pricing.
-- **D6 — Prompt and Context Engineering:** Add defensive-parsing practice and a question-bank item on citations and missing evidence.
-- **D7 — Security and Safety:** Add synthetic adversarial and credential-handling scenarios.
-- **D8 — Tools and MCP:** Add a runnable MCP server lab and a question-bank item comparing capability mechanisms.
+The skill IDs below are **local traceability labels**, not official Anthropic objective IDs.
 
-See the [24-skill traceability matrix](research/syllabus.json) and [source notes](research/verified_sources.json). Illustrative question mappings are not exhaustive or answer validation; all keyed answers and distractor rationales still require independent review.
+| Domain | Local skills | Remaining work |
+| --- | --- | --- |
+| D1 — Agents and Workflows | D1.1–D1.3 | Add an audit-constrained orchestrator/subagent example, a runnable SDK/hook exercise, and isolation/termination failure traces. |
+| D2 — Applications and Integration | D2.1–D2.4 | Exercise Messages and Files API contracts and failures; compare application surfaces and sessions; add an environment-specific CI example. |
+| D3 — Claude Code | D3.1–D3.2 | Add a version-specific CLI/headless and built-in-command lab, plus a runnable extension-packaging exercise. |
+| D4 — Eval, Testing, and Debugging | D4.1–D4.2 | Calibrate a judge against reviewed labels and add traces for under-acting, refusal, and context loss. |
+| D5 — Model Selection and Optimization | D5.1–D5.3 | Exercise model and effort settings, compare releases and rollback thresholds, and diagnose layered/rolling cache usage and cost. |
+| D6 — Prompt and Context Engineering | D6.1–D6.4 | Compare context-management traces, document prompt regression, test defensive parsing, and add a citation/not-found bank question. |
+| D7 — Security and Safety | D7.1–D7.3 | Test synthetic adversarial cases and allowed/denied hooks; add a scenario covering service, admin, and client-exposed credentials. |
+| D8 — Tools and MCP | D8.1–D8.3 | Exercise tool response shaping, build and test an MCP server/client lab, and add a capability-selection bank question. |
+
+**Cross-cutting review:** Reconcile the guide editions and map the version 1.0 objectives. Of the 50 bank items, 47 have provisional domain tags and three are supplemental; all keyed answers, distractor rationales, and mappings still require independent review. No direct illustrative bank item was identified for D6.4 or D8.3 in the current mapping pass.
+
+See the [24-skill traceability matrix](research/syllabus.json), [coverage workbook](output/CCDV-F_Syllabus_Coverage.xlsx), and [source notes](research/verified_sources.json). Illustrative question mappings are not exhaustive or answer validation.
