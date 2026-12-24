@@ -811,39 +811,39 @@
     "module": 3,
     "topic": "Claude Code Permissions",
     "type": "single",
-    "prompt": "On an unfamiliar repository, you want Claude Code to inspect files and propose a plan without editing or running commands yet. Which mode concept best matches that goal?",
+    "prompt": "In a new repository, you want Claude Code to explore and produce a plan without editing files. Read-only exploration is acceptable. Which permission mode should you start with?",
     "options": [
-      "A planning mode that allows exploration while holding edits and commands for approval",
-      "A bypass mode that removes confirmation checks",
-      "A mode that automatically approves every shell command",
-      "A project-wide setting that disables all human review"
+      "Plan mode",
+      "Bypass mode, which skips permission prompts",
+      "Auto mode, which uses a classifier instead of routine prompts",
+      "Accept-edits mode, which approves changes in the working directory"
     ],
     "answer": [
       0
     ],
-    "explanation": "A planning mode is intended to establish context and propose changes before execution; verify its exact current behavior in product documentation.",
+    "explanation": "Plan mode supports codebase exploration and planning without edits; depending on version and settings, commands may still be allowed after the applicable review. Check the current mode behavior before relying on it.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://code.claude.com/docs/en/permission-modes",
     "examDomainId": "D3",
     "examDomain": "Claude Code",
-    "syllabusObjective": "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+    "syllabusObjective": "Operate Claude Code surfaces, sessions, instructions, settings, modes, and commands.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
+    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "A bypass mode removes confirmation controls instead of holding edits and commands for approval."
+        "whyIncorrect": "Bypass mode skips prompts; it is not the mode for controlled exploration and planning."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Automatically approving every shell command permits execution rather than limiting the session to exploration and planning."
+        "whyIncorrect": "Auto mode uses a classifier for actions rather than providing the planning-only workflow described."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Disabling all human review is the opposite of reviewing a plan before actions occur."
+        "whyIncorrect": "Accept-edits mode approves edits in scope instead of holding file changes for review."
       }
     ]
   },
@@ -854,34 +854,34 @@
     "type": "multiple",
     "prompt": "A coding assistant can edit routine source files, but deployment configuration is protected. Which two controls provide a sound boundary? Select two responses.",
     "options": [
-      "Assume a broad approval covers future actions outside the stated task",
-      "Apply a deny rule to the protected path or operation at the required governance scope",
-      "Use a permissive mode and rely on model confidence to avoid the path",
-      "Require a person to review the sensitive change before it is applied or merged"
+      "Trust Claude to follow the prompt",
+      "Add a scoped deny rule to settings",
+      "Use bypass mode for fewer interruptions",
+      "Require human review before release"
     ],
     "answer": [
       1,
       3
     ],
-    "explanation": "A deterministic deny control and a human review gate address different risks; broad permission or model confidence alone does not.",
+    "explanation": "A scoped deny rule is enforced by Claude Code, and a human review gate controls the sensitive release. A prompt or permissive mode alone does not enforce the boundary.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://code.claude.com/docs/en/permissions",
     "examDomainId": "D3",
     "examDomain": "Claude Code",
-    "syllabusObjective": "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+    "syllabusObjective": "Operate Claude Code surfaces, sessions, instructions, settings, modes, and commands.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
+    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A broad approval for one task does not safely authorize future actions outside its stated scope."
+        "whyIncorrect": "A prompt asks for behavior but does not enforce a protected-path boundary."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Model confidence is not a deterministic access boundary and cannot reliably protect a sensitive path."
+        "whyIncorrect": "Bypass mode reduces prompts and does not provide the required path restriction."
       }
     ]
   },
@@ -890,39 +890,39 @@
     "module": 3,
     "topic": "Durable Project Context",
     "type": "single",
-    "prompt": "A repository needs a concise rule for all sessions and a separate instruction only for SQL files. Which arrangement is most appropriate?",
+    "prompt": "A project wants durable guidance for every session and an extra rule that applies only to SQL files. Which design matches Claude Code's instruction mechanisms?",
     "options": [
-      "Put both rules in a temporary user message",
-      "Store the SQL-specific rule in every developer's personal settings",
-      "Keep the universal guidance in CLAUDE.md and scope the SQL guidance with a path-specific rule",
-      "Put both rules in an API key file"
+      "Repeat a user prompt in every task",
+      "Store both rules as environment variables",
+      "Use CLAUDE.md plus a path-scoped SQL rule",
+      "Put both rules in a shared settings JSON file"
     ],
     "answer": [
       2
     ],
-    "explanation": "Project-wide guidance belongs in durable shared context, while path-scoped rules apply narrower instructions only where relevant.",
+    "explanation": "A project CLAUDE.md supplies durable project guidance, while a path-scoped rule can load only for matching SQL files. Settings and environment variables are not substitutes for instruction files.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://code.claude.com/docs/en/memory",
     "examDomainId": "D3",
     "examDomain": "Claude Code",
-    "syllabusObjective": "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+    "syllabusObjective": "Operate Claude Code surfaces, sessions, instructions, settings, modes, and commands.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
+    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A temporary message is not durable shared guidance for future repository sessions."
+        "whyIncorrect": "Repeated prompts are not durable project guidance and are easy to omit."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Personal settings are not a shared repository rule and do not scope the instruction to SQL files."
+        "whyIncorrect": "Environment variables configure runtime behavior; they are not the project instruction mechanism."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "An API key file is for credentials, not project instructions, and mixes unrelated concerns."
+        "whyIncorrect": "A settings file controls Claude Code configuration; use instruction files for this prose and path-specific guidance."
       }
     ]
   },
@@ -933,37 +933,37 @@
     "type": "single",
     "prompt": "A team must block edits to a protected file regardless of whether the model follows its written instructions. Which mechanism is designed for deterministic enforcement before a tool runs?",
     "options": [
-      "A longer user prompt",
-      "A note in the final response",
-      "A post-run summary",
-      "A pre-tool hook that checks the proposed operation and can block it"
+      "Add a note to the user prompt",
+      "Put the rule in the final answer",
+      "Review the resulting diff after execution",
+      "Use a PreToolUse hook"
     ],
     "answer": [
       3
     ],
-    "explanation": "A pre-tool hook can enforce a deterministic rule at the action boundary; natural-language instructions can guide behavior but cannot guarantee it.",
+    "explanation": "A PreToolUse hook can return a deny decision before a matching tool action runs; a prompt or post-run review cannot guarantee that the action is blocked.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://code.claude.com/docs/en/hooks",
     "examDomainId": "D3",
     "examDomain": "Claude Code",
-    "syllabusObjective": "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+    "syllabusObjective": "Select, author, validate, and package appropriate Claude Code extension mechanisms.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
+    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Natural-language prompts can guide behavior but cannot guarantee that a protected edit is blocked."
+        "whyIncorrect": "A prompt can guide the model but cannot guarantee that a tool call is blocked."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "A note written after the operation cannot prevent the edit from happening."
+        "whyIncorrect": "A final response is produced after the decision and cannot prevent the action."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A post-run summary occurs after the tool action and is not a pre-execution control."
+        "whyIncorrect": "A post-run summary happens after the tool action."
       }
     ]
   },
@@ -974,10 +974,10 @@
     "type": "multiple",
     "prompt": "A team is packaging a workflow as a shareable plugin. Which two practices reduce failures on teammates' machines? Select two responses.",
     "options": [
-      "Use project- or plugin-relative paths and include required assets",
-      "Assume every runtime loads the skill and local tools the same way",
-      "Document and validate required environment variables",
-      "Embed service credentials in the plugin manifest"
+      "Use relative paths and include required assets",
+      "Assume every runtime loads the package identically",
+      "Document and check required environment variables",
+      "Embed credentials in the plugin manifest"
     ],
     "answer": [
       0,
@@ -986,22 +986,22 @@
     "explanation": "Portable paths and explicit dependency handling make packages reusable; runtime capabilities differ and secrets must not be bundled.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://code.claude.com/docs/en/plugins/create",
     "examDomainId": "D3",
     "examDomain": "Claude Code",
-    "syllabusObjective": "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
+    "syllabusObjective": "Select, author, validate, and package appropriate Claude Code extension mechanisms.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
+    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Runtime loading and available tools can differ, so portability requires checking rather than assuming equivalence."
+        "whyIncorrect": "Skill loading and available tools can vary by surface and environment, so verify rather than assume."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Bundled credentials can leak through the plugin and should be injected securely at runtime."
+        "whyIncorrect": "Credentials in a distributed manifest can be exposed; inject secrets at runtime."
       }
     ]
   },
@@ -2687,5 +2687,84 @@
       }
     ],
     "skill": "D2.4"
+  },
+  {
+    "id": "d3q01",
+    "module": 3,
+    "topic": "Claude Code CLI",
+    "type": "single",
+    "prompt": "A CI step must send a new prompt to the latest conversation in the current directory and exit without an interactive UI. Which invocation matches the documented CLI pattern?",
+    "options": [
+      "Run `claude --continue` without a prompt",
+      "Use `claude -c -p \"Check for type errors\"`",
+      "Run `/resume` as a shell command",
+      "Use `claude -r -p \"Check for type errors\"` without a session ID"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "`-c` continues the most recent conversation in the current directory and `-p` runs non-interactively. Resuming by ID requires a session identifier, and `/resume` is an in-session command.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://code.claude.com/docs/en/cli-reference",
+    "examDomainId": "D3",
+    "examDomain": "Claude Code",
+    "syllabusObjective": "Operate Claude Code surfaces, sessions, instructions, settings, modes, and commands.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
+    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "This continues a session interactively and supplies no new prompt to a non-interactive run."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A slash command is entered inside a Claude Code session, not as the CLI invocation for this job."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Resuming by ID or name requires a session identifier; -c is the latest-conversation form."
+      }
+    ]
+  },
+  {
+    "id": "d3q02",
+    "module": 3,
+    "topic": "Plugin Packaging",
+    "type": "multiple",
+    "prompt": "A developer wants to validate a local plugin and load it for a one-session smoke test without publishing it. Which two commands should they use? Select two responses.",
+    "options": [
+      "Run `claude plugin validate --strict ./my-plugin`",
+      "Start with `claude --plugin-dir ./my-plugin`",
+      "Publish it to a marketplace before any local test",
+      "Put `plugin.json` in `skills/` and run that directory"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "The plugin CLI can validate a local directory and `--plugin-dir` loads that plugin for one session. A marketplace is not required for local testing, and the manifest belongs under `.claude-plugin/`.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://code.claude.com/docs/en/plugins/create",
+    "examDomainId": "D3",
+    "examDomain": "Claude Code",
+    "syllabusObjective": "Select, author, validate, and package appropriate Claude Code extension mechanisms.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "This official Claude Code reference supports the product behavior tested. D3 skill IDs are local traceability labels; domain mapping and answer/distractor review remain provisional.",
+    "referenceReviewStatus": "Official product documentation checked on 2026-12-24; certification skill mapping and independent answer/distractor review remain pending.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Marketplace publication is for distribution and is not required for local validation or loading."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The manifest belongs under .claude-plugin/; the skill file belongs under the plugin root in skills/."
+      }
+    ]
   }
 ]

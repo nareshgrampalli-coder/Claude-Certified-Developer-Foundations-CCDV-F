@@ -24,7 +24,7 @@ You receive pass or fail, a scaled score, and the percentage correct in each dom
 | --- | --- | --- |
 | D1 Agents and Workflows | 17% | [Domain 1 guide](domain-01-agents-workflows.md) |
 | D2 Applications and Integration | 20% | [Domain 2 guide](domain-02-applications-integration.md) |
-| D3 Claude Code | 8% | Being prepared |
+| D3 Claude Code | 8% | [Domain 3 guide](domain-03-claude-code.md) |
 | D4 Eval, Testing, and Debugging | 10% | Being prepared |
 | D5 Model Selection and Optimization | 12% | Being prepared |
 | D6 Prompt and Context Engineering | 15% | Being prepared |
@@ -73,6 +73,21 @@ Order of permission checks in the SDK: hooks, deny, ask, mode, allow, `canUseToo
 
 Current SDK major versions send the API key as `Authorization: Bearer`; direct HTTP can use that or the legacy `x-api-key` header. Error retries are bounded, follow `retry-after` and `x-should-retry`, and never turn a refusal or invalid request into success.
 
+## Domain 3 revision: Claude Code
+
+| If the question says | Think |
+| --- | --- |
+| A local setting works but a CI or cloud run behaves differently | Check the surface, settings source, working directory, and credentials that actually loaded |
+| Project and user settings both set the same ordinary key | Managed, `--settings`, local project, shared project, user; check list merging and key-specific environment behavior |
+| The request says "must block" | Use a deny rule or a `PreToolUse` hook, not `CLAUDE.md` prose |
+| A repository has both `AGENTS.md` and project `CLAUDE.md` | By default the project `CLAUDE.md` wins; configure `claude-md-and-agents-md` to read both |
+| A job needs non-interactive CLI output | Use `claude -p` with explicit output, limits, and permissions; `-c -p` continues the latest conversation |
+| A headless run uses project hooks or MCP without asking first | Without `--bare`, `claude -p` can discover and run them even in an untrusted folder |
+| A reusable multi-file workflow needs distribution | Put the manifest in `.claude-plugin/plugin.json`, keep components at the plugin root, validate, then smoke-test with `--plugin-dir` |
+| A skill must be user-invoked but not auto-triggered | Set `disable-model-invocation: true`; `user-invocable: false` is for model-only invocation |
+
+Claude Code defaults vary by version and surface. The current docs checked here make `auto` the starting mode for interactive terminal and VS Code sessions on v2.1.283 and later; set a mode explicitly when automation depends on it.
+
 ## Final checklist
 
 - [ ] I can justify workflow or agent from the requirements.
@@ -82,3 +97,6 @@ Current SDK major versions send the API key as `Authorization: Bearer`; direct H
 - [ ] I scored at least 80% on the Domain 1 practice set twice.
 - [ ] I can choose real-time versus batch, handle incomplete responses, and explain which application surface loads each instruction.
 - [ ] I scored at least 80% on the Domain 2 practice set twice.
+- [ ] I can distinguish settings from instructions, choose a permission mode, and explain what a headless run loads.
+- [ ] I can choose and package a skill, hook, subagent, or plugin without treating it as a security boundary.
+- [ ] I scored at least 80% on the Domain 3 practice set twice.

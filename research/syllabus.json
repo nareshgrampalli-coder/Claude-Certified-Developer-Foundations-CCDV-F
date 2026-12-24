@@ -88,10 +88,11 @@
       "weight_percent": 8,
       "candidate_scope_summary": "Operate and extend Claude Code across its supported surfaces; manage configuration and project context; select and package extension mechanisms.",
       "existing_course_coverage": [
+        "domain-03-claude-code.md",
         "module-03-claude-code-mcp-integration.md"
       ],
-      "coverage": "PARTIALLY COVERED",
-      "gaps": "Settings precedence and instruction loading are now explained; a version-specific hands-on lab for CLI/headless operation, built-in commands, and extension packaging is still needed."
+      "coverage": "FULLY COVERED",
+      "gaps": "The Domain 3 guide and seven local skill-tagged questions cover both mapped skills; independent answer/distractor review and execution of the CLI and plugin lab remain pending."
     },
     {
       "id": "D4",
@@ -380,6 +381,12 @@
         "summary": "Operate Claude Code surfaces, sessions, instructions, settings, modes, and commands.",
         "lessons": [
           {
+            "file": "domain-03-claude-code.md",
+            "sections": [
+              "D3.1 Operate Claude Code"
+            ]
+          },
+          {
             "file": "module-03-claude-code-mcp-integration.md",
             "sections": [
               "1. Module Introduction",
@@ -392,15 +399,22 @@
         "illustrative_questions": [
           "m3v2q01",
           "m3v2q02",
-          "m3v2q03"
+          "m3v2q03",
+          "d3q01"
         ],
-        "remaining_work": "Add a version-specific CLI/headless and built-in-command lab."
+        "remaining_work": "Independently review current CLI defaults, mode behavior, and the answer mapping."
       },
       {
         "id": "D3.2",
         "guide_page": 6,
         "summary": "Select, author, and package appropriate Claude Code extension mechanisms.",
         "lessons": [
+          {
+            "file": "domain-03-claude-code.md",
+            "sections": [
+              "D3.2 Extend Claude Code"
+            ]
+          },
           {
             "file": "module-03-claude-code-mcp-integration.md",
             "sections": [
@@ -410,11 +424,11 @@
           }
         ],
         "illustrative_questions": [
-          "m3v2q03",
           "m3v2q04",
-          "m3v2q05"
+          "m3v2q05",
+          "d3q02"
         ],
-        "remaining_work": "Add a runnable extension-packaging and distribution exercise."
+        "remaining_work": "Independently review the extension mappings and execute the local plugin-packaging lab."
       },
       {
         "id": "D4.1",

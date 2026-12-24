@@ -211,7 +211,90 @@
       "publication_date": null,
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
-        "CLAUDE.md instruction loading and scope are distinct from settings precedence; parent-directory instructions and subdirectory instructions have different loading behavior."
+        "CLAUDE.md instruction loading and scope are distinct from settings precedence; parent-directory instructions load at launch and subdirectory instructions load on demand.",
+        "By default, AGENTS.md is read as project instructions only when no project CLAUDE.md or CLAUDE.local.md exists in the working directory or a parent; the Project instructions setting can load both formats.",
+        "Path-scoped rules use paths frontmatter; @path imports can nest up to four hops; Anthropic recommends keeping CLAUDE.md under 200 lines.",
+        "Auto memory loads up to the first 200 lines or 25 KB of MEMORY.md and is context, not an enforcement mechanism."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Configure permissions and choose a Claude Code mode",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Permission rules are evaluated deny, then ask, then allow; deny rules apply in every permission mode, including bypassPermissions.",
+        "Permission modes include default, acceptEdits, plan, auto, dontAsk, and bypassPermissions; plan mode permits reads and commands reviewed by the auto-mode classifier.",
+        "On Claude Code v2.1.283 and later, auto is the built-in starting mode for interactive terminal and VS Code sessions."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Run Claude Code programmatically",
+      "url": "https://code.claude.com/docs/en/headless",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The CLI uses -p/--print for non-interactive runs and supports continuing conversations, tool approval, output formats, and structured output options.",
+        "--bare skips automatic discovery of hooks, skills, commands, subagents, MCP servers, auto memory, and CLAUDE.md while still reading settings and permission rules.",
+        "Without --bare, claude -p can run project hooks and connect project MCP servers without a workspace trust dialog or per-server approval prompt."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Code commands",
+      "url": "https://code.claude.com/docs/en/commands",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The command reference documents /status, /permissions, /memory, /context, /compact, /clear, /resume, and other built-in commands.",
+        "Custom commands remain supported, but skills are the preferred format for new reusable procedures with supporting files."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Code skills",
+      "url": "https://code.claude.com/docs/en/skills",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "A skill is a directory containing SKILL.md with YAML frontmatter and instructions; project skills live under .claude/skills/<name>/SKILL.md.",
+        "disable-model-invocation: true prevents automatic model invocation, while user-invocable: false hides a skill from the user's command menu but leaves it model-invocable.",
+        "Custom command files remain supported; skills are preferred for new procedures that need supporting files."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Create custom Claude Code subagents",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Custom subagents are Markdown files with name and description frontmatter and can be restricted to a selected tool set.",
+        "Project subagents live in .claude/agents/; user-level subagents live in ~/.claude/agents/; more-specific configuration takes precedence."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Create a Claude Code plugin",
+      "url": "https://code.claude.com/docs/en/plugins/create",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "A plugin manifest is .claude-plugin/plugin.json; plugin components such as skills are placed in directories at the plugin root, not inside .claude-plugin/.",
+        "claude plugin validate can validate a local plugin and claude --plugin-dir can load it for a session without publishing it."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Code plugin marketplace reference",
+      "url": "https://code.claude.com/docs/en/plugins/marketplace-reference",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "A marketplace file is .claude-plugin/marketplace.json and includes a marketplace name, owner, and plugin entries.",
+        "Plugin entries identify plugin sources; a marketplace is a catalog separate from the plugin directory."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
@@ -336,7 +419,8 @@
       "publication_date": null,
       "source_type": "Official Anthropic documentation",
       "verified_information": [
-        "PreToolUse decisions, their precedence, and exit code behaviour."
+        "PreToolUse hooks run before a tool action and can return a JSON permission decision such as deny.",
+        "A command hook that exits successfully without a decision leaves the call to the normal permission flow."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },

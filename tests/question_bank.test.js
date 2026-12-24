@@ -7,7 +7,7 @@ const path = require("node:path");
 
 const bankPath = path.join(__dirname, "..", "docs", "content", "question_bank.json");
 const bank = JSON.parse(fs.readFileSync(bankPath, "utf8"));
-const releasedDomains = { D1: 12, D2: 14 };
+const releasedDomains = { D1: 12, D2: 14, D3: 6 };
 
 test("question bank is unique and has at least ten questions for each module", () => {
   assert.equal(new Set(bank.map(question => question.id)).size, bank.length);
@@ -33,6 +33,19 @@ test("Domain 2 questions cover each skill, vary answer positions, and do not key
   const answerPositions = new Set(questions.flatMap(question => question.answer));
 
   ["D2.1", "D2.2", "D2.3", "D2.4"].forEach(skill => assert.ok(skills.has(skill), skill));
+  assert.deepEqual([...answerPositions].sort(), [0, 1, 2, 3]);
+  questions.forEach(question => {
+    const longestOption = Math.max(...question.options.map(option => option.length));
+    question.answer.forEach(index => assert.ok(question.options[index].length < longestOption, question.id));
+  });
+});
+
+test("Domain 3 questions cover both skills, vary answer positions, and do not key on the longest option", () => {
+  const questions = bank.filter(question => question.skill?.startsWith("D3."));
+  const skills = new Set(questions.map(question => question.skill));
+  const answerPositions = new Set(questions.flatMap(question => question.answer));
+
+  ["D3.1", "D3.2"].forEach(skill => assert.ok(skills.has(skill), skill));
   assert.deepEqual([...answerPositions].sort(), [0, 1, 2, 3]);
   questions.forEach(question => {
     const longestOption = Math.max(...question.options.map(option => option.length));

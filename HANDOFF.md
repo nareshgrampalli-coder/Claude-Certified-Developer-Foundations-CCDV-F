@@ -2,7 +2,7 @@
 
 To resume in another VS Code instance or device: clone or pull the repository, open it, and tell the assistant:
 
-> Read HANDOFF.md. Domain 2 is released; ask me to review and confirm before starting Domain 3.
+> Read HANDOFF.md. Domain 3 is released; ask me to review and confirm before starting Domain 4.
 
 ## Goal
 
@@ -16,7 +16,7 @@ One domain per cycle:
 2. Commit and push all changes.
 3. Stop for user review; do not start the next domain until the user explicitly agrees.
 
-The current review gate is **Domain 2**. Do not start Domain 3 until the user reviews the pushed changes and explicitly confirms.
+The current review gate is **Domain 3**. Do not start Domain 4 until the user reviews the pushed changes and explicitly confirms.
 
 ## Current state
 
@@ -24,7 +24,7 @@ The current review gate is **Domain 2**. Do not start Domain 3 until the user re
 | --- | --- | --- |
 | D1 Agents and Workflows | 17% | Released (`6af2784`): guide, 18 tagged questions, domain quiz, revision notes, records, Office files |
 | D2 Applications and Integration | 20% | Released (`437011e`): guide, 15 tagged questions, reader and practice routes, research records, and Office files; all tests pass and routes checked in the integrated browser |
-| D3 Claude Code | 8% | Not written |
+| D3 Claude Code | 8% | Released: dedicated guide, 7 tagged questions, course-reader route, revision/research updates, and Office deliverables; independent review pending |
 | D4 Eval, Testing, and Debugging | 10% | Not written |
 | D5 Model Selection and Optimization | 12% | Not written |
 | D6 Prompt and Context Engineering | 15% | Not written |
@@ -47,11 +47,13 @@ Lesson files are in `docs/content/developer_course/`.
 
 - No independent review of content, answer keys or distractors.
 - Guide examples have not been independently executed.
-- The Domain 2 course-reader page and practice setup were checked in the integrated browser; other pages have not been visually reviewed.
-- The mock-examinations document now includes Domain 1 and Domain 2 practice sets; its Office package XML was parsed, but it has not been visually or independently content-reviewed.
-- Older text in some Office files still says the guide edition is unresolved.
+- The Domain 2 and Domain 3 course-reader and practice routes were checked in the integrated browser; other pages have not been visually reviewed.
+- The mock-examinations document includes Domain 1, Domain 2, and Domain 3 practice sets; its Office package XML was parsed, but it has not been visually or independently content-reviewed.
+- Some Office files advise checking the live certification-page link because its static table retained the older version 1.0 PDF link.
 - Modules 1–5 have not been rechecked against the facts below.
 - The mock exam switches to domain weighting by itself once every domain has enough tagged questions: D1 12, D2 14, D3 6, D4 7, D5 8, D6 10, D7 6, D8 7.
+
+Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. The detailed JSON and Word question banks contain 74 unique items. Domain 3 material is synchronized across the reader, mock examinations, revision guide, research report, syllabus coverage workbook, change log, and compiled course; answer keys, distractors, mappings, and examples still need independent review.
 
 ## Environment notes (original Windows machine)
 
@@ -77,7 +79,7 @@ Taken from official documentation on 2026-12-24. Recheck anything version-sensit
 
 - Settings precedence: managed, `--settings`, local project, shared project, user. Lists merge. Environment variables are not a level in this order.
 - `CLAUDE.md`: managed, user (`~/.claude/CLAUDE.md`), project, `CLAUDE.local.md`. Parent folders load at launch, subfolders on demand. `@path` imports go four levels deep. Target under 200 lines. Root file is re-read after `/compact`.
-- `AGENTS.md` is read by default only when no project `CLAUDE.md` or `CLAUDE.local.md` exists.
+- `AGENTS.md` is read by default only when no project `CLAUDE.md`, `.claude/CLAUDE.md`, or `CLAUDE.local.md` exists in the working directory or a parent directory.
 - `.claude/rules/*.md` with `paths` frontmatter load when matching files are used. Auto memory loads the first 200 lines or 25KB of `MEMORY.md`.
 - Modes: `default` (manual), `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`. Recent interactive sessions start in `auto`; `claude -p` and SDK runs start in `default`.
 - Rules are evaluated deny, ask, allow. Deny blocks in every mode.
