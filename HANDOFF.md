@@ -2,7 +2,7 @@
 
 To resume in another VS Code instance or device: clone or pull the repository, open it, and tell the assistant:
 
-> Read HANDOFF.md. Domain 4 is released; ask me to review and confirm before starting Domain 5.
+> Read HANDOFF.md. Domain 5 is released; ask me to review and confirm before starting Domain 6.
 
 ## Goal
 
@@ -16,7 +16,7 @@ One domain per cycle:
 2. Commit and push all changes.
 3. Stop for user review; do not start the next domain until the user explicitly agrees.
 
-The current review gate is **Domain 4**. Do not start Domain 5 until the user reviews the pushed changes and explicitly confirms.
+The current review gate is **Domain 5**. Do not start Domain 6 until the user reviews the pushed changes and explicitly confirms.
 
 ## Current state
 
@@ -26,7 +26,7 @@ The current review gate is **Domain 4**. Do not start Domain 5 until the user re
 | D2 Applications and Integration | 20% | Released (`437011e`): guide, 15 tagged questions, reader and practice routes, research records, and Office files; all tests pass and routes checked in the integrated browser |
 | D3 Claude Code | 8% | Released (`bc480e3`): dedicated guide, 7 tagged questions, course-reader route, revision/research updates, and Office deliverables; independent review pending |
 | D4 Eval, Testing, and Debugging | 10% | Released (`7db1daf`): dedicated guide, 7 tagged questions, course-reader route, revision/research updates, and Office deliverables; independent review pending |
-| D5 Model Selection and Optimization | 12% | Not written |
+| D5 Model Selection and Optimization | 12% | Released (`d45d430`): dedicated guide, 8 tagged questions, course-reader and practice routes, research records, and Office deliverables; all 21 tests pass and routes checked in the integrated browser |
 | D6 Prompt and Context Engineering | 15% | Not written |
 | D7 Security and Safety | 8% | Not written |
 | D8 Tools and MCP | 10% | Not written |
@@ -47,13 +47,13 @@ Lesson files are in `docs/content/developer_course/`.
 
 - No independent review of content, answer keys or distractors.
 - Guide examples have not been independently executed.
-- The Domain 2, Domain 3, and Domain 4 course-reader and practice routes were checked in the integrated browser; other pages have not been visually reviewed.
-- The mock-examinations document includes Domain 1 through Domain 4 practice sets; its Office package XML was parsed, but it has not been visually or independently content-reviewed.
+- The Domain 2 through Domain 5 course-reader and practice routes were checked in the integrated browser; other pages have not been visually reviewed.
+- The mock-examinations document includes Domain 1 through Domain 5 practice sets; its Office package XML was parsed, but it has not been visually or independently content-reviewed.
 - Some Office files advise checking the live certification-page link because its static table retained the older version 1.0 PDF link.
-- Modules 1–5 have not been rechecked against the facts below.
+- Modules 1–4 have not been rechecked against the facts below.
 - The mock exam switches to domain weighting by itself once every domain has enough tagged questions: D1 12, D2 14, D3 6, D4 7, D5 8, D6 10, D7 6, D8 7.
 
-Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Domain 4 has 7 provisional local skill tags: D4.1 has 4 items and D4.2 has 3. The detailed JSON and Word question banks contain 74 unique items. Domain 4 material is synchronized across the reader, mock examinations, revision guide, research report, syllabus coverage workbook, change log, and compiled course; answer keys, distractors, mappings, and examples still need independent review.
+Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Domain 4 has 7 provisional local skill tags: D4.1 has 4 items and D4.2 has 3. Domain 5 has 8 questions across D5.1=4, D5.2=2, and D5.3=2. The detailed JSON and Word question banks contain 76 unique items. Domain 4 and Domain 5 material is synchronized across the reader, mock examinations, revision guide, research report, syllabus coverage workbook, change log, and compiled course; answer keys, distractors, mappings, and examples still need independent review.
 
 ## Environment notes (original Windows machine)
 
