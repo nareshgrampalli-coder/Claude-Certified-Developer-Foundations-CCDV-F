@@ -109,3 +109,18 @@ docs/
 The existing source document remains at `docs/course/CCDV-F.docx`; it has not been moved or copied. Add future source files to `input/`, cited research to `research/`, and generated or revised study deliverables to `output/`.
 
 No source question-bank DOCX is present in `input/`; the generated question-bank documents are in `output/`. The official Partner Academy certifications page currently links an exam-guide PDF, while a separately located December 7 updated PDF candidate is not linked from that page. The syllabus therefore remains provisional: domain-level information is recorded, but the current guide edition, detailed objectives, and passing score still need direct reconciliation. See `research/verified_sources.json` and `output/README.md` for the source caveat. Keep this structure focused on CCDV-F rather than adding generic multi-certification orchestration.
+
+### Provisional coverage gaps
+
+Modules 1–4 now address the topics found in the first coverage pass. All eight domains remain **PARTIALLY COVERED** because the current guide edition and complete official objectives have not been reconciled. The remaining work is primarily objective-level traceability and independent item review, not a claim that the listed topics are absent from the course:
+
+- **D1 — Agents and Workflows:** Confirm exact Agent SDK/custom-harness, runtime selection, deterministic hooks, and failure-diagnosis objectives; validate question mappings.
+- **D2 — Applications and Integration:** Verify objective coverage and item mappings for Messages API structure, streaming, batch, vision/files, caching, structured output, stop reasons, and integration diagnosis.
+- **D3 — Claude Code:** Check current surfaces, configuration, non-interactive/streaming operation, and extension-selection details against current documentation and the reconciled guide.
+- **D4 — Eval, Testing, and Debugging:** Trace golden cases, judge calibration, and trace-based failure diagnosis to official objectives; independently review answers and distractors.
+- **D5 — Model Selection and Optimization:** Verify model/reasoning and model-specific optimization expectations against current documentation; retain version-specific sampling guidance.
+- **D6 — Prompt and Context Engineering:** Confirm detailed objectives for output validation, grounding/provenance, context curation, compaction, and memory; review item-level sources.
+- **D7 — Security and Safety:** Confirm guide-level treatment of jailbreak defenses and map identity, credential, environment, monitoring, and approval controls to exact objectives.
+- **D8 — Tools and MCP:** Verify official tool/server construction and diagnosis objectives, plus answer and source mappings.
+
+The eight candidate-domain weights total 100%, but remain provisional until the guide discrepancy is resolved. The passing score is unverified. See [the syllabus coverage data](research/syllabus.json) and [verified source notes](research/verified_sources.json) for details; keyed answers, distractor rationales, and item-level mappings still require independent review.
