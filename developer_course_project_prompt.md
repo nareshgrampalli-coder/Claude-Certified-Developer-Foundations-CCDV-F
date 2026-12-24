@@ -10,6 +10,16 @@ Inspect the existing repository first and preserve unrelated working
 functionality. Do not retain obsolete certification-domain content or
 assessment flows when replacing them with this course.
 
+## Required three-stage workflow
+
+Execute the work in this order; do not skip or combine stages:
+
+1. **Research and analysis:** Verify the official syllabus using authoritative sources, record source links and access dates, map the syllabus to the current course, and identify coverage gaps. Clearly label any syllabus detail that cannot be verified; do not present assumptions as official requirements.
+2. **Content generation:** Update the course material to address verified gaps and create or update an original, course-aligned question bank. Keep explanations grounded in the course lessons and distinguish official syllabus coverage from supplemental learning content.
+3. **Validation and publishing:** Validate every question, answer key, and explanation; check syllabus coverage and question allocation; generate balanced mock examinations and the requested final documents; then publish or prepare the final artifacts according to the project constraints.
+
+Keep stage outputs traceable: research informs the content, and validated content is the only basis for mock examinations and final deliverables.
+
 Course/project name: [name]
 Audience and assumed experience: [audience]
 Learning goals: [goals]
