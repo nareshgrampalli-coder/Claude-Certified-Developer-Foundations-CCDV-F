@@ -26,7 +26,7 @@ You receive pass or fail, a scaled score, and the percentage correct in each dom
 | D2 Applications and Integration | 20% | [Domain 2 guide](domain-02-applications-integration.md) |
 | D3 Claude Code | 8% | [Domain 3 guide](domain-03-claude-code.md) |
 | D4 Eval, Testing, and Debugging | 10% | [Domain 4 guide](domain-04-eval-testing-debugging.md) |
-| D5 Model Selection and Optimization | 12% | Being prepared |
+| D5 Model Selection and Optimization | 12% | [Domain 5 guide](domain-05-model-selection-optimization.md) |
 | D6 Prompt and Context Engineering | 15% | Being prepared |
 | D7 Security and Safety | 8% | Being prepared |
 | D8 Tools and MCP | 10% | Being prepared |
@@ -106,6 +106,23 @@ Use the earliest failing boundary to distinguish integration faults from model b
 
 The Domain 4 practice set has 7 local-skill-tagged questions. Review the [Domain 4 guide](domain-04-eval-testing-debugging.md) and score at least 80% twice.
 
+## Domain 5 revision: Model Selection and Optimization
+
+| If the question says | Think |
+| --- | --- |
+| Repeated text or runs produce different answers | Sampling can vary; test required properties rather than one exact sentence |
+| A team is choosing a model and reasoning depth | Select model capability and supported effort separately; compare measured results |
+| A listed model price is being used in a forecast | Check the current model ID, platform, prompt-length tier, token usage, and pricing page |
+| A cache read count stays at zero | Verify exact stable prefix, breakpoint, minimum length, TTL, and prior write |
+| A total input looks smaller after caching | Add cache-read, cache-creation, and uncached `input_tokens` |
+| A conversation grows past many blocks | Keep a reusable explicit checkpoint within the cache's documented lookback |
+| Independent work can finish later | Evaluate Message Batches; correlate unordered results and inspect each item |
+| Aggregate quality improves but a critical slice fails | Block promotion; enforce the per-slice gate and keep rollback ready |
+
+The checked Messages API version `2026-10-21` rejects `temperature`, `top_p`, and `top_k` for all models. Model names, availability, reasoning support, limits, cache rules, and prices are version-sensitive; see the [Domain 5 guide](domain-05-model-selection-optimization.md) and recheck official documentation before implementation.
+
+The Domain 5 practice set has 8 local-skill-tagged questions (D5.1: 4; D5.2: 2; D5.3: 2). Review the [Domain 5 guide](domain-05-model-selection-optimization.md) and score at least 80% twice.
+
 ## Final checklist
 
 - [ ] I can justify workflow or agent from the requirements.
@@ -121,3 +138,6 @@ The Domain 4 practice set has 7 local-skill-tagged questions. Review the [Domain
 - [ ] I can choose an appropriate grader, calibrate a model judge, and inspect per-case evaluation results.
 - [ ] I can find the first failing boundary in a trace and choose a bounded, cause-specific recovery.
 - [ ] I scored at least 80% on the Domain 4 practice set twice.
+- [ ] I can compare model configurations using quality, latency, and cost evidence, and apply explicit release and rollback gates.
+- [ ] I can diagnose cache misses from prefix structure and usage fields, calculate token cost, and choose batching only for suitable offline work.
+- [ ] I scored at least 80% on the Domain 5 practice set twice.

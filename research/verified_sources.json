@@ -299,6 +299,28 @@
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
     {
+      "title": "Models overview - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/models/overview",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The current first-party catalog lists model IDs, workload guidance, relative latency, context/output limits, thinking support, and default effort.",
+        "On 2026-12-24, the listed Haiku 5.5, Sonnet 5.6, Opus 5.6, and Fable 5.2 models each showed a 1M-token context window and a 128K synchronous output limit; verify the live catalog before implementation."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24; catalog details are version-sensitive"
+    },
+    {
+      "title": "Pricing - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The first-party pricing table lists model-specific input/output rates and cache-write/read pricing; Haiku 5.5 pricing changes at a 100,000-token prompt-length threshold.",
+        "The checked documentation prices Message Batches at 50 percent of standard input and output token rates; cache and batch modifiers can combine."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24; prices and platform terms are version-sensitive"
+    },
+    {
       "title": "Adaptive thinking - Claude Platform Docs",
       "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive",
       "publication_date": null,

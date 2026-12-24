@@ -112,11 +112,14 @@
       "weight_percent": 12,
       "candidate_scope_summary": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
       "existing_course_coverage": [
+        "domain-05-model-selection-optimization.md",
         "module-01-mso-foundations.md",
-        "module-04-production-engineering-evals-security.md"
+        "module-02-production-prompting-agents-tool-use.md",
+        "module-04-production-engineering-evals-security.md",
+        "module-05-accelerators-ip-contribution.md"
       ],
-      "coverage": "PARTIALLY COVERED",
-      "gaps": "Adaptive thinking, effort, breakpoint strategies, and a hypothetical cache-cost calculation are covered; worked layered/rolling-cache diagnostics and review of model-specific practice remain."
+      "coverage": "FULLY COVERED",
+      "gaps": "The Domain 5 guide, mapped module lessons, and eight local skill-tagged questions cover all three mapped skills. Independent review of the guide, answers, distractors, mappings, and examples remains pending; recheck volatile model and pricing facts before implementation."
     },
     {
       "id": "D6",
@@ -490,6 +493,12 @@
         "summary": "Explain token, context, sampling, model, and supported reasoning-option behavior.",
         "lessons": [
           {
+            "file": "domain-05-model-selection-optimization.md",
+            "sections": [
+              "D5.1 Fundamentals and reasoning"
+            ]
+          },
+          {
             "file": "module-01-mso-foundations.md",
             "sections": [
               "2. How LLMs Behave",
@@ -503,13 +512,19 @@
           "m1v2q03",
           "m1v2q04"
         ],
-        "remaining_work": "Exercise model-specific thinking and effort behavior against current documentation."
+        "remaining_work": "Independently review the model snapshot, reasoning guidance, questions, and answer/distractor alignment; recheck current model support before use."
       },
       {
         "id": "D5.2",
         "guide_page": 6,
         "summary": "Select model configurations under quality, latency, and cost constraints and plan releases.",
         "lessons": [
+          {
+            "file": "domain-05-model-selection-optimization.md",
+            "sections": [
+              "D5.2 Configuration and releases"
+            ]
+          },
           {
             "file": "module-01-mso-foundations.md",
             "sections": [
@@ -525,15 +540,21 @@
         ],
         "illustrative_questions": [
           "m1v2q09",
-          "m4v2q07"
+          "d5q01"
         ],
-        "remaining_work": "Add a model-release comparison with explicit acceptance and rollback thresholds."
+        "remaining_work": "Independently review the release-gate example, thresholds, question, and answer/distractor alignment."
       },
       {
         "id": "D5.3",
         "guide_page": 6,
         "summary": "Diagnose and quantify cost drivers using caching, batching, and token budgets.",
         "lessons": [
+          {
+            "file": "domain-05-model-selection-optimization.md",
+            "sections": [
+              "D5.3 Cost optimization"
+            ]
+          },
           {
             "file": "module-04-production-engineering-evals-security.md",
             "sections": [
@@ -548,10 +569,10 @@
           }
         ],
         "illustrative_questions": [
-          "m1v2q07",
-          "m4v2q08"
+          "m4v2q08",
+          "d5q02"
         ],
-        "remaining_work": "Add layered and rolling breakpoint diagnostics using measured usage; existing examples do not test the cache calculation."
+        "remaining_work": "Independently review the cache-cost example, layered/rolling diagnostics, questions, and answer/distractor alignment; recheck cache rules and prices before use."
       },
       {
         "id": "D6.1",

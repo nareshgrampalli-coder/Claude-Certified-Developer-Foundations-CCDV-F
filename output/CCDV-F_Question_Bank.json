@@ -6,9 +6,9 @@
     "type": "multiple",
     "prompt": "Which two items consume part of a request's context budget? Select two responses.",
     "options": [
-      "Tool definitions included with the request",
+      "Tool definitions",
       "The user's browser viewport size",
-      "Tool results and conversation history",
+      "Tool results and history",
       "Only the latest user message"
     ],
     "answer": [
@@ -21,7 +21,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D5",
     "examDomain": "Model Selection and Optimization",
-    "syllabusObjective": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+    "syllabusObjective": "D5.1 - Explain token, context, sampling, model, and supported reasoning-option behavior.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -35,7 +35,8 @@
         "optionIndex": 3,
         "whyIncorrect": "Prior conversation turns can remain in the request; context is not limited to the latest user message."
       }
-    ]
+    ],
+    "skill": "D5.1"
   },
   {
     "id": "m1v2q02",
@@ -44,9 +45,9 @@
     "type": "single",
     "prompt": "A request fits on input, but generation stops after reaching the model's context limit. What should the application do?",
     "options": [
-      "Assume the model silently removed the oldest messages",
-      "Inspect the finish reason and handle the response as potentially incomplete",
-      "Treat the partial response as a complete answer if it is fluent",
+      "Assume the model silently discarded old history and completed the request",
+      "Inspect the finish reason and mark the response incomplete",
+      "Treat a fluent partial response as complete",
       "Retry the identical request without changing its context"
     ],
     "answer": [
@@ -58,7 +59,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D5",
     "examDomain": "Model Selection and Optimization",
-    "syllabusObjective": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+    "syllabusObjective": "D5.1 - Explain token, context, sampling, model, and supported reasoning-option behavior.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -76,7 +77,8 @@
         "optionIndex": 3,
         "whyIncorrect": "An unchanged request retains the same context pressure and may fail or truncate again."
       }
-    ]
+    ],
+    "skill": "D5.1"
   },
   {
     "id": "m1v2q03",
@@ -88,7 +90,7 @@
       "One correct-looking response proves the behavior is deterministic",
       "Sampling can produce variation even when the request is unchanged",
       "Exact-text assertions are always the strongest way to test a generated answer",
-      "Tests should check required properties when multiple valid phrasings are acceptable"
+      "Test required properties when phrasing can vary"
     ],
     "answer": [
       1,
@@ -100,7 +102,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D5",
     "examDomain": "Model Selection and Optimization",
-    "syllabusObjective": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+    "syllabusObjective": "D5.1 - Explain token, context, sampling, model, and supported reasoning-option behavior.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -114,7 +116,8 @@
         "optionIndex": 2,
         "whyIncorrect": "Exact-text checks reject acceptable paraphrases and can be brittle for generated text."
       }
-    ]
+    ],
+    "skill": "D5.1"
   },
   {
     "id": "m1v2q04",
@@ -126,7 +129,7 @@
       "Reasoning mode determines which model family member is used",
       "Model selection and reasoning are the same setting",
       "Use the most expensive model and maximum reasoning for every request",
-      "Choose the model for task capability, then evaluate the per-request reasoning setting separately"
+      "Choose the model first; evaluate reasoning separately"
     ],
     "answer": [
       3
@@ -137,7 +140,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D5",
     "examDomain": "Model Selection and Optimization",
-    "syllabusObjective": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+    "syllabusObjective": "D5.1 - Explain token, context, sampling, model, and supported reasoning-option behavior.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -155,7 +158,8 @@
         "optionIndex": 2,
         "whyIncorrect": "The most expensive model and maximum reasoning may waste cost and latency; the task must justify them."
       }
-    ]
+    ],
+    "skill": "D5.1"
   },
   {
     "id": "m1v2q05",
@@ -328,7 +332,7 @@
     "type": "single",
     "prompt": "A high-volume classification feature has a strict cost target. What is the most defensible way to choose its model configuration?",
     "options": [
-      "Compare candidates on representative evaluation cases against the quality bar, latency target, and cost budget",
+      "Measure task quality, latency, and cost for each candidate",
       "Select the largest model because capability always outweighs cost",
       "Use the least expensive model without measuring its accuracy",
       "Choose a model based only on its name or release date"
@@ -342,7 +346,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D5",
     "examDomain": "Model Selection and Optimization",
-    "syllabusObjective": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+    "syllabusObjective": "D5.2 - Select model configurations under quality, latency, and cost constraints and plan releases.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -360,7 +364,8 @@
         "optionIndex": 3,
         "whyIncorrect": "A model name or release date is not evidence that it meets this workload's measured requirements."
       }
-    ]
+    ],
+    "skill": "D5.2"
   },
   {
     "id": "m1v2q10",
@@ -1494,9 +1499,9 @@
     "type": "multiple",
     "prompt": "A multi-step agent is exceeding its budget. Which two controls directly improve observability and bound spend? Select two responses.",
     "options": [
-      "Record input/output token usage, latency, and outcome for each call",
+      "Log usage, latency, and outcomes per call",
       "Ask the model to stop when it thinks the bill is high",
-      "Include retries, tools, retrieval, and coordination in the workflow budget",
+      "Budget calls, tools, retries, and retrieval",
       "Add parallel agents to every step regardless of dependencies"
     ],
     "answer": [
@@ -1509,7 +1514,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D5",
     "examDomain": "Model Selection and Optimization",
-    "syllabusObjective": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+    "syllabusObjective": "D5.3 - Diagnose and quantify cost drivers using caching, batching, and token budgets.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -1523,7 +1528,8 @@
         "optionIndex": 3,
         "whyIncorrect": "Adding agents indiscriminately can increase cost and coordination overhead, especially when steps depend on one another."
       }
-    ]
+    ],
+    "skill": "D5.3"
   },
   {
     "id": "m4v2q09",
@@ -2764,6 +2770,90 @@
       {
         "optionIndex": 3,
         "whyIncorrect": "The manifest belongs under .claude-plugin/; the skill file belongs under the plugin root in skills/."
+      }
+    ]
+  },
+  {
+    "id": "d5q01",
+    "module": 5,
+    "topic": "Model Release Controls",
+    "type": "single",
+    "prompt": "A candidate model improves aggregate quality but misses the minimum on one critical slice. What should the release gate do?",
+    "options": [
+      "Promote from the aggregate score; review slices after rollout",
+      "Increase traffic because the candidate model is newer",
+      "Treat lower latency as proof that quality improved",
+      "Require every critical slice to pass; retain rollback"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "An aggregate can conceal a critical-slice regression. Define the slice threshold before evaluation, block promotion when it fails, and retain the prior known-good configuration for rollback.",
+    "skill": "D5.2",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D5",
+    "examDomain": "Model Selection and Optimization",
+    "syllabusObjective": "D5.2 - Select model configurations under quality, latency, and cost constraints and plan releases.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The local D5 skill mapping is provisional; official model, release, and API behavior sources are listed in research/verified_sources.json.",
+    "referenceReviewStatus": "REVIEW REQUIRED: skill mapping and answer/distractor alignment require independent review.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An aggregate can hide a regression on a critical slice; defer review before completing rollout."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A newer model identifier is not evidence that the candidate meets workload requirements."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Latency is a separate acceptance dimension and cannot substitute for measured quality."
+      }
+    ]
+  },
+  {
+    "id": "d5q02",
+    "module": 4,
+    "topic": "Prompt Caching and Cost",
+    "type": "single",
+    "prompt": "The `cache_read_input_tokens` count stays at zero on requests that repeat a shared prefix. What should the team check first?",
+    "options": [
+      "Leave the breakpoint after a changing timestamp; similar text is enough for a hit",
+      "Increase `max_tokens`; a larger output limit extends cache lifetime",
+      "Check stable-prefix placement, model minimum, and cache-read usage",
+      "Compare only total input tokens; caching does not change usage fields"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Cache matching uses the full prefix, so changing content before the breakpoint can prevent a hit. Check the exact stable prefix, model-specific minimum and TTL, then inspect cache-read and cache-creation usage; input_tokens covers only tokens after the last breakpoint.",
+    "skill": "D5.3",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D5",
+    "examDomain": "Model Selection and Optimization",
+    "syllabusObjective": "D5.3 - Diagnose and quantify cost drivers using caching, batching, and token budgets.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The local D5 skill mapping is provisional; official model, release, and API behavior sources are listed in research/verified_sources.json.",
+    "referenceReviewStatus": "REVIEW REQUIRED: skill mapping and answer/distractor alignment require independent review.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A timestamp changes the prefix hash; similar-looking content does not establish a cache hit."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "max_tokens limits generated output and does not extend the prompt-cache lifetime."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "input_tokens excludes cached reads and writes; inspect cache_read_input_tokens and cache_creation_input_tokens."
       }
     ]
   }

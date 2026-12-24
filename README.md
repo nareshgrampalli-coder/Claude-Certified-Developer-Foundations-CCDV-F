@@ -9,7 +9,7 @@ An independent five-module study course for developers building production appli
 - Start at the [course index](docs/pages/course.html) and work through Modules 1–5 in order.
 - Open a [module practice quiz](docs/pages/exam.html?module=1) or take the [cumulative mock exam](docs/pages/exam.html?mode=mock).
 - The mock exam includes 50 original questions, with ten questions from each module.
-- Read the [exam guide and revision page](docs/pages/course.html?page=exam-prep), the [Domain 1 guide](docs/pages/course.html?domain=1), the [Domain 2 guide](docs/pages/course.html?domain=2), the [Domain 3 guide](docs/pages/course.html?domain=3), and the [Domain 4 guide](docs/pages/course.html?domain=4); then practise a released domain.
+- Read the [exam guide and revision page](docs/pages/course.html?page=exam-prep), the [Domain 1 guide](docs/pages/course.html?domain=1), the [Domain 2 guide](docs/pages/course.html?domain=2), the [Domain 3 guide](docs/pages/course.html?domain=3), the [Domain 4 guide](docs/pages/course.html?domain=4), and the [Domain 5 guide](docs/pages/course.html?domain=5); then practise a released domain.
 - Anthropic's [Partner Academy CCDV-F prep course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) is a separate, free official resource; this repository remains independent.
 - Use the [CCDV-F preparation main prompt](developer_course_project_prompt.md) to coordinate the [Research Agent](agents/research-agent.md), [Content Agent](agents/content-agent.md), and [Quality Assurance Agent](agents/quality-assurance-agent.md).
 
@@ -28,6 +28,7 @@ docs/
       domain-02-applications-integration.md
       domain-03-claude-code.md
       domain-04-eval-testing-debugging.md
+      domain-05-model-selection-optimization.md
       module-01-mso-foundations.md
       module-02-production-prompting-agents-tool-use.md
       module-03-claude-code-mcp-integration.md
@@ -58,7 +59,7 @@ Open `http://localhost:8000/`. Opening the HTML files directly with `file://` pr
 
 ## Practice and mock exam
 
-The question bank has at least ten questions for each of the five modules, plus exam-domain tags on released domains (74 questions in total). Domains 1–4 have 18, 15, 7, and 7 tagged questions. Module practice and domain practice support focused sessions; course-wide practice samples all modules; the mock exam draws ten questions from each module (50) until every domain has enough tagged questions. Sessions are untimed. Multiple-response answers are correct only when the exact answer set is selected. Scores are for independent study and do not represent an official exam result.
+The question bank has at least ten questions for each of the five modules, plus exam-domain tags on released domains (76 questions in total). Domains 1–5 have 18, 15, 7, 7, and 8 tagged questions. Module practice and domain practice support focused sessions; course-wide practice samples all modules; the mock exam draws ten questions from each module (50) until every domain has enough tagged questions. Sessions are untimed. Multiple-response answers are correct only when the exact answer set is selected. Scores are for independent study and do not represent an official exam result.
 
 Saved question order, draft selections, and submitted answers are stored in this browser's local storage under `claude-developer-course-session-v1`; they are not sent to a server. Pause and resume work on the same browser/device. Clearing browser site data also deletes saved progress.
 
@@ -139,6 +140,7 @@ Domain guides are being added one at a time.
 | D2 Applications and Integration | [Guide](docs/content/developer_course/domain-02-applications-integration.md) released with 15 practice questions; independent review pending |
 | D3 Claude Code | [Guide](docs/content/developer_course/domain-03-claude-code.md) released with 7 practice questions; independent review pending |
 | D4 Eval, Testing, and Debugging | [Guide](docs/content/developer_course/domain-04-eval-testing-debugging.md) released with 7 practice questions; independent review pending |
-| D5–D8 | Not yet written |
+| D5 Model Selection and Optimization | [Guide](docs/content/developer_course/domain-05-model-selection-optimization.md) released with 8 practice questions; independent review pending |
+| D6–D8 | Not yet written |
 
 See the [24-skill traceability matrix](research/syllabus.json), [coverage workbook](output/CCDV-F_Syllabus_Coverage.xlsx), and [source notes](research/verified_sources.json). Skill IDs such as D1.1 are local labels, not official Anthropic IDs.
