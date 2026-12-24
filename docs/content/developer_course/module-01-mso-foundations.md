@@ -4,7 +4,7 @@ Before writing code against Claude, learn the vocabulary and mechanics that shap
 
 ## Learning outcomes
 
-By the end, you should be able to describe how a language model produces output, distinguish model capability from application behavior, select a prompting mode for a task, and explain the request/response substrate of a Claude application.
+By the end, you should be able to explain tokens, context-window budgeting, sampling, and non-determinism; distinguish model selection from per-request reasoning settings; choose zero-, one-, or few-shot prompting against quality and token cost; and select between SDK or REST calls, synchronous responses, streaming, async concurrency, and offline batches.
 
 ## 1. Orientation
 
@@ -50,6 +50,8 @@ Different models and model configurations can trade off quality, latency, and co
 
 Some tasks benefit from allowing more deliberate reasoning, but a detailed explanation can still be mistaken. Separate internal problem-solving needs from the answer format your application requires. Assess outcomes using tests, grounded evidence, or explicit acceptance criteria.
 
+Model selection and reasoning settings are separate decisions: select the model against the task's quality, latency, context, and cost needs, then enable supported reasoning depth only when the task benefits from it. Check current model and API documentation before relying on specific model tiers or request parameters.
+
 ### Selection exercise
 
 For three tasks—classification, summarizing a long document, and planning a multi-step operation—list the quality bar, latency tolerance, context needs, and how you would measure success. Use those constraints to justify a model/configuration choice, then verify it with a small evaluation set.
@@ -63,6 +65,8 @@ Use a direct prompt when the task and expected response are simple. State the ac
 ### Examples and structured inputs
 
 Examples can demonstrate a pattern when a description alone is ambiguous. Use representative examples, including boundary cases, and ensure the examples do not conflict with the written rules. Delimit untrusted or quoted content so it is clear which text is instruction and which is data.
+
+Zero-shot prompting uses instructions without examples; one-shot adds one input-output example; few-shot adds several. Examples consume tokens on every request, so start with the simplest mode that meets the evaluation bar and add examples only when they clarify a format, convention, or edge case.
 
 ### Systematic prompt structure
 
@@ -85,6 +89,8 @@ A typical application constructs a request from messages and configuration, send
 - Inspect the response structure and finish reason using current API documentation.
 - Track usage and latency with privacy-conscious metadata.
 - Validate any structured output before it affects application state.
+
+An official SDK and a direct REST client reach the same API; the SDK generally handles request construction and response parsing. Use a synchronous response when waiting for the complete result is acceptable, stream when a person benefits from seeing long output arrive incrementally, and use async/await for non-blocking real-time concurrency. For offline bulk work where users can wait, a batch API can be a better fit than a synchronous call loop.
 
 ### Practical exercise
 

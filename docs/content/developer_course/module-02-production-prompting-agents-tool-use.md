@@ -4,7 +4,7 @@ Programmatically using Claude requires more than a good interactive prompt. This
 
 ## Learning outcomes
 
-Design prompts and tool schemas for application use; handle streamed and non-streamed responses; manage context deliberately; implement bounded agent loops; and recognize when persistence, batching, or multimodal ingestion changes the design.
+Diagnose prompt failures and apply system prompts, XML boundaries, examples, and output constraints; configure extended thinking appropriately; define disambiguated tool schemas and correctly pair tool-use and tool-result blocks; assemble streams only after completion; manage context with pruning, compaction, clearing, or scoped subagent handoffs; build bounded agents with human approval for irreversible actions; and choose appropriate persistence, Files API, multimodal, and batch patterns.
 
 ## 1. Orientation
 
@@ -21,6 +21,8 @@ State the task, relevant context, constraints, and what a successful result look
 ### Use examples and output contracts
 
 Use examples to clarify conventions and edge cases. If downstream code needs a specific structure, describe the schema and still validate the returned data in code. Handle missing, malformed, or unexpected fields explicitly.
+
+Diagnose the failure before lengthening a prompt: wrong shape calls for an output constraint, scope drift calls for a clearer persistent instruction, and a correctly understood task with invented formatting may need examples. Use explicit boundaries such as descriptive XML tags when instructions and supplied data appear together. Treat structured-output features as an additional API contract, not a replacement for validating results.
 
 ### Iterate from failures
 
@@ -46,6 +48,8 @@ A tool definition communicates a name, purpose, and input schema. Make descripti
 
 The model may request a tool call; the application checks that it is permitted, validates the arguments, executes the capability, and returns a result in the expected conversation format. A tool request is not itself proof that the action occurred. Handle tool errors and repeated or invalid requests without silently reporting success.
 
+Tool definitions need a specific name, a description that says when to use the tool and when not to use it, and an input schema with only genuinely required fields. In a Messages API conversation, preserve the assistant's full content blocks; return each tool result in the next user turn with the matching tool-use ID. Run dependent calls sequentially, and parallelize independent calls only when the application can safely do so.
+
 ### Least privilege
 
 Expose only actions necessary for the task. Separate read-only capabilities from actions that change state. For consequential operations, require policy checks or human confirmation outside the model.
@@ -57,6 +61,8 @@ Expose only actions necessary for the task. Separate read-only capabilities from
 Streaming sends response content incrementally, allowing an interface to display progress sooner. A stream is not necessarily a complete or valid final result until its terminal event and response metadata have been handled.
 
 Consume events according to the current API's documented event types. Handle interrupted connections, cancellation, partial output, tool-use events, and final completion. Do not execute side effects based on incomplete streamed text.
+
+Assemble content by block index and wait for each block to close before parsing streamed tool arguments. Treat the turn as complete only after the documented terminal message event; if a stream is interrupted first, discard the partial turn rather than adding malformed content to conversation history. Check the final stop reason before entering another tool-use cycle.
 
 **Exercise:** Draw a streaming state machine with states for connecting, receiving, completed, cancelled, and failed. Identify what the UI displays in each state.
 
@@ -73,6 +79,8 @@ Retrieve relevant source material when appropriate and preserve enough provenanc
 ### Compaction and summarization
 
 When carrying a long task across turns, summarize decisions, constraints, and unresolved work rather than blindly retaining every message. Summaries can lose details, so preserve authoritative state and re-check critical facts.
+
+Choose the context-management action to fit the task: prune an unproductive branch, compact when continuing the same task with a concise state summary, clear history when starting unrelated work, or hand an independent subtask to a scoped subagent. For recurring stable prompts and tool definitions, consider prompt caching; use token counting to check context pressure before a request. Retrieval quality also depends on chunk boundaries, matching, and how retrieved material is assembled into the prompt.
 
 **Exercise:** Given a long conversation, create a compact task state containing goal, constraints, decisions, evidence, and open questions. Compare it with the original before using it as context.
 
@@ -113,7 +121,7 @@ Investigate in layers: reproduce with a recorded input; inspect request and resp
 
 Multimodal requests can include non-text inputs such as images or other supported media. Confirm supported formats, size limits, and interpretation behavior in current documentation. Validate and minimize uploads, respect user consent and data handling rules, and do not assume that a model can reliably infer every detail from media.
 
-Batch processing can suit independent workloads where asynchronous completion is acceptable. Design for partial failures, retries, idempotency, result association, and delayed completion. Use the current API contract rather than assuming batch behavior matches synchronous requests.
+Use the documented message-block structure for images and PDFs, and consider a file API when assets need to be reused rather than retransmitted. Batch processing can suit independent workloads where asynchronous completion is acceptable. Design for partial failures, retries, idempotency, result association, and delayed completion. Use the current API contract rather than assuming batch behavior matches synchronous requests.
 
 **Exercise:** Design an ingestion path for a set of documents and images. Include validation, privacy controls, per-item status, retry policy, and result traceability.
 
