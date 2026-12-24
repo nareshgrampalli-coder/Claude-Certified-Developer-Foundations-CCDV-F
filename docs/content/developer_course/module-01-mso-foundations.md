@@ -4,7 +4,12 @@ Before writing code against Claude, learn the vocabulary and mechanics that shap
 
 ## Learning outcomes
 
-By the end, you should be able to explain tokens, context-window budgeting, sampling, and non-determinism; distinguish model selection from per-request reasoning settings; choose zero-, one-, or few-shot prompting against quality and token cost; and select between SDK or REST calls, synchronous responses, streaming, async concurrency, and offline batches.
+By the end, you should be able to:
+
+- Explain how tokens, context limits, sampling, and non-determinism affect cost and reliability.
+- Select a model and reasoning configuration against measured task requirements rather than habit.
+- Choose zero-, one-, or few-shot prompting and justify the quality-versus-token-cost tradeoff.
+- Select an SDK or REST integration and the right synchronous, streaming, async, or batch request pattern.
 
 ## 1. Orientation
 
@@ -32,9 +37,13 @@ A language model generates likely next tokens conditioned on its input. Fluent o
 
 The model can use only information supplied in the current request context and information it can obtain through explicitly available mechanisms. Long inputs consume context capacity and can make relevant details harder to use. Applications should select relevant information rather than assume that adding more text always improves results.
 
+The context window is a token budget for the complete request, not just the user's latest message. Instructions, conversation history, tool definitions and results, supplied documents, and generated output all compete for that budget. If the input itself exceeds the limit, the request can fail before generation; if generation reaches the limit, the response may stop early. Check the current API's reported finish reason and plan how the application will trim or summarize long-running history.
+
 ### Variability and reliability
 
 Generation settings and the task itself influence variation. Even when a request appears deterministic, ambiguous instructions, incomplete context, and model updates can change results. For critical outputs, constrain the task, validate the response, and test representative cases instead of relying on a single successful example.
+
+Sampling means the same request can produce different wording or choices on different runs. A lower sampling setting can make output more repeatable where the selected model supports that setting, but it does not turn generation into a correctness guarantee. Prefer tests of required properties—such as a valid field, permitted label, or grounded claim—over exact-text comparisons when multiple answers are acceptable.
 
 ### Practical exercise
 
@@ -45,6 +54,8 @@ Give a model a short factual task twice: once with no supplied source and once w
 ### Match capability to work
 
 Different models and model configurations can trade off quality, latency, and cost. Choose against the actual task: complexity, required accuracy, response time, input size, and operational budget. Avoid assuming that the largest or newest option is automatically the right choice.
+
+Start with a representative evaluation set and the least costly configuration likely to meet the quality bar. Move to a more capable model when measured failures justify the cost; use a less expensive option only when its quality remains acceptable for the task. Re-check current model names, capabilities, and API parameters at implementation time because they evolve.
 
 ### Reasoning is not a correctness certificate
 
@@ -68,6 +79,8 @@ Examples can demonstrate a pattern when a description alone is ambiguous. Use re
 
 Zero-shot prompting uses instructions without examples; one-shot adds one input-output example; few-shot adds several. Examples consume tokens on every request, so start with the simplest mode that meets the evaluation bar and add examples only when they clarify a format, convention, or edge case.
 
+The choice is an engineering tradeoff, not a ranking: a clear task may work zero-shot, while a strict format or unusual boundary case may benefit from one or two examples. Compare the variants on the same cases and keep only examples that produce a measurable improvement.
+
 ### Systematic prompt structure
 
 A useful prompt often separates role or task framing, instructions, context, examples, and the current user input. This is a design aid, not a required magic template. Prefer the shortest structure that reliably communicates the task and constraints.
@@ -82,6 +95,8 @@ Turn an ambiguous request into a prompt with an explicit objective, supplied con
 
 A typical application constructs a request from messages and configuration, sends it through an SDK or HTTP client, receives a response, and then decides what to do with it. The model response is data to parse and handle—not an instruction to bypass application policy.
 
+The official SDK and a direct REST client reach the same API. An SDK can reduce request-construction and response-parsing boilerplate; REST provides a direct HTTP path when that fits the existing stack. In either case, the application owns credential handling, validation, error reporting, and authorization.
+
 ### Operational basics
 
 - Keep credentials on a trusted server side; do not ship secret API keys in browser code.
@@ -91,6 +106,13 @@ A typical application constructs a request from messages and configuration, send
 - Validate any structured output before it affects application state.
 
 An official SDK and a direct REST client reach the same API; the SDK generally handles request construction and response parsing. Use a synchronous response when waiting for the complete result is acceptable, stream when a person benefits from seeing long output arrive incrementally, and use async/await for non-blocking real-time concurrency. For offline bulk work where users can wait, a batch API can be a better fit than a synchronous call loop.
+
+These request patterns solve different needs:
+
+- **Synchronous:** wait for one complete response; simplest for short work and backend jobs.
+- **Streaming:** receive response events incrementally; useful for interactive output, but the client must assemble and validate the final message.
+- **Async concurrency:** issue real-time calls without blocking the application while they wait.
+- **Batch processing:** submit independent offline work and collect results later; design for per-item status and delayed completion.
 
 ### Practical exercise
 
@@ -102,8 +124,8 @@ You should now be able to explain why fluent output is not guaranteed truth, why
 
 ## Self-check
 
-1. Why is generated confidence or fluency insufficient evidence of correctness?
-2. What factors besides model choice affect application behavior?
-3. When might examples help more than additional prose?
-4. Where should API credentials be held in a typical web application?
-5. What would you measure before deciding a model is suitable for a task?
+1. Which parts of a request consume context-window capacity, and what should the application do when the response is incomplete?
+2. Why should a test usually check required properties instead of one exact sentence?
+3. How are model selection and a per-request reasoning configuration different decisions?
+4. When does adding a one-shot or few-shot example justify its extra token cost?
+5. When would you choose streaming, asynchronous calls, or an offline batch instead of a synchronous response?

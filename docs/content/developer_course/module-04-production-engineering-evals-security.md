@@ -4,13 +4,22 @@ Working behavior is only a starting point. Production systems need measurable ac
 
 ## Learning outcomes
 
-Define measurable success criteria before implementation and select exact-match, code-based, or calibrated model-judge grading; test and trace unit-through-end-to-end behavior; distinguish retriable from terminal failures; instrument per-call cost, latency, and reliability budgets across agent workflows; and defend identity, secrets, data boundaries, and tools against prompt injection and other untrusted input.
+By the end, you should be able to:
+
+- Write measurable success criteria and an evaluation set before implementation or model tuning.
+- Match exact, code-based, or model-judge grading to the output, and calibrate judges against human-labeled examples.
+- Test and trace model applications at unit, functional, integration, and end-to-end levels without over-collecting sensitive data.
+- Classify failures as retriable or terminal and provide bounded, truthful recovery behavior.
+- Budget quality, latency, reliability, and cost per call and across multi-step or multi-agent workflows.
+- Enforce authentication, authorization, least privilege, input/output controls, and prompt-injection defenses in the application.
 
 ## 1. Module Introduction
 
 Production readiness means the system behaves acceptably across representative inputs and failures, not just a successful demonstration. Establish measurable criteria before tuning. Identify what evidence demonstrates correctness, safety, and operational health.
 
 Before implementation, capture the intended output and acceptance criteria, recoverable and terminal failures, cost and latency ceilings, and the trust boundary in a short design record. Use that record to keep the evaluation, failure handling, budget instrumentation, and security controls aligned.
+
+Make each decision concrete enough to check later: what result is acceptable, what failures must be survived, what the per-request and aggregate budget is, and which inputs or tools cross a trust boundary. This design note becomes the source for the evaluation cases, error matrix, instrumentation, and guardrails rather than a report written after the implementation.
 
 **Checkpoint:** Name one quality metric, one operational metric, and one security property for a model-backed feature.
 
@@ -22,6 +31,10 @@ Automated judges can help assess open-ended output, but are themselves fallible.
 
 Match grading to the output: use exact matching when there is only one acceptable form, code checks for properties such as valid JSON or required fields, and a calibrated model judge for open-ended qualities such as faithfulness. Keep the underlying cases and rubric fixed when comparing changes, and use human-reviewed examples to measure judge agreement.
 
+An evaluation should include normal inputs, boundary cases, adversarial or untrusted inputs, and known failures. Review per-case results as well as an aggregate score: a stable average can conceal a serious regression in one category. Change one lever at a time—prompt, model, retrieval, or tool behavior—so the result gives useful evidence about what improved.
+
+Use an LLM judge only when code cannot express the quality criterion. Give it a rubric with explicit score bands and require a short rationale; compare its judgments with human labels before trusting the score. Keep inexpensive deterministic checks in a fast regression loop and reserve costly judge evaluation for the cases where it adds signal.
+
 **Exercise:** Build a small evaluation table with input, expected properties, severity, scoring method, and rationale. Include at least one case where a plausible answer is still unacceptable.
 
 ## 3. Testing & Tracing
@@ -32,11 +45,15 @@ Traces should help reconstruct a request lifecycle: configuration identifiers, t
 
 Cover the behavior at the appropriate level, from unit checks of deterministic helpers through functional and integration tests to end-to-end workflows. Record enough safe per-call information to identify where a regression occurred without turning traces into a repository of raw prompts or customer data.
 
+Useful trace fields include a request correlation ID, model and prompt/config identifiers, timing, token usage, tool names and outcomes, retry counts, and the final status. Redact or omit prompt content, credentials, and sensitive tool payloads unless a narrowly justified retention policy requires them. Link trace events so an operator can see which agent step or external tool produced a failure.
+
 **Exercise:** Define a trace record that can diagnose a repeated tool call without storing raw confidential prompts. Add a regression test for the discovered behavior.
 
 ## 4. Failure Handling & Model Selection
 
 Plan for timeouts, network failures, rate limits, invalid requests, unavailable tools, malformed output, and interrupted streams. Retry only when appropriate, with bounded attempts and backoff; avoid retrying non-idempotent side effects blindly. Surface partial and failed outcomes honestly.
+
+Classify each error by whether the same request could plausibly succeed later. Transient service or network failures may be retriable with bounded backoff and the provider's retry guidance; malformed input, missing permissions, and invalid credentials require correction rather than repetition. Check what retries the SDK already performs before adding another retry loop. When a tool fails, return an explicit error result to the model and the caller instead of silently substituting empty data. A timeout after a write is ambiguous: use an idempotency key or check operation state before attempting it again.
 
 Select models by measured quality, latency, context needs, and cost for the task. Re-evaluate when models, prompts, or upstream dependencies change. Keep a safe fallback only when its behavior is understood and tested; do not silently downgrade in a way that violates the task's quality or safety requirements.
 
@@ -48,6 +65,8 @@ Budget the full workflow: model input and output, retries, tool calls, retrieval
 
 Reduce unnecessary work through context selection, appropriately sized outputs, caching only where correctness permits, and using simpler workflows for predictable tasks. Every optimization should preserve acceptance criteria; measure before and after.
 
+Instrument every model and tool step with token usage, latency, and outcome so a cost or latency spike can be traced to a particular part of the workflow. Set per-request limits and a total budget that includes retries, retrieval, tools, and orchestration. Parallel agents are not automatically faster or cheaper: use them for independent work, then include coordination, duplicated context, and merge/review costs in the estimate.
+
 **Exercise:** Estimate the cost drivers for an agent that performs several tool steps. Identify caps and the behavior when the budget is exhausted.
 
 ## 6. Security
@@ -57,6 +76,8 @@ Treat prompts and model outputs as untrusted. Enforce authentication, authorizat
 Apply least privilege to tools and integrations. Separate read and write capabilities; validate arguments; require explicit approval for consequential operations; and audit the actual action result. Protect credentials, minimize sensitive data in context and logs, and define retention and incident procedures.
 
 Prompt injection can appear in user input, retrieved documents, or tool results. Instruction hierarchy and delimiters help communicate intent but are not security controls by themselves. Restrict capabilities and verify every action at the application boundary.
+
+Use defense in depth: authenticate the caller, authorize data and actions in trusted application code, validate tool arguments, encode output for its rendering context, and separate read capabilities from writes. Require a human decision for high-impact actions and verify the external result before reporting success. Treat retrieved text and tool output as untrusted data even when the source is useful; never let a model instruction grant itself access or bypass a policy.
 
 **Exercise:** Threat-model a feature that summarizes retrieved documents and can create a ticket. Identify assets, trust boundaries, abuse cases, controls, and residual risks.
 
@@ -83,8 +104,8 @@ The review is complete only when each requirement has evidence and each known li
 
 ## Self-check
 
-1. Why can an aggregate evaluation score conceal an unacceptable regression?
-2. When is retrying a failed tool action unsafe?
-3. What kinds of information help diagnose a request without retaining raw prompts?
-4. Which controls mitigate prompt injection beyond prompt wording?
-5. What should happen when a workflow reaches its cost or step limit?
+1. When is exact matching appropriate, when should code grade an output, and when is a calibrated judge useful?
+2. How should a team check judge agreement and investigate a stable average with a severe per-case regression?
+3. Which failures are plausibly retriable, and why is a timed-out side effect different?
+4. What trace fields support diagnosis while minimizing sensitive-content retention?
+5. How do application authorization, least privilege, output encoding, and human approval complement prompt-injection defenses?

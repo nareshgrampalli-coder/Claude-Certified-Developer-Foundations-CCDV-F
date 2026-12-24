@@ -4,7 +4,14 @@ Once code works, assess whether others can reuse it, maintainers can accept it, 
 
 ## Learning outcomes
 
-Package agent templates, configurable MCP servers, or portable eval suites with customer-specific settings separated from reusable cores; prepare verifiable contributions with tests, examples, and provenance; assign owners and measurable requirements across the lifecycle; version and roll out code, prompts, and model configurations with regression gates and rollback; compare first-party and cloud-hosted platforms against the same workload and customer constraints; and document data, identity, and trust boundaries for multi-platform workflows.
+By the end, you should be able to:
+
+- Package an agent template, configurable MCP server, or portable evaluation suite so another team configures it rather than rebuilding it.
+- Prepare a contribution a maintainer can verify, with tests, examples, assumptions, and cleared provenance and licensing.
+- Translate business needs into functional and infrastructure requirements with owners and verification methods.
+- Version code, prompts, dependencies, and model configurations; gate rollout on evaluations and retain a tested rollback path.
+- Compare deployment platforms against the same workload, residency, identity, latency, compliance, and cost requirements.
+- Map data and authority across a multi-platform workflow and identify the controls and owners at each boundary.
 
 ## 1. Module Introduction
 
@@ -20,6 +27,8 @@ Common accelerator forms include an agent template containing its prompt, tool s
 
 Include examples that can be run safely, tests for the public contract, and versioned dependencies. Prefer small composable components over a broad package with hidden assumptions. State what the package does not support.
 
+For each package, make the changeable values explicit: environment, customer-specific prompts, paths, scopes, thresholds, or credentials by reference. Document assumptions, input and output contracts, failure behavior, deployment requirements, data touched, identity used, and audit evidence. A package that runs only on its author's machine is not yet a reusable accelerator.
+
 **Exercise:** Write a one-page adoption checklist for a reusable model-backed component, including installation, configuration, validation, and removal.
 
 ## 3. Contributing Back
@@ -30,6 +39,8 @@ Never include credentials, private prompts, customer data, or third-party materi
 
 Help maintainers verify the contribution with a runnable example, focused tests, documented assumptions, and compatibility notes. Verify third-party provenance and licensing before including code or data; removing identifying details does not establish permission to reuse it.
 
+Before submitting, confirm the receiving project's contribution process and the right to share every included code sample, prompt, dataset, and test fixture. Keep the change focused, describe its behavior and tradeoffs, and include the exact command or example a reviewer can run. If customer or third-party rights are unclear, stop and get approval rather than attempting to anonymize your way around the restriction.
+
 **Exercise:** Draft a contribution description with problem statement, approach, tests, compatibility impact, and known limitations.
 
 ## 4. Requirements & Lifecycle
@@ -38,6 +49,8 @@ Translate user and organizational needs into requirements that can be verified: 
 
 Model-backed systems change over time as models, APIs, prompts, tools, and policies evolve. Maintain a change log, regression evaluations, dependency inventory, and deprecation plan. Define who approves upgrades and how to roll back.
 
+Separate functional requirements (what the system does, such as producing a summary that a person approves before storage) from infrastructure requirements (how and where it runs, such as a latency target, regional processing, or an approved identity provider). Use these requirements to choose a platform before coding. Keep a lifecycle record that connects requirements to design decisions, tests, deployment gates, operational monitoring, and future revisions.
+
 **Exercise:** Create a lifecycle table mapping each dependency or model configuration to owner, version, evaluation, update cadence, and rollback mechanism.
 
 ## 5. Deployment & Versioning
@@ -45,6 +58,8 @@ Model-backed systems change over time as models, APIs, prompts, tools, and polic
 Choose a deployment target based on identity, data locality, network access, operational skills, availability needs, and cost. Separate development, test, and production configuration. Use managed secret storage and least-privilege identities.
 
 Version code, prompt/configuration artifacts, and dependencies in ways that let operators reproduce behavior. Roll out changes gradually when possible, monitor acceptance and operational metrics, and keep a tested rollback path. Do not assume a model alias guarantees fixed behavior; verify current provider semantics.
+
+Pin model and dependency versions where the platform supports it, version prompts/configuration alongside application code, and retain the prior known-good set. Run the same evaluation against the candidate and baseline, promote gradually, and define rollback thresholds before rollout. Model identifiers, alias behavior, and feature availability differ by provider and change over time; verify them against the platform's current reference.
 
 **Exercise:** Propose a release plan for a prompt and model update, including pre-release evaluation, staged rollout, monitoring signals, and rollback triggers.
 
@@ -56,6 +71,8 @@ Separate verified capabilities from vendor claims and assumptions. Run a small p
 
 For Claude workloads, a comparison may include the first-party API and supported cloud-hosted offerings such as Amazon Bedrock or Google Vertex AI. Validate current model availability and behavior, latency, compliance, data residency, operational ownership, and cost against the customer's requirements rather than assuming equivalent features.
 
+The customer's existing cloud and compliance posture often constrain the choice. Record the evidence behind every claim—such as the endpoint region, identity and billing model, supported API surface, model identifier, data handling terms, and feature gaps—and run a proof of concept where behavior is uncertain. A platform's name or cloud boundary alone is not proof that a particular configuration satisfies a customer's requirement.
+
 **Exercise:** Build a comparison matrix for two candidate platforms. Mark each criterion as verified, unverified, or not applicable, and identify the evidence needed to decide.
 
 ## 7. Trust Boundaries
@@ -63,6 +80,8 @@ For Claude workloads, a comparison may include the first-party API and supported
 Map where data and authority cross boundaries: user devices, application services, model providers, tools, MCP servers, logs, storage, and operators. For each boundary, identify the data, identity, permissions, safeguards, and accountable owner.
 
 Trust is not transitive. A trusted client can connect to an untrusted server; a trusted model response can contain untrusted content; a package can introduce a new dependency. Vet provenance, minimize access, monitor changes, and plan for revocation.
+
+For each handoff, record what data crosses the boundary, which identity carries it, what permissions are available, what gets logged or retained, and who can disable the connection. In workflows spanning model providers, tools, MCP servers, storage, and operators, each hop needs its own review; a control at one boundary does not automatically govern the next.
 
 **Exercise:** Draw a data-flow diagram for a deployed assistant. Annotate data classification, credential handling, retention, access controls, and points where a human approval is required.
 
@@ -79,6 +98,8 @@ Prepare a working component for adoption by another team. Deliver:
 
 Have a peer attempt the documented setup without verbal help. Record where they get blocked and improve the handoff.
 
+Use the evaluation and security decisions from Module 4 as promotion gates: the reusable artifact should carry the cases and rubric that define its quality, and the receiving team should be able to inspect its data flow, identity, permissions, and audit trail before deployment.
+
 ## 9. Key Takeaways
 
 - Reuse depends on a clear contract, safe defaults, tests, and ownership.
@@ -90,8 +111,8 @@ Have a peer attempt the documented setup without verbal help. Record where they 
 
 ## Self-check
 
-1. What makes a component adoptable by a team that did not build it?
-2. Which evidence should accompany a model or prompt update?
-3. How do you distinguish a verified platform capability from an assumption?
-4. Why is trust not transitive across an MCP server or dependency?
-5. What must a rollback plan restore or disable?
+1. What should be parameterized and bundled in an agent template, MCP server package, or portable evaluation suite?
+2. What rights, tests, runnable example, and assumptions should be cleared before a contribution?
+3. How do functional requirements differ from infrastructure requirements, and when do they constrain platform choice?
+4. What should be versioned and evaluated before a rollout, and what does a tested rollback need to restore?
+5. Which data, identity, permission, and audit questions must be answered at every platform or server boundary?

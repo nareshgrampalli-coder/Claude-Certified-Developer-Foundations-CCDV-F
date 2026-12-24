@@ -21,6 +21,7 @@ test("course question bank has ten unique questions for each module", () => {
 test("every question has a valid answer, four distinct options, and an explanation", () => {
   bank.forEach(question => {
     assert.ok(["single", "multiple"].includes(question.type), question.id);
+    assert.ok(Number.isInteger(question.module) && question.module >= 1 && question.module <= 5, question.id);
     assert.equal(question.options.length, 4, question.id);
     assert.equal(new Set(question.options).size, 4, question.id);
     assert.ok(question.prompt.length > 30, question.id);
@@ -29,6 +30,12 @@ test("every question has a valid answer, four distinct options, and an explanati
     assert.equal(new Set(question.answer).size, question.answer.length, question.id);
     question.answer.forEach(index => assert.ok(Number.isInteger(index) && index >= 0 && index < 4, question.id));
   });
+});
+
+test("the course-wide question bank includes an integration question for every module", () => {
+  for (let module = 1; module <= 5; module += 1) {
+    assert.ok(bank.some(question => question.module === module && question.topic === "Course Integration"));
+  }
 });
 
 test("multiple-response items state the selection count and answer positions vary", () => {

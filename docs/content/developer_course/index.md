@@ -1,6 +1,16 @@
 # Claude Developer Course
 
-This independent course is organized as five progressive modules. It moves from model fundamentals through application and agent construction, Claude Code and MCP integration, production engineering, and reusable deployment practices.
+This independent course is organized as five progressive modules for developers taking a Claude prototype toward a system that is reliable, affordable, controlled, and supportable in production. It moves from model and API fundamentals through application and agent construction, Claude Code and MCP integration, production engineering, and reusable deployment practices.
+
+## Course-wide outcomes
+
+By the end of the course, you should be able to:
+
+- Choose model, prompting, and request patterns against a task's measured quality, context, latency, and cost needs.
+- Build an application-controlled tool or agent workflow with validated inputs and outputs, bounded execution, and clear human approval points.
+- Integrate local and remote capabilities without confusing model instructions with authorization or exposing credentials.
+- Define success before shipping, test normal and failure paths, and observe cost, latency, errors, and tool outcomes.
+- Package and deploy a versioned solution that another team can configure, evaluate, audit, and roll back.
 
 ## Modules
 
@@ -13,5 +23,17 @@ This independent course is organized as five progressive modules. It moves from 
 ## Suggested progression
 
 Work through the modules in order. For each topic, write down the decision being made, the constraints that matter, and how you would verify the result. Complete the practical exercise before moving on; later modules assume you can explain and apply the earlier foundations.
+
+## Course-wide capstone
+
+Design a support assistant that retrieves policy material, drafts a response, and can create a ticket only after the appropriate review. Carry one design through the full course:
+
+1. Define the expected behavior, context limits, model/request pattern, and how output quality will be checked.
+2. Specify the prompt, retrieval boundaries, tool schemas, agent/workflow choice, step and cost limits, and error states.
+3. Configure the coding workflow and external integrations with least privilege, scoped identity, secret handling, and human gates.
+4. Create representative and adversarial evaluation cases, tests, privacy-conscious traces, a retry matrix, and measurable budgets.
+5. Package the reusable parts, document the customer-specific settings, compare deployment options against requirements, and define release and rollback gates.
+
+The cumulative mock exam draws from all five module banks with equal representation, including course-integration scenarios. Use it after the capstone to check both individual concepts and their connections across design, implementation, production readiness, and reuse.
 
 This material is an independent learning resource, not official Anthropic training or a guarantee of exam coverage. API features, model capabilities, and product behavior change; use current official documentation when implementing.

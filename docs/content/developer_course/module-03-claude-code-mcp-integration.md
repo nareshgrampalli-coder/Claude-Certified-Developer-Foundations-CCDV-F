@@ -4,13 +4,22 @@ This module moves from API-based building blocks to operating Claude in a develo
 
 ## Learning outcomes
 
-Operate Claude Code through an explore-plan-code workflow with permissions matched to risk; review generated changes with calibrated trust and human gates; maintain durable project context with CLAUDE.md, rules, hooks, and subagents; package reusable skills, commands, and plugins; design MCP tools, resources, prompts, transports, and configuration scopes; and connect enterprise systems with scoped authentication, credential protection, and auditable controls.
+By the end, you should be able to:
+
+- Use an explore-plan-code workflow and select Claude Code permissions based on scope, reversibility, and risk.
+- Review generated code and place human gates before changes with a high cost of error.
+- Separate always-on project guidance, path-scoped rules, deterministic hooks, and isolated subagent work.
+- Package portable skills and plugins without hidden path, environment, or credential dependencies.
+- Choose MCP capabilities, transport, configuration scope, and per-tool permissions for the integration.
+- Connect enterprise services with appropriate user or service identity, secret handling, audit, and revocation plans.
 
 ## 1. Module Introduction
 
 Claude Code works within a local project and terminal environment, so its actions can affect files, commands, and connected services. Treat configuration and permissions as part of the application boundary. Verify current product behavior and settings in official documentation before deployment.
 
 Use an explore-plan-code workflow: inspect the relevant project first, review a proposed plan before changes on unfamiliar or high-stakes work, and then verify the edits and commands. Permission modes differ in what they approve and deny; choose based on task scope and reversibility rather than treating a mode as a guarantee of safety. Review generated code and place a human gate before high-impact or irreversible actions.
+
+For an unfamiliar repository, a read-only exploration and planning mode can establish what will change before edits begin. More permissive modes reduce confirmation friction but increase the impact of a broad command or mistaken scope; a bypass mode belongs only in an isolated, disposable environment. Deny rules and a human review of sensitive changes provide additional controls. Product modes and rule precedence can change, so confirm the current behavior before relying on a setting.
 
 **Checkpoint:** Identify which actions in a coding workflow are read-only, locally modifying, or externally consequential.
 
@@ -20,6 +29,8 @@ Permission modes determine what actions can proceed and when the user must autho
 
 Use human gates for operations with meaningful external impact, irreversible changes, sensitive data access, or ambiguous scope. The gate should present the proposed action and relevant consequences clearly.
 
+Separate the session-wide default from the action-specific rule. User settings can hold personal defaults, project settings can carry team conventions, local project settings can hold unshared overrides, and administrator-managed settings can apply organization-wide controls. A deny rule for a sensitive path or command should be placed at the level that matches the required governance. Never assume a convenient mode protects paths or commands unless that behavior has been verified.
+
 **Exercise:** For a repository maintenance task, define which actions may run without approval, which require confirmation, and which must be prohibited.
 
 ## 3. Durable Project Context
@@ -27,6 +38,15 @@ Use human gates for operations with meaningful external impact, irreversible cha
 Project-level instructions help keep repeated work consistent. Keep them concise, actionable, and limited to durable conventions, architecture facts, and verification commands. Avoid copying transient task state or secrets into shared context.
 
 Review instructions like code: identify ownership, scope, update triggers, and potential conflicts. A durable note should aid future contributors without pretending to override runtime permissions or actual repository behavior.
+
+Use each mechanism for its intended lifetime and scope:
+
+- `CLAUDE.md` carries the small set of project-wide instructions needed in every session.
+- Path-scoped rules hold guidance that applies only to a particular part of the repository.
+- Hooks run deterministic actions at lifecycle events; a pre-tool hook can enforce a rule that natural-language guidance can only request.
+- Subagents work in isolated context and return a result; pass them the files, constraints, tools, and exit conditions they actually need.
+
+Keep always-loaded guidance concise. Move task-specific procedures into on-demand workflows, and test hooks and rules against both allowed and denied cases.
 
 **Exercise:** Draft a brief project context file containing build/test commands, architectural constraints, and coding conventions. Exclude credentials and temporary task details.
 
@@ -38,6 +58,10 @@ Test a workflow on a small, low-risk example before sharing it. Document limitat
 
 Claude Code skills, custom commands, and plugins are ways to package repeatable workflows. Keep instructions focused, use portable paths, make required inputs and dependencies explicit, and test the workflow in a clean environment. Hooks can enforce or automate repeatable checks at defined points, while subagents can isolate bounded tasks; neither should be treated as a substitute for permission controls.
 
+Skills are on-demand procedures with a description that helps determine when they apply. A plugin can bundle skills and other reusable configuration for distribution. Prefer paths relative to the project or plugin, document required environment variables, and include scripts and assets that the workflow needs. A skill that assumes the author's home directory or shell environment may install successfully and still fail for every teammate.
+
+The same workflow can run in different environments, but its loading and available tools may differ. Verify how project settings and skills are loaded in Claude Code, the Messages API, and the Agent SDK; do not assume that a filesystem or local command exists in a hosted execution environment.
+
 **Exercise:** Turn a common maintenance activity into a reusable checklist or workflow. Include preconditions, execution steps, validation, and recovery guidance.
 
 ## 5. MCP Servers
@@ -47,6 +71,10 @@ The Model Context Protocol standardizes communication between clients and server
 Before connecting a server, establish its provenance, purpose, permissions, data access, and operational owner. Configure only necessary capabilities; protect credentials; validate returned data; and monitor failures. Do not treat protocol compatibility as a security review or an endorsement of a server.
 
 An MCP server can expose tools, resources, and prompts. Select a transport and configuration scope that fit how the client and server communicate and who should load the integration. Treat every server as a separate trust boundary, validate its results, and provide a clear process to update, disable, and revoke its access.
+
+Use an MCP tool for an action the client can invoke, a resource for data the client can fetch into context, and a prompt for a reusable instruction template. A local process commonly uses standard input/output transport; a server hosted remotely generally uses HTTP. Choose local, user, project, or administrator-managed configuration according to who needs the server and who owns its lifecycle. These configuration and transport details are product-specific and should be checked against current documentation.
+
+The server list is also a capability and context decision: connect only what the task needs, and use per-tool allow/deny or exposure controls where available. A project configuration can be shared, but credentials must remain outside committed files—use an environment reference or a managed secret store. Review server provenance, scopes, returned data, updates, and revocation independently of protocol compatibility.
 
 **Exercise:** Create an MCP integration checklist covering identity, transport, authentication, least privilege, data handling, logging, updates, and revocation.
 
@@ -58,6 +86,8 @@ Use organization-approved authentication and narrowly scoped identities for ente
 
 Test in a controlled environment before broad rollout. Capture enough operational evidence to investigate failures while minimizing sensitive content in logs. Provide a clear incident and rollback path.
 
+Match authentication to the identity model: user-delegated access commonly uses an approved OAuth flow, while a service identity may use a narrowly scoped key injected at runtime. Keep configuration separate from secret values, rotate exposed credentials immediately, and validate environment-specific settings such as redirect registrations before production cutover. For regulated work, establish the allowed endpoint, region, logging path, and data-retention requirements with the responsible organization before implementation.
+
 **Exercise:** Sketch an architecture for a team integration. Mark identity boundaries, data flows, secret locations, approval points, audit events, and emergency disablement.
 
 ## 7. Cumulative Integration Task
@@ -65,6 +95,8 @@ Test in a controlled environment before broad rollout. Capture enough operationa
 Design a team coding assistant that uses durable project guidance, has access to a narrowly scoped MCP service, and can propose code changes.
 
 Deliver a threat-aware integration plan: configuration ownership, permission mode, MCP server vetting, allowed operations, user approval points, logging policy, rollout stages, and a test plan. Demonstrate how access is revoked and how a failing integration is disabled.
+
+For a high-risk modernization task, define the affected paths and blast radius before coding, use a read-only exploration and reviewed plan, place deterministic guardrails on protected files, and log tool outcomes without recording secrets. Treat the proposed diff as an input to human review, not as proof that the change is safe.
 
 ## 8. Key Takeaways
 
@@ -80,7 +112,8 @@ You are ready to move on when you can explain how the local execution environmen
 
 ## Self-check
 
-1. Why is a permission setting not a substitute for reviewing an action's impact?
-2. What information belongs in durable project context?
-3. Which trust boundaries are introduced by an MCP server?
-4. What must an enterprise team be able to do when an integration is compromised?
+1. When should you inspect and approve a plan before allowing an agent to edit or execute commands?
+2. How do CLAUDE.md, path-scoped rules, hooks, and subagents differ in scope and enforcement?
+3. What makes a skill or plugin portable across teammates and execution environments?
+4. When would you choose stdio or HTTP for an MCP server, and who should own its configuration?
+5. Where should MCP credentials live, and how should a compromised integration be contained and revoked?
