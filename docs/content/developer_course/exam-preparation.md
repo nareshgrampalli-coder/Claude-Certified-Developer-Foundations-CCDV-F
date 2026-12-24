@@ -25,7 +25,7 @@ You receive pass or fail, a scaled score, and the percentage correct in each dom
 | D1 Agents and Workflows | 17% | [Domain 1 guide](domain-01-agents-workflows.md) |
 | D2 Applications and Integration | 20% | [Domain 2 guide](domain-02-applications-integration.md) |
 | D3 Claude Code | 8% | [Domain 3 guide](domain-03-claude-code.md) |
-| D4 Eval, Testing, and Debugging | 10% | Being prepared |
+| D4 Eval, Testing, and Debugging | 10% | [Domain 4 guide](domain-04-eval-testing-debugging.md) |
 | D5 Model Selection and Optimization | 12% | Being prepared |
 | D6 Prompt and Context Engineering | 15% | Being prepared |
 | D7 Security and Safety | 8% | Being prepared |
@@ -88,6 +88,24 @@ Current SDK major versions send the API key as `Authorization: Bearer`; direct H
 
 Claude Code defaults vary by version and surface. The current docs checked here make `auto` the starting mode for interactive terminal and VS Code sessions on v2.1.283 and later; set a mode explicitly when automation depends on it.
 
+## Domain 4 revision: Eval, Testing, and Debugging
+
+| If the question says | Think |
+| --- | --- |
+| A team is tuning before agreeing on success | Define measurable, task-relevant criteria and representative cases first |
+| Output has a fixed schema or label | Use a deterministic code check or exact match where appropriate |
+| Quality is open-ended | Use a detailed rubric and validate a model judge against human labels |
+| The average improves but a serious case regresses | Inspect per-case results, severity, and failure categories |
+| A model, prompt, or rubric changed | Keep a held-out set and change one lever at a time |
+| A stream returns HTTP 200 and then an error event | Mark the response incomplete; handle the stream error explicitly |
+| A payment or other side effect times out | Reconcile operation state or use idempotency before retrying |
+| The API response is valid but the product reports the wrong result | Inspect parsing, business validation, application state, and rendering |
+| A trace contains sensitive customer content | Keep correlation and configuration IDs, timing, outcomes, and safe error metadata; redact payloads |
+
+Use the earliest failing boundary to distinguish integration faults from model behavior. Fix malformed requests, permissions, tool dispatch, or parser state at the application boundary; evaluate refusals, unsupported claims, and format drift against representative cases. Retrying is cause-specific, bounded, and must preserve truthful status.
+
+The Domain 4 practice set has 7 local-skill-tagged questions. Review the [Domain 4 guide](domain-04-eval-testing-debugging.md) and score at least 80% twice.
+
 ## Final checklist
 
 - [ ] I can justify workflow or agent from the requirements.
@@ -100,3 +118,6 @@ Claude Code defaults vary by version and surface. The current docs checked here 
 - [ ] I can distinguish settings from instructions, choose a permission mode, and explain what a headless run loads.
 - [ ] I can choose and package a skill, hook, subagent, or plugin without treating it as a security boundary.
 - [ ] I scored at least 80% on the Domain 3 practice set twice.
+- [ ] I can choose an appropriate grader, calibrate a model judge, and inspect per-case evaluation results.
+- [ ] I can find the first failing boundary in a trace and choose a bounded, cause-specific recovery.
+- [ ] I scored at least 80% on the Domain 4 practice set twice.

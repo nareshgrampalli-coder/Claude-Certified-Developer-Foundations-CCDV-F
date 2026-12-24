@@ -433,6 +433,29 @@
         "Agent, environment, session and event concepts; cloud and self-hosted sandboxes; beta header."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Define success criteria and build evaluations - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Success criteria should be specific, measurable, achievable, and relevant; many applications need multiple task and operational dimensions.",
+        "Evaluation cases should reflect the task and edge cases, and grading should be automated where possible.",
+        "Code grading is suited to deterministic requirements; model-based grading is flexible but should be validated for reliability before scaling."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Handle errors - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/api/handle-errors",
+      "publication_date": null,
+      "source_type": "Official Anthropic API documentation",
+      "verified_information": [
+        "SDK error handling distinguishes API status errors from connection failures and exposes safe diagnostic fields such as status, type, message, and request ID.",
+        "A streaming error can arrive after the initial HTTP 200; errors inside an active stream are not automatically retried by the SDK."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-24"
     }
   ],
   "unverified_information": [

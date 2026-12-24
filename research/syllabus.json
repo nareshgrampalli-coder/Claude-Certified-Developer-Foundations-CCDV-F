@@ -100,10 +100,11 @@
       "weight_percent": 10,
       "candidate_scope_summary": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
       "existing_course_coverage": [
+        "domain-04-eval-testing-debugging.md",
         "module-04-production-engineering-evals-security.md"
       ],
-      "coverage": "PARTIALLY COVERED",
-      "gaps": "Evaluation design and trace diagnosis are mapped; add worked traces for under-acting, refusal, and context loss and independently review answer keys and distractors."
+      "coverage": "FULLY COVERED",
+      "gaps": "The Domain 4 guide and seven local skill-tagged questions address both mapped skills; independent review of the guide, keys, distractors, mappings, and examples remains pending."
     },
     {
       "id": "D5",
@@ -436,6 +437,12 @@
         "summary": "Design representative evaluations, calibrated judges, regression cases, and metrics.",
         "lessons": [
           {
+            "file": "domain-04-eval-testing-debugging.md",
+            "sections": [
+              "D4.1 Design and evaluate"
+            ]
+          },
+          {
             "file": "module-04-production-engineering-evals-security.md",
             "sections": [
               "2. Evals & Judges",
@@ -446,15 +453,22 @@
         "illustrative_questions": [
           "m4v2q01",
           "m4v2q02",
-          "m4v2q03"
+          "m4v2q03",
+          "m4v2q07"
         ],
-        "remaining_work": "Add a hands-on judge-calibration example with reviewed labels."
+        "remaining_work": "Independently review judge-calibration guidance, labels, and answer/distractor alignment."
       },
       {
         "id": "D4.2",
         "guide_page": 6,
         "summary": "Localize model-output versus integration failures and select cause-specific recovery.",
         "lessons": [
+          {
+            "file": "domain-04-eval-testing-debugging.md",
+            "sections": [
+              "D4.2 Diagnose and recover"
+            ]
+          },
           {
             "file": "module-04-production-engineering-evals-security.md",
             "sections": [
@@ -465,9 +479,10 @@
         ],
         "illustrative_questions": [
           "m4v2q04",
-          "m4v2q06"
+          "m4v2q05",
+          "m4v2q09"
         ],
-        "remaining_work": "Add worked traces for under-acting, refusal, and context loss."
+        "remaining_work": "Independently review the diagnosis matrix, trace examples, recovery guidance, and answer/distractor alignment."
       },
       {
         "id": "D5.1",

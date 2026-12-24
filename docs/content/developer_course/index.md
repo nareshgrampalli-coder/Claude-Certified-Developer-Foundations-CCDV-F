@@ -26,6 +26,7 @@ By the end of the course, you should be able to:
 - [Domain 1 guide — Agents and Workflows](domain-01-agents-workflows.md)
 - [Domain 2 guide — Applications and Integration](domain-02-applications-integration.md)
 - [Domain 3 guide — Claude Code](domain-03-claude-code.md)
+- [Domain 4 guide — Eval, Testing, and Debugging](domain-04-eval-testing-debugging.md)
 
 ## Suggested progression
 

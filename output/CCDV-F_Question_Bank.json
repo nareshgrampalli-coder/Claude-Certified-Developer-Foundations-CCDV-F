@@ -1214,7 +1214,7 @@
     "options": [
       "After choosing the best-looking demo result",
       "Only after an incident shows a failure",
-      "Before implementation or tuning, so evaluation cases reflect an agreed success bar",
+      "Before implementation or tuning",
       "After the feature has been deployed to all users"
     ],
     "answer": [
@@ -1223,26 +1223,26 @@
     "explanation": "Defining expected behavior first makes the evaluation a meaningful measure rather than a post-hoc justification of whatever output appears.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
     "examDomainId": "D4",
     "examDomain": "Eval, Testing, and Debugging",
-    "syllabusObjective": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+    "syllabusObjective": "Design representative evaluations, calibrated judges, regression cases, and metrics.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "Official evaluation guidance supports the test-design and grader-selection behavior. The local D4.1 ID is provisional; answer and distractor review remains pending.",
+    "referenceReviewStatus": "Official documentation checked on 2026-12-24; D4 skill mapping is provisional and independent answer/distractor review remains pending.",
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A successful demo is not an agreed acceptance criterion and can bias evaluation after the result is known."
+        "whyIncorrect": "A demo is selected before criteria exist, so it cannot provide an independent acceptance bar."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Waiting for an incident makes evaluation reactive instead of defining intended behavior in advance."
+        "whyIncorrect": "Waiting for an incident makes the acceptance criteria reactive rather than a pre-tuning standard."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Defining success after deployment is too late to make implementation and rollout decisions against it."
+        "whyIncorrect": "Shipping to all users before defining criteria leaves no useful release gate."
       }
     ]
   },
@@ -1256,7 +1256,7 @@
       "Use a code check for parseable JSON and required fields",
       "Use exact string matching for any valid open-ended summary",
       "Use a model judge as the only check for a fixed label",
-      "Use a calibrated model judge for qualities such as summary faithfulness that code cannot express"
+      "Use a calibrated judge for faithfulness"
     ],
     "answer": [
       0,
@@ -1265,22 +1265,22 @@
     "explanation": "Code checks work for deterministic structure, while a calibrated judge can assess open-ended qualities; exact matching is brittle for valid paraphrases.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
     "examDomainId": "D4",
     "examDomain": "Eval, Testing, and Debugging",
-    "syllabusObjective": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+    "syllabusObjective": "Design representative evaluations, calibrated judges, regression cases, and metrics.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "Official evaluation guidance supports the test-design and grader-selection behavior. The local D4.1 ID is provisional; answer and distractor review remains pending.",
+    "referenceReviewStatus": "Official documentation checked on 2026-12-24; D4 skill mapping is provisional and independent answer/distractor review remains pending.",
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Exact string matching can reject semantically correct open-ended summaries that use different wording."
+        "whyIncorrect": "Exact matching rejects valid paraphrases when an open-ended summary has more than one acceptable form."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A fixed label is a deterministic property that code can check; a model judge alone adds unnecessary uncertainty."
+        "whyIncorrect": "A fixed label is deterministic and should be checked with code or an exact comparison, not only a model judge."
       }
     ]
   },
@@ -1303,22 +1303,22 @@
     "explanation": "Calibration against human judgments and per-case analysis reveal judge reliability and failures that an aggregate score can hide.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
     "examDomainId": "D4",
     "examDomain": "Eval, Testing, and Debugging",
-    "syllabusObjective": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+    "syllabusObjective": "Design representative evaluations, calibrated judges, regression cases, and metrics.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "Official evaluation guidance supports the test-design and grader-selection behavior. The local D4.1 ID is provisional; answer and distractor review remains pending.",
+    "referenceReviewStatus": "Official documentation checked on 2026-12-24; D4 skill mapping is provisional and independent answer/distractor review remains pending.",
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A numeric score can still be biased or miscalibrated and needs comparison against human judgments."
+        "whyIncorrect": "A numeric score alone does not establish that the judge is accurate or calibrated."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Changing several variables together makes it difficult to identify which change caused the result."
+        "whyIncorrect": "Changing several variables together prevents attributing a result to one change."
       }
     ]
   },
@@ -1329,7 +1329,7 @@
     "type": "single",
     "prompt": "A trace is needed to diagnose repeated tool calls without retaining confidential prompts. What should it prioritize?",
     "options": [
-      "Correlation IDs, configuration identifiers, timing, tool events, outcomes, and safe error metadata",
+      "Log IDs, config, timing, tool events, outcomes, and safe errors",
       "Full prompts, credentials, and every customer payload indefinitely",
       "Only the final assistant text",
       "A monthly aggregate with no request-level identifiers"
@@ -1340,26 +1340,26 @@
     "explanation": "Lifecycle metadata helps locate and reproduce failures while data minimization avoids turning logs into a sensitive-content store.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://platform.claude.com/docs/en/api/errors",
     "examDomainId": "D4",
     "examDomain": "Eval, Testing, and Debugging",
-    "syllabusObjective": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+    "syllabusObjective": "Localize model-output versus integration failures and select cause-specific recovery.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "Official API error documentation supports error classification and diagnostic fields; trace retention and side-effect recovery are application-design guidance. The local D4.2 ID is provisional.",
+    "referenceReviewStatus": "Official documentation checked on 2026-12-24; D4 skill mapping is provisional and independent answer/distractor review remains pending.",
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Indefinite storage of prompts, credentials, and customer payloads violates data minimization and creates exposure risk."
+        "whyIncorrect": "Indefinite raw prompt, credential, and customer-payload retention is unnecessary and creates privacy risk."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Final assistant text alone omits the request configuration, tool events, and timing needed to localize repeated calls."
+        "whyIncorrect": "Final assistant text alone omits the request lifecycle and tool events needed to locate repeated calls."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A monthly aggregate without request-level correlation cannot reconstruct an individual failure path."
+        "whyIncorrect": "A monthly aggregate without request-level identifiers cannot correlate the repeated calls."
       }
     ]
   },
@@ -1373,7 +1373,7 @@
       "Retry rapidly until the service accepts it",
       "Retry forever with a longer delay",
       "Fail over to a different model without changing the request",
-      "Treat it as terminal, correct or reject the request, and avoid spending retries on the same error"
+      "Fix or reject the request; do not retry it unchanged"
     ],
     "answer": [
       3
@@ -1381,26 +1381,26 @@
     "explanation": "A malformed request will not become valid with time; retry only failures plausibly caused by transient conditions.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://platform.claude.com/docs/en/api/errors",
     "examDomainId": "D4",
     "examDomain": "Eval, Testing, and Debugging",
-    "syllabusObjective": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+    "syllabusObjective": "Localize model-output versus integration failures and select cause-specific recovery.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "Official API error documentation supports error classification and diagnostic fields; trace retention and side-effect recovery are application-design guidance. The local D4.2 ID is provisional.",
+    "referenceReviewStatus": "Official documentation checked on 2026-12-24; D4 skill mapping is provisional and independent answer/distractor review remains pending.",
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A malformed request is invalid until corrected; retrying rapidly does not change its body."
+        "whyIncorrect": "A malformed body remains malformed; rapid repetition does not correct it."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Unbounded retries waste time and resources on a terminal request error."
+        "whyIncorrect": "An unbounded retry loop wastes resources and can amplify load."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Failing over to another model does not repair malformed request data."
+        "whyIncorrect": "Changing models without correcting the malformed request preserves the cause of the failure."
       }
     ]
   },
@@ -1453,8 +1453,8 @@
     "type": "single",
     "prompt": "A new model is faster but has not been evaluated on difficult production cases. What should gate its rollout?",
     "options": [
-      "A measured comparison against the same representative evaluation set and agreed quality, latency, and cost thresholds",
-      "A provider's general capability description alone",
+      "Gate rollout on the same representative eval set and agreed quality, latency, and cost thresholds",
+      "Use a provider's published capability claims and benchmarks without testing the team's difficult production cases",
       "The fact that the model is newer",
       "A single successful manual example"
     ],
@@ -1464,26 +1464,26 @@
     "explanation": "Model changes should be evaluated on representative cases against the actual acceptance bar before promotion.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D5",
-    "examDomain": "Model Selection and Optimization",
-    "syllabusObjective": "Apply LLM fundamentals and select supported model/reasoning options; manage tokens, latency, and cost through workload measurement and appropriate optimization.",
+    "officialReference": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+    "examDomainId": "D4",
+    "examDomain": "Eval, Testing, and Debugging",
+    "syllabusObjective": "Design representative evaluations, calibrated judges, regression cases, and metrics.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "Official evaluation guidance supports the test-design and grader-selection behavior. The local D4.1 ID is provisional; answer and distractor review remains pending.",
+    "referenceReviewStatus": "Official documentation checked on 2026-12-24; D4 skill mapping is provisional and independent answer/distractor review remains pending.",
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "General capability claims are not measured evidence that the new model meets this workload's acceptance bar."
+        "whyIncorrect": "Provider claims and benchmarks do not show whether this application passes its own difficult production cases."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A newer release is not automatically better on the system's difficult production cases."
+        "whyIncorrect": "A newer model is not evidence that it meets the task acceptance bar."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "One manual success is too small and selective to establish performance across representative cases."
+        "whyIncorrect": "One manual success is too narrow to estimate performance on representative difficult cases."
       }
     ]
   },
@@ -1534,7 +1534,7 @@
     "options": [
       "Immediately issue the same charge again",
       "Tell the user with certainty that no charge occurred",
-      "Use an idempotency key or check the operation state before retrying",
+      "Use idempotency or reconcile the operation first",
       "Discard the timeout and record success"
     ],
     "answer": [
@@ -1543,26 +1543,26 @@
     "explanation": "A timeout does not establish whether a side effect completed; reconcile state or use idempotency to avoid a duplicate operation.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
-    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "officialReference": "https://platform.claude.com/docs/en/api/handle-errors",
     "examDomainId": "D4",
     "examDomain": "Eval, Testing, and Debugging",
-    "syllabusObjective": "Build evaluations with representative/golden cases, deterministic checks and calibrated judges; diagnose failure causes from traces and distinguish integration faults from model-output faults.",
+    "syllabusObjective": "Localize model-output versus integration failures and select cause-specific recovery.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
+    "referenceScope": "Official API error documentation supports error classification and diagnostic fields; trace retention and side-effect recovery are application-design guidance. The local D4.2 ID is provisional.",
+    "referenceReviewStatus": "Official documentation checked on 2026-12-24; D4 skill mapping is provisional and independent answer/distractor review remains pending.",
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Issuing the charge again before checking state can create a duplicate payment."
+        "whyIncorrect": "An immediate duplicate request can charge the customer twice."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "A timeout leaves completion uncertain, so the application cannot claim that no charge occurred."
+        "whyIncorrect": "A timeout does not establish that the payment failed, so certainty is unsupported."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Recording success without a confirmed result misrepresents an unresolved side effect."
+        "whyIncorrect": "Recording success without reconciling the operation hides an ambiguous outcome."
       }
     ]
   },

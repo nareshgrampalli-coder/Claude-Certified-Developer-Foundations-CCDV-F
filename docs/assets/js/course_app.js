@@ -13,7 +13,8 @@
   const domainGuides = {
     1: ["Agents and Workflows", "domain-01-agents-workflows.md"],
     2: ["Applications and Integration", "domain-02-applications-integration.md"],
-    3: ["Claude Code", "domain-03-claude-code.md"]
+    3: ["Claude Code", "domain-03-claude-code.md"],
+    4: ["Eval, Testing, and Debugging", "domain-04-eval-testing-debugging.md"]
   };
   const params = new URLSearchParams(window.location.search);
   const requestedModule = params.get("module");
