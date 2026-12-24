@@ -24,7 +24,7 @@ The current review gate is **Domain 3**. Do not start Domain 4 until the user re
 | --- | --- | --- |
 | D1 Agents and Workflows | 17% | Released (`6af2784`): guide, 18 tagged questions, domain quiz, revision notes, records, Office files |
 | D2 Applications and Integration | 20% | Released (`437011e`): guide, 15 tagged questions, reader and practice routes, research records, and Office files; all tests pass and routes checked in the integrated browser |
-| D3 Claude Code | 8% | Released: dedicated guide, 7 tagged questions, course-reader route, revision/research updates, and Office deliverables; independent review pending |
+| D3 Claude Code | 8% | Released (`bc480e3`): dedicated guide, 7 tagged questions, course-reader route, revision/research updates, and Office deliverables; independent review pending |
 | D4 Eval, Testing, and Debugging | 10% | Not written |
 | D5 Model Selection and Optimization | 12% | Not written |
 | D6 Prompt and Context Engineering | 15% | Not written |
