@@ -1,6 +1,6 @@
 # Exam Guide and Revision
 
-This page covers the exam and last-look notes for all eight domain guides. The facts come from exam guide **version 1.1** (effective 2026-12-07), checked on 2026-12-24. The browser-rendered certification page linked version 1.1, while its static HTML retained a version 1.0 link; the separately located updated-PDF candidate has not been reconciled with both page versions. Confirm the official edition before relying on version-specific details or registering.
+This page covers the exam and last-look notes for all eight domain guides. The facts come from exam guide **version 1.1** (effective 2026-12-07), linked by the rendered CCDV-F certification detail page on 2026-12-25. The separate all-certifications listing's static HTML still links the older version 1.0 PDF; use the detail-page link as current and recheck it before exam use or registration. Local D1.1-D8.3 identifiers are traceability labels, not official skill IDs.
 
 ## Exam at a glance
 

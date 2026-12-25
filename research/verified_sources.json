@@ -61,18 +61,18 @@
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
     },
     {
-      "title": "Claude Certified Developer - Foundations Exam Guide (version 1.1, linked by rendered page)",
-      "url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+      "title": "Claude Certified Developer - Foundations Exam Guide (version 1.1, linked by certification detail page)",
+      "url": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
       "publication_date": "Version 1.1, effective 2026-12-07; PDF metadata reports creation on 2026-11-17.",
-      "source_type": "Exam guide PDF linked by the browser-rendered official certification page; static HTML link differs",
+      "source_type": "Exam guide PDF linked by the rendered official CCDV-F certification detail page; the separate all-certifications listing still has an older static PDF link",
       "verified_information": [
         "The directly extracted PDF identifies itself as version 1.1, effective December 7, 2026.",
         "It states 70 items, including 60 scored and 10 unscored; 120 minutes; scenario-based multiple-choice items that specify the required number of selections; and a passing score of 720 on a 100-1000 scale.",
         "It specifies eight domain weights: Agents and Workflows 17%, Applications and Integration 20%, Claude Code 8%, Eval, Testing, and Debugging 10%, Model Selection and Optimization 12%, Prompt and Context Engineering 15%, Security and Safety 8%, and Tools and MCP 10%.",
         "Its detailed blueprint contains 24 skill descriptions across the eight domains. The repository's D1.1-D8.3 identifiers are local traceability labels, not identifiers supplied by the guide.",
-        "The browser-rendered certification page linked this PDF on 2026-12-24, while the static HTML retained a version 1.0 link; reconciliation with the separately located updated-PDF candidate remains open."
+        "The rendered CCDV-F certification detail page linked this PDF on 2026-12-25. The separate all-certifications listing's static HTML still links the older version 1.0 PDF. The previously located version 1.1 candidate at https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf matches this PDF's extracted text except for the Pearson accommodations URL; it is not the current canonical link."
       ],
-      "verification_status": "PDF text extracted and checked on 2026-12-24; edition reconciliation remains open"
+      "verification_status": "Rendered certification-detail page link confirmed and PDF text checked on 2026-12-25; static listing discrepancy documented"
     },
     {
       "title": "Using the Messages API - Claude Platform Docs",
@@ -84,6 +84,18 @@
         "The current documentation identifies API version 2026-10-21 and documents response stop reasons."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Message threads - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/message-threads",
+      "publication_date": "Beta header: message-threads-2026-08-12",
+      "source_type": "Official Anthropic Messages API documentation",
+      "verified_information": [
+        "Message Threads are a beta Messages API feature. A create request sends the full conversation, system prompt, and tools; a continue request sends only new messages and the previous response ID in thread.previous_message_id.",
+        "Threads are best-effort and short-lived: plan for 5 minutes, never more than 1 hour. A thread_not_found response requires replaying the full conversation in a new thread.",
+        "The application remains the source of truth: retain an application-owned copy of every message and a replay path. Threads are not ZDR eligible."
+      ],
+      "verification_status": "Verified by direct documentation retrieval on 2026-12-25"
     },
     {
       "title": "Migrating to API version 2026-10-21 - Claude Platform Docs",

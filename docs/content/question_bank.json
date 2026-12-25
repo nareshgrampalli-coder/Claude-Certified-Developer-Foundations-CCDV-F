@@ -1152,7 +1152,7 @@
     "type": "multiple",
     "prompt": "A claims agent may investigate freely but must never pay without human approval, and every decision must be traceable. Which two design choices satisfy this? Select two responses.",
     "options": [
-      "Give the investigating subagent read-only tools and require it to return source IDs",
+      "App-owned log: decisions plus source IDs; read-only tools",
       "Tell the agent in its system prompt to ask politely before it pays",
       "Block the payment tool in code until an approval record exists",
       "Let the agent write its own audit summary after it finishes"
@@ -1161,7 +1161,7 @@
       0,
       2
     ],
-    "explanation": "Read-only access with evidence and a code-enforced approval are deterministic controls. A prompt request can be ignored, and a self-written summary is not a reliable audit trail."
+    "explanation": "Read-only tools, an application-owned audit log of each investigation decision and source IDs, and a code-enforced approval are deterministic controls. A prompt request can be ignored, and an agent-written summary alone is not a reliable audit trail."
   },
   {
     "id": "d1q06",

@@ -5,10 +5,11 @@
     "title": "Claude Certified Developer - Foundations Exam Guide",
     "version": "1.1",
     "effective_date": "2026-12-07",
-    "verified_date": "2026-12-24",
+    "verified_date": "2026-12-25",
     "official_listing_url": "https://anthropic-partners.skilljar.com/page/partner-certifications",
-    "currently_listed_pdf_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "status": "The Partner Academy certification page, rendered in a browser on 2026-12-24, linked version 1.1; its static HTML retained a version 1.0 link that the page script replaces. Reconciliation with the separately located updated-PDF candidate remains open, so verify the official edition before relying on version-specific requirements."
+    "official_detail_page_url": "https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification",
+    "currently_listed_pdf_url": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "status": "The rendered CCDV-F certification detail page linked version 1.1 on 2026-12-25. The separate all-certifications listing's static HTML still links the older version 1.0 PDF; use the detail-page link as current and recheck it before exam use. The prior version 1.1 candidate at 1794946771 matches the current PDF's extracted text except for the Pearson accommodations URL."
   },
   "exam_format": {
     "items_total": 70,
@@ -129,8 +130,8 @@
       "existing_course_coverage": [
         "module-02-production-prompting-agents-tool-use.md"
       ],
-      "coverage": "PARTIALLY COVERED",
-      "gaps": "Grounding, not-found behavior, citations, and output validation are covered, but the existing question bank lacks a directly mapped grounding/citation item and needs defensive-parsing practice."
+      "coverage": "FULLY COVERED",
+      "gaps": "The Domain 6 guide, mapped module lesson, and ten local skill-tagged questions cover all four skills. D6.3 includes a tested defensive fallback parser; D6.4 includes direct grounding/citation and structured-output compatibility questions. Complete item-level review of answers, distractors, mappings, and examples remains pending."
     },
     {
       "id": "D7",
@@ -836,11 +837,17 @@
       "verified_date": "2026-12-24",
       "status": "Requests using this API version must omit temperature, top_p, and top_k; the current documentation says these parameters return HTTP 400 for every model.",
       "source": "https://platform.claude.com/docs/en/api/migration-2026-10-21"
+    },
+    {
+      "topic": "Messages API message threads",
+      "verified_date": "2026-12-25",
+      "status": "Message Threads are beta. Create requests include the full conversation, system, and tools; continue requests include only new messages and the previous response ID. Threads are best-effort and short-lived (plan for 5 minutes, at most 1 hour); retain an application-owned history and replay path for thread_not_found.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/message-threads"
     }
   ],
   "limitations": [
     "All eight exam domains have dedicated guides.",
-    "Lesson content, question keys, distractor rationales, and mappings are not independently reviewed.",
-    "The browser-rendered certification page linked version 1.1 on 2026-12-24 while its static HTML retained a version 1.0 URL; reconciliation with the separately located updated-PDF candidate remains open."
+    "A read-only independent pass reviewed all eight guides and the 90-question JSON bank. It identified a D2 stateless-API wording omission and ambiguity in d1q05's audit-trail option; both were corrected. The pass is not complete item-level sign-off, examples remain unexecuted, and answer keys, distractors, mappings, and source alignment still need validation.",
+    "The rendered CCDV-F certification detail page linked version 1.1 on 2026-12-25; the separate all-certifications listing's static HTML still points to version 1.0. Recheck the detail-page link before relying on version-specific requirements."
   ]
 }

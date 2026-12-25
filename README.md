@@ -124,7 +124,7 @@ The existing source document remains at `docs/course/CCDV-F.docx`; it has not be
 
 The CCDV-F folders also hold the research records and generated study files described below.
 
-On 2026-12-24, the browser-rendered certification page linked exam guide version 1.1 (effective December 7, 2026), while its static HTML retained a version 1.0 link. The separately located updated-PDF candidate has not been reconciled with both page versions; confirm the official edition before relying on version-specific details. See [the input/source note](input/README.md) and [verified-source record](research/verified_sources.json).
+On 2026-12-25, the rendered CCDV-F certification detail page linked exam guide [version 1.1](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf), effective December 7, 2026. The separate all-certifications listing's static HTML still links the older version 1.0 PDF. The previous version 1.1 candidate is superseded as the current link; see [the input/source note](input/README.md) and [verified-source record](research/verified_sources.json) for the comparison.
 
 | Item | Version 1.1 |
 | --- | --- |
@@ -140,25 +140,27 @@ The [main prompt](developer_course_project_prompt.md) defines the sequence [Rese
 
 | Role | Work completed | Remaining status |
 | --- | --- | --- |
-| Research Agent | Reviewed the [source course](docs/course/CCDV-F.docx) and official certification/technical references; recorded the exam-syllabus mapping, source provenance, and coverage gaps in the [syllabus matrix](research/syllabus.json) and [verified-source record](research/verified_sources.json). | The version 1.0 static-link versus version 1.1 browser-rendered exam-guide discrepancy and separate updated-PDF candidate still need reconciliation. |
-| Content Agent | Updated the five-module course and published [Domain 1–8 guides](docs/content/developer_course/); maintained the [90-question bank](docs/content/question_bank.json), [practice/mock-exam routes](docs/pages/exam.html?mode=mock), revision/research records, [Office deliverables](output/), and the [Domain 8 MCP lab](labs/domain-08-mcp/README.md). | Local skill tags and mappings are provisional; authored answers, distractors, and examples still need independent review. |
-| Quality Assurance Agent | Automated and smoke checks include the [27-test suite](tests/), the [Domain 8 MCP lab](labs/domain-08-mcp/README.md), browser checks for Domain 2–8 reader/practice routes, local Markdown links, and Domain 8 [Office-package checks](output/). | No independent, item-by-item QA review has been completed. Automated tests and package checks do not validate every answer, distractor, mapping, or technical explanation. |
+| Research Agent | Reviewed the [source course](docs/course/CCDV-F.docx) and official certification/technical references; recorded the exam-syllabus mapping, source provenance, and coverage gaps in the [syllabus matrix](research/syllabus.json) and [verified-source record](research/verified_sources.json). | The rendered certification detail page's v1.1 link is confirmed; the separate static listing still links v1.0 and should be rechecked if the page changes. |
+| Content Agent | Updated the five-module course and published [Domain 1–8 guides](docs/content/developer_course/); maintained the [90-question bank](docs/content/question_bank.json), [practice/mock-exam routes](docs/pages/exam.html?mode=mock), revision/research records, [Office deliverables](output/), and the [Domain 8 MCP lab](labs/domain-08-mcp/README.md). | Local skill tags and mappings remain provisional. The D2 Messages API wording and `d1q05` audit-trail ambiguity identified by review have been corrected; examples have not all been independently executed. |
+| Quality Assurance Agent | Automated and smoke checks include the [27-test suite](tests/), the [Domain 8 MCP lab](labs/domain-08-mcp/README.md), browser checks for Domain 2–8 reader/practice routes, local Markdown links, and Domain 8 [Office-package checks](output/). A read-only review covered all eight guides and the 90-question JSON bank. | Review identified the D2 statefulness caveat and `d1q05` audit-trail ambiguity; both fixes are applied. No other high-confidence answer, rationale, or mapping defects were reported, but this is not full item-level sign-off and examples remain unexecuted. |
 
-These are role-workstream results, not a claim that independent QA has signed off or that unresolved source and content-review issues are closed. See [HANDOFF.md](HANDOFF.md) for the release gate and open items.
+These are role-workstream results, not a claim that every answer, distractor, mapping, or example has been fully validated. See [HANDOFF.md](HANDOFF.md) for the Domain 8 review gate and remaining work.
+
+The `m5v2q09` entry appears in the question bank and Domain 7 practice/mock materials by design; it remains one unique question-bank ID, not an extra question.
 
 ### Exam domain progress
 
-All eight exam-domain guides have been published. Independent content, answer-key, distractor, and mapping review is still pending; see [HANDOFF.md](HANDOFF.md) for the current review gate.
+All eight exam-domain guides have been published and received a read-only content review. The identified D2 and `d1q05` wording issues have been corrected; complete validation of answer keys, distractors, mappings, and examples remains open. See [HANDOFF.md](HANDOFF.md) for the current review gate.
 
 | Domain | Status |
 | --- | --- |
-| D1 Agents and Workflows | [Guide](docs/content/developer_course/domain-01-agents-workflows.md) released with 18 practice questions; independent review pending |
-| D2 Applications and Integration | [Guide](docs/content/developer_course/domain-02-applications-integration.md) released with 15 practice questions; independent review pending |
-| D3 Claude Code | [Guide](docs/content/developer_course/domain-03-claude-code.md) released with 7 practice questions; independent review pending |
-| D4 Eval, Testing, and Debugging | [Guide](docs/content/developer_course/domain-04-eval-testing-debugging.md) released with 7 practice questions; independent review pending |
-| D5 Model Selection and Optimization | [Guide](docs/content/developer_course/domain-05-model-selection-optimization.md) released with 8 practice questions; independent review pending |
-| D6 Prompt and Context Engineering | [Guide](docs/content/developer_course/domain-06-prompt-context-engineering.md) released with 10 practice questions; independent review pending |
-| D7 Security and Safety | [Guide](docs/content/developer_course/domain-07-security-safety.md) released with 7 practice questions; independent review pending |
-| D8 Tools and MCP | [Guide](docs/content/developer_course/domain-08-tools-mcp.md) released with 7 practice questions and a local MCP lab; independent review pending |
+| D1 Agents and Workflows | [Guide](docs/content/developer_course/domain-01-agents-workflows.md) released with 18 practice questions; full item-level sign-off pending |
+| D2 Applications and Integration | [Guide](docs/content/developer_course/domain-02-applications-integration.md) released with 15 practice questions; full item-level sign-off pending |
+| D3 Claude Code | [Guide](docs/content/developer_course/domain-03-claude-code.md) released with 7 practice questions; full item-level sign-off pending |
+| D4 Eval, Testing, and Debugging | [Guide](docs/content/developer_course/domain-04-eval-testing-debugging.md) released with 7 practice questions; full item-level sign-off pending |
+| D5 Model Selection and Optimization | [Guide](docs/content/developer_course/domain-05-model-selection-optimization.md) released with 8 practice questions; full item-level sign-off pending |
+| D6 Prompt and Context Engineering | [Guide](docs/content/developer_course/domain-06-prompt-context-engineering.md) released with 10 practice questions; full item-level sign-off pending |
+| D7 Security and Safety | [Guide](docs/content/developer_course/domain-07-security-safety.md) released with 7 practice questions; full item-level sign-off pending |
+| D8 Tools and MCP | [Guide](docs/content/developer_course/domain-08-tools-mcp.md) released with 7 practice questions and a local MCP lab; full item-level sign-off pending |
 
 See the [24-skill traceability matrix](research/syllabus.json), [coverage workbook](output/CCDV-F_Syllabus_Coverage.xlsx), and [source notes](research/verified_sources.json). Skill IDs such as D1.1 are local labels, not official Anthropic IDs.

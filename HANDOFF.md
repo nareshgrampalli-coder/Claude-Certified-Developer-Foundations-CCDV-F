@@ -24,12 +24,12 @@ The current review gate is **Domain 8**. Do not start further domain work until 
 | --- | --- | --- |
 | D1 Agents and Workflows | 17% | Released (`6af2784`): guide, 18 tagged questions, domain quiz, revision notes, records, Office files |
 | D2 Applications and Integration | 20% | Released (`437011e`): guide, 15 tagged questions, reader and practice routes, research records, and Office files; all tests pass and routes checked in the integrated browser |
-| D3 Claude Code | 8% | Released (`bc480e3`): dedicated guide, 7 tagged questions, course-reader route, revision/research updates, and Office deliverables; independent review pending |
-| D4 Eval, Testing, and Debugging | 10% | Released (`7db1daf`): dedicated guide, 7 tagged questions, course-reader route, revision/research updates, and Office deliverables; independent review pending |
+| D3 Claude Code | 8% | Released (`bc480e3`): dedicated guide, 7 tagged questions, course-reader route, revision/research updates, and Office deliverables; read-only review complete, full item-level sign-off pending |
+| D4 Eval, Testing, and Debugging | 10% | Released (`7db1daf`): dedicated guide, 7 tagged questions, course-reader route, revision/research updates, and Office deliverables; read-only review complete, full item-level sign-off pending |
 | D5 Model Selection and Optimization | 12% | Released (`d45d430`): dedicated guide, 8 tagged questions, course-reader and practice routes, research records, and Office deliverables; all 21 tests pass and routes checked in the integrated browser |
 | D6 Prompt and Context Engineering | 15% | Released (`3b298e4`): dedicated guide, 10 tagged questions, reader and practice routes, defensive fallback example/tests, research records, and Office files; all 24 tests pass and routes checked |
 | D7 Security and Safety | 8% | Released (`b196693`): dedicated guide, 7 tagged questions, reader and practice routes, revision and research updates, and Office deliverables; all 25 tests pass and both routes checked in the integrated browser |
-| D8 Tools and MCP | 10% | Released: dedicated guide, 7 tagged questions (D8.1=3, D8.2=3, D8.3=1), reader and practice routes, local Python SDK v2 MCP lab, research and Office updates; 27 tests pass, lab and browser routes checked; independent review pending |
+| D8 Tools and MCP | 10% | Released: dedicated guide, 7 tagged questions (D8.1=3, D8.2=3, D8.3=1), reader and practice routes, local Python SDK v2 MCP lab, research and Office updates; 27 tests pass, lab and browser routes checked; read-only review complete, full item-level sign-off pending |
 
 Lesson files are in `docs/content/developer_course/`.
 
@@ -45,33 +45,27 @@ Lesson files are in `docs/content/developer_course/`.
 
 ## Open items
 
-- No independent review of content, answer keys or distractors.
+- A read-only independent pass reviewed all eight guides and the 90-question JSON bank. It identified a D2 stateless-API wording omission and ambiguity in `d1q05`'s audit-trail option; both were corrected. No other high-confidence answer, rationale, or mapping defects were reported. Examples remain unexecuted, and the pass is not complete item-level sign-off.
+- The earlier D6 partial-coverage note was stale: the bank includes three directly mapped D6.4 grounding/citation questions, and the D6.3 fallback parser is tested. The research summary now records D6 as fully covered by provisional content; answer, distractor, mapping, and example review remains open.
 - The D6 fallback parser was run and its regression tests pass; the remaining guide examples have not been independently executed.
-- The D7 security scenarios, credential guidance, answer keys, distractors, and mappings still need independent review; first-party source checks do not validate local exam items.
-- The D8 tool-use and MCP guidance, lab, answer keys, distractors, and mappings also need independent review; first-party source checks do not validate local exam items. The Messages API MCP connector is beta and its documentation shows differing beta-header versions; verify the accepted header and supported platform/model before implementation.
+- D7 security scenarios and D8 tool-use/MCP guidance received the same read-only content pass; this does not validate every technical claim or replace execution of examples and complete answer/distractor/mapping review. Recheck version-sensitive platform behavior before implementation. The Messages API MCP connector is beta and documents multiple beta-header versions; verify the accepted header and supported platform/model.
 - The Domain 2 through Domain 8 course-reader and practice routes were checked in the integrated browser; other pages have not been visually reviewed.
-- The mock-examinations document includes Domain 1 through Domain 8 practice sets. All five DOCX and both XLSX packages were reopened and content-checked for Domain 8, but the Office files have not been visually or independently content-reviewed.
-- Some Office files advise checking the live certification-page link because its static table retained the older version 1.0 PDF link.
+- The mock-examinations document includes Domain 1 through Domain 8 practice sets. All five DOCX and both XLSX packages were content-checked for Domain 8. Targeted Excel visual QA confirmed the D8.1-D8.3 skill-map rows wrap and link to d8q01/d8q02; it found Source status!B2 clipping, so wrapping and row height were corrected, and the Change Log view zoom was lowered to fit its five columns. These Excel layout edits still need a visual recheck. Question Bank pagination around d8q01/d8q02, the Revision Guide table, and the compiled-course layout remain visually unverified.
+- The rendered CCDV-F certification detail page currently links version 1.1; the separate all-certifications listing's static HTML still links the older version 1.0 PDF. Office source notes now identify the detail-page link as current and retain the listing discrepancy.
 - Modules 1–4 have not been rechecked against the facts below.
 - The mock exam switches to domain weighting by itself once every domain has enough tagged questions: D1 12, D2 14, D3 6, D4 7, D5 8, D6 10, D7 6, D8 7.
 
-Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Domain 4 has 7 provisional local skill tags: D4.1 has 4 items and D4.2 has 3. Domain 5 has 8 questions across D5.1=4, D5.2=2, and D5.3=2. Domain 6 has 10 questions across D6.1=2, D6.2=3, D6.3=2, and D6.4=3. Domain 7 has 7 questions across D7.1=2, D7.2=3, and D7.3=2. Domain 8 has 7 questions across D8.1=3, D8.2=3, and D8.3=1. The detailed JSON and Word question banks contain 90 unique items. Domain 4 through Domain 8 material is synchronized across the reader, mock examinations, revision guide, research report, syllabus coverage workbook, change log, and compiled course; answer keys, distractors, mappings, and examples still need independent review.
+Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Domain 4 has 7 provisional local skill tags: D4.1 has 4 items and D4.2 has 3. Domain 5 has 8 questions across D5.1=4, D5.2=2, and D5.3=2. Domain 6 has 10 questions across D6.1=2, D6.2=3, D6.3=2, and D6.4=3. Domain 7 has 7 questions across D7.1=2, D7.2=3, and D7.3=2. Domain 8 has 7 questions across D8.1=3, D8.2=3, and D8.3=1. The detailed JSON and Word question banks contain 90 unique items. The `m5v2q09` entry in the question bank and Domain 7 practice/mock materials is an intentional cross-list, not a duplicate unique item. Domain 4 through Domain 8 material is synchronized across the reader, mock examinations, revision guide, research report, syllabus coverage workbook, change log, and compiled course; answer keys, distractors, mappings, and examples still need independent review.
 
-## Environment notes (original Windows machine)
+## Validation environment (Windows)
 
-- Python and Node.js are not on PATH. Tests run with VS Code's bundled runtime:
-
-```powershell
-$env:ELECTRON_RUN_AS_NODE="1"; & "C:\Program Files\Microsoft VS Code\Code.exe" --test
-```
-
-- On a machine with Node.js, use `node --test`.
-- The integrated browser tool and headless Edge both timed out there.
-- Helper scripts (Office editing, page smoke test) were kept in the local session folder and are **not** in the repository. They must be recreated if needed.
+- `node --test` is available; all 27 tests passed on 2026-12-25.
+- The Domain 8 course-reader page has no horizontal overflow at the tested mobile/tablet widths. The local preview on port 8765 should be stopped after the remaining visual QA.
+- Office updates were made with a temporary local Python environment; no helper scripts were added to the repository.
 
 ## Exam facts (guide version 1.1, effective 2026-12-07)
 
-On 2026-12-24, the browser-rendered certification page (<https://anthropic-partners.skilljar.com/page/partner-certifications>) linked version 1.1, while its static HTML retained a version 1.0 link. The separately located updated-PDF candidate has not been reconciled with both page versions; verify the official edition before relying on version-specific facts. The recorded version 1.1 guide states 70 items (60 scored), 120 minutes, a passing score of 720 on 100–1,000, a 125 USD fee and 12-month validity. Skill descriptions are summarised in `research/syllabus.json`.
+On 2026-12-25, the rendered CCDV-F certification detail page (<https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification>) linked version 1.1 (effective 2026-12-07) at <https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf>. The separate all-certifications listing (<https://anthropic-partners.skilljar.com/page/partner-certifications>) still exposes a version 1.0 PDF in its static HTML; use the detail-page link as current and recheck it before exam use. The prior version 1.1 candidate's extracted text matches the current PDF except for the Pearson accommodations URL. Version 1.1 states 70 items (60 scored), 120 minutes, a passing score of 720 on 100–1,000, a 125 USD fee and 12-month validity. Skill descriptions are summarised in `research/syllabus.json`.
 
 ## Research notes for Domains 3–8
 

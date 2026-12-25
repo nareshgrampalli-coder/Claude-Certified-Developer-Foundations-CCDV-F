@@ -24,7 +24,7 @@ A request goes to `POST /v1/messages` with an API key, the header `anthropic-ver
 }
 ```
 
-- The API is **stateless**. Your application stores the history and resends it on every turn.
+- Standard Messages API calls are **stateless by default**: your application stores the full history and resends it on each turn. The beta Message Threads feature sends the full conversation, `system`, and `tools` on create, then only new messages and the previous response ID (`thread.previous_message_id`) on continue. Threads are best-effort: plan for 5 minutes, at most 1 hour; keep an application-owned copy and replay path, and replay the full history in a new thread if the API returns `thread_not_found`. See the [Message Threads documentation](https://platform.claude.com/docs/en/build-with-claude/message-threads).
 - `system` is a top-level field. Content is a string or a list of blocks: `text`, `image`, `document`, `search_result`, `tool_use`, `tool_result`, `thinking`, and `redacted_thinking`.
 - **Prefill is not supported** on Claude 4.6 and later: a request whose last message is a partial assistant turn returns 400. Use structured outputs or instructions instead.
 - A response includes `content`, `stop_reason`, `stop_sequence`, and `usage`; `stop_details` can be `null`.
