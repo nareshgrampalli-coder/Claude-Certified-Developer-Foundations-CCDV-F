@@ -134,9 +134,17 @@ On 2026-12-24, the browser-rendered certification page linked exam guide version
 
 No source question-bank DOCX is present in `input/`; the generated question-bank documents are in `output/`.
 
-### Three-agent workflow
+### Three-agent workflow and completed work
 
-The [main prompt](developer_course_project_prompt.md) coordinates the [Research Agent](agents/research-agent.md), [Content Agent](agents/content-agent.md), and [Quality Assurance Agent](agents/quality-assurance-agent.md) roles. The content so far has not had independent quality assurance.
+The [main prompt](developer_course_project_prompt.md) defines the sequence [Research](agents/research-agent.md) -> [Content](agents/content-agent.md) -> [Quality Assurance](agents/quality-assurance-agent.md). The work below is reported by role; it does not imply that three separate agent instances were run.
+
+| Role | Work completed | Remaining status |
+| --- | --- | --- |
+| Research Agent | Reviewed the [source course](docs/course/CCDV-F.docx) and official certification/technical references; recorded the exam-syllabus mapping, source provenance, and coverage gaps in the [syllabus matrix](research/syllabus.json) and [verified-source record](research/verified_sources.json). | The version 1.0 static-link versus version 1.1 browser-rendered exam-guide discrepancy and separate updated-PDF candidate still need reconciliation. |
+| Content Agent | Updated the five-module course and published [Domain 1–8 guides](docs/content/developer_course/); maintained the [90-question bank](docs/content/question_bank.json), [practice/mock-exam routes](docs/pages/exam.html?mode=mock), revision/research records, [Office deliverables](output/), and the [Domain 8 MCP lab](labs/domain-08-mcp/README.md). | Local skill tags and mappings are provisional; authored answers, distractors, and examples still need independent review. |
+| Quality Assurance Agent | Automated and smoke checks include the [27-test suite](tests/), the [Domain 8 MCP lab](labs/domain-08-mcp/README.md), browser checks for Domain 2–8 reader/practice routes, local Markdown links, and Domain 8 [Office-package checks](output/). | No independent, item-by-item QA review has been completed. Automated tests and package checks do not validate every answer, distractor, mapping, or technical explanation. |
+
+These are role-workstream results, not a claim that independent QA has signed off or that unresolved source and content-review issues are closed. See [HANDOFF.md](HANDOFF.md) for the release gate and open items.
 
 ### Exam domain progress
 
