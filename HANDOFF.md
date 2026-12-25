@@ -63,6 +63,15 @@ Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Do
 - The Domain 8 course-reader page has no horizontal overflow at the tested mobile/tablet widths. The local preview on port 8765 should be stopped after the remaining visual QA.
 - Office updates were made with a temporary local Python environment; no helper scripts were added to the repository.
 
+## Restart snapshot (2026-12-25)
+
+- Domain 8 QA was committed and pushed on `main` as `b4fa345` (`Complete CCDV-F Domain 8 QA updates`). The worktree was clean when paused; verify `main` and `git status` before resuming.
+- The final checks passed: 27 Node tests, 92 local Markdown links, and ZIP CRC/XML parsing for all five DOCX and both XLSX packages. The question bank has 91 heading occurrences and 90 unique IDs; `m5v2q09` is the intentional cross-list.
+- The preview server on port 8765 was stopped, the QA-opened LibreOffice Question Bank window was closed, and no Office lock file remained.
+- Resume with visual QA of Question Bank D8 pagination, Revision Guide statuses, compiled-course D8 layout, and the latest Syllabus Coverage and Change Log layout fixes. These final visual checks remain pending.
+- Full item-level answer, distractor, mapping/source-alignment, and example validation remains open; version 1.0 objectives are unmapped, and D7 security scenarios need full review.
+- Stop at the Domain 8 review gate. Do not start further domain work until the user explicitly confirms.
+
 ## Exam facts (guide version 1.1, effective 2026-12-07)
 
 On 2026-12-25, the rendered CCDV-F certification detail page (<https://anthropic-partners.skilljar.com/claude-certified-developer-foundations-certification>) linked version 1.1 (effective 2026-12-07) at <https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf>. The separate all-certifications listing (<https://anthropic-partners.skilljar.com/page/partner-certifications>) still exposes a version 1.0 PDF in its static HTML; use the detail-page link as current and recheck it before exam use. The prior version 1.1 candidate's extracted text matches the current PDF except for the Pearson accommodations URL. Version 1.1 states 70 items (60 scored), 120 minutes, a passing score of 720 on 100–1,000, a 125 USD fee and 12-month validity. Skill descriptions are summarised in `research/syllabus.json`.
