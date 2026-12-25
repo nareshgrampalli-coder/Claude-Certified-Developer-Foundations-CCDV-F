@@ -1,6 +1,6 @@
 # Exam Guide and Revision
 
-This page covers the exam itself and the last-look notes for each domain guide released so far. The facts come from exam guide **version 1.1** (effective 2026-12-07), checked on 2026-12-24. The certification page links this version when opened in a browser. Anthropic can change the guide, so confirm the details when you register.
+This page covers the exam and last-look notes for all eight domain guides. The facts come from exam guide **version 1.1** (effective 2026-12-07), checked on 2026-12-24. The browser-rendered certification page linked version 1.1, while its static HTML retained a version 1.0 link; the separately located updated-PDF candidate has not been reconciled with both page versions. Confirm the official edition before relying on version-specific details or registering.
 
 ## Exam at a glance
 
@@ -31,7 +31,7 @@ You receive pass or fail, a scaled score, and the percentage correct in each dom
 | D7 Security and Safety | 8% | [Domain 7 guide](domain-07-security-safety.md) |
 | D8 Tools and MCP | 10% | [Domain 8 guide](domain-08-tools-mcp.md) |
 
-Until a domain guide is released, study that domain through the five course modules.
+All eight exam-domain guides are now available. Use the five course modules for broader technical background and implementation practice.
 
 ## How to answer scenario questions
 

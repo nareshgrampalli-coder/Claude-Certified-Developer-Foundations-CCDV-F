@@ -10,11 +10,11 @@ Generated study deliverables are stored here. They are provisional study aids, n
 - `CCDV-F_Research_Report.docx` — sources, verified guide facts, coverage analysis, and open verification work.
 - `CCDV-F_Change_Log.xlsx` — record of changes and review status.
 
-Research was refreshed through 2026-12-25. The certification page, rendered in a browser, links exam guide version 1.1 (effective December 7, 2026): 70 items, 120 minutes, passing score 720 on a 100–1,000 scale. Version 1.0 is superseded.
+Research was refreshed through 2026-12-25. On 2026-12-24, the browser-rendered certification page linked exam guide version 1.1 (effective December 7, 2026), while its static HTML retained a version 1.0 link. A separately located updated-PDF candidate has not been reconciled with both page versions, so confirm the official edition before relying on version-specific details. The recorded version 1.1 guide states 70 items, 120 minutes, and a passing score of 720 on a 100–1,000 scale.
 
 Domains 1–8 have been added to the course material, question bank, revision guide, research report, coverage workbook and change log. The mock examinations document includes domain-focused practice sets for Domains 1–8 that reuse tagged bank questions.
 
-The certification page rendered in a browser links exam guide version 1.1, while its static table still has an older version 1.0 link; verify the live page before relying on an exam edition. The official Messages API documentation identifies API version `2026-10-21`, which rejects `temperature`, `top_p`, and `top_k`. Refer to `research/verified_sources.json` for source URLs and verification details; do not treat domain mapping as independent validation of keyed answers or distractors.
+The official Messages API documentation identifies API version `2026-10-21`, which rejects `temperature`, `top_p`, and `top_k`. Refer to `research/verified_sources.json` for source URLs and verification details; do not treat domain mapping as independent validation of keyed answers or distractors.
 
 Modules 1–5 include focused additions for the version 1.1 skills. The 24-skill matrix in `research/syllabus.json` uses locally assigned IDs and illustrative question mappings; neither is an official identifier or independent QA. Version 1.0's detailed objectives have not been mapped. The 90-item generated bank carries forward the existing website questions and includes draft per-option rationales for incorrect choices. Domains 1–8 have 18, 15, 7, 7, 8, 10, 7, and 7 locally tagged questions. Answer keys, domain mappings, distractor rationales, and item-level source alignment remain unvalidated and require independent review.
 

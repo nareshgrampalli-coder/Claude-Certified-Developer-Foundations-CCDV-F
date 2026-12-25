@@ -8,7 +8,7 @@
     "verified_date": "2026-12-24",
     "official_listing_url": "https://anthropic-partners.skilljar.com/page/partner-certifications",
     "currently_listed_pdf_url": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "status": "The Partner Academy certification page, rendered in a browser on 2026-12-24, links version 1.1 as the CCDV-F exam guide. Its static HTML still holds a version 1.0 link that the page script replaces."
+    "status": "The Partner Academy certification page, rendered in a browser on 2026-12-24, linked version 1.1; its static HTML retained a version 1.0 link that the page script replaces. Reconciliation with the separately located updated-PDF candidate remains open, so verify the official edition before relying on version-specific requirements."
   },
   "exam_format": {
     "items_total": 70,
@@ -22,7 +22,7 @@
     "passing_score": 720,
     "score_scale": "100-1000",
     "passing_score_status": "Version 1.1 states a scaled passing score of 720 on a 100-1000 scale.",
-    "status": "From version 1.1, the edition the certification page links."
+    "status": "Taken from version 1.1, linked by the browser-rendered certification page on 2026-12-24; the static-link and updated-PDF source discrepancy remains unresolved."
   },
   "listed_guide_exam_format": {
     "version": "1.0",
@@ -41,10 +41,10 @@
       "D7": 8.1,
       "D8": 10.6
     },
-    "status": "Superseded by version 1.1; kept for history."
+    "status": "Linked by the certification page's static HTML on 2026-12-24; the browser-rendered page linked version 1.1. Retained as conflicting source evidence until the official edition is reconciled."
   },
-  "domain_weights": "Version 1.1 weights, which sum to 100%.",
-  "coverage_assessment_basis": "Version 1.1 skills compared with lesson content by the author. FULLY COVERED means dedicated lesson text and practice questions exist; it is not independent QA.",
+  "domain_weights": "Candidate version 1.1 weights, which sum to 100%; reconcile the official guide link before treating them as definitive.",
+  "coverage_assessment_basis": "Candidate version 1.1 skills compared with lesson content by the author. FULLY COVERED means dedicated lesson text and practice questions exist; it is not independent QA.",
   "source_material_inventory": {
     "file": "docs/course/CCDV-F.docx",
     "nonempty_paragraphs": 2728,
@@ -151,11 +151,12 @@
       "weight_percent": 10,
       "candidate_scope_summary": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
       "existing_course_coverage": [
+        "domain-08-tools-mcp.md",
         "module-02-production-prompting-agents-tool-use.md",
         "module-03-claude-code-mcp-integration.md"
       ],
-      "coverage": "PARTIALLY COVERED",
-      "gaps": "Tool result shaping, MCP development steps, and capability selection are covered conceptually; a runnable server lab and a directly mapped mechanism-selection bank item remain."
+      "coverage": "FULLY COVERED",
+      "gaps": "The dedicated guide, mapped module lessons, seven local skill-tagged questions spanning all three mapped skills (including a directly mapped D8.3 mechanism-selection item), and runnable read-only Python SDK v2 stdio lab are present. Independent review of the guide, lab, answer keys, distractors, mappings, and examples remains pending; verify current API, connector, and MCP compatibility before implementation."
     }
   ],
   "objective_traceability": {
@@ -747,6 +748,12 @@
         "summary": "Design tool schemas, execution and approval boundaries, results, and errors.",
         "lessons": [
           {
+            "file": "domain-08-tools-mcp.md",
+            "sections": [
+              "D8.1 Design tool schemas and the execution loop"
+            ]
+          },
+          {
             "file": "module-02-production-prompting-agents-tool-use.md",
             "sections": [
               "4. Tool-use and Schema Design"
@@ -767,6 +774,12 @@
         "summary": "Develop and integrate MCP servers with appropriate capabilities, transport, and authentication.",
         "lessons": [
           {
+            "file": "domain-08-tools-mcp.md",
+            "sections": [
+              "D8.2 Build and integrate MCP servers"
+            ]
+          },
+          {
             "file": "module-03-claude-code-mcp-integration.md",
             "sections": [
               "5. MCP Servers",
@@ -786,6 +799,12 @@
         "guide_page": 8,
         "summary": "Choose among built-in tools, custom tools, skills, and MCP based on the use case.",
         "lessons": [
+          {
+            "file": "domain-08-tools-mcp.md",
+            "sections": [
+              "D8.3 Select the capability mechanism"
+            ]
+          },
           {
             "file": "module-03-claude-code-mcp-integration.md",
             "sections": [
@@ -821,6 +840,7 @@
   ],
   "limitations": [
     "All eight exam domains have dedicated guides.",
-    "Lesson content, question keys, distractor rationales, and mappings are not independently reviewed."
+    "Lesson content, question keys, distractor rationales, and mappings are not independently reviewed.",
+    "The browser-rendered certification page linked version 1.1 on 2026-12-24 while its static HTML retained a version 1.0 URL; reconciliation with the separately located updated-PDF candidate remains open."
   ]
 }

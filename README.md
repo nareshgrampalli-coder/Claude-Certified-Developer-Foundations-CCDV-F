@@ -124,7 +124,7 @@ The existing source document remains at `docs/course/CCDV-F.docx`; it has not be
 
 The CCDV-F folders also hold the research records and generated study files described below.
 
-The certification page links exam guide **version 1.1** (effective December 7, 2026) when opened in a browser, so the course follows it. Version 1.0 is superseded.
+On 2026-12-24, the browser-rendered certification page linked exam guide version 1.1 (effective December 7, 2026), while its static HTML retained a version 1.0 link. The separately located updated-PDF candidate has not been reconciled with both page versions; confirm the official edition before relying on version-specific details. See [the input/source note](input/README.md) and [verified-source record](research/verified_sources.json).
 
 | Item | Version 1.1 |
 | --- | --- |
@@ -140,7 +140,7 @@ The [main prompt](developer_course_project_prompt.md) coordinates the [Research 
 
 ### Exam domain progress
 
-Domain guides are being added one at a time.
+All eight exam-domain guides have been published. Independent content, answer-key, distractor, and mapping review is still pending; see [HANDOFF.md](HANDOFF.md) for the current review gate.
 
 | Domain | Status |
 | --- | --- |
@@ -151,6 +151,6 @@ Domain guides are being added one at a time.
 | D5 Model Selection and Optimization | [Guide](docs/content/developer_course/domain-05-model-selection-optimization.md) released with 8 practice questions; independent review pending |
 | D6 Prompt and Context Engineering | [Guide](docs/content/developer_course/domain-06-prompt-context-engineering.md) released with 10 practice questions; independent review pending |
 | D7 Security and Safety | [Guide](docs/content/developer_course/domain-07-security-safety.md) released with 7 practice questions; independent review pending |
-| D8 Tools and MCP | Not yet written |
+| D8 Tools and MCP | [Guide](docs/content/developer_course/domain-08-tools-mcp.md) released with 7 practice questions and a local MCP lab; independent review pending |
 
 See the [24-skill traceability matrix](research/syllabus.json), [coverage workbook](output/CCDV-F_Syllabus_Coverage.xlsx), and [source notes](research/verified_sources.json). Skill IDs such as D1.1 are local labels, not official Anthropic IDs.

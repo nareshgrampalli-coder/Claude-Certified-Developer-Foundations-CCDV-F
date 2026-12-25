@@ -71,7 +71,7 @@ $env:ELECTRON_RUN_AS_NODE="1"; & "C:\Program Files\Microsoft VS Code\Code.exe" -
 
 ## Exam facts (guide version 1.1, effective 2026-12-07)
 
-The certification page (<https://anthropic-partners.skilljar.com/page/partner-certifications>) links this version when rendered in a browser. It has 70 items (60 scored), 120 minutes, a passing score of 720 on 100–1,000, a 125 USD fee and 12-month validity. Skill descriptions are summarised in `research/syllabus.json`.
+On 2026-12-24, the browser-rendered certification page (<https://anthropic-partners.skilljar.com/page/partner-certifications>) linked version 1.1, while its static HTML retained a version 1.0 link. The separately located updated-PDF candidate has not been reconciled with both page versions; verify the official edition before relying on version-specific facts. The recorded version 1.1 guide states 70 items (60 scored), 120 minutes, a passing score of 720 on 100–1,000, a 125 USD fee and 12-month validity. Skill descriptions are summarised in `research/syllabus.json`.
 
 ## Research notes for Domains 3–8
 

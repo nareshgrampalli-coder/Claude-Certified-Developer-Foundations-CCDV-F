@@ -67,7 +67,7 @@ Execute the functions in order: Research Agent -> Content Agent -> Quality Assur
    - `CCDV-F_Question_Bank.json`
 5. Validate the JSON schema and website question-bank structure, distribution, answers, and scoring tests. Check local links and paths; run the smallest relevant test set, then verify the website and assessments in a browser when available.
 6. If QA finds a defect, return it to the Research Agent when evidence/scope is wrong or to the Content Agent when implementation/content is wrong. Re-check the correction before release. If a fact cannot be established, retain a clear review status and explain the limitation instead of guessing.
-7. Record QA results, open issues, and review status in the change log and final report. Commit or deploy only when asked.
+7. Record QA results, open issues, and review status in the change log and final report. Follow any user-approved release workflow documented in `HANDOFF.md`; if no such workflow applies, commit or deploy only when explicitly asked.
 
 **Release gate:** Report which checks passed, failed, or could not be run. Do not claim a deliverable or answer is validated unless the QA Agent checked it independently. Unresolved research or review items must remain visible in the final documents.
 
