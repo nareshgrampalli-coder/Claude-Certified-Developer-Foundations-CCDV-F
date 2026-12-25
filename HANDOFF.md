@@ -1,8 +1,8 @@
-# Session handoff (saved 2026-12-24)
+# Session handoff (saved 2026-12-25)
 
 To resume in another VS Code instance or device: clone or pull the repository, open it, and tell the assistant:
 
-> Read HANDOFF.md. Domain 6 is released; ask me to review and confirm before starting Domain 7.
+> Read HANDOFF.md. Domain 7 is released; ask me to review and confirm before starting Domain 8.
 
 ## Goal
 
@@ -16,7 +16,7 @@ One domain per cycle:
 2. Commit and push all changes.
 3. Stop for user review; do not start the next domain until the user explicitly agrees.
 
-The current review gate is **Domain 6**. Do not start Domain 7 until the user reviews the pushed changes and explicitly confirms.
+The current review gate is **Domain 7**. Do not start Domain 8 until the user reviews the pushed changes and explicitly confirms.
 
 ## Current state
 
@@ -28,7 +28,7 @@ The current review gate is **Domain 6**. Do not start Domain 7 until the user re
 | D4 Eval, Testing, and Debugging | 10% | Released (`7db1daf`): dedicated guide, 7 tagged questions, course-reader route, revision/research updates, and Office deliverables; independent review pending |
 | D5 Model Selection and Optimization | 12% | Released (`d45d430`): dedicated guide, 8 tagged questions, course-reader and practice routes, research records, and Office deliverables; all 21 tests pass and routes checked in the integrated browser |
 | D6 Prompt and Context Engineering | 15% | Released (`3b298e4`): dedicated guide, 10 tagged questions, reader and practice routes, defensive fallback example/tests, research records, and Office files; all 24 tests pass and routes checked |
-| D7 Security and Safety | 8% | Not written |
+| D7 Security and Safety | 8% | Released (`b196693`): dedicated guide, 7 tagged questions, reader and practice routes, revision and research updates, and Office deliverables; all 25 tests pass and both routes checked in the integrated browser |
 | D8 Tools and MCP | 10% | Not written |
 
 Lesson files are in `docs/content/developer_course/`.
@@ -47,13 +47,14 @@ Lesson files are in `docs/content/developer_course/`.
 
 - No independent review of content, answer keys or distractors.
 - The D6 fallback parser was run and its regression tests pass; the remaining guide examples have not been independently executed.
-- The Domain 2 through Domain 6 course-reader and practice routes were checked in the integrated browser; other pages have not been visually reviewed.
-- The mock-examinations document includes Domain 1 through Domain 6 practice sets; its Office package XML was parsed, but it has not been visually or independently content-reviewed.
+- The D7 security scenarios, credential guidance, answer keys, distractors, and mappings still need independent review; first-party source checks do not validate local exam items.
+- The Domain 2 through Domain 7 course-reader and practice routes were checked in the integrated browser; other pages have not been visually reviewed.
+- The mock-examinations document includes Domain 1 through Domain 7 practice sets; its Office package XML was parsed, but it has not been visually or independently content-reviewed.
 - Some Office files advise checking the live certification-page link because its static table retained the older version 1.0 PDF link.
 - Modules 1–4 have not been rechecked against the facts below.
 - The mock exam switches to domain weighting by itself once every domain has enough tagged questions: D1 12, D2 14, D3 6, D4 7, D5 8, D6 10, D7 6, D8 7.
 
-Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Domain 4 has 7 provisional local skill tags: D4.1 has 4 items and D4.2 has 3. Domain 5 has 8 questions across D5.1=4, D5.2=2, and D5.3=2. Domain 6 has 10 questions across D6.1=2, D6.2=3, D6.3=2, and D6.4=3. The detailed JSON and Word question banks contain 82 unique items. Domain 4 through Domain 6 material is synchronized across the reader, mock examinations, revision guide, research report, syllabus coverage workbook, change log, and compiled course; answer keys, distractors, mappings, and examples still need independent review.
+Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Domain 4 has 7 provisional local skill tags: D4.1 has 4 items and D4.2 has 3. Domain 5 has 8 questions across D5.1=4, D5.2=2, and D5.3=2. Domain 6 has 10 questions across D6.1=2, D6.2=3, D6.3=2, and D6.4=3. Domain 7 has 7 questions across D7.1=2, D7.2=3, and D7.3=2. The detailed JSON and Word question banks contain 88 unique items. Domain 4 through Domain 7 material is synchronized across the reader, mock examinations, revision guide, research report, syllabus coverage workbook, change log, and compiled course; answer keys, distractors, mappings, and examples still need independent review.
 
 ## Environment notes (original Windows machine)
 
@@ -73,7 +74,7 @@ The certification page (<https://anthropic-partners.skilljar.com/page/partner-ce
 
 ## Research notes for Domains 3–8
 
-Taken from official documentation on 2026-12-24. Recheck anything version-sensitive before publishing. Sources: <https://platform.claude.com/docs/llms.txt>, <https://code.claude.com/docs/llms.txt>, <https://modelcontextprotocol.io/llms.txt> (the index address may also be `https://platform.claude.com/llms.txt`).
+Domains 3–6 and D8 were checked against official documentation on 2026-12-24; D7 security sources were rechecked on 2026-12-25. Recheck anything version-sensitive before publishing. Sources: <https://platform.claude.com/docs/llms.txt>, <https://code.claude.com/docs/llms.txt>, <https://modelcontextprotocol.io/llms.txt> (the index address may also be `https://platform.claude.com/llms.txt`).
 
 ### D3 Claude Code
 
@@ -125,10 +126,12 @@ Taken from official documentation on 2026-12-24. Recheck anything version-sensit
 
 ### D7 Security
 
-- Direct jailbreaks: screening with a small model, input checks, hardened system prompt, act on repeat offenders.
-- Indirect injection: keep untrusted content in `tool_result`, JSON-encode it, state the policy in `system`, least privilege, screen tool output, red-team, monitor.
-- Key types: personal, service account (for unattended workloads), legacy workspace. Admin keys start `sk-ant-admin01-`. Prefer Workload Identity Federation. Keys can expire; disable is reversible, delete is not.
-- Never put a key in browser or mobile code; proxy through a server. Separate workspaces per environment.
+- Direct jailbreaks and indirect injection have distinct threat models. Keep third-party text in `tool_result`, label its source, state the untrusted-content policy in `system`, JSON-encode strings where practical, and do not put application instructions inside a tool result.
+- Screen user inputs and tool outputs; a classifier refusal or missing verdict is not a clean result. Use least privilege, server-side authorization, and human approval for consequential actions; test with synthetic cases and monitor blocked attempts.
+- Developer API keys call Claude; Admin API keys or `org:admin` tokens manage organizations. Personal, service-account, and legacy workspace keys differ by identity and scope. Use service accounts or Workload Identity Federation for unattended workloads.
+- Workload Identity Federation exchanges an OIDC identity token for a short-lived access token acting as a service account. Tokens are workspace-scoped; the identity provider and federation rules remain part of the trust boundary.
+- Never expose keys in browser/mobile code, source control, prompts, or logs. Use a trusted backend, scoped credentials, environment separation, and planned rotation. Disabling a valid key can be reversed; deletion is permanent; expired keys cannot be reactivated.
+- Managed Agents security guidance is product-specific and beta; check its current network, credential, tool, approval, budget, and monitoring settings before relying on them.
 
 ### D8 Tools and MCP
 
