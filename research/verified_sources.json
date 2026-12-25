@@ -593,6 +593,107 @@
         "A streaming error can arrive after the initial HTTP 200; errors inside an active stream are not automatically retried by the SDK."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Define tools - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "A user-defined client tool includes a name, description, and input_schema; optional input_examples must satisfy the schema.",
+        "Tool definitions also support properties such as strict, defer_loading, and allowed_callers; these do not replace application-side authorization.",
+        "Anthropic recommends detailed descriptions that state the tool's purpose, conditions, parameters, and limitations."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "Handle tool calls - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "A client-side tool_use block is a request with an identifier, name, and input; the application runs the tool and returns a matching tool_result.",
+        "The assistant content is preserved in the next request, every client tool call receives a result even on failure, and errors can set is_error to true.",
+        "In the user message containing results, tool_result blocks come before any text; server tools have a different execution flow."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "MCP connector - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The Messages API MCP connector is marked beta, connects to remote HTTP servers, currently supports MCP tool calls rather than the full protocol feature set, and does not connect directly to local stdio servers.",
+        "The page metadata identifies beta header mcp-client-2026-11-21, while example requests still show mcp-client-2025-11-20; verify the accepted header and supported platform/model before implementation."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25; beta compatibility is version-sensitive"
+    },
+    {
+      "title": "MCP transports - Model Context Protocol Specification",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports",
+      "publication_date": "2026-07-28",
+      "source_type": "Official Model Context Protocol specification",
+      "verified_information": [
+        "The standard stdio transport uses newline-delimited messages over a client-launched subprocess; Streamable HTTP uses a single MCP endpoint and HTTP POST requests.",
+        "The 2026-07-28 specification describes compatibility handling for older initialize-based clients."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "Streamable HTTP transport - Model Context Protocol Specification",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http",
+      "publication_date": "2026-07-28",
+      "source_type": "Official Model Context Protocol specification",
+      "verified_information": [
+        "Streamable HTTP servers must validate the Origin header; local servers should bind only to localhost and servers should implement authentication.",
+        "Streamable HTTP uses a single endpoint that accepts POST requests and can return JSON or request-scoped server-sent events."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "MCP authorization - Model Context Protocol Specification",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization",
+      "publication_date": "2026-07-28",
+      "source_type": "Official Model Context Protocol specification",
+      "verified_information": [
+        "Authorization is optional for MCP, but protected HTTP implementations should follow the specification's OAuth 2.1-based flow; stdio implementations should obtain credentials from the environment instead.",
+        "Clients identify the intended MCP resource when requesting tokens, and servers validate that tokens were issued specifically for the server as the intended audience.",
+        "Clients must not send tokens to an MCP server unless they were issued by that server's authorization server."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "Deprecated features - Model Context Protocol Specification",
+      "url": "https://modelcontextprotocol.io/specification/2026-07-28/deprecated",
+      "publication_date": "2026-07-28",
+      "source_type": "Official Model Context Protocol specification",
+      "verified_information": [
+        "The registry marks the earlier HTTP+SSE transport as deprecated and identifies Streamable HTTP as its migration path."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "Python SDK for Model Context Protocol",
+      "url": "https://py.sdk.modelcontextprotocol.io/",
+      "publication_date": null,
+      "source_type": "Official Model Context Protocol Python SDK documentation",
+      "verified_information": [
+        "The documentation describes Python SDK v2, requires Python 3.11 or later, and provides MCPServer and Client APIs for server and client implementations.",
+        "The SDK supports stdio and Streamable HTTP transports and generates tool schemas from Python type hints."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "Python SDK client transports",
+      "url": "https://py.sdk.modelcontextprotocol.io/client/transports/",
+      "publication_date": null,
+      "source_type": "Official Model Context Protocol Python SDK documentation",
+      "verified_information": [
+        "The v2 Client accepts StdioServerParameters for a local subprocess and resolves that transport from the parameter type.",
+        "Client connections use an async context manager; the connected client can list and call tools."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
     }
   ],
   "unverified_information": [

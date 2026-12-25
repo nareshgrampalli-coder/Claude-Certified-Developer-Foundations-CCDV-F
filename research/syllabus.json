@@ -756,9 +756,10 @@
         "illustrative_questions": [
           "m2v2q04",
           "m2v2q05",
-          "m2v2q06"
+          "m2v2q06",
+          "d8q01"
         ],
-        "remaining_work": "Add a worked response-shaping and server/client execution-side exercise."
+        "remaining_work": "Independently review response shaping, execution boundaries, error handling, and answer alignment."
       },
       {
         "id": "D8.2",
@@ -778,7 +779,7 @@
           "m3v2q07",
           "m3v2q08"
         ],
-        "remaining_work": "Add and test a runnable MCP server and client integration lab."
+        "remaining_work": "Independently review the runnable lab, server/client boundary, transport guidance, and answer alignment."
       },
       {
         "id": "D8.3",
@@ -793,8 +794,10 @@
             ]
           }
         ],
-        "illustrative_questions": [],
-        "remaining_work": "Add and independently review a bank scenario comparing all four capability mechanisms."
+        "illustrative_questions": [
+          "d8q02"
+        ],
+        "remaining_work": "Independently review the four-mechanism comparison and answer alignment."
       }
     ]
   },
@@ -817,7 +820,7 @@
     }
   ],
   "limitations": [
-    "Domain 1 has a dedicated guide; dedicated guides for Domains 2 to 8 are not all released yet.",
-    "Lesson content, question keys and mappings are not independently reviewed."
+    "All eight exam domains have dedicated guides.",
+    "Lesson content, question keys, distractor rationales, and mappings are not independently reviewed."
   ]
 }

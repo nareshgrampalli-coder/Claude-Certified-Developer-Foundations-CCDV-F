@@ -30,6 +30,7 @@ By the end of the course, you should be able to:
 - [Domain 5 guide — Model Selection and Optimization](domain-05-model-selection-optimization.md)
 - [Domain 6 guide — Prompt and Context Engineering](domain-06-prompt-context-engineering.md)
 - [Domain 7 guide — Security and Safety](domain-07-security-safety.md)
+- [Domain 8 guide — Tools and MCP](domain-08-tools-mcp.md)
 
 ## Suggested progression
 
@@ -45,7 +46,7 @@ Design a support assistant that retrieves policy material, drafts a response, an
 4. Create representative and adversarial evaluation cases, tests, privacy-conscious traces, a retry matrix, and measurable budgets.
 5. Package the reusable parts, document the customer-specific settings, compare deployment options against requirements, and define release and rollback gates.
 
-The cumulative mock exam draws from all five module banks with equal representation, including course-integration scenarios. Use it after the capstone to check both individual concepts and their connections across design, implementation, production readiness, and reuse.
+The cumulative mock exam draws 70 questions from the bank in proportion to the eight exam-domain weights once every domain has enough tagged questions. It is untimed, independent-study practice, not an official assessment. Use it after the capstone to check both individual concepts and their connections across design, implementation, production readiness, and reuse.
 
 This material is an independent learning resource, not official Anthropic training or a guarantee of exam coverage. API features, model capabilities, and product behavior change; use current official documentation when implementing.
 

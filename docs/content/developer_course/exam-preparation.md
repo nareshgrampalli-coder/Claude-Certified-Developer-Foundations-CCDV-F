@@ -29,7 +29,7 @@ You receive pass or fail, a scaled score, and the percentage correct in each dom
 | D5 Model Selection and Optimization | 12% | [Domain 5 guide](domain-05-model-selection-optimization.md) |
 | D6 Prompt and Context Engineering | 15% | [Domain 6 guide](domain-06-prompt-context-engineering.md) |
 | D7 Security and Safety | 8% | [Domain 7 guide](domain-07-security-safety.md) |
-| D8 Tools and MCP | 10% | Being prepared |
+| D8 Tools and MCP | 10% | [Domain 8 guide](domain-08-tools-mcp.md) |
 
 Until a domain guide is released, study that domain through the five course modules.
 
@@ -153,6 +153,24 @@ The Domain 6 practice set has 10 local-skill-tagged questions (D6.1: 2; D6.2: 3;
 
 Prompt hardening, structured tool arguments, and classifiers reduce risk but do not grant permission. The Domain 7 practice set has 7 local-skill-tagged questions (D7.1: 2; D7.2: 3; D7.3: 2). Review the [Domain 7 guide](domain-07-security-safety.md) and score at least 80% twice.
 
+## Domain 8 revision: Tools and MCP
+
+| If the question says | Think |
+| --- | --- |
+| Two tools look similar | Give each a precise purpose, positive use case, exclusion conditions, and a narrow schema; use examples for complex inputs. |
+| A tool schema is strict | `strict: true` constrains inputs to the supported schema; still validate authorization, identifiers, and business rules in trusted code. |
+| Claude returns `tool_use` | Preserve the complete assistant content, execute only after application checks, and return a matching result for every call ID. |
+| A client-side tool fails | Put its `tool_result` in the next user message, set `is_error: true`, explain the failure safely, and bound retries. |
+| Several calls are returned | Parallelize only independent work; sequence dependencies and use `disable_parallel_tool_use` inside `tool_choice` when the request must limit parallel calls. |
+| The request has many tool definitions | Defer rarely needed tools and use tool search to load the relevant definitions on demand; `allowed_callers` is not an authorization boundary. |
+| A server is local | Use stdio; stdout carries only MCP protocol messages and diagnostics go to stderr. |
+| A server is remote over HTTP | Use Streamable HTTP, validate `Origin`, authenticate when required, scope access, and validate token audience; never pass through an unvalidated token. |
+| The task only needs reference material and reusable instructions | A Skill fits; a built-in or custom tool is for an action, while MCP exposes interoperable server capabilities. |
+
+MCP tools are callable actions, resources provide retrievable data, and prompts are reusable templates. Vet each server and returned result independently. In the Messages API, the MCP connector is beta, accepts remote HTTP servers, and currently exposes MCP tools rather than every MCP primitive; check current support before implementation.
+
+The Domain 8 practice set has 7 local-skill-tagged questions (D8.1: 3; D8.2: 3; D8.3: 1). Review the [Domain 8 guide](domain-08-tools-mcp.md) and score at least 80% twice.
+
 ## Final checklist
 
 - [ ] I can justify workflow or agent from the requirements.
@@ -177,3 +195,5 @@ Prompt hardening, structured tool arguments, and classifiers reduce risk but do 
 - [ ] I can distinguish direct and indirect prompt injection, protect untrusted content, and test layered safeguards.
 - [ ] I can enforce least privilege and human approval in application code and keep API credentials out of clients.
 - [ ] I scored at least 80% on the Domain 7 practice set twice.
+- [ ] I can design and validate a tool schema, complete the tool-result loop, select a suitable tool/Skill/MCP mechanism, and explain MCP transport and trust boundaries.
+- [ ] I scored at least 80% on the Domain 8 practice set twice.

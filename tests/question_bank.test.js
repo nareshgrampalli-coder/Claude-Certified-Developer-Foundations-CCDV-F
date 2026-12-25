@@ -7,7 +7,7 @@ const path = require("node:path");
 
 const bankPath = path.join(__dirname, "..", "docs", "content", "question_bank.json");
 const bank = JSON.parse(fs.readFileSync(bankPath, "utf8"));
-const releasedDomains = { D1: 12, D2: 14, D3: 6, D4: 7, D5: 8, D6: 10, D7: 6 };
+const releasedDomains = { D1: 12, D2: 14, D3: 6, D4: 7, D5: 8, D6: 10, D7: 6, D8: 7 };
 
 test("question bank is unique and has at least ten questions for each module", () => {
   assert.equal(new Set(bank.map(question => question.id)).size, bank.length);
@@ -105,6 +105,19 @@ test("Domain 7 questions cover all skills, vary answer positions, and do not key
   });
 });
 
+test("Domain 8 questions cover all skills, vary answer positions, and do not key on the longest option", () => {
+  const questions = bank.filter(question => question.skill?.startsWith("D8."));
+  const skills = new Set(questions.map(question => question.skill));
+  const answerPositions = new Set(questions.flatMap(question => question.answer));
+
+  ["D8.1", "D8.2", "D8.3"].forEach(skill => assert.ok(skills.has(skill), skill));
+  assert.deepEqual([...answerPositions].sort(), [0, 1, 2, 3]);
+  questions.forEach(question => {
+    const longestOption = Math.max(...question.options.map(option => option.length));
+    question.answer.forEach(index => assert.ok(question.options[index].length < longestOption, question.id));
+  });
+});
+
 test("every question has a valid answer, four distinct options, and an explanation", () => {
   bank.forEach(question => {
     assert.ok(["single", "multiple"].includes(question.type), question.id);
@@ -154,6 +167,23 @@ test("version 1.1 skill mappings reference lesson sections and existing question
         assert.ok(lines.includes(`## ${section}`), `${skill.id}: ${lesson.file} / ${section}`);
       });
     });
+
     skill.illustrative_questions.forEach(id => assert.ok(questionIds.has(id), `${skill.id}: ${id}`));
   });
+});
+
+test("Domain 8 generated bank entries match the source skill tags", () => {
+  const outputPath = path.join(__dirname, "..", "output", "CCDV-F_Question_Bank.json");
+  const outputBank = JSON.parse(fs.readFileSync(outputPath, "utf8"));
+  const sourceIds = bank.filter(question => question.skill?.startsWith("D8."))
+    .map(question => question.id).sort();
+  const outputIds = outputBank.filter(question => question.examDomainId === "D8")
+    .map(question => question.id).sort();
+  const sourceSkills = bank.filter(question => question.skill?.startsWith("D8."))
+    .map(question => [question.id, question.skill]).sort(([left], [right]) => left.localeCompare(right));
+  const outputSkills = outputBank.filter(question => question.examDomainId === "D8")
+    .map(question => [question.id, question.skill]).sort(([left], [right]) => left.localeCompare(right));
+
+  assert.deepEqual(outputIds, sourceIds);
+  assert.deepEqual(outputSkills, sourceSkills);
 });

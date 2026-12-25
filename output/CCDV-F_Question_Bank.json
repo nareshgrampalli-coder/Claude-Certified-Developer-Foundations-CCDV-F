@@ -954,9 +954,9 @@
     "prompt": "Two tools have overlapping input shapes and the model often chooses the wrong one. What is the most direct schema improvement?",
     "options": [
       "Make every field required on both tools",
-      "Register more tools with similar descriptions",
-      "Remove the tool names and rely on argument types",
-      "Describe each tool's specific use case and when it should not be selected"
+      "Add more tools with similar names and overlapping descriptions",
+      "Remove the tool names and rely on argument types alone",
+      "State each tool's purpose and when not to use it"
     ],
     "answer": [
       3
@@ -967,7 +967,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D8",
     "examDomain": "Tools and MCP",
-    "syllabusObjective": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+    "syllabusObjective": "D8.1 - Design tool schemas, execution and approval boundaries, results, and errors.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -985,7 +985,8 @@
         "optionIndex": 2,
         "whyIncorrect": "Tool names and descriptions remain important; argument shapes alone do not explain when a tool applies."
       }
-    ]
+    ],
+    "skill": "D8.1"
   },
   {
     "id": "m2v2q05",
@@ -994,10 +995,10 @@
     "type": "multiple",
     "prompt": "A tool-use assistant turn contains both text and a tool-use block. Which two requirements apply when continuing the conversation? Select two responses.",
     "options": [
-      "Preserve the complete assistant content array, not only the tool-use block",
-      "Run the requested operation before checking its authorization",
-      "Return each result in the next user turn with the matching tool-use ID",
-      "Return a success-shaped empty result when the tool fails"
+      "Keep the full assistant content array",
+      "Run the action before verifying the caller or requested permission",
+      "Pair each result with its original tool-use ID",
+      "Return an empty success result when a tool fails"
     ],
     "answer": [
       0,
@@ -1009,7 +1010,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D8",
     "examDomain": "Tools and MCP",
-    "syllabusObjective": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+    "syllabusObjective": "D8.1 - Design tool schemas, execution and approval boundaries, results, and errors.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -1023,7 +1024,8 @@
         "optionIndex": 3,
         "whyIncorrect": "An empty success-shaped result hides failure and can lead to unsupported claims that the action succeeded."
       }
-    ]
+    ],
+    "skill": "D8.1"
   },
   {
     "id": "m2v2q06",
@@ -1493,7 +1495,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D8",
     "examDomain": "Tools and MCP",
-    "syllabusObjective": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+    "syllabusObjective": "D8.2 - Develop and integrate MCP servers with appropriate capabilities, transport, and authentication.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -1511,7 +1513,8 @@
         "optionIndex": 3,
         "whyIncorrect": "A generated answer is not a resource the client fetches from an MCP server."
       }
-    ]
+    ],
+    "skill": "D8.2"
   },
   {
     "id": "m3v2q07",
@@ -1522,7 +1525,7 @@
     "options": [
       "A remote hosted URL with no client connection",
       "A browser-only protocol",
-      "Standard input/output between the client and local process",
+      "Standard input/output (stdio)",
       "A batch inference request"
     ],
     "answer": [
@@ -1534,7 +1537,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D8",
     "examDomain": "Tools and MCP",
-    "syllabusObjective": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+    "syllabusObjective": "D8.2 - Develop and integrate MCP servers with appropriate capabilities, transport, and authentication.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -1552,7 +1555,8 @@
         "optionIndex": 3,
         "whyIncorrect": "Batch inference is a model request pattern, not an MCP server transport."
       }
-    ]
+    ],
+    "skill": "D8.2"
   },
   {
     "id": "m3v2q08",
@@ -1576,7 +1580,7 @@
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
     "examDomainId": "D8",
     "examDomain": "Tools and MCP",
-    "syllabusObjective": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
+    "syllabusObjective": "D8.2 - Develop and integrate MCP servers with appropriate capabilities, transport, and authentication.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
     "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
@@ -1590,7 +1594,8 @@
         "optionIndex": 2,
         "whyIncorrect": "Assuming each developer has a personal account does not securely configure a shared server credential."
       }
-    ]
+    ],
+    "skill": "D8.2"
   },
   {
     "id": "m3v2q10",
@@ -2057,13 +2062,8 @@
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D8",
-    "examDomain": "Tools and MCP",
-    "syllabusObjective": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
     "distractorExplanations": [
       {
         "optionIndex": 1,
@@ -2094,13 +2094,8 @@
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
-    "examDomainId": "D8",
-    "examDomain": "Tools and MCP",
-    "syllabusObjective": "Implement tools and function schemas, configure external interactions, handle errors and approvals, and select/build MCP capabilities and servers.",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
     "distractorReview": "Draft per-option rationales supplied; independent review required.",
-    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
-    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification table links a different guide PDF; reconcile the edition before relying on mappings.",
     "distractorExplanations": [
       {
         "optionIndex": 0,
@@ -3370,5 +3365,89 @@
       }
     ],
     "skill": "D7.3"
+  },
+  {
+    "id": "d8q01",
+    "module": 2,
+    "topic": "Tool-use Loop",
+    "type": "single",
+    "prompt": "A client-side tool call fails after Claude requests it. What should the application return?",
+    "options": [
+      "A matching error result flagged is_error: true",
+      "No result block; let the model infer failure from silence",
+      "An empty success result so the model can continue",
+      "Retry the same operation without a limit"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Every client tool call needs a matching result. Mark failures with is_error: true, provide a useful safe error, and keep retries bounded instead of making a missing result look successful.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D8",
+    "examDomain": "Tools and MCP",
+    "skill": "D8.1",
+    "syllabusObjective": "D8.1 - Design tool schemas, execution and approval boundaries, results, and errors.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification page has a different static PDF link; reconcile the live guide before relying on local mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Silence leaves the requested tool call unresolved; the application must return a result for each client-side call."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "An empty success-shaped result hides the failure and can cause the model to claim that the operation succeeded."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Unbounded retries can repeat a failing or consequential operation; recovery must be bounded and cause-specific."
+      }
+    ]
+  },
+  {
+    "id": "d8q02",
+    "module": 3,
+    "topic": "Capability Selection",
+    "type": "single",
+    "prompt": "A team repeats a coding workflow that needs domain-specific instructions and reference files, but no external action. Which capability is the best fit?",
+    "options": [
+      "Publish an MCP server with tools, resources, and prompts for every user",
+      "Define a custom action tool even though the task has no external operation",
+      "Package the reusable guidance and reference files as a Skill",
+      "Use a built-in web-search tool even though the sources are already supplied"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "A Skill packages reusable domain instructions and references without introducing an external action. Built-in tools, custom tools, and MCP are better when the task needs the corresponding execution or server capability.",
+    "certification": "CCDV-F",
+    "difficulty": "MEDIUM",
+    "officialReference": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946771/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
+    "examDomainId": "D8",
+    "examDomain": "Tools and MCP",
+    "skill": "D8.3",
+    "syllabusObjective": "D8.3 - Choose among built-in tools, custom tools, Skills, and MCP based on the use case.",
+    "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED; DOMAIN_MAPPING_REVIEW_REQUIRED",
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "The official-guide candidate is used only for provisional domain mapping; it has not been independently checked against this item's answer.",
+    "referenceReviewStatus": "REVIEW REQUIRED: the current Partner Academy certification page has a different static PDF link; reconcile the live guide before relying on local mappings.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An MCP server adds an external capability boundary that this instructions-and-reference workflow does not need."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A custom action tool adds an execution path even though the workflow requires no external operation."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A web-search tool is unnecessary when the needed reference material is already supplied."
+      }
+    ]
   }
 ]
