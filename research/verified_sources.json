@@ -1,6 +1,6 @@
 {
   "certification": "CCDV-F",
-  "verified_date": "2026-12-24",
+  "verified_date": "2026-12-25",
   "sources": [
     {
       "title": "Claude Certification Program by Anthropic - Pearson VUE",
@@ -456,9 +456,11 @@
       "publication_date": null,
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
-        "The guardrail guidance discusses layered mitigations and evaluation against jailbreak attempts."
+        "Direct jailbreaks and indirect prompt injections have distinct threat models; guidance recommends layered input validation, explicit system policies, safe tool-result handling, least privilege, and monitoring.",
+        "Third-party content should remain untrusted tool-result data with its source identified; JSON encoding can clarify boundaries but does not replace authorization.",
+        "Input and tool-output classifiers should be handled explicitly, and synthetic red-team cases should verify that unauthorized actions remain blocked."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
     },
     {
       "title": "Developer API keys - Claude Platform Docs",
@@ -466,11 +468,46 @@
       "publication_date": null,
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
-        "Developer API keys and organization-administration keys have distinct purposes; service-account keys are appropriate for shared or unattended workloads that require a key.",
-        "Keys must not be embedded in source control, client-side code, or prompts.",
+        "Developer API keys and Admin API keys have distinct purposes; personal, service-account, and legacy workspace keys differ by identity and scope. Service-account keys are appropriate for shared or unattended workloads that require a static key.",
+        "Keys must not be embedded in source control, client-side code, or prompts. Expiration is selected at creation; expired keys cannot be reactivated, disabling a valid key can be reversed, and deletion is permanent.",
         "Current SDK major versions use Authorization: Bearer for the API key; direct HTTP also accepts the legacy x-api-key header."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "Workload Identity Federation - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Workload Identity Federation exchanges an OIDC identity token for a short-lived Claude API token acting as a configured service account.",
+        "Federated tokens are workspace-scoped; service-account membership and configured issuer, claim, and authorization rules determine access.",
+        "Federation reduces reliance on long-lived static keys but remains dependent on the upstream identity provider and its controls."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "Admin API keys and tokens - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/manage-claude/admin-api-keys",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Admin API keys and org:admin tokens manage an organization; Developer API keys call Claude, and an Admin API key cannot call Claude.",
+        "A Console Admin API key can reach organization-level administration and reporting APIs, so it must be held and used only by appropriately trusted administrative tooling.",
+        "The documentation recommends storing the one-time-displayed Admin API key in a secrets manager and setting an expiration."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "Secure your Managed Agents deployment - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/managed-agents/secure-deployment",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "For Managed Agents, guidance recommends limiting network access, keeping credentials in vaults, giving the agent the smallest necessary tool set, and avoiding powerful write tools while the agent reads untrusted input.",
+        "Risky actions can require approval, and deployments should set budgets and monitor session outcomes; these recommendations are specific to Managed Agents and its current beta behavior."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2026-12-25; Managed Agents guidance is product-specific and version-sensitive"
     },
     {
       "title": "Errors - Claude Platform Docs",

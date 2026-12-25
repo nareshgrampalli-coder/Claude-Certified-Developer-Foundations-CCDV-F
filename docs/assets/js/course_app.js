@@ -16,7 +16,8 @@
     3: ["Claude Code", "domain-03-claude-code.md"],
     4: ["Eval, Testing, and Debugging", "domain-04-eval-testing-debugging.md"],
     5: ["Model Selection and Optimization", "domain-05-model-selection-optimization.md"],
-    6: ["Prompt and Context Engineering", "domain-06-prompt-context-engineering.md"]
+    6: ["Prompt and Context Engineering", "domain-06-prompt-context-engineering.md"],
+    7: ["Security and Safety", "domain-07-security-safety.md"]
   };
   const params = new URLSearchParams(window.location.search);
   const requestedModule = params.get("module");

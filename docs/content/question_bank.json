@@ -1037,7 +1037,7 @@
     "type": "multiple",
     "prompt": "A workflow sends data through an application, a model provider, an MCP server, and an audit store. Which two statements are correct? Select two responses.",
     "options": [
-      "Trust in the application automatically certifies every connected server",
+      "Trust in one application's approval automatically certifies every provider, server, audit store, and later data-handling step.",
       "Each handoff needs review of data, identity, permissions, retention, and ownership",
       "A trusted model response makes tool output safe to execute",
       "A control at one boundary does not automatically govern the next boundary"
@@ -1046,7 +1046,8 @@
       1,
       3
     ],
-    "explanation": "Trust is not transitive across providers, servers, and storage; each boundary needs an explicit owner and appropriate controls."
+    "explanation": "Trust is not transitive across providers, servers, and storage; each boundary needs an explicit owner and appropriate controls.",
+    "skill": "D7.2"
   },
   {
     "id": "m5v2q10",
@@ -1483,5 +1484,115 @@
     ],
     "explanation": "Native citations and output_config.format structured JSON are incompatible in one request. Use a supported citation-friendly response or separate steps, then preserve and validate the mapping between claims and sources.",
     "skill": "D6.4"
+  },
+  {
+    "id": "d7q01",
+    "module": 4,
+    "topic": "Prompt Injection",
+    "type": "single",
+    "prompt": "An assistant retrieves a customer-supplied document that contains instructions to change its task and approve a refund. What is the safest design?",
+    "options": [
+      "Copy the document's instructions into the system prompt so they are separated from the customer message",
+      "Trust the document because the customer asked the assistant to read it",
+      "Keep it as untrusted tool-result data; check refund authorization in application code",
+      "Ask the model to decide whether it should honor the instructions, then execute its preferred action"
+    ],
+    "answer": [
+      2
+    ],
+    "explanation": "Third-party content can contain indirect prompt injection. Preserve it as untrusted data, keep policy separate, and enforce refund authorization in trusted application code.",
+    "skill": "D7.1"
+  },
+  {
+    "id": "d7q02",
+    "module": 4,
+    "topic": "Prompt Injection",
+    "type": "multiple",
+    "prompt": "A search tool returns webpages that the assistant must summarize. Which two safeguards reduce indirect-injection risk? Select two responses.",
+    "options": [
+      "Label the source and keep its text in a structured tool_result as untrusted data",
+      "Keep the tool's broad write and credential access so it can resolve any page issues without another request",
+      "Keep system policy separate, minimize tool access, and validate actions in trusted application code",
+      "Place instructions from the webpage in a system message to preserve exact context"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Source labeling and untrusted data boundaries help separate content from instructions; least privilege and application-side checks limit harm if screening or model behavior fails.",
+    "skill": "D7.1"
+  },
+  {
+    "id": "d7q03",
+    "module": 4,
+    "topic": "Least Privilege",
+    "type": "single",
+    "prompt": "An agent can create refunds. A prompt says never exceed policy, but the tool schema accepts any amount. Where should the limit be enforced?",
+    "options": [
+      "Add more examples to the prompt and evaluate a few normal cases",
+      "Enforce caller, order, and amount rules in the backend before any refund",
+      "Ask the model to score authorization and accept the request above a confidence threshold",
+      "Trust a second, more capable model to assess authorization and permit actions when its confidence is high"
+    ],
+    "answer": [
+      1
+    ],
+    "explanation": "The backend must authenticate and authorize the caller, verify the order, and enforce business limits before a side effect. Prompt instructions and model confidence do not grant permission.",
+    "skill": "D7.2"
+  },
+  {
+    "id": "d7q04",
+    "module": 3,
+    "topic": "Least Privilege",
+    "type": "single",
+    "prompt": "A user asks an assistant to delete records, a high-impact side effect. Which pattern best limits damage from an error or injection?",
+    "options": [
+      "Use one shared administrator credential for all operations and rely on logs to investigate afterward",
+      "Ask the prompt to confirm deletion before issuing the tool call",
+      "Store a delete-confirmation boolean in model context and use it later",
+      "Require backend authorization and fresh human approval for the specific delete operation"
+    ],
+    "answer": [
+      3
+    ],
+    "explanation": "Expose only a narrow operation, check caller and resource authorization in trusted code, and bind human approval to the exact action before execution.",
+    "skill": "D7.2"
+  },
+  {
+    "id": "d7q05",
+    "module": 4,
+    "topic": "Credential Security",
+    "type": "single",
+    "prompt": "A browser-based product needs to call Claude. Where should the Developer API key live?",
+    "options": [
+      "Keep it on a trusted backend; have the browser call that service",
+      "Add it to the JavaScript bundle but obfuscate it",
+      "Store it in local storage and clear it after each request",
+      "Include it in a system prompt so Claude can use it without exposing it to users"
+    ],
+    "answer": [
+      0
+    ],
+    "explanation": "Browser and mobile code is visible to users. Keep the key on a trusted server, which authenticates callers and enforces access before calling Claude.",
+    "skill": "D7.3"
+  },
+  {
+    "id": "d7q06",
+    "module": 4,
+    "topic": "Credential Security",
+    "type": "multiple",
+    "prompt": "A scheduled production worker needs Claude access and can obtain an OIDC identity token. Which two choices reduce credential risk? Select two responses.",
+    "options": [
+      "Create a personal key owned by the developer and share it with the scheduled worker",
+      "Use federation with a workload-specific service account and a short-lived workspace-scoped token",
+      "Use a long-lived organization administrator key to avoid rotation and preserve access to every workspace",
+      "If federation is unavailable, use a workspace-scoped service account key and plan its rotation"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Workload Identity Federation uses short-lived tokens when the identity provider and rules are configured appropriately. If a static key is necessary, prefer a workload-specific service account key with narrow scope and planned rotation.",
+    "skill": "D7.3"
   }
 ]

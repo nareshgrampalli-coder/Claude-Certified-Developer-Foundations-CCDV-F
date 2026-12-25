@@ -29,6 +29,7 @@ By the end of the course, you should be able to:
 - [Domain 4 guide — Eval, Testing, and Debugging](domain-04-eval-testing-debugging.md)
 - [Domain 5 guide — Model Selection and Optimization](domain-05-model-selection-optimization.md)
 - [Domain 6 guide — Prompt and Context Engineering](domain-06-prompt-context-engineering.md)
+- [Domain 7 guide — Security and Safety](domain-07-security-safety.md)
 
 ## Suggested progression
 

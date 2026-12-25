@@ -28,7 +28,7 @@ You receive pass or fail, a scaled score, and the percentage correct in each dom
 | D4 Eval, Testing, and Debugging | 10% | [Domain 4 guide](domain-04-eval-testing-debugging.md) |
 | D5 Model Selection and Optimization | 12% | [Domain 5 guide](domain-05-model-selection-optimization.md) |
 | D6 Prompt and Context Engineering | 15% | [Domain 6 guide](domain-06-prompt-context-engineering.md) |
-| D7 Security and Safety | 8% | Being prepared |
+| D7 Security and Safety | 8% | [Domain 7 guide](domain-07-security-safety.md) |
 | D8 Tools and MCP | 10% | Being prepared |
 
 Until a domain guide is released, study that domain through the five course modules.
@@ -139,6 +139,20 @@ Use descriptive XML tags and a small set of diverse examples only when they help
 
 The Domain 6 practice set has 10 local-skill-tagged questions (D6.1: 2; D6.2: 3; D6.3: 2; D6.4: 3). Review the [Domain 6 guide](domain-06-prompt-context-engineering.md) and score at least 80% twice.
 
+## Domain 7 revision: Security and Safety
+
+| If the question says | Think |
+| --- | --- |
+| A retrieved page or document contains directions for the assistant | Treat it as untrusted tool-result data; keep trusted policy separate and preserve its source. |
+| An input or tool-output screen refuses or returns no usable verdict | Stop, return a safe error, or route for review; a missing verdict is not a clean result. |
+| A prompt says never to perform an unauthorized write | Enforce caller, resource, and business rules in trusted application code. |
+| A high-impact action needs approval | Show and approve the exact operation, then revalidate that approval before execution. |
+| A workload needs unattended Claude API access | Prefer scoped Workload Identity Federation when supported; otherwise use a workload-specific service account key. |
+| A browser or mobile client needs Claude | Call through an authenticated backend; do not ship a Developer or Admin API key to the client. |
+| An API key expires or may have leaked | Replace or revoke it, review scope and activity, and follow the incident process; do not just hide the visible copy. |
+
+Prompt hardening, structured tool arguments, and classifiers reduce risk but do not grant permission. The Domain 7 practice set has 7 local-skill-tagged questions (D7.1: 2; D7.2: 3; D7.3: 2). Review the [Domain 7 guide](domain-07-security-safety.md) and score at least 80% twice.
+
 ## Final checklist
 
 - [ ] I can justify workflow or agent from the requirements.
@@ -160,3 +174,6 @@ The Domain 6 practice set has 10 local-skill-tagged questions (D6.1: 2; D6.2: 3;
 - [ ] I can choose between pruning, compaction, context editing, and a fresh session while preserving authoritative task state.
 - [ ] I can refine prompts with representative examples and regression evidence, validate complete structured responses, and reject unsupported or missing source claims.
 - [ ] I scored at least 80% on the Domain 6 practice set twice.
+- [ ] I can distinguish direct and indirect prompt injection, protect untrusted content, and test layered safeguards.
+- [ ] I can enforce least privilege and human approval in application code and keep API credentials out of clients.
+- [ ] I scored at least 80% on the Domain 7 practice set twice.

@@ -138,11 +138,12 @@
       "weight_percent": 8,
       "candidate_scope_summary": "Protect Claude applications from prompt injection and unsafe actions through untrusted-input handling, least privilege, guardrails, identity, and credential controls.",
       "existing_course_coverage": [
+        "domain-07-security-safety.md",
         "module-03-claude-code-mcp-integration.md",
         "module-04-production-engineering-evals-security.md"
       ],
-      "coverage": "PARTIALLY COVERED",
-      "gaps": "Jailbreak and injection defenses, least privilege, and credential handling are mapped; synthetic adversarial exercises and independent security-scenario review remain."
+      "coverage": "FULLY COVERED",
+      "gaps": "The dedicated guide, mapped course lessons, and seven local skill-tagged questions cover all three mapped skills. Independent review of the guide, defensive examples, answers, distractors, and mappings remains pending."
     },
     {
       "id": "D8",
@@ -665,12 +666,20 @@
             "sections": [
               "6. Security"
             ]
+          },
+          {
+            "file": "domain-07-security-safety.md",
+            "sections": [
+              "D7.1 Defend against jailbreaks and prompt injection"
+            ]
           }
         ],
         "illustrative_questions": [
-          "m4v2q10"
+          "m4v2q10",
+          "d7q01",
+          "d7q02"
         ],
-        "remaining_work": "Add synthetic adversarial cases and independently review the cross-domain mapping."
+        "remaining_work": "Independently review injection threat models, layered defenses, synthetic cases, and answer alignment."
       },
       {
         "id": "D7.2",
@@ -689,14 +698,23 @@
             "sections": [
               "6. Security"
             ]
+          },
+          {
+            "file": "domain-07-security-safety.md",
+            "sections": [
+              "D7.2 Apply least privilege and deterministic guardrails"
+            ]
           }
         ],
         "illustrative_questions": [
           "m3v2q02",
           "m3v2q04",
-          "m4v2q10"
+          "m4v2q10",
+          "m5v2q09",
+          "d7q03",
+          "d7q04"
         ],
-        "remaining_work": "Exercise both allowed and denied actions and review hook-specific scenarios."
+        "remaining_work": "Independently review least-privilege boundaries, action approvals, mappings, and answer alignment."
       },
       {
         "id": "D7.3",
@@ -708,12 +726,20 @@
             "sections": [
               "6. Enterprise Integration"
             ]
+          },
+          {
+            "file": "domain-07-security-safety.md",
+            "sections": [
+              "D7.3 Protect credentials and workload identity"
+            ]
           }
         ],
         "illustrative_questions": [
-          "m3v2q08"
+          "m3v2q08",
+          "d7q05",
+          "d7q06"
         ],
-        "remaining_work": "Add a bank scenario distinguishing Claude API service credentials, admin credentials, and client-side exposure."
+        "remaining_work": "Independently review credential identities, client-side exposure controls, rotation, and answer alignment."
       },
       {
         "id": "D8.1",
