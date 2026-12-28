@@ -11,7 +11,7 @@ An independent five-module study course for developers building production appli
 - When each domain bank meets its blueprint minimum, the site mock draws 70 questions in proportion to the eight exam-domain weights. It is untimed independent-study practice, not an official assessment.
 - Read the [exam guide and revision page](docs/pages/course.html?page=exam-prep), the [Domain 1 guide](docs/pages/course.html?domain=1), the [Domain 2 guide](docs/pages/course.html?domain=2), the [Domain 3 guide](docs/pages/course.html?domain=3), the [Domain 4 guide](docs/pages/course.html?domain=4), the [Domain 5 guide](docs/pages/course.html?domain=5), the [Domain 6 guide](docs/pages/course.html?domain=6), the [Domain 7 guide](docs/pages/course.html?domain=7), and the [Domain 8 guide](docs/pages/course.html?domain=8); then practise a released domain.
 - Anthropic's [Partner Academy CCDV-F prep course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) is a separate, free official resource; this repository remains independent.
-- Use the [CCDV-F preparation main prompt](developer_course_project_prompt.md) to coordinate the [Research Agent](agents/research-agent.md), [Content Agent](agents/content-agent.md), and [Quality Assurance Agent](agents/quality-assurance-agent.md).
+- Use the [CCDV-F preparation main prompt](docs/project/developer_course_project_prompt.md) to coordinate the [Research Agent](docs/project/agents/research-agent.md), [Content Agent](docs/project/agents/content-agent.md), and [Quality Assurance Agent](docs/project/agents/quality-assurance-agent.md).
 
 ## Course structure
 
@@ -19,8 +19,14 @@ An independent five-module study course for developers building production appli
 index.html                         Course-focused home page
 app.js                             Home-page module navigation
 styles.css
-developer_course_project_prompt.md CCDV-F certification-preparation main prompt
 docs/
+  project/
+    developer_course_project_prompt.md CCDV-F certification-preparation main prompt
+    agents/
+      README.md
+      research-agent.md
+      content-agent.md
+      quality-assurance-agent.md
   content/
     developer_course/
       index.md                     Five-module course index
@@ -105,7 +111,7 @@ The `.nojekyll` file disables Jekyll processing so Markdown content remains avai
 
 ## CCDV-F certification preparation
 
-The CCDV-F preparation folders live at the repository root alongside the course site:
+The CCDV-F content folders remain at the repository root; workflow guidance is grouped under `docs/project/`:
 
 ```text
 input/                              Source documents (when provided)
@@ -114,8 +120,8 @@ research/
   verified_sources.json            Verified references and provenance
 output/                             Generated preparation deliverables and review status
 config.json                         CCDV-F preparation settings
-agents/                             CCDV-F-scoped agent instructions
 docs/
+  project/                           Preparation workflow prompt and agent instructions
   course/CCDV-F.docx                Existing course source document
   content/developer_course/         Published course lessons
 ```
@@ -136,7 +142,7 @@ No source question-bank DOCX is present in `input/`; the generated question-bank
 
 ### Three-agent workflow and completed work
 
-The [main prompt](developer_course_project_prompt.md) defines the sequence [Research](agents/research-agent.md) -> [Content](agents/content-agent.md) -> [Quality Assurance](agents/quality-assurance-agent.md). The work below is reported by role; it does not imply that three separate agent instances were run.
+The [main prompt](docs/project/developer_course_project_prompt.md) defines the sequence [Research](docs/project/agents/research-agent.md) -> [Content](docs/project/agents/content-agent.md) -> [Quality Assurance](docs/project/agents/quality-assurance-agent.md). The work below is reported by role; it does not imply that three separate agent instances were run.
 
 | Role | Work completed | Remaining status |
 | --- | --- | --- |

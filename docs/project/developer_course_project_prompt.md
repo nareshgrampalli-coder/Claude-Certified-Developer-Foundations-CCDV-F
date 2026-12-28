@@ -12,7 +12,7 @@ Transform the existing CCDV-F course material into accurate, current, exam-orien
 - Exam code: CCDV-F
 - Provider: Anthropic
 - Only existing source document: `docs/course/CCDV-F.docx`
-- Root-level preparation folders: `input/`, `research/`, `output/`, `agents/`
+- Preparation materials: `input/`, `research/`, `output/`; project workflow guidance: `docs/project/` and `docs/project/agents/`
 - Preparation settings: `config.json`
 - Existing course website and lessons: `index.html`, `docs/pages/`, and `docs/content/developer_course/`
 - Do not move or overwrite the original source document.
