@@ -14,11 +14,14 @@ Transform the existing CCDV-F website into accurate, current, exam-oriented lear
 - Original user-provided source: `docs/course/CCDV-F.docx` (read-only; preserve unchanged)
 - Canonical course material: `docs/content/developer_course/`
 - Website question bank: `docs/content/question_bank.json`
+- Candidate and maintainer documentation: `docs/project/application-guide.md`
+- Application package milestone and open gates: `docs/project/milestones/2026-12-28-web-application-package.md`
 - Research and workflow guidance: `research/`, `docs/project/`, and `docs/project/agents/`
 - Preparation settings: `config.json`
 - Existing course website and lessons: `index.html`, `docs/pages/`, and `docs/content/developer_course/`
 - Do not create or retain generated Office documents as course or review deliverables. Preserve the original source DOCX unchanged; it is not student-facing.
-- Do not expect or request an exam guide, a separate question bank, mock examinations, reference documents, or spreadsheets. Research and create additional materials independently.
+- The runtime assessment bank is `docs/content/question_bank.json`. `output/CCDV-F_Question_Bank.json` is an enriched internal QA snapshot, not an app input or candidate deliverable.
+- Research official exam-guide details from current official sources and record verification dates and discrepancies. Do not treat the retained original DOCX as a current exam guide without evidence.
 
 ## Three-agent workflow and handoffs
 
@@ -42,12 +45,12 @@ Execute the functions in order: Research Agent -> Content Agent -> Quality Assur
 
 1. Use the Research Agent's handoff as the source of scope. Update course material to address verified gaps without needlessly rewriting accurate content. For every verified objective, include learning objectives, accessible and technical explanations, terminology, examples or scenarios, relevant code, common mistakes, confusing concepts, exam tips, key takeaways, revision notes, and practice questions as appropriate.
 2. Use clear, progressive explanations suitable for learners with limited programming experience. Verify version-sensitive APIs and code against official documentation; never invent capabilities or use deprecated methods.
-3. Create or update an original question bank aligned to verified objectives using the website lessons and existing JSON bank. Validate retained items; do not copy protected exam questions or dumps.
-4. Include for each question: unique ID, certification, domain, objective mapping, topic, difficulty (`EASY`, `MEDIUM`, or `HARD`), question type, prompt, options, keyed answer, detailed explanation, why distractors are incorrect, official reference, and validation status.
+3. Create or update original questions in `docs/content/question_bank.json`, aligned to the verified objectives and website lessons. Validate retained items; do not copy protected exam questions or dumps.
+4. Keep each runtime question aligned with the application schema: unique ID, module, topic, response type, prompt, four options, answer-index array, explanation, and optional local skill tag. Keep the QA snapshot synchronized with the runtime item and include source/mapping metadata, difficulty, review status, and a rationale for each distractor.
 5. Use only formats confirmed by an official blueprint. If formats are unverified, label the items and practice exams as unofficial. Avoid duplicates, ambiguity, unsupported claims, and predictable answer patterns; map each item to an objective wherever possible.
 6. Use official domain weightings only when published. Otherwise, describe the distribution as an instructional recommendation based on objective breadth and complexity.
-7. Generate three unofficial mock examinations: Foundation Practice, Intermediate Practice, and Final Exam Readiness. Use the verified exam pattern when available; otherwise clearly label them unofficial. Include separate answer keys, explanations, objective mappings, and difficulty. Avoid repeating identical items across exams.
-8. Create a separate revision guide with key concepts, definitions, comparisons, technical parameters, common traps, decision guidance, quick notes, and a final preparation checklist. Do not promise that topics will appear or guarantee exam success.
+7. Maintain the website's module/domain practice and cumulative mock experience. The current app uses a 70-question domain-weighted mock when every domain bank meets its configured minimum and otherwise falls back to ten questions per module. Keep this behavior aligned with the implementation and do not create separate downloadable mock-exam documents.
+8. Maintain the revision guide in `docs/content/developer_course/exam-preparation.md` for the course reader. Include useful concepts, definitions, comparisons, version caveats, common traps, decision guidance, and preparation checks as supported by sources. Do not promise that topics will appear or guarantee exam success.
 9. Keep the existing five-module website and its course-aligned practice/mock-exam experience functional. Keep module naming consistent, use safe rendering, preserve accessible responsive navigation, and update the website question bank when course content or questions change.
 10. Maintain the web application lessons, assessment routes, and `docs/content/question_bank.json`. Do not generate Office document or spreadsheet deliverables.
 
@@ -81,7 +84,7 @@ Report only figures supported by actual work:
 - verified objectives and coverage status
 - website lesson sources reviewed and changes made
 - questions retained, corrected, and newly created
-- mock exams and revision material produced
+- assessment routes and web-based revision material produced or updated
 - validation performed and results
 - website pages, routes, and JSON data updated
 - unresolved research, tool, or review limitations

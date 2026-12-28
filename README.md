@@ -12,6 +12,8 @@ An independent five-module study course for developers building production appli
 - Read the [exam guide and revision page](docs/pages/course.html?page=exam-prep), the [Domain 1 guide](docs/pages/course.html?domain=1), the [Domain 2 guide](docs/pages/course.html?domain=2), the [Domain 3 guide](docs/pages/course.html?domain=3), the [Domain 4 guide](docs/pages/course.html?domain=4), the [Domain 5 guide](docs/pages/course.html?domain=5), the [Domain 6 guide](docs/pages/course.html?domain=6), the [Domain 7 guide](docs/pages/course.html?domain=7), and the [Domain 8 guide](docs/pages/course.html?domain=8); then practise a released domain.
 - Anthropic's [Partner Academy CCDV-F prep course](https://anthropic-partners.skilljar.com/path/claude-certified-developer-foundations) is a separate, free official resource; this repository remains independent.
 - Use the [CCDV-F preparation main prompt](docs/project/developer_course_project_prompt.md) to coordinate the [Research Agent](docs/project/agents/research-agent.md), [Content Agent](docs/project/agents/content-agent.md), and [Quality Assurance Agent](docs/project/agents/quality-assurance-agent.md).
+- See the [application guide](docs/project/application-guide.md) for user workflows, architecture, privacy, local setup, tests, and deployment.
+- See the [Web-Only Application Package milestone](docs/project/milestones/2026-12-28-web-application-package.md) for the documented scope, validation evidence, and remaining review gates.
 
 ## Course structure
 
@@ -22,6 +24,9 @@ styles.css
 docs/
   project/
     developer_course_project_prompt.md CCDV-F certification-preparation main prompt
+    application-guide.md               Candidate and maintainer application guide
+    milestones/
+      2026-12-28-web-application-package.md Web-only application documentation milestone
     agents/
       README.md
       research-agent.md
@@ -30,6 +35,7 @@ docs/
   content/
     developer_course/
       index.md                     Five-module course index
+      exam-preparation.md          Exam preparation and revision page
       domain-01-agents-workflows.md
       domain-02-applications-integration.md
       domain-03-claude-code.md
@@ -50,11 +56,15 @@ docs/
     exam.html                      Module quizzes and cumulative mock exam
   assets/js/
     course_app.js                  Course Markdown reader
+    course_markdown.js             Supported Markdown renderer
     exam_core.js                   Practice-session and scoring helpers
     exam_app.js                    Course assessment interface
+    title_layout.js                Responsive title layout helper
 tests/
   exam_core.test.js
   question_bank.test.js
+  course_markdown.test.js
+  domain_06_fallback.test.js
 labs/
   domain-08-mcp/                      Runnable local MCP server/client exercise
 ```
@@ -97,7 +107,7 @@ With Node.js installed, run the dependency-free regression tests:
 node --test
 ```
 
-The tests cover question-bank size and module distribution, answer schema, shuffling, count validation, single-/multiple-response scoring, saved-order restoration, session completion, per-module and per-topic scoring, and provisional skill-to-lesson and question references.
+The tests cover question-bank structure and distribution, answer validation, shuffling, session persistence and scoring, Markdown rendering, the Domain 6 fallback parser, and provisional skill-to-lesson and question references. See the [application guide](docs/project/application-guide.md) for the current test scope and release checks.
 
 ## GitHub Pages
 
@@ -121,7 +131,7 @@ research/
 output/                             Internal machine-readable QA data
 config.json                         CCDV-F preparation settings
 docs/
-  project/                          Preparation workflow prompt and agent instructions
+  project/                          Application guide, milestone, and preparation workflow
   course/CCDV-F.docx                Original user-provided source; retained read-only
   pages/                            Student-facing web application pages
   content/developer_course/         Published course lessons
@@ -130,7 +140,7 @@ docs/
 
 The website lessons and `docs/content/question_bank.json` are the canonical student-facing course sources. The original user-provided `docs/course/CCDV-F.docx` is retained unchanged as a read-only source, not a student deliverable. Generated Office documents and spreadsheets have been removed. The JSON file under `output/` is an internal QA snapshot, not a separate student reading deliverable.
 
-The CCDV-F folders also hold the research records and generated study files described below.
+Research records and the internal question-bank QA snapshot are maintained separately from the student-facing web application.
 
 On 2026-12-25, the rendered CCDV-F certification detail page linked exam guide [version 1.1](https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf), effective December 7, 2026. The separate all-certifications listing's static HTML still links the older version 1.0 PDF. The previous version 1.1 candidate is superseded as the current link; see [the input/source note](input/README.md) and [verified-source record](research/verified_sources.json) for the comparison.
 
@@ -140,7 +150,7 @@ On 2026-12-25, the rendered CCDV-F certification detail page linked exam guide [
 | Duration | 120 minutes |
 | Passing score | 720 on a 100–1,000 scale |
 
-Course lessons, practice, and mock exams are delivered through the web application. The repository does not include standalone Office study documents.
+Course lessons, practice, and mock exams are delivered through the web application. Generated Office study deliverables are not included; the original DOCX source is retained read-only as described above.
 
 ### Three-agent workflow and completed work
 
@@ -150,7 +160,7 @@ The [main prompt](docs/project/developer_course_project_prompt.md) defines the s
 | --- | --- | --- |
 | Research Agent | Reviewed the original [user-provided course source](docs/course/CCDV-F.docx), website lesson sources, and official certification/technical references; recorded exam-syllabus mapping, source provenance, and coverage gaps in the [syllabus matrix](research/syllabus.json) and [verified-source record](research/verified_sources.json). | The rendered certification detail page's v1.1 link is confirmed; the separate static listing still links v1.0 and should be rechecked if the page changes. |
 | Content Agent | Updated the five-module course and published [Domain 1–8 guides](docs/content/developer_course/); maintained the [90-question bank](docs/content/question_bank.json), [practice/mock-exam routes](docs/pages/exam.html?mode=mock), research records, and [Domain 8 MCP lab](labs/domain-08-mcp/README.md). | Local skill tags and mappings remain provisional. The D2 Messages API wording and `d1q05` audit-trail ambiguity identified by review have been corrected; examples have not all been independently executed. |
-| Quality Assurance Agent | Automated and smoke checks include the [27-test suite](tests/), the [Domain 8 MCP lab](labs/domain-08-mcp/README.md), browser checks for Domain 2–8 reader/practice routes, and local Markdown links. A read-only review covered all eight guides and the 90-question JSON bank. | Review identified the D2 statefulness caveat and `d1q05` audit-trail ambiguity; both fixes are applied. No other high-confidence answer, rationale, or mapping defects were reported, but this is not full item-level sign-off and examples remain unexecuted. |
+| Quality Assurance Agent | Automated and smoke checks include the [Node.js regression suite](tests/), the [Domain 8 MCP lab](labs/domain-08-mcp/README.md), browser checks for Domain 2–8 reader/practice routes, and local Markdown links. A read-only review covered all eight guides and the 90-question JSON bank. | Review identified the D2 statefulness caveat and `d1q05` audit-trail ambiguity; both fixes are applied. No other high-confidence answer, rationale, or mapping defects were reported, but this is not full item-level sign-off and examples remain unexecuted. |
 
 These are role-workstream results, not a claim that every answer, distractor, mapping, or example has been fully validated. See [HANDOFF.md](HANDOFF.md) for the Domain 8 review gate and remaining work.
 

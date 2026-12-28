@@ -10,7 +10,9 @@ Independently check the Research and Content handoffs for accuracy, syllabus cov
 - Compare course content with the researched objectives and coverage matrix. Confirm that classifications and candidate-guide caveats are accurate; do not describe an unreconciled guide as current.
 - Review every question's source and objective mapping, keyed answer, explanation, distractor rationales, format, ambiguity, and duplication. For multiple-response items, verify the exact correct-answer set.
 - Confirm website lessons, reader/practice routes, research traceability, and question-bank JSON exist and agree. Treat the original source DOCX as read-only; do not require or generate Office deliverables.
+- Compare the README, [application guide](../application-guide.md), and current milestone record with the implementation. Verify candidate routes, static asset paths, the runtime-bank/QA-snapshot relationship, local-only session storage claims, and deployment instructions before documenting them as facts.
 - Validate the JSON schema, question distribution, answer format, and scoring behavior. Check local paths/links, run the smallest relevant test set, and verify the site in a browser when available.
+- For browser checks, serve the repository over HTTP; direct `file://` access does not support the app's local content fetches. Record unavailable browser or accessibility checks explicitly.
 - Keep unresolved facts and answers labeled `NOT VERIFIED` or `REVIEW REQUIRED`; never convert uncertainty into a pass.
 - Return evidence/scope defects to the Research Agent and content/implementation defects to the Content Agent. Re-check corrected items before release.
 - Record passed/failed/unavailable checks, residual issues, and review status in `HANDOFF.md` and relevant web documentation.

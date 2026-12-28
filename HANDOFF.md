@@ -8,6 +8,10 @@ To resume in another VS Code instance or device: clone or pull the repository, o
 
 Improve the CCDV-F study course so a student can prepare for the exam without following external links, and keep all documentation up to date.
 
+## Web application package milestone
+
+The [application guide](docs/project/application-guide.md) documents the candidate workflows, routes, static architecture, content sources, assessment behavior, privacy boundaries, local setup, tests, and GitHub Pages deployment. The [Web-Only Application Package milestone](docs/project/milestones/2026-12-28-web-application-package.md) records its scope and evidence. This documentation milestone does not close the independent question, objective-mapping, example, or visual-review gaps below.
+
 ## Agreed way of working
 
 One domain per cycle:
