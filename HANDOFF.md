@@ -43,18 +43,36 @@ Lesson files are in `docs/content/developer_course/`.
 6. Append to the Office files and `output/CCDV-F_Question_Bank.json`.
 7. Run tests, check the pages, commit, push, then ask for review.
 
-## Open items
+## Pending activities (updated 2026-12-28)
 
-- A read-only independent pass reviewed all eight guides and the 90-question JSON bank. It identified a D2 stateless-API wording omission and ambiguity in `d1q05`'s audit-trail option; both were corrected. No other high-confidence answer, rationale, or mapping defects were reported. Examples remain unexecuted, and the pass is not complete item-level sign-off.
-- The earlier D6 partial-coverage note was stale: the bank includes three directly mapped D6.4 grounding/citation questions, and the D6.3 fallback parser is tested. The research summary now records D6 as fully covered by provisional content; answer, distractor, mapping, and example review remains open.
-- The D6 fallback parser was run and its regression tests pass; the remaining guide examples have not been independently executed.
-- D7 security scenarios and D8 tool-use/MCP guidance received the same read-only content pass; this does not validate every technical claim or replace execution of examples and complete answer/distractor/mapping review. Recheck version-sensitive platform behavior before implementation. The Messages API MCP connector is beta and documents multiple beta-header versions; verify the accepted header and supported platform/model.
-- The Domain 2 through Domain 8 course-reader and practice routes were checked in the integrated browser; other pages have not been visually reviewed.
-- The mock-examinations document includes Domain 1 through Domain 8 practice sets. All five DOCX and both XLSX packages were content-checked for Domain 8. Targeted Excel visual QA previously confirmed the D8.1-D8.3 skill-map rows wrap and link to d8q01/d8q02; it found Source status!B2 clipping, so wrapping and row height were corrected, and the Change Log view zoom was lowered to fit its five columns.
-- On 2026-12-28, the final Office visual pass could not be completed: the LibreOffice file-open action was interrupted, and Excel did not reach a workbook. No new visual result is claimed. Explicitly unverified: Question Bank D8 pagination around d8q01/d8q02; Revision Guide status table; compiled-course D8 layout; Syllabus Coverage `Source status!B2` wrap/row-height fix; and Change Log rows 44-45 after the zoom/height adjustments. The earlier D8.1-D8.3 skill-map row visual check remains verified.
-- The rendered CCDV-F certification detail page currently links version 1.1; the separate all-certifications listing's static HTML still links the older version 1.0 PDF. Office source notes now identify the detail-page link as current and retain the listing discrepancy.
-- Modules 1–4 have not been rechecked against the facts below.
-- The mock exam switches to domain weighting by itself once every domain has enough tagged questions: D1 12, D2 14, D3 6, D4 7, D5 8, D6 10, D7 6, D8 7.
+### Continue without Office applications
+
+- [ ] Complete independent item-level review of all 90 unique questions: keyed answers, exact multi-select sets, explanations, each distractor, local skill/domain mapping, source alignment, and ambiguity. The earlier read-only pass corrected the D2 stateless-API wording and `d1q05` audit-trail ambiguity but did not provide full sign-off.
+- [ ] Complete the 24 skill-specific reviews recorded in `research/syllabus.json` under `objective_traceability.skills[].remaining_work`. Local IDs and illustrative question mappings are provisional, not independent evidence of coverage.
+- [ ] Review and execute remaining non-Office examples and labs. The D6 fallback parser/tests and D8 MCP stdio lab were checked previously; most guide examples remain unexecuted. The D3 plugin-packaging lab was not run because the Claude Code CLI is unavailable in this environment; no installation was attempted.
+- [ ] Recheck Modules 1–4 against the current fact notes; this has not been done.
+- [ ] Map the detailed version 1.0 objectives; they remain unmapped.
+- [ ] Recheck the official certification detail page before relying on guide-specific facts. It was last recorded as linking v1.1 on 2026-12-25, while the separate certification listing's static HTML still links v1.0.
+- [ ] Recheck volatile technical facts before implementation, especially model availability/pricing/cache rules, Claude Code defaults, product-specific D7 controls, and D8 platform/model compatibility.
+- [ ] Visually review remaining non-Office website pages. The D2-D8 reader/practice routes were checked previously, and the home page/course navigation was checked on 2026-12-28; this is not a full site-wide visual review.
+
+### Defer until Office applications are permitted
+
+- [ ] Visually inspect Question Bank pagination around `d8q01`/`d8q02`, the Revision Guide status table, and the compiled-course D8 layout.
+- [ ] Visually inspect the Syllabus Coverage `Source status!B2` wrap/row-height fix and Change Log rows 44-45 after the zoom/height adjustments.
+- [ ] Synchronize any approved question-bank content revisions across the DOCX and other Office deliverables. Do not open, edit, or validate Word/Excel/LibreOffice files during this work.
+
+### Non-Office review progress recorded on 2026-12-28
+
+- The seven D8-tagged question keys and their explanations/distractor rationales were checked against first-party tool-use, MCP resources/transport/authorization, and Skills documentation. The keyed answers appear supported; this is a limited D8 pass, not full source/mapping sign-off. `m3v2q07` and `m3v2q08` have weak distractors that should be made more plausible in a synchronized bank revision. The detailed output JSON still marks answer, distractor, and domain mapping review as required.
+- A direct retrieval of the official MCP connector page clarified its version table: `mcp-client-2026-11-21` supports pinned tool lists and images; `mcp-client-2026-09-15` supports pinned tool lists; `mcp-client-2025-11-20` supports neither. Send only one MCP connector beta header per request. The page metadata lists platform/model availability as beta, so select a version supported by the actual target platform/model and recheck before implementation; basic examples still use the older `2025-11-20` header.
+- The D5.3 worked prefix-cost arithmetic was independently recalculated: the stated shared-prefix cost is `$0.248`. The model price snapshot remains time-sensitive and still needs a current-source check.
+
+### Review gate
+
+- [ ] Stop at Domain 8 until the user reviews the pushed work and explicitly confirms before any further domain work.
+
+The mock exam switches to domain weighting by itself once every domain has enough tagged questions: D1 12, D2 14, D3 6, D4 7, D5 8, D6 10, D7 6, D8 7.
 
 Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Domain 4 has 7 provisional local skill tags: D4.1 has 4 items and D4.2 has 3. Domain 5 has 8 questions across D5.1=4, D5.2=2, and D5.3=2. Domain 6 has 10 questions across D6.1=2, D6.2=3, D6.3=2, and D6.4=3. Domain 7 has 7 questions across D7.1=2, D7.2=3, and D7.3=2. Domain 8 has 7 questions across D8.1=3, D8.2=3, and D8.3=1. The detailed JSON and Word question banks contain 90 unique items. The `m5v2q09` entry in the question bank and Domain 7 practice/mock materials is an intentional cross-list, not a duplicate unique item. Domain 4 through Domain 8 material is synchronized across the reader, mock examinations, revision guide, research report, syllabus coverage workbook, change log, and compiled course; answer keys, distractors, mappings, and examples still need independent review.
 

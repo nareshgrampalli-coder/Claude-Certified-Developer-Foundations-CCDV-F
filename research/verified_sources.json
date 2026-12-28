@@ -638,9 +638,9 @@
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
         "The Messages API MCP connector is marked beta, connects to remote HTTP servers, currently supports MCP tool calls rather than the full protocol feature set, and does not connect directly to local stdio servers.",
-        "The page metadata identifies beta header mcp-client-2026-11-21, while example requests still show mcp-client-2025-11-20; verify the accepted header and supported platform/model before implementation."
+        "The beta header matrix lists mcp-client-2026-11-21 for pinned tool lists and images, mcp-client-2026-09-15 for pinned tool lists without images, and mcp-client-2025-11-20 for neither feature. Send only one MCP connector beta header per request; examples still use the older header, so choose a version accepted by the target platform/model."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-25; beta compatibility is version-sensitive"
+      "verification_status": "Verified by direct page retrieval on 2026-12-28; beta compatibility remains platform/model-specific"
     },
     {
       "title": "MCP transports - Model Context Protocol Specification",
