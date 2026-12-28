@@ -28,7 +28,9 @@
   const title = document.querySelector("#course-title");
   const content = document.querySelector("#course-content");
   const error = document.querySelector("#course-error");
-  const navigation = document.querySelector("#course-modules");
+  const moduleNavigation = document.querySelector("#course-module-links");
+  const domainNavigation = document.querySelector("#course-domain-links");
+  const prepNavigation = document.querySelector("#course-prep-links");
   const assessmentLink = document.querySelector("#course-practice-link");
   const modulePages = Object.fromEntries(modules.map((module, index) => [module[1], `course.html?module=${index + 1}`]));
   modulePages["index.md"] = "course.html";
@@ -36,23 +38,23 @@
   modulePages["domain-06-fallback.js"] = "../content/developer_course/domain-06-fallback.js";
   Object.entries(domainGuides).forEach(([number, guide]) => { modulePages[guide[1]] = `course.html?domain=${number}`; });
 
-  function addLink(text, href, current) {
+  function addLink(container, text, href, current) {
     const link = document.createElement("a");
     link.className = "course-module-link";
     link.href = href;
     link.textContent = text;
     if (current) link.setAttribute("aria-current", "page");
-    navigation.append(link);
+    container.append(link);
   }
 
   async function load() {
     modules.forEach((module, index) => {
-      addLink(`${index + 1}. ${module[0]}`, `course.html?module=${index + 1}`, moduleNumber === index + 1);
+      addLink(moduleNavigation, `${index + 1}. ${module[0]}`, `course.html?module=${index + 1}`, moduleNumber === index + 1);
     });
     Object.entries(domainGuides).forEach(([number, guide]) => {
-      addLink(`Exam domain ${number}: ${guide[0]}`, modulePages[guide[1]], domainNumber === Number(number));
+      addLink(domainNavigation, `Exam domain ${number}: ${guide[0]}`, modulePages[guide[1]], domainNumber === Number(number));
     });
-    addLink(examPrep[0], modulePages[examPrep[1]], showExamPrep);
+    addLink(prepNavigation, examPrep[0], modulePages[examPrep[1]], showExamPrep);
 
     const selected = moduleNumber ? modules[moduleNumber - 1] : null;
     const domain = domainNumber ? domainGuides[domainNumber] : null;
