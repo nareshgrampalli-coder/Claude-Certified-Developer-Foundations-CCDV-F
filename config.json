@@ -1,7 +1,10 @@
 {
   "certification": "CCDV-F",
   "scope": "single-certification preparation",
-  "source_material": "docs/course/CCDV-F.docx",
+  "student_delivery": "web application only",
+  "source_material": "docs/content/developer_course/",
+  "preserved_original_source": "docs/course/CCDV-F.docx",
+  "original_source_policy": "read-only; preserve unchanged; not student-facing",
   "inputs": {
     "question_bank": "docs/content/question_bank.json",
     "official_exam_guide_listing": "https://anthropic-partners.skilljar.com/page/partner-certifications",
@@ -11,13 +14,6 @@
     "messages_api_migration_guide": "https://platform.claude.com/docs/en/api/migration-2026-10-21"
   },
   "outputs": [
-    "output/CCDV-F_Updated_Course_Material.docx",
-    "output/CCDV-F_Question_Bank.docx",
-    "output/CCDV-F_Mock_Examinations.docx",
-    "output/CCDV-F_Revision_Guide.docx",
-    "output/CCDV-F_Syllabus_Coverage.xlsx",
-    "output/CCDV-F_Research_Report.docx",
-    "output/CCDV-F_Change_Log.xlsx",
     "output/CCDV-F_Question_Bank.json"
   ]
 }

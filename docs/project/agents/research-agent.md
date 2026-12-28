@@ -9,9 +9,9 @@ Verify the latest publicly available official CCDV-F syllabus and examination re
 - Prioritize official Anthropic certification and examination pages, Partner Academy, developer documentation, technical guides, migration guides, release notes, and announcements. Label any supplementary source.
 - Check the current Partner Academy certification listing and preparation-course page. If a separately located guide differs from the linked file, record both URLs and the discrepancy; do not declare either file current until evidence reconciles them.
 - Verify the certification name, exam code/version, objectives and domains, weights, item formats/count, duration, passing requirements, technologies, preparation resources, and announced changes when published.
-- Record source title, URL, publication date if available, verification date, and exactly what each source supports in `research/verified_sources.json` and the research report.
+- Record source title, URL, publication date if available, verification date, and exactly what each source supports in `research/verified_sources.json`, `research/syllabus.json`, and `HANDOFF.md`.
 - Never infer official requirements. Mark unavailable information `NOT VERIFIED`; if browsing is unavailable, report that limitation.
-- Inventory all content in `docs/course/CCDV-F.docx` and review the existing website lessons for accurate, stale, unsupported, duplicate, off-syllabus, and missing material.
+- Inventory `docs/course/CCDV-F.docx` read-only and review `docs/content/developer_course/`, reader pages, and the website question bank for accurate, stale, unsupported, duplicate, off-syllabus, and missing material.
 - Check version-sensitive technical claims against current official documentation.
 - Update `research/syllabus.json` and provide a domain/objective coverage matrix with source sections, classification, remaining gaps, required updates, and verification basis. A brief mention is not full coverage.
 

@@ -31,6 +31,8 @@ The current review gate is **Domain 8**. Do not start further domain work until 
 | D7 Security and Safety | 8% | Released (`b196693`): dedicated guide, 7 tagged questions, reader and practice routes, revision and research updates, and Office deliverables; all 25 tests pass and both routes checked in the integrated browser |
 | D8 Tools and MCP | 10% | Released: dedicated guide, 7 tagged questions (D8.1=3, D8.2=3, D8.3=1), reader and practice routes, local Python SDK v2 MCP lab, research and Office updates; 27 tests pass, lab and browser routes checked; read-only review complete, full item-level sign-off pending |
 
+Generated Office files mentioned in these historical release entries were removed on 2026-12-28 at the user's request. The original user-provided `docs/course/CCDV-F.docx` remains preserved read-only; the web application is the only student-facing delivery.
+
 Lesson files are in `docs/content/developer_course/`.
 
 ## Checklist for releasing a domain
@@ -40,12 +42,12 @@ Lesson files are in `docs/content/developer_course/`.
 3. Add the domain to `domainGuides` in `docs/assets/js/course_app.js`, and to `releasedDomains` in `tests/question_bank.test.js`.
 4. Update `exam-preparation.md` (weights table and revision notes) and `index.md` in the lessons folder.
 5. Update `README.md`, `index.html` if needed, `research/syllabus.json`, `research/verified_sources.json`, `output/README.md`.
-6. Append to the Office files and `output/CCDV-F_Question_Bank.json`.
+6. Update the website content sources and assessment JSON; do not generate Office documents.
 7. Run tests, check the pages, commit, push, then ask for review.
 
 ## Pending activities (updated 2026-12-28)
 
-### Continue without Office applications
+### Continue web application review
 
 - [ ] Complete independent item-level review of all 90 unique questions: keyed answers, exact multi-select sets, explanations, each distractor, local skill/domain mapping, source alignment, and ambiguity. The earlier read-only pass corrected the D2 stateless-API wording and `d1q05` audit-trail ambiguity but did not provide full sign-off.
 - [ ] Complete the 24 skill-specific reviews recorded in `research/syllabus.json` under `objective_traceability.skills[].remaining_work`. Local IDs and illustrative question mappings are provisional, not independent evidence of coverage.
@@ -56,17 +58,16 @@ Lesson files are in `docs/content/developer_course/`.
 - [ ] Recheck volatile technical facts before implementation, especially model availability/pricing/cache rules, Claude Code defaults, product-specific D7 controls, and D8 platform/model compatibility.
 - [ ] Visually review remaining non-Office website pages. The D2-D8 reader/practice routes were checked previously, and the home page/course navigation was checked on 2026-12-28; this is not a full site-wide visual review.
 
-### Defer until Office applications are permitted
+### Office deliverables retired on 2026-12-28
 
-- [ ] Visually inspect Question Bank pagination around `d8q01`/`d8q02`, the Revision Guide status table, and the compiled-course D8 layout.
-- [ ] Visually inspect the Syllabus Coverage `Source status!B2` wrap/row-height fix and Change Log rows 44-45 after the zoom/height adjustments.
-- [ ] Synchronize any approved question-bank content revisions across the DOCX and other Office deliverables. Do not open, edit, or validate Word/Excel/LibreOffice files during this work.
+- The user requested no generated Office deliverables; all generated DOCX/XLSX files have been removed. Preserve the original user-provided `docs/course/CCDV-F.docx` unchanged as a read-only source. The prior Office visual-QA items for generated deliverables are retired, not pending or unverified.
+- Students use the web application. Keep the Markdown/HTML lessons and source JSON in sync; do not generate or require Office output copies.
 
 ### Non-Office review progress recorded on 2026-12-28
 
-- A question-authoring pass reviewed all 90 items, revised weak distractors in 71 source/published JSON entries, and added rationale coverage for every incorrect option. Answer keys were preserved; independent answer and distractor review remains open. The question-bank DOCX was not edited under the no-Office restriction and must be synchronized in a later Office-enabled pass.
+- A question-authoring pass reviewed all 90 items, revised weak distractors in 71 source/published JSON entries, and added rationale coverage for every incorrect option. Answer keys were preserved; independent answer and distractor review remains open. Generated Office copies were removed at the user's request; the original DOCX source remains read-only, and the website source and JSON snapshot are maintained.
 
-- The seven D8-tagged question keys and rationales were checked against first-party tool-use, MCP resources/transport/authorization, and Skills documentation; the keyed answers appear supported, but this remains a limited pass. The 2026-12-28 authoring pass revised weak choices in `m3v2q07` and `m3v2q08` in both JSON banks; source/mapping sign-off remains open, and the DOCX still awaits synchronization under the no-Office restriction.
+- The seven D8-tagged question keys and rationales were checked against first-party tool-use, MCP resources/transport/authorization, and Skills documentation; the keyed answers appear supported, but this remains a limited pass. The 2026-12-28 authoring pass revised weak choices in `m3v2q07` and `m3v2q08` in the maintained JSON banks; source/mapping sign-off remains open.
 - A direct retrieval of the official MCP connector page clarified its version table: `mcp-client-2026-11-21` supports pinned tool lists and images; `mcp-client-2026-09-15` supports pinned tool lists; `mcp-client-2025-11-20` supports neither. Send only one MCP connector beta header per request. The page metadata lists platform/model availability as beta, so select a version supported by the actual target platform/model and recheck before implementation; basic examples still use the older `2025-11-20` header.
 - The D5.3 worked prefix-cost arithmetic was independently recalculated: the stated shared-prefix cost is `$0.248`. The model price snapshot remains time-sensitive and still needs a current-source check.
 
@@ -76,7 +77,7 @@ Lesson files are in `docs/content/developer_course/`.
 
 The mock exam switches to domain weighting by itself once every domain has enough tagged questions: D1 12, D2 14, D3 6, D4 7, D5 8, D6 10, D7 6, D8 7.
 
-Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Domain 4 has 7 provisional local skill tags: D4.1 has 4 items and D4.2 has 3. Domain 5 has 8 questions across D5.1=4, D5.2=2, and D5.3=2. Domain 6 has 10 questions across D6.1=2, D6.2=3, D6.3=2, and D6.4=3. Domain 7 has 7 questions across D7.1=2, D7.2=3, and D7.3=2. Domain 8 has 7 questions across D8.1=3, D8.2=3, and D8.3=1. The detailed JSON and Word question banks contain 90 unique items. The `m5v2q09` entry in the question bank and Domain 7 practice/mock materials is an intentional cross-list, not a duplicate unique item. Domain 4 through Domain 8 material is synchronized across the reader, mock examinations, revision guide, research report, syllabus coverage workbook, change log, and compiled course; answer keys, distractors, mappings, and examples still need independent review.
+Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Domain 4 has 7 provisional local skill tags: D4.1 has 4 items and D4.2 has 3. Domain 5 has 8 questions across D5.1=4, D5.2=2, and D5.3=2. Domain 6 has 10 questions across D6.1=2, D6.2=3, D6.3=2, and D6.4=3. Domain 7 has 7 questions across D7.1=2, D7.2=3, and D7.3=2. Domain 8 has 7 questions across D8.1=3, D8.2=3, and D8.3=1. The website question bank and QA JSON snapshot contain 90 unique items. The `m5v2q09` entry in the question bank and Domain 7 practice/mock materials is an intentional cross-list, not a duplicate unique item. Domain 4 through Domain 8 material is present in the web reader and practice routes; answer keys, distractors, mappings, and examples still need independent review.
 
 ## Validation environment (Windows)
 
@@ -89,7 +90,7 @@ Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Do
 - The baseline Domain 8 QA was committed and pushed on `main` as `b4fa345` (`Complete CCDV-F Domain 8 QA updates`); this restart snapshot was committed and pushed as `523ac9bc48acde0b6d3d0c2324a61c17dcc5b798`. On 2026-12-28, before this follow-up, branch `main` was clean and local `HEAD` matched `origin/main` at that snapshot.
 - The final checks passed: 27 Node tests, 92 local Markdown links, and ZIP CRC/XML parsing for all five DOCX and both XLSX packages. The question bank has 91 heading occurrences and 90 unique IDs; `m5v2q09` is the intentional cross-list.
 - The preview server on port 8765 was stopped, the QA-opened LibreOffice Question Bank window was closed, and no Office lock file remained.
-- Resume the remaining Domain 8 visual QA only if the Office UI becomes available; keep each unconfirmed item explicitly marked unverified.
+- Office visual QA items are retired, not pending, because the files were removed at user request; student-facing delivery is web-only.
 - Full item-level answer, distractor, mapping/source-alignment, and example validation remains open; version 1.0 objectives are unmapped, and D7 security scenarios need full review.
 - Stop at the Domain 8 review gate. Do not start further domain work until the user explicitly confirms.
 

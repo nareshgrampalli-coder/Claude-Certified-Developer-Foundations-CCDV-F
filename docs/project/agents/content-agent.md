@@ -14,7 +14,7 @@ Use the Research Agent's evidence and coverage handoff to update the course and 
 - Create three unofficial mock examinations: Foundation Practice, Intermediate Practice, and Final Exam Readiness, with separate keys, explanations, mappings, and difficulty. Avoid repeating identical questions across exams.
 - Create a separate revision guide with concepts, definitions, comparisons, technical parameters, common traps, decision guidance, quick notes, and a preparation checklist. Do not promise exam topics or outcomes.
 - Preserve the existing five-module website and its accessible, responsive practice/mock-exam experience. Keep module naming consistent and update the website question bank when its content changes.
-- Preserve `docs/course/CCDV-F.docx`; never move or overwrite the original source.
+- Preserve the original user-provided `docs/course/CCDV-F.docx` unchanged as a read-only source. Keep the web application as the only student-facing delivery; do not create generated Office document or spreadsheet deliverables.
 
 ## Handoff to Quality Assurance Agent
 

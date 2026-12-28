@@ -114,19 +114,21 @@ The `.nojekyll` file disables Jekyll processing so Markdown content remains avai
 The CCDV-F content folders remain at the repository root; workflow guidance is grouped under `docs/project/`:
 
 ```text
-input/                              Source documents (when provided)
+input/                              Optional non-Office reference inputs
 research/
   syllabus.json                    Guide facts and provisional 24-skill traceability
   verified_sources.json            Verified references and provenance
-output/                             Generated preparation deliverables and review status
+output/                             Internal machine-readable QA data
 config.json                         CCDV-F preparation settings
 docs/
-  project/                           Preparation workflow prompt and agent instructions
-  course/CCDV-F.docx                Existing course source document
+  project/                          Preparation workflow prompt and agent instructions
+  course/CCDV-F.docx                Original user-provided source; retained read-only
+  pages/                            Student-facing web application pages
   content/developer_course/         Published course lessons
+  content/question_bank.json        Web application assessment source
 ```
 
-The existing source document remains at `docs/course/CCDV-F.docx`; it has not been moved or copied. Add future source files to `input/`, cited research to `research/`, and generated or revised study deliverables to `output/`.
+The website lessons and `docs/content/question_bank.json` are the canonical student-facing course sources. The original user-provided `docs/course/CCDV-F.docx` is retained unchanged as a read-only source, not a student deliverable. Generated Office documents and spreadsheets have been removed. The JSON file under `output/` is an internal QA snapshot, not a separate student reading deliverable.
 
 The CCDV-F folders also hold the research records and generated study files described below.
 
@@ -138,7 +140,7 @@ On 2026-12-25, the rendered CCDV-F certification detail page linked exam guide [
 | Duration | 120 minutes |
 | Passing score | 720 on a 100–1,000 scale |
 
-No source question-bank DOCX is present in `input/`; the generated question-bank documents are in `output/`.
+Course lessons, practice, and mock exams are delivered through the web application. The repository does not include standalone Office study documents.
 
 ### Three-agent workflow and completed work
 
@@ -146,9 +148,9 @@ The [main prompt](docs/project/developer_course_project_prompt.md) defines the s
 
 | Role | Work completed | Remaining status |
 | --- | --- | --- |
-| Research Agent | Reviewed the [source course](docs/course/CCDV-F.docx) and official certification/technical references; recorded the exam-syllabus mapping, source provenance, and coverage gaps in the [syllabus matrix](research/syllabus.json) and [verified-source record](research/verified_sources.json). | The rendered certification detail page's v1.1 link is confirmed; the separate static listing still links v1.0 and should be rechecked if the page changes. |
-| Content Agent | Updated the five-module course and published [Domain 1–8 guides](docs/content/developer_course/); maintained the [90-question bank](docs/content/question_bank.json), [practice/mock-exam routes](docs/pages/exam.html?mode=mock), revision/research records, [Office deliverables](output/), and the [Domain 8 MCP lab](labs/domain-08-mcp/README.md). | Local skill tags and mappings remain provisional. The D2 Messages API wording and `d1q05` audit-trail ambiguity identified by review have been corrected; examples have not all been independently executed. |
-| Quality Assurance Agent | Automated and smoke checks include the [27-test suite](tests/), the [Domain 8 MCP lab](labs/domain-08-mcp/README.md), browser checks for Domain 2–8 reader/practice routes, local Markdown links, and Domain 8 [Office-package checks](output/). A read-only review covered all eight guides and the 90-question JSON bank. | Review identified the D2 statefulness caveat and `d1q05` audit-trail ambiguity; both fixes are applied. No other high-confidence answer, rationale, or mapping defects were reported, but this is not full item-level sign-off and examples remain unexecuted. |
+| Research Agent | Reviewed the original [user-provided course source](docs/course/CCDV-F.docx), website lesson sources, and official certification/technical references; recorded exam-syllabus mapping, source provenance, and coverage gaps in the [syllabus matrix](research/syllabus.json) and [verified-source record](research/verified_sources.json). | The rendered certification detail page's v1.1 link is confirmed; the separate static listing still links v1.0 and should be rechecked if the page changes. |
+| Content Agent | Updated the five-module course and published [Domain 1–8 guides](docs/content/developer_course/); maintained the [90-question bank](docs/content/question_bank.json), [practice/mock-exam routes](docs/pages/exam.html?mode=mock), research records, and [Domain 8 MCP lab](labs/domain-08-mcp/README.md). | Local skill tags and mappings remain provisional. The D2 Messages API wording and `d1q05` audit-trail ambiguity identified by review have been corrected; examples have not all been independently executed. |
+| Quality Assurance Agent | Automated and smoke checks include the [27-test suite](tests/), the [Domain 8 MCP lab](labs/domain-08-mcp/README.md), browser checks for Domain 2–8 reader/practice routes, and local Markdown links. A read-only review covered all eight guides and the 90-question JSON bank. | Review identified the D2 statefulness caveat and `d1q05` audit-trail ambiguity; both fixes are applied. No other high-confidence answer, rationale, or mapping defects were reported, but this is not full item-level sign-off and examples remain unexecuted. |
 
 These are role-workstream results, not a claim that every answer, distractor, mapping, or example has been fully validated. See [HANDOFF.md](HANDOFF.md) for the Domain 8 review gate and remaining work.
 
@@ -169,4 +171,4 @@ All eight exam-domain guides have been published and received a read-only conten
 | D7 Security and Safety | [Guide](docs/content/developer_course/domain-07-security-safety.md) released with 7 practice questions; full item-level sign-off pending |
 | D8 Tools and MCP | [Guide](docs/content/developer_course/domain-08-tools-mcp.md) released with 7 practice questions and a local MCP lab; full item-level sign-off pending |
 
-See the [24-skill traceability matrix](research/syllabus.json), [coverage workbook](output/CCDV-F_Syllabus_Coverage.xlsx), and [source notes](research/verified_sources.json). Skill IDs such as D1.1 are local labels, not official Anthropic IDs.
+See the [24-skill traceability matrix](research/syllabus.json) and [source notes](research/verified_sources.json). Skill IDs such as D1.1 are local labels, not official Anthropic IDs.

@@ -52,7 +52,7 @@
     "tables": 36,
     "observed_content": "Five course modules with lesson screens, quizzes, exercises, recaps, and references.",
     "version_sensitive_note": "The preserved source includes sampling-control guidance that predates Messages API version 2026-10-21. That version rejects temperature, top_p, and top_k for all models; use the updated Module 1 and current migration guide for requests on this version.",
-    "status": "Inventoried; original source preserved unchanged."
+    "status": "Inventoried; original user-provided source preserved unchanged. Website Markdown and JSON remain the canonical student-facing material."
   },
   "domains": [
     {
