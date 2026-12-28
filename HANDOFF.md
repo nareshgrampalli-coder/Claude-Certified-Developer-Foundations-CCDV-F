@@ -50,7 +50,8 @@ Lesson files are in `docs/content/developer_course/`.
 - The D6 fallback parser was run and its regression tests pass; the remaining guide examples have not been independently executed.
 - D7 security scenarios and D8 tool-use/MCP guidance received the same read-only content pass; this does not validate every technical claim or replace execution of examples and complete answer/distractor/mapping review. Recheck version-sensitive platform behavior before implementation. The Messages API MCP connector is beta and documents multiple beta-header versions; verify the accepted header and supported platform/model.
 - The Domain 2 through Domain 8 course-reader and practice routes were checked in the integrated browser; other pages have not been visually reviewed.
-- The mock-examinations document includes Domain 1 through Domain 8 practice sets. All five DOCX and both XLSX packages were content-checked for Domain 8. Targeted Excel visual QA confirmed the D8.1-D8.3 skill-map rows wrap and link to d8q01/d8q02; it found Source status!B2 clipping, so wrapping and row height were corrected, and the Change Log view zoom was lowered to fit its five columns. These Excel layout edits still need a visual recheck. Question Bank pagination around d8q01/d8q02, the Revision Guide table, and the compiled-course layout remain visually unverified.
+- The mock-examinations document includes Domain 1 through Domain 8 practice sets. All five DOCX and both XLSX packages were content-checked for Domain 8. Targeted Excel visual QA previously confirmed the D8.1-D8.3 skill-map rows wrap and link to d8q01/d8q02; it found Source status!B2 clipping, so wrapping and row height were corrected, and the Change Log view zoom was lowered to fit its five columns.
+- On 2026-12-28, the final Office visual pass could not be completed: the LibreOffice file-open action was interrupted, and Excel did not reach a workbook. No new visual result is claimed. Explicitly unverified: Question Bank D8 pagination around d8q01/d8q02; Revision Guide status table; compiled-course D8 layout; Syllabus Coverage `Source status!B2` wrap/row-height fix; and Change Log rows 44-45 after the zoom/height adjustments. The earlier D8.1-D8.3 skill-map row visual check remains verified.
 - The rendered CCDV-F certification detail page currently links version 1.1; the separate all-certifications listing's static HTML still links the older version 1.0 PDF. Office source notes now identify the detail-page link as current and retain the listing discrepancy.
 - Modules 1–4 have not been rechecked against the facts below.
 - The mock exam switches to domain weighting by itself once every domain has enough tagged questions: D1 12, D2 14, D3 6, D4 7, D5 8, D6 10, D7 6, D8 7.
@@ -65,10 +66,10 @@ Domain 3 has 7 provisional local skill tags: D3.1 has 4 items and D3.2 has 3. Do
 
 ## Restart snapshot (2026-12-25)
 
-- Domain 8 QA was committed and pushed on `main` as `b4fa345` (`Complete CCDV-F Domain 8 QA updates`). The worktree was clean when paused; verify `main` and `git status` before resuming.
+- The baseline Domain 8 QA was committed and pushed on `main` as `b4fa345` (`Complete CCDV-F Domain 8 QA updates`); this restart snapshot was committed and pushed as `523ac9bc48acde0b6d3d0c2324a61c17dcc5b798`. On 2026-12-28, before this follow-up, branch `main` was clean and local `HEAD` matched `origin/main` at that snapshot.
 - The final checks passed: 27 Node tests, 92 local Markdown links, and ZIP CRC/XML parsing for all five DOCX and both XLSX packages. The question bank has 91 heading occurrences and 90 unique IDs; `m5v2q09` is the intentional cross-list.
 - The preview server on port 8765 was stopped, the QA-opened LibreOffice Question Bank window was closed, and no Office lock file remained.
-- Resume with visual QA of Question Bank D8 pagination, Revision Guide statuses, compiled-course D8 layout, and the latest Syllabus Coverage and Change Log layout fixes. These final visual checks remain pending.
+- Resume the remaining Domain 8 visual QA only if the Office UI becomes available; keep each unconfirmed item explicitly marked unverified.
 - Full item-level answer, distractor, mapping/source-alignment, and example validation remains open; version 1.0 objectives are unmapped, and D7 security scenarios need full review.
 - Stop at the Domain 8 review gate. Do not start further domain work until the user explicitly confirms.
 
