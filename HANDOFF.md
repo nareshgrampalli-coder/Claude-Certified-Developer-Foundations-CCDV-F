@@ -64,7 +64,9 @@ Lesson files are in `docs/content/developer_course/`.
 
 ### Non-Office review progress recorded on 2026-12-28
 
-- The seven D8-tagged question keys and their explanations/distractor rationales were checked against first-party tool-use, MCP resources/transport/authorization, and Skills documentation. The keyed answers appear supported; this is a limited D8 pass, not full source/mapping sign-off. `m3v2q07` and `m3v2q08` have weak distractors that should be made more plausible in a synchronized bank revision. The detailed output JSON still marks answer, distractor, and domain mapping review as required.
+- A question-authoring pass reviewed all 90 items, revised weak distractors in 71 source/published JSON entries, and added rationale coverage for every incorrect option. Answer keys were preserved; independent answer and distractor review remains open. The question-bank DOCX was not edited under the no-Office restriction and must be synchronized in a later Office-enabled pass.
+
+- The seven D8-tagged question keys and rationales were checked against first-party tool-use, MCP resources/transport/authorization, and Skills documentation; the keyed answers appear supported, but this remains a limited pass. The 2026-12-28 authoring pass revised weak choices in `m3v2q07` and `m3v2q08` in both JSON banks; source/mapping sign-off remains open, and the DOCX still awaits synchronization under the no-Office restriction.
 - A direct retrieval of the official MCP connector page clarified its version table: `mcp-client-2026-11-21` supports pinned tool lists and images; `mcp-client-2026-09-15` supports pinned tool lists; `mcp-client-2025-11-20` supports neither. Send only one MCP connector beta header per request. The page metadata lists platform/model availability as beta, so select a version supported by the actual target platform/model and recheck before implementation; basic examples still use the older `2025-11-20` header.
 - The D5.3 worked prefix-cost arithmetic was independently recalculated: the stated shared-prefix cost is `$0.248`. The model price snapshot remains time-sensitive and still needs a current-source check.
 

@@ -187,3 +187,27 @@ test("Domain 8 generated bank entries match the source skill tags", () => {
   assert.deepEqual(outputIds, sourceIds);
   assert.deepEqual(outputSkills, sourceSkills);
 });
+
+test("published JSON matches every source item and explains each distractor", () => {
+  const outputPath = path.join(__dirname, "..", "output", "CCDV-F_Question_Bank.json");
+  const outputBank = JSON.parse(fs.readFileSync(outputPath, "utf8"));
+  const publishedById = new Map(outputBank.map(question => [question.id, question]));
+
+  assert.equal(publishedById.size, bank.length);
+  bank.forEach(question => {
+    const published = publishedById.get(question.id);
+    assert.ok(published, question.id);
+    assert.equal(published.prompt, question.prompt, question.id);
+    assert.deepEqual(published.options, question.options, question.id);
+    assert.deepEqual(published.answer, question.answer, question.id);
+
+    const distractorIndices = [0, 1, 2, 3].filter(index => !question.answer.includes(index));
+    const rationaleIndices = (published.distractorExplanations || [])
+      .map(explanation => explanation.optionIndex)
+      .sort((left, right) => left - right);
+    assert.deepEqual(rationaleIndices, distractorIndices, question.id);
+    published.distractorExplanations.forEach(explanation => {
+      assert.ok(explanation.whyIncorrect.length > 30, `${question.id}: option ${explanation.optionIndex}`);
+    });
+  });
+});

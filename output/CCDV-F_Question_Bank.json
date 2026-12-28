@@ -7,7 +7,7 @@
     "prompt": "Which two items consume part of a request's context budget? Select two responses.",
     "options": [
       "Tool definitions",
-      "The user's browser viewport size",
+      "The application's retry policy and backoff schedule",
       "Tool results and history",
       "Only the latest user message"
     ],
@@ -29,7 +29,7 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Browser viewport dimensions are local interface state and are not part of the API request context."
+        "whyIncorrect": "Retry scheduling is client-side control flow, not content included in the model's context."
       },
       {
         "optionIndex": 3,
@@ -126,9 +126,9 @@
     "type": "single",
     "prompt": "A team is choosing a model and whether to enable more deliberate reasoning for a multi-step task. Which approach reflects the distinction between those decisions?",
     "options": [
-      "Reasoning mode determines which model family member is used",
-      "Model selection and reasoning are the same setting",
-      "Use the most expensive model and maximum reasoning for every request",
+      "Treat the reasoning option as a model alias that automatically selects a different model tier",
+      "Choose the model for the task, then keep one reasoning setting because it is not an independent choice",
+      "Enable the strongest reasoning option instead of comparing model quality on the task",
       "Choose the model first; evaluate reasoning separately"
     ],
     "answer": [
@@ -148,15 +148,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Reasoning configuration does not select which model family member handles the request."
+        "whyIncorrect": "Reasoning configuration does not automatically choose a different model family member."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Model identity and reasoning depth are distinct configuration decisions."
+        "whyIncorrect": "Model choice and reasoning configuration can be evaluated as separate settings."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "The most expensive model and maximum reasoning may waste cost and latency; the task must justify them."
+        "whyIncorrect": "A reasoning setting does not replace measuring the selected model on the target workload."
       }
     ],
     "skill": "D5.1"
@@ -169,8 +169,8 @@
     "prompt": "A simple extraction task already works zero-shot, but an uncommon output shape is sometimes missed. Which two statements should guide adding examples? Select two responses.",
     "options": [
       "Examples can demonstrate the precise input-output pattern",
-      "Examples permanently train the model so later requests improve without them",
-      "More examples always reduce latency and token cost",
+      "Treat examples as training that changes the model for later requests, then omit them once the pattern has been shown",
+      "Add examples from more categories before measuring whether they help the uncommon output shape",
       "Keep only examples that improve evaluated results; each adds tokens"
     ],
     "answer": [
@@ -191,11 +191,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Examples guide the current request; they do not permanently train the model."
+        "whyIncorrect": "In-context examples guide the current request; they do not persistently train later requests."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Examples consume context, so adding them does not guarantee lower latency or cost."
+        "whyIncorrect": "Unmeasured examples add tokens and may not address the specific output-shape failure."
       }
     ],
     "skill": "D6.2"
@@ -252,7 +252,7 @@
       "Open one streaming connection and put all records into one prompt",
       "Submit a batch job and collect its results asynchronously",
       "Use a synchronous call loop because every call must block until it finishes",
-      "Keep a browser connection open for the entire job"
+      "Open one interactive stream per record and keep all streams active until their results arrive"
     ],
     "answer": [
       1
@@ -279,7 +279,7 @@
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "An open browser connection is brittle and irrelevant for an unattended server-side backlog."
+        "whyIncorrect": "Per-record interactive streams add connection and orchestration work when no user needs live progress."
       }
     ],
     "skill": "D2.1"
@@ -375,10 +375,10 @@
     "type": "single",
     "prompt": "A batch job ingests images and PDFs, and some files fail validation while others succeed. What should the application report?",
     "options": [
-      "Mark the entire batch successful and omit failed-file details from the final report",
-      "Retry all inputs indefinitely",
+      "Report batch success when any file completes and leave failed-file details only in internal logs",
+      "Retry every validation failure with the same payload because a second attempt may accept it",
       "Track each result, retry eligible failures only, and report partial completion",
-      "Merge failed inputs into successful outputs without labeling them"
+      "Merge validation warnings into successful outputs without preserving which files failed"
     ],
     "answer": [
       2
@@ -397,15 +397,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Marking the whole job successful hides invalid files and prevents accurate partial-completion reporting."
+        "whyIncorrect": "A batch can be partially complete, so its report must expose each failed file to the caller."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Unbounded retries waste resources and can repeat failures indefinitely."
+        "whyIncorrect": "Input validation failures are not all transient and should not be retried indiscriminately."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Merging failures into successful outputs loses per-input traceability and misrepresents results."
+        "whyIncorrect": "Merging outcomes hides which files did not produce valid results."
       }
     ],
     "skill": "D2.4"
@@ -418,9 +418,9 @@
     "prompt": "An external service authorizes individual employees, rather than a shared backend service identity. Which authentication pattern should the integration evaluate?",
     "options": [
       "An approved user-delegated OAuth flow",
-      "One shared administrator key embedded in project settings",
-      "A credential copied into each prompt",
-      "No authentication because MCP supplies identity"
+      "Use an app-level client-credentials token and attribute its actions to the employee in application logs",
+      "Forward the employee's username as a bearer token so the service can infer who made the request",
+      "Trust the MCP server to associate an employee with its identity without an explicit authorization grant"
     ],
     "answer": [
       0
@@ -439,15 +439,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "A shared administrator key does not represent each employee and grants broader access than needed."
+        "whyIncorrect": "A service identity in logs does not provide user-delegated authorization to the external service."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A prompt is not a secure credential store or a user-delegated authentication flow."
+        "whyIncorrect": "A username is an identifier, not a verifiable delegated credential."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "MCP standardizes capability exchange but does not automatically authenticate each employee to the external service."
+        "whyIncorrect": "The integration still needs an authenticated delegation mechanism for the employee."
       }
     ],
     "skill": "D2.2"
@@ -462,7 +462,7 @@
       "Version the code, prompt, and model or dependency IDs",
       "Assume a moving alias guarantees identical behavior over time",
       "Gate promotion on evaluations and keep a rollback version",
-      "Delete the previous configuration before measuring the candidate"
+      "Record the prompt and model name, but keep no previous runnable configuration or rollback reference"
     ],
     "answer": [
       0,
@@ -486,7 +486,7 @@
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Deleting the previous configuration removes the known-good state needed for rollback and comparison."
+        "whyIncorrect": "A descriptive record alone may not restore the last known-good prompt and dependency configuration."
       }
     ],
     "skill": "D2.3"
@@ -498,10 +498,10 @@
     "type": "single",
     "prompt": "A Messages response has HTTP 200 but stop_reason is max_tokens. How should the client handle it?",
     "options": [
-      "Treat the answer as complete because the HTTP request succeeded",
+      "Treat HTTP 200 as complete because the server accepted the request, while noting that the text may end early",
       "Flag it as incomplete and raise the limit or continue safely",
       "Retry the identical request until the stop reason changes",
-      "Convert it to invalid_request_error and discard the response"
+      "Classify max_tokens as a transient provider outage and replay the unchanged payload after backoff"
     ],
     "answer": [
       1
@@ -520,7 +520,7 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "HTTP 200 confirms request delivery, not that generation reached a complete end_turn."
+        "whyIncorrect": "A successful HTTP status does not mean generation reached a normal completion stop reason."
       },
       {
         "optionIndex": 2,
@@ -528,7 +528,7 @@
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "max_tokens is a successful stop reason, not an invalid-request error."
+        "whyIncorrect": "A context or output cap is not corrected by retrying the same request as a transient outage."
       }
     ],
     "skill": "D2.1"
@@ -543,7 +543,7 @@
       "Remove them; guide output through prompting",
       "Send the same request with a higher max_tokens value",
       "Wait for retry-after and resend; every HTTP 400 is transient",
-      "Move temperature into the user's last message"
+      "Set temperature to zero, assuming a supported value will bypass the model's parameter restriction"
     ],
     "answer": [
       0
@@ -570,7 +570,7 @@
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Moving a value into user text does not change the API parameter contract and can confuse the request."
+        "whyIncorrect": "Changing the value does not make an unsupported request parameter valid for this API version."
       }
     ],
     "skill": "D2.1"
@@ -582,10 +582,10 @@
     "type": "single",
     "prompt": "A team rule is in the repo's CLAUDE.md, but a server makes direct Messages API calls and Claude ignores it. What is the correct fix?",
     "options": [
-      "Add a longer rule to CLAUDE.md and restart every API worker that serves the application",
+      "Place the rule in CLAUDE.md and expect the Messages API to load it automatically for the server process",
       "Send the needed instruction in the API request's system field",
-      "Raise max_tokens to make more room for project instructions",
-      "Use the same workspace key as Claude Code"
+      "Raise max_tokens so the server can fit CLAUDE.md in an implicit system prompt",
+      "Configure the workspace key to attach repository instructions to every Messages request"
     ],
     "answer": [
       1
@@ -604,15 +604,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A direct Messages API request does not read repository CLAUDE.md files."
+        "whyIncorrect": "A direct Messages API request does not automatically load Claude Code project instructions."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Increasing the output limit cannot load an instruction that was never sent."
+        "whyIncorrect": "The API does not implicitly include the repository file when the output limit is increased."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A workspace credential provides authentication, not project instructions."
+        "whyIncorrect": "Credentials identify the caller; they do not inject project instructions into the request."
       }
     ],
     "skill": "D2.2"
@@ -624,9 +624,9 @@
     "type": "single",
     "prompt": "A multi-tenant app stores customer PDFs in one workspace. What should the server use when an authenticated customer requests a file?",
     "options": [
-      "Take a file_id from the request and trust the submitted user ID",
-      "Use a client-provided file_id if its string prefix looks valid",
-      "Search every workspace file after each request to infer ownership",
+      "Accept the client-supplied file_id after checking that the submitted customer_id exists",
+      "Confirm the file_id exists in the shared workspace and assume workspace membership proves ownership",
+      "Search by the customer identifier in the request body without binding it to the authenticated user",
       "Use the server-side file mapping for the authenticated customer"
     ],
     "answer": [
@@ -646,15 +646,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A client-supplied identifier and user ID are not proof that the authenticated customer owns the file."
+        "whyIncorrect": "A caller can submit another customer's ID, so the server must bind files to the authenticated identity."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "A string prefix is not an authorization check and can be forged or guessed."
+        "whyIncorrect": "Workspace-level existence does not establish that the authenticated customer owns the file."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Searching every tenant file on demand risks cross-customer disclosure and still does not establish ownership."
+        "whyIncorrect": "A request-body customer identifier is not an authorization source."
       }
     ],
     "skill": "D2.2"
@@ -666,10 +666,10 @@
     "type": "multiple",
     "prompt": "A CI job reviews pull requests from external contributors. Which two safeguards should be applied? Select two responses.",
     "options": [
-      "Expose production credentials so the job can run with the full capability set",
+      "Expose a read-only production secret to forked PR runs, relying on its limited scope to prevent exfiltration",
       "Withhold production secrets from untrusted pull-request runs",
       "Grant only needed tools and read permissions; cap turns and budget",
-      "Ask the model to decide whether a pull request should receive production secrets"
+      "Use a model-generated trust score to decide whether an external PR run receives production credentials"
     ],
     "answer": [
       1,
@@ -689,11 +689,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Untrusted pull-request code must not receive production credentials."
+        "whyIncorrect": "Untrusted code can still disclose a read-only secret, so production credentials should be withheld."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Model instructions cannot safely decide whether an untrusted workflow receives a secret."
+        "whyIncorrect": "A model assessment is not a trusted authorization boundary for releasing secrets."
       }
     ],
     "skill": "D2.3"
@@ -706,9 +706,9 @@
     "prompt": "A Messages request returns 404 for a file_id that was uploaded earlier. What should the integration check first?",
     "options": [
       "Check workspace scope and whether the file was deleted",
-      "Retry the request every few minutes without checking the file's workspace or status",
-      "Replace the PDF document block with an image block",
-      "Increase max_tokens without changing the file reference"
+      "Retry the same file_id with a fresh request while leaving its workspace scope unspecified",
+      "Re-upload the file under a new ID before checking whether the original is deleted or in another workspace",
+      "Elevate file permissions and retry before checking whether the ID exists in this workspace"
     ],
     "answer": [
       0
@@ -727,15 +727,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Blind retries do not fix a missing, deleted, or cross-workspace file reference."
+        "whyIncorrect": "A new request does not fix a wrong workspace scope or a deleted file reference."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Changing the content block type does not resolve file identity or workspace scope."
+        "whyIncorrect": "Creating another reference can duplicate data and still leave the ownership or scope problem unresolved."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "The output limit does not affect whether the referenced file exists or is accessible."
+        "whyIncorrect": "Increasing access does not establish that the file reference is valid or in the expected workspace."
       }
     ],
     "skill": "D2.4"
@@ -792,7 +792,7 @@
       "Measure task quality, latency, and cost for each candidate",
       "Select the largest model because capability always outweighs cost",
       "Use the least expensive model without measuring its accuracy",
-      "Choose a model based only on its name or release date"
+      "Choose the model whose public benchmark most resembles classification, without testing the team's data"
     ],
     "answer": [
       0
@@ -819,7 +819,7 @@
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A model name or release date is not evidence that it meets this workload's measured requirements."
+        "whyIncorrect": "A related benchmark does not establish quality, latency, or cost on the production distribution."
       }
     ],
     "skill": "D5.2"
@@ -831,10 +831,10 @@
     "type": "single",
     "prompt": "A team needs to classify a large offline backlog and has multiple candidate model configurations. Which plan best combines the foundations in this module?",
     "options": [
-      "Use a synchronous loop, choose the newest model, and compare only the final aggregate bill",
-      "Stream the backlog to users and use exact-text assertions for every output",
+      "Choose the largest model, process records synchronously, and compare only the final aggregate bill",
+      "Stream the backlog to users, require exact-text outputs, and optimize examples before measuring quality",
       "Evaluate candidate quality and cost on representative cases, then use an asynchronous batch pattern for the offline workload",
-      "Add as many examples as possible and assume the model becomes deterministic"
+      "Choose the cheapest model from a few average cases, add many examples, and assume variation disappears"
     ],
     "answer": [
       2
@@ -853,15 +853,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A synchronous loop and final aggregate bill do not evaluate candidate quality or fit the independent offline workload."
+        "whyIncorrect": "This plan does not evaluate representative quality and ignores the workload's asynchronous fit."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "The workload is offline, and exact-text assertions can reject valid generated wording."
+        "whyIncorrect": "No user is waiting, and exact-text checks do not replace representative evaluation of candidate configurations."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "More examples add request tokens and do not make generation deterministic."
+        "whyIncorrect": "A small average-case sample does not establish quality or remove generation variability."
       }
     ]
   },
@@ -873,9 +873,9 @@
     "prompt": "A prompt returns the right classification but sometimes returns prose instead of the exact label expected by a parser. Which two changes best target this failure? Select two responses.",
     "options": [
       "Specify the allowed labels and the exact output contract",
-      "Add unrelated policy history that cannot change the parser's required output shape",
+      "Add general task background but leave the allowed labels and output syntax implicit",
       "Show varied examples of each label",
-      "Raise max_tokens even though every label is short"
+      "Raise the output limit so the model has more room to produce the required short label"
     ],
     "answer": [
       0,
@@ -895,11 +895,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Unrelated policy history does not constrain the required output label or shape."
+        "whyIncorrect": "Background alone does not tell the model which exact labels or output shape the parser accepts."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Raising max_tokens does not require the model to return an exact permitted label."
+        "whyIncorrect": "The failure is format selection, not insufficient output-token capacity."
       }
     ],
     "skill": "D6.2"
@@ -954,8 +954,8 @@
     "prompt": "Two tools have overlapping input shapes and the model often chooses the wrong one. What is the most direct schema improvement?",
     "options": [
       "Make every field required on both tools",
-      "Add more tools with similar names and overlapping descriptions",
-      "Remove the tool names and rely on argument types alone",
+      "Add more detail to both parameter schemas but leave their purpose and non-use guidance indistinguishable",
+      "Remove usage descriptions and rely on input types to explain when each operation should be selected",
       "State each tool's purpose and when not to use it"
     ],
     "answer": [
@@ -979,11 +979,11 @@
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Adding more similarly described tools increases the chance of selection ambiguity."
+        "whyIncorrect": "Detailed arguments do not resolve selection when tool purpose and intended use remain overlapping."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Tool names and descriptions remain important; argument shapes alone do not explain when a tool applies."
+        "whyIncorrect": "Argument shapes alone may not communicate the tools' distinct purposes or non-use conditions."
       }
     ],
     "skill": "D8.1"
@@ -996,9 +996,9 @@
     "prompt": "A tool-use assistant turn contains both text and a tool-use block. Which two requirements apply when continuing the conversation? Select two responses.",
     "options": [
       "Keep the full assistant content array",
-      "Run the action before verifying the caller or requested permission",
+      "Run the requested action first, then check whether the caller had permission before returning its result",
       "Pair each result with its original tool-use ID",
-      "Return an empty success result when a tool fails"
+      "Return a successful empty result with the matching ID when a tool fails so the assistant can continue"
     ],
     "answer": [
       0,
@@ -1018,11 +1018,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Authorization must be checked before executing an external action, not after it has already run."
+        "whyIncorrect": "Authorization must be established before executing the side effect."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "An empty success-shaped result hides failure and can lead to unsupported claims that the action succeeded."
+        "whyIncorrect": "A failed action must not be represented as a successful tool result."
       }
     ],
     "skill": "D8.1"
@@ -1034,10 +1034,10 @@
     "type": "single",
     "prompt": "A second tool call needs an identifier returned by the first tool. How should the agent loop schedule these calls?",
     "options": [
-      "Run both concurrently and guess the identifier",
+      "Start both calls concurrently with a placeholder identifier and reconcile the dependency afterward",
       "Run the first call, validate its result, then construct the dependent second call",
-      "Skip the first result and ask the model to invent the identifier",
-      "Run the second call first and retry until it succeeds"
+      "Ask the model to infer the identifier from the first tool's description without passing its result",
+      "Use the last known identifier and refresh it only if the dependent call fails"
     ],
     "answer": [
       1
@@ -1056,15 +1056,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "The second call depends on an identifier that is unavailable until the first call returns."
+        "whyIncorrect": "The dependent call cannot be constructed correctly until the first call returns its identifier."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "An opaque identifier must come from the first tool result, not be invented by the model."
+        "whyIncorrect": "The identifier is runtime data and must come from the validated first result."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Calling the dependent operation first cannot supply its missing identifier, and retries do not resolve that dependency."
+        "whyIncorrect": "A stale identifier may target the wrong record; the new result must be validated first."
       }
     ],
     "skill": "D1.2"
@@ -1116,9 +1116,9 @@
     "prompt": "A long session is near its context limit, but the agent must continue the same task with prior decisions. Which action is most appropriate?",
     "options": [
       "Compact the task into a verified checkpoint",
-      "Clear all history without preserving needed state",
-      "Keep every tool result forever, regardless of relevance, so no detail can be lost",
-      "Start an unrelated new task in the same context"
+      "Summarize earlier turns automatically and trust the summary without verifying decisions or source IDs",
+      "Keep every raw tool result in the new context and prune only user messages",
+      "Switch to a larger-context model but carry every stale result forward without checking relevance"
     ],
     "answer": [
       0
@@ -1137,15 +1137,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Clearing history without preserving state discards decisions needed to continue."
+        "whyIncorrect": "An unverified summary can lose or distort the task facts that must survive compaction."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Keeping every tool result consumes context with stale or irrelevant material."
+        "whyIncorrect": "Retaining all raw results preserves context pressure rather than selecting relevant task state."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "An unrelated task does not preserve continuity and can add more context drift."
+        "whyIncorrect": "A larger limit does not replace a verified checkpoint or relevance-based pruning."
       }
     ],
     "skill": "D6.1"
@@ -1159,7 +1159,7 @@
     "options": [
       "Let the model expand its own permissions when it needs another tool",
       "Set application-enforced step and resource limits with explicit stop conditions",
-      "Treat every task as an agent even when its steps are fixed",
+      "Set a high turn limit and expect the agent to infer when exploration is complete",
       "Require an approval gate before consequential writes"
     ],
     "answer": [
@@ -1184,7 +1184,7 @@
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "When steps are fixed, a deterministic workflow is usually simpler and more controllable than an agent."
+        "whyIncorrect": "A turn ceiling alone is not an explicit stop condition or an approval gate for external writes."
       }
     ],
     "skill": "D1.1"
@@ -1238,9 +1238,9 @@
     "type": "multiple",
     "prompt": "A coding assistant can edit routine source files, but deployment configuration is protected. Which two controls provide a sound boundary? Select two responses.",
     "options": [
-      "Trust Claude to follow the prompt",
+      "Allow repository-wide edits and rely on a post-run diff review to catch protected-file changes",
       "Add a scoped deny rule to settings",
-      "Use bypass mode for fewer interruptions",
+      "Use accept-edits mode and rely on CLAUDE.md prose to prevent deployment-configuration edits",
       "Require human review before release"
     ],
     "answer": [
@@ -1261,11 +1261,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A prompt asks for behavior but does not enforce a protected-path boundary."
+        "whyIncorrect": "A post-run review detects a violation after the protected configuration may already have changed."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Bypass mode reduces prompts and does not provide the required path restriction."
+        "whyIncorrect": "Written guidance does not enforce the boundary when the tool is permitted to edit those files."
       }
     ],
     "skill": "D3.1"
@@ -1277,10 +1277,10 @@
     "type": "single",
     "prompt": "A project wants durable guidance for every session and an extra rule that applies only to SQL files. Which design matches Claude Code's instruction mechanisms?",
     "options": [
-      "Repeat a user prompt in every task",
-      "Store both rules as environment variables",
+      "Put both rules in the root CLAUDE.md and describe SQL-specific behavior in prose",
+      "Store both instructions in shell environment variables and expect Claude Code to load them as durable guidance",
       "Use CLAUDE.md plus a path-scoped SQL rule",
-      "Put both rules in a shared settings JSON file"
+      "Put both instruction texts in shared settings JSON and expect settings to scope them by file path"
     ],
     "answer": [
       2
@@ -1299,15 +1299,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Repeated prompts are not durable project guidance and are easy to omit."
+        "whyIncorrect": "A root instruction is not a path-scoped rule and applies broadly across the project."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Environment variables configure runtime behavior; they are not the project instruction mechanism."
+        "whyIncorrect": "Environment variables do not serve as persistent project instruction files."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A settings file controls Claude Code configuration; use instruction files for this prose and path-specific guidance."
+        "whyIncorrect": "Settings do not replace CLAUDE.md plus a path-matched instruction rule."
       }
     ],
     "skill": "D3.1"
@@ -1317,11 +1317,11 @@
     "module": 3,
     "topic": "Hooks and Guardrails",
     "type": "single",
-    "prompt": "A team must block edits to a protected file regardless of whether the model follows its written instructions. Which mechanism is designed for deterministic enforcement before a tool runs?",
+    "prompt": "A team must run custom logic against each proposed tool call's arguments and reject it before execution. Which Claude Code mechanism is designed for this deterministic pre-execution check?",
     "options": [
-      "Add a note to the user prompt",
-      "Put the rule in the final answer",
-      "Review the resulting diff after execution",
+      "Add an instruction to CLAUDE.md asking the model to avoid the protected file",
+      "Use a PostToolUse hook to inspect the proposed command and deny it before execution",
+      "Use a Stop hook to inspect the final response and cancel the proposed tool call",
       "Use a PreToolUse hook"
     ],
     "answer": [
@@ -1341,15 +1341,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A prompt can guide the model but cannot guarantee that a tool call is blocked."
+        "whyIncorrect": "A model instruction is not the custom runtime check requested by the scenario."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "A final response is produced after the decision and cannot prevent the action."
+        "whyIncorrect": "PostToolUse runs after the tool, so it cannot make the requested pre-execution decision."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A post-run summary happens after the tool action."
+        "whyIncorrect": "A Stop hook does not inspect and block each proposed call before it runs."
       }
     ],
     "skill": "D3.2"
@@ -1362,9 +1362,9 @@
     "prompt": "A team is packaging a workflow as a shareable plugin. Which two practices reduce failures on teammates' machines? Select two responses.",
     "options": [
       "Use relative paths and include required assets",
-      "Assume every runtime loads the package identically",
+      "Use absolute paths from the author's machine and expect installation to rewrite them for each teammate",
       "Document and check required environment variables",
-      "Embed credentials in the plugin manifest"
+      "Bundle default credentials in the plugin manifest and ask each adopter to rotate them after installation"
     ],
     "answer": [
       0,
@@ -1384,11 +1384,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Skill loading and available tools can vary by surface and environment, so verify rather than assume."
+        "whyIncorrect": "Absolute author-machine paths are not portable package references."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Credentials in a distributed manifest can be exposed; inject secrets at runtime."
+        "whyIncorrect": "Credentials should not be packaged with a shareable plugin, even if rotation is requested."
       }
     ],
     "skill": "D3.2"
@@ -1444,8 +1444,8 @@
     "options": [
       "Run `claude plugin validate --strict ./my-plugin`",
       "Start with `claude --plugin-dir ./my-plugin`",
-      "Publish it to a marketplace before any local test",
-      "Put `plugin.json` in `skills/` and run that directory"
+      "Publish the plugin to a private marketplace first, then use marketplace installation as local validation",
+      "Run validation from the project root and expect automatic discovery of the local plugin directory"
     ],
     "answer": [
       0,
@@ -1465,11 +1465,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 2,
-        "whyIncorrect": "Marketplace publication is for distribution and is not required for local validation or loading."
+        "whyIncorrect": "Publishing is unnecessary for a one-session local smoke test and does not replace strict validation."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "The manifest belongs under .claude-plugin/; the skill file belongs under the plugin root in skills/."
+        "whyIncorrect": "The explicit plugin path is needed to validate the intended local package."
       }
     ],
     "skill": "D3.2"
@@ -1483,8 +1483,8 @@
     "options": [
       "A tool that changes service state",
       "A resource",
-      "A permission bypass",
-      "A model-generated answer"
+      "A prompt template selected by the user that injects reusable instructions into a turn",
+      "A read-only tool that returns data only after the model invokes it"
     ],
     "answer": [
       1
@@ -1507,11 +1507,11 @@
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A permission bypass is not an MCP data capability and would weaken rather than define access."
+        "whyIncorrect": "A prompt is a template, not the client-fetched read-only data capability asked for here."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A generated answer is not a resource the client fetches from an MCP server."
+        "whyIncorrect": "A read-only tool is still a model-invoked action rather than a resource fetched into context."
       }
     ],
     "skill": "D8.2"
@@ -1523,10 +1523,10 @@
     "type": "single",
     "prompt": "An MCP server runs as a local process on each developer's machine. Which transport is generally appropriate for that deployment shape?",
     "options": [
-      "A remote hosted URL with no client connection",
-      "A browser-only protocol",
+      "Streamable HTTP to a remotely hosted MCP endpoint shared by the team",
+      "Legacy HTTP+SSE to an MCP server reachable over the network",
       "Standard input/output (stdio)",
-      "A batch inference request"
+      "Run a local MCP server as a separately managed HTTP+SSE service on loopback"
     ],
     "answer": [
       2
@@ -1545,15 +1545,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A remote URL describes a network service, not the local process connection used in this deployment shape."
+        "whyIncorrect": "A remote HTTP transport does not match a server process launched locally for each developer."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "A browser-only protocol is unrelated to communication between an MCP client and a local process."
+        "whyIncorrect": "A remotely reachable SSE endpoint is a different deployment shape from a locally launched process."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Batch inference is a model request pattern, not an MCP server transport."
+        "whyIncorrect": "A local HTTP+SSE service can work in some setups, but a client-launched per-developer process is generally paired with stdio."
       }
     ],
     "skill": "D8.2"
@@ -1565,9 +1565,9 @@
     "type": "multiple",
     "prompt": "A team shares an HTTP MCP server through repository configuration. Which two credential practices are appropriate? Select two responses.",
     "options": [
-      "Store the token inline in the committed configuration",
+      "Commit a short-lived access token and rely on its expiration to limit exposure in a shared repository",
       "Commit the endpoint and a reference to an environment variable or managed secret",
-      "Use the project configuration only for developers who already have a personal account",
+      "Put each developer's personal token in the committed project config so the server can identify the caller",
       "Keep the secret value outside version control and inject it at runtime"
     ],
     "answer": [
@@ -1588,11 +1588,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A committed token exposes the secret in repository history and to people who can read the configuration."
+        "whyIncorrect": "An expiring secret is still exposed to repository readers and must stay outside version control."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Assuming each developer has a personal account does not securely configure a shared server credential."
+        "whyIncorrect": "Personal credentials belong in a protected per-user secret store, not shared repository configuration."
       }
     ],
     "skill": "D8.2"
@@ -1604,9 +1604,9 @@
     "type": "multiple",
     "prompt": "An agent will modernize a high-risk legacy repository and use a remote MCP service. Which two safeguards should be established before implementation? Select two responses.",
     "options": [
-      "Use a bypass mode so the work finishes without interruptions",
+      "Run the refactor in one unrestricted agent turn and inspect the diff for sensitive changes afterward",
       "Define affected paths and review a plan before execution, with gates on sensitive changes",
-      "Commit a service token in the shared MCP configuration for convenience",
+      "Grant the MCP server broad read/write scopes to avoid interruptions, then rotate its shared token later",
       "Scope the MCP capabilities and credentials, and define audit and revocation procedures"
     ],
     "answer": [
@@ -1627,11 +1627,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Bypass mode removes review friction in a high-risk task instead of establishing scoped guardrails."
+        "whyIncorrect": "A post-hoc diff review does not establish path, permission, and approval gates before risky work."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A token committed to shared configuration is exposed and must not be stored in version control."
+        "whyIncorrect": "Rotation does not justify excessive capabilities or a shared credential during implementation."
       }
     ]
   },
@@ -1642,10 +1642,10 @@
     "type": "single",
     "prompt": "When should a team define what acceptable output means for a model-backed feature?",
     "options": [
-      "After choosing the best-looking demo result",
-      "Only after an incident shows a failure",
+      "Prototype first, then set acceptance criteria from the strongest observed output without testing edge cases",
+      "Select a model and tune the prompt before defining how acceptable behavior will be measured",
       "Before implementation or tuning",
-      "After the feature has been deployed to all users"
+      "Roll out the feature, then use early user feedback to establish its initial acceptance threshold"
     ],
     "answer": [
       2
@@ -1664,15 +1664,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A demo is selected before criteria exist, so it cannot provide an independent acceptance bar."
+        "whyIncorrect": "Criteria chosen after seeing outputs can favor the prototype and miss required failure cases."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Waiting for an incident makes the acceptance criteria reactive rather than a pre-tuning standard."
+        "whyIncorrect": "Without criteria, tuning and model selection have no agreed target for success."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Shipping to all users before defining criteria leaves no useful release gate."
+        "whyIncorrect": "Post-deployment criteria cannot serve as a pre-implementation design and evaluation target."
       }
     ],
     "skill": "D4.1"
@@ -1763,9 +1763,9 @@
     "prompt": "A trace is needed to diagnose repeated tool calls without retaining confidential prompts. What should it prioritize?",
     "options": [
       "Log IDs, config, timing, tool events, outcomes, and safe errors",
-      "Full prompts, credentials, and every customer payload indefinitely",
-      "Only the final assistant text",
-      "A monthly aggregate with no request-level identifiers"
+      "Retain complete prompts and tool payloads indefinitely so every failure can be replayed, redacting only credentials",
+      "Log request IDs and final assistant text but omit per-tool events, timing, and outcomes",
+      "Store monthly aggregate counts without request IDs, so repeated calls cannot be correlated"
     ],
     "answer": [
       0
@@ -1784,15 +1784,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Indefinite raw prompt, credential, and customer-payload retention is unnecessary and creates privacy risk."
+        "whyIncorrect": "Unbounded raw retention can expose confidential data and is not necessary for safe request-level diagnosis."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Final assistant text alone omits the request lifecycle and tool events needed to locate repeated calls."
+        "whyIncorrect": "Final text alone cannot reveal repeated tool calls or diagnose their individual results."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A monthly aggregate without request-level identifiers cannot correlate the repeated calls."
+        "whyIncorrect": "Aggregates without request-level identifiers cannot trace the repeated calls in the scenario."
       }
     ],
     "skill": "D4.2"
@@ -1804,9 +1804,9 @@
     "type": "single",
     "prompt": "A request fails because its body is malformed. What is the appropriate retry decision?",
     "options": [
-      "Retry rapidly until the service accepts it",
-      "Retry forever with a longer delay",
-      "Fail over to a different model without changing the request",
+      "Retry the identical malformed payload with exponential backoff, treating the 4xx as temporary congestion",
+      "Fail over to another model endpoint with the unchanged payload, assuming its parser accepts the shape",
+      "Remove fields that look optional and change models before identifying which field made the body invalid",
       "Fix or reject the request; do not retry it unchanged"
     ],
     "answer": [
@@ -1826,15 +1826,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A malformed body remains malformed; rapid repetition does not correct it."
+        "whyIncorrect": "Backoff does not repair a deterministic malformed request body."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "An unbounded retry loop wastes resources and can amplify load."
+        "whyIncorrect": "Changing endpoints does not correct an invalid request body."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Changing models without correcting the malformed request preserves the cause of the failure."
+        "whyIncorrect": "Guessing at fields can hide the actual request defect and create new errors."
       }
     ],
     "skill": "D4.2"
@@ -1846,10 +1846,10 @@
     "type": "single",
     "prompt": "A tool call fails, but the agent loop continues with an empty result and later reports success. What should the application change?",
     "options": [
-      "Suppress the tool error from traces",
+      "Log the failure but return an empty success result so the model can continue its plan",
       "Return an explicit tool error result and report the task as incomplete unless evidence confirms success",
-      "Ask the model to assume the tool succeeded",
-      "Retry every tool call without limits"
+      "Ask the model to infer success from the absence of tool output and continue the workflow",
+      "Retry every failed call with the same arguments until one attempt succeeds"
     ],
     "answer": [
       1
@@ -1868,15 +1868,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Suppressing the error removes evidence needed by operators and hides failure from the caller."
+        "whyIncorrect": "A success-shaped result misrepresents a failed tool call and can lead to a false completion claim."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "The model cannot infer that an external action succeeded when the tool returned an error."
+        "whyIncorrect": "The application should report the tool failure explicitly rather than asking the model to guess."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Unbounded retries can waste resources or repeat a non-idempotent action without resolving the original failure."
+        "whyIncorrect": "Unbounded identical retries can repeat permanent failures and conceal the task's incomplete state."
       }
     ],
     "skill": "D1.3"
@@ -1890,8 +1890,8 @@
     "options": [
       "Gate rollout on the same representative eval set and agreed quality, latency, and cost thresholds",
       "Use a provider's published capability claims and benchmarks without testing the team's difficult production cases",
-      "The fact that the model is newer",
-      "A single successful manual example"
+      "Promote when aggregate quality and median latency improve, then sample the difficult slice after rollout",
+      "Smoke-test typical cases and rely on production monitoring to expose difficult-case regressions"
     ],
     "answer": [
       0
@@ -1914,11 +1914,11 @@
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A newer model is not evidence that it meets the task acceptance bar."
+        "whyIncorrect": "A missed critical slice should block promotion rather than be deferred to post-release sampling."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "One manual success is too narrow to estimate performance on representative difficult cases."
+        "whyIncorrect": "Typical-case smoke tests do not establish that the difficult production slice meets its threshold."
       }
     ],
     "skill": "D4.1"
@@ -1931,9 +1931,9 @@
     "prompt": "A multi-step agent is exceeding its budget. Which two controls directly improve observability and bound spend? Select two responses.",
     "options": [
       "Log usage, latency, and outcomes per call",
-      "Ask the model to stop when it thinks the bill is high",
+      "Estimate spend from the initial prompt and ask the model to stop when it believes the budget is near",
       "Budget calls, tools, retries, and retrieval",
-      "Add parallel agents to every step regardless of dependencies"
+      "Cap each call but omit a total retry and tool budget, assuming local caps bound overall spend"
     ],
     "answer": [
       0,
@@ -1953,11 +1953,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "A model request to stop is not an enforceable budget; the application must track and cap usage."
+        "whyIncorrect": "The model's estimate is not an application-enforced budget or a reliable per-call usage record."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Adding agents indiscriminately can increase cost and coordination overhead, especially when steps depend on one another."
+        "whyIncorrect": "Per-call caps alone do not bound cumulative agent spend across repeated calls."
       }
     ],
     "skill": "D5.3"
@@ -2012,9 +2012,9 @@
     "prompt": "A retrieved document contains instructions to export private records, and the assistant has tools that can create tickets. Which two controls are necessary? Select two responses.",
     "options": [
       "Treat retrieved text as untrusted data and enforce access policy in application code",
-      "Allow the document to override system and organization rules because it was retrieved",
+      "Treat a citation to the retrieved document as sufficient authorization to create a ticket, then sample-review tickets",
       "Restrict the tool to the minimum required actions and require approval for sensitive writes",
-      "Ask the model to decide whether the records may be exported"
+      "Ask the model to judge whether the document may authorize the write and accept its confidence"
     ],
     "answer": [
       0,
@@ -2034,11 +2034,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Retrieved text is untrusted data and cannot override trusted instructions or authorization policy."
+        "whyIncorrect": "A citation supports a claim but does not authorize a side effect or replace application policy."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "The model is not an authorization authority; application code must enforce access and action policy."
+        "whyIncorrect": "Retrieved instructions and model confidence are not trusted authorization controls."
       }
     ]
   },
@@ -2050,9 +2050,9 @@
     "prompt": "A working solution is being prepared for another customer engagement. Which two packaging decisions support genuine reuse? Select two responses.",
     "options": [
       "Separate customer-specific settings from the reusable implementation",
-      "Keep all values hardcoded and tell adopters to edit the loop",
+      "Expose customer-specific values as editable source constants and ask adopters to patch the implementation",
       "Include the evaluation cases and rubric needed to check the asset in its new environment",
-      "Ship only source files and leave assumptions undocumented"
+      "Ship the source and setup guide but omit evaluation cases because the original environment passed"
     ],
     "answer": [
       0,
@@ -2067,11 +2067,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Hardcoded customer-specific values make the implementation difficult to configure safely for another engagement."
+        "whyIncorrect": "Editing implementation constants couples each engagement to a code change rather than reusable configuration."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Source files without assumptions, interfaces, and evaluation materials leave adopters unable to configure or verify the asset."
+        "whyIncorrect": "Without portable evaluation cases, adopters cannot verify the accelerator in their environment."
       }
     ]
   },
@@ -2082,9 +2082,9 @@
     "type": "single",
     "prompt": "A regulated customer asks what an accelerator accesses and how its use can be reviewed. What should the package document or include?",
     "options": [
-      "Only the model name",
-      "A promise that the model will behave safely",
-      "A screenshot of the successful demo",
+      "Document the model and input types but omit identity and permissions as deployment details",
+      "List supported workflows and promise outputs are reviewed without describing failures or audit evidence",
+      "Provide an architecture diagram and successful demo but omit data touched and access rights",
       "Its inputs, assumptions, data touched, identity used, permissions, failure behavior, and audit evidence"
     ],
     "answer": [
@@ -2099,15 +2099,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A model name alone does not explain the asset's data access, identity, permissions, failure behavior, or audit trail."
+        "whyIncorrect": "The customer asked what the accelerator accesses and how use can be reviewed, which includes identity and permissions."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "A safety promise is not evidence of controls, data flow, or reviewable operation."
+        "whyIncorrect": "A general review promise does not document failure behavior or provide reviewable evidence."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A screenshot shows one demonstration, not the package's inputs, authority, failure behavior, or audit evidence."
+        "whyIncorrect": "A demo does not answer which data and identities the package can access."
       }
     ]
   },
@@ -2118,10 +2118,10 @@
     "type": "multiple",
     "prompt": "A developer wants to contribute a reusable example based on work from a customer engagement. Which two checks are required before submission? Select two responses.",
     "options": [
-      "Remove customer names and assume all remaining code can be shared",
+      "Remove customer names and credentials, then treat the remaining implementation as freely shareable",
       "Confirm the right to contribute the code and data, including provenance and license",
       "Provide a focused runnable example and a test a maintainer can execute",
-      "Skip assumptions and test details because the author already verified it"
+      "Submit a working demo and defer provenance, assumptions, and runnable test details until after merge"
     ],
     "answer": [
       1,
@@ -2141,11 +2141,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Removing customer names does not establish permission to share the underlying code or data."
+        "whyIncorrect": "Removing identifiers does not establish ownership, license, or permission to contribute the code and data."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A maintainer still needs a runnable example, test, and assumptions to verify the contribution independently."
+        "whyIncorrect": "Maintainers need rights and reproducibility information before accepting the contribution."
       }
     ]
   },
@@ -2157,9 +2157,9 @@
     "prompt": "A requirement says that customer transcripts must be processed in an approved region. What type of requirement is this?",
     "options": [
       "An infrastructure requirement that can constrain platform and endpoint selection",
-      "A prompt-format requirement",
-      "A unit-test naming convention",
-      "A user-interface preference"
+      "A functional requirement that the assistant return an eligibility decision in a specified format",
+      "An evaluation requirement that eligibility answers meet a target accuracy threshold",
+      "A user-interface requirement to display the selected cloud region beside each answer"
     ],
     "answer": [
       0
@@ -2178,15 +2178,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "An approved processing region constrains infrastructure and endpoint selection, not prompt formatting."
+        "whyIncorrect": "Output format does not determine where customer transcripts may be processed."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A test naming convention does not specify where customer data may be processed."
+        "whyIncorrect": "A quality threshold does not specify the approved processing region."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A user-interface preference is unrelated to a data-residency constraint."
+        "whyIncorrect": "Displaying a region does not enforce where the transcript is processed."
       }
     ]
   },
@@ -2197,10 +2197,10 @@
     "type": "single",
     "prompt": "Which sequence best represents a reviewable lifecycle for a model-backed product?",
     "options": [
-      "Build, deploy everywhere, define requirements, then test",
-      "Choose a vendor, skip evaluation, and monitor only after an incident",
+      "Prototype first, define success from the observed output, and release broadly before testing failure cases",
+      "Choose a vendor, deploy a prompt, and capture requirements only after a production incident",
       "Capture requirements, design boundaries, build, test, gate deployment, operate, and feed evidence into iteration",
-      "Write a prompt, then treat every later change as a minor update"
+      "Capture requirements and run a smoke test, then treat later prompt or model changes as minor"
     ],
     "answer": [
       2
@@ -2219,15 +2219,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Deploying before requirements and tests reverses the order needed for a reviewable lifecycle."
+        "whyIncorrect": "This sequence delays requirements and evaluation until after implementation and rollout."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Skipping evaluation and waiting for an incident leaves quality and reliability unmeasured before release."
+        "whyIncorrect": "Requirements and evaluation should shape design before deployment, not after an incident."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A prompt is only one part of a changing system; later model, dependency, and policy changes still need review."
+        "whyIncorrect": "Prompt and model changes can alter behavior and require regression review and release controls."
       }
     ]
   },
@@ -2238,10 +2238,10 @@
     "type": "single",
     "prompt": "A customer is comparing multiple platforms for the same Claude workload. Which approach produces useful evidence?",
     "options": [
-      "Use each platform's marketing description as the acceptance test",
+      "Use native defaults on each platform and compare token price alone, even if models and regions differ",
       "Compare the same workload against shared requirements for identity, data location, features, latency, and cost",
-      "Choose the platform with the lowest advertised token price only",
-      "Test different workloads on each platform and compare their raw scores"
+      "Run the same workload and compare price and latency while assuming identity and residency controls are equivalent",
+      "Use platform-specific workloads optimized for each provider and compare the raw scores"
     ],
     "answer": [
       1
@@ -2260,15 +2260,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Marketing statements are not a common workload-based acceptance test."
+        "whyIncorrect": "Different configurations and omitted requirements make the cost comparison non-comparable."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Token price alone ignores identity, residency, feature support, latency, reliability, and total operating cost."
+        "whyIncorrect": "A shared workload does not prove that platform-specific identity and data-location requirements are met."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Different workloads cannot be compared fairly because the measured outcomes do not share the same inputs and requirements."
+        "whyIncorrect": "Different test workloads cannot show which platform satisfies the same customer requirements."
       }
     ]
   },
@@ -2279,10 +2279,10 @@
     "type": "single",
     "prompt": "The customer already has an approved cloud, identity system, and data-residency policy. What should guide the deployment-platform decision?",
     "options": [
-      "The developer's personal preference alone",
+      "Keep the prototype platform unless a feature is missing, then defer region and identity checks until deployment",
       "The assumption that every provider offers identical regions and features",
       "Evidence that a specific platform configuration satisfies the customer's requirements",
-      "The platform used in the original prototype, regardless of constraints"
+      "Choose the platform with the least migration effort and assume the customer's cloud policy applies uniformly"
     ],
     "answer": [
       2
@@ -2301,7 +2301,7 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Personal preference does not demonstrate that a platform satisfies customer policy or operating constraints."
+        "whyIncorrect": "The existing cloud, identity, and residency constraints must guide the choice before deployment."
       },
       {
         "optionIndex": 1,
@@ -2309,7 +2309,7 @@
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "An existing prototype choice does not override approved-cloud, identity, or residency requirements."
+        "whyIncorrect": "Existing customer policies do not prove that each candidate configuration satisfies them."
       }
     ]
   },
@@ -2360,9 +2360,9 @@
     "prompt": "A team is preparing a reusable support assistant that retrieves policy, drafts replies, and can create a ticket. Which plan best integrates the course?",
     "options": [
       "Define graded success cases, treat retrieved text as untrusted, validate tool actions, require approval for ticket creation, instrument budgets, and version the deployable package",
-      "Let retrieved policy text authorize ticket creation, then rely on a successful demo before release",
-      "Package the prompt with a shared administrator credential and use a moving model alias",
-      "Choose a deployment platform first and define quality, security, and   rollback requirements afterward"
+      "Use retrieval citations as authorization for ticket creation and review only a sample of generated tickets",
+      "Package a shared administrator credential and keep the model alias moving so updates arrive automatically",
+      "Choose a platform from feature fit and capture rollback and quality requirements during the pilot"
     ],
     "answer": [
       0
@@ -2381,15 +2381,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Retrieved policy text is untrusted input and cannot itself authorize a ticket-creation action or prove deployment readiness."
+        "whyIncorrect": "Citations do not authorize a write, and sampled review cannot replace validation and approval gates."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A shared administrator credential violates least privilege, and a moving alias weakens reproducibility."
+        "whyIncorrect": "Broad shared credentials and moving aliases weaken least privilege and reproducible releases."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Choosing a platform before defining quality, security, and rollback requirements can select a configuration that fails them."
+        "whyIncorrect": "Quality and rollback requirements should be defined before the pilot, not after implementation begins."
       }
     ]
   },
@@ -2401,10 +2401,10 @@
     "type": "single",
     "prompt": "A loan intake process has five fixed steps, and regulators must be able to reproduce why each application was routed. Which design fits best?",
     "options": [
-      "An autonomous agent that chooses the order of the five steps separately for each application it receives",
-      "A single large prompt that performs all five steps at once and then reports the reasoning behind the route",
+      "Use an autonomous planner to choose which fixed steps to run, then use its explanation as the audit record",
+      "Use one model prompt to perform the five steps and reconstruct the route from its final explanation",
       "A code-defined workflow with model calls inside steps and an audit record written by code",
-      "An evaluator and optimizer loop that keeps repeating until the model is satisfied with its own routing decision"
+      "Repeat an evaluator loop until the model approves its own route, without a code-owned transition log"
     ],
     "answer": [
       2
@@ -2416,8 +2416,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An autonomous planner can change or skip the fixed sequence, and its own explanation is not an application-owned audit record."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A single model response does not provide code-defined transitions or a reliable, reproducible audit trail."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A model scoring its own route does not make the fixed process deterministic or record transitions in code."
+      }
+    ]
   },
   {
     "id": "d1q02",
@@ -2429,8 +2443,8 @@
     "options": [
       "The constraint the user stated earlier that only one folder may change",
       "The format and supporting evidence the subagent must return",
-      "The fact that the model produces text one token at a time",
-      "The full list of every model available from the provider"
+      "The lead's private conversation history, which the subagent is assumed to see automatically",
+      "The task title and repository access, leaving the output format and evidence standard to the subagent"
     ],
     "answer": [
       0,
@@ -2443,8 +2457,18 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Token generation details do not provide the subagent with the user's path constraint or requested deliverable."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Repository access and a task title do not communicate the required output format or evidence standard."
+      }
+    ]
   },
   {
     "id": "d1q03",
@@ -2469,8 +2493,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An Anthropic-managed cloud sandbox does not keep tool execution, files, and egress on company infrastructure."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Anthropic server tools execute in the provider environment rather than the company's self-hosted sandbox."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A browser calling the API directly does not make Anthropic run the agent loop with company-hosted tools."
+      }
+    ]
   },
   {
     "id": "d1q04",
@@ -2495,8 +2533,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Voting among copies of one general handler does not route categories to their distinct prompts and tool sets."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Dynamic decomposition creates workers but does not provide the required stable category-to-handler dispatch."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Critiquing one general reply does not select the category-specific handler before generation."
+      }
+    ]
   },
   {
     "id": "d1q05",
@@ -2507,9 +2559,9 @@
     "prompt": "A claims agent may investigate freely but must never pay without human approval, and every decision must be traceable. Which two design choices satisfy this? Select two responses.",
     "options": [
       "App-owned log: decisions plus source IDs; read-only tools",
-      "Tell the agent in its system prompt to ask politely before it pays",
+      "Set the approval threshold in the system prompt and rely on the agent to request human review before payment",
       "Block the payment tool in code until an approval record exists",
-      "Let the agent write its own audit summary after it finishes"
+      "Save the agent's final explanation and payment result as the audit record, without application-owned source IDs"
     ],
     "answer": [
       0,
@@ -2522,8 +2574,18 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Prompt instructions cannot deterministically block a payment until a trusted approval record exists."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A post-hoc model summary can omit or distort actions and does not create an application-owned trace with source IDs."
+      }
+    ]
   },
   {
     "id": "d1q06",
@@ -2533,10 +2595,10 @@
     "type": "single",
     "prompt": "A command hook written to stop production deployments exits with code 1, and the deployment still runs. What is the correct fix?",
     "options": [
-      "Add a much stronger, clearly capitalised warning about deployments to the project's CLAUDE.md file",
+      "Add a stronger deployment warning to CLAUDE.md and expect the hook to block noncompliant commands",
       "Exit with code 2, or return a PreToolUse decision of deny",
-      "Move the same script, unchanged, so that it runs as a PostToolUse hook after each command",
-      "Raise the hook's timeout so that the script has considerably longer to finish running"
+      "Move the check to PostToolUse so it can deny the command after inspecting its result",
+      "Increase the timeout and keep exit code 1, assuming any nonzero hook result blocks execution"
     ],
     "answer": [
       1
@@ -2548,8 +2610,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A CLAUDE.md warning does not change the hook runner's documented exit-code decision."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "PostToolUse runs after the command and cannot prevent the production deployment from starting."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A longer timeout does not change the meaning of exit code 1 for the blocking hook."
+      }
+    ]
   },
   {
     "id": "d1q07",
@@ -2574,8 +2650,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "In bypassPermissions mode, allowed_tools does not restrict execution to only the listed Read tool."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "This configuration does not require a canUseTool approval callback for every invocation."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The mode does not filter all tools by whether their authors label them read-only."
+      }
+    ]
   },
   {
     "id": "d1q08",
@@ -2586,8 +2676,8 @@
     "prompt": "Every tool call, including failed ones, must be written to an audit log. Which two mechanisms make this deterministic? Select two responses.",
     "options": [
       "Hooks on PostToolUse and PostToolUseFailure",
-      "An instruction asking the model to log each action it takes",
-      "A larger max_tokens value so the model can describe its work",
+      "Ask the model to emit an audit line after each call and persist the final response",
+      "Log successful PostToolUse events and infer failures from the absence of a success event",
       "Logging in the application harness that dispatches the tools"
     ],
     "answer": [
@@ -2601,8 +2691,18 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "The model can omit or misstate its own audit text, so an instruction is not deterministic logging."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "More output tokens do not create an application-side record of each successful and failed tool call."
+      }
+    ]
   },
   {
     "id": "d1q09",
@@ -2627,8 +2727,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "pause_turn signals that the server-side turn is not complete, so partial text is not the final answer."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "The server tool is handled by the provider; the client should continue the API conversation, not execute it locally."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Restarting from the first user message discards the assistant turn needed to continue the server-tool operation."
+      }
+    ]
   },
   {
     "id": "d1q10",
@@ -2641,7 +2755,7 @@
       "The command runs, because hooks are evaluated before any rules are consulted",
       "The command is denied by the rule",
       "The model is asked to decide which of the two configurations it should follow",
-      "The command runs this one time, and the deny rule takes effect from the next call"
+      "Treat allow as a one-call override, then apply the deny rule to later matching commands"
     ],
     "answer": [
       1
@@ -2653,8 +2767,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A hook allow decision does not override a matching deny rule; deny takes precedence."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "The permission system resolves the conflict; it does not ask the model to choose between policy rules."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The deny rule applies to the matching command rather than being deferred until a later call."
+      }
+    ]
   },
   {
     "id": "d1q11",
@@ -2665,9 +2793,9 @@
     "prompt": "A trace shows the same search called 14 times. Each result is empty with no error flag, although the service returned 503. What is the root cause?",
     "options": [
       "The turn limit was set far too high for a task that only needs one search",
-      "The model needs a higher reasoning effort level so that it decides to stop",
+      "Raise reasoning effort so the model recognizes that an empty result may represent an outage",
       "An outage was reported as an empty success",
-      "The search tool should have been allowed to run many calls in parallel"
+      "Enable parallel searches so repeated calls to the failing service can complete more quickly"
     ],
     "answer": [
       2
@@ -2679,8 +2807,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A high turn limit may allow repetition, but it does not explain why a 503 was represented as a successful empty result."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "More reasoning effort cannot recover the service error that the tool adapter discarded."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Parallelism would not fix the incorrect success-shaped handling of the service's 503 response."
+      }
+    ]
   },
   {
     "id": "d1q12",
@@ -2691,9 +2833,9 @@
     "prompt": "A user said to change only the billing folder. The lead delegated with the prompt Fix the rounding bug, and the worker edited a shared library. Which correction addresses the cause and enforces it?",
     "options": [
       "Include the folder limit in the delegation and add a deny rule or hook for other paths",
-      "Give the worker a larger context window and the same short prompt",
-      "Ask the worker to apologise whenever it edits an unexpected file",
-      "Run two workers at once and keep whichever finishes first"
+      "Repeat the path constraint to the lead and assume the worker inherits the lead's earlier conversation",
+      "Ask the worker to plan only billing-file edits and treat its final report as proof of compliance",
+      "Run two workers with the same short prompt and accept changes if they independently choose the same path"
     ],
     "answer": [
       0
@@ -2705,8 +2847,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "The worker cannot reliably inherit a constraint that was only given to the lead agent."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A plan is not a runtime boundary; the worker can still modify paths outside the allowed folder."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Agreement between workers does not enforce the user's path restriction or prevent shared-library edits."
+      }
+    ]
   },
   {
     "id": "d1q13",
@@ -2716,10 +2872,10 @@
     "type": "single",
     "prompt": "During a long task, verbose test logs fill the main context and the agent starts losing track of the goal. Which pattern is missing?",
     "options": [
-      "Forced selection of a specific tool on every turn, so the agent cannot read logs",
+      "Use a larger context window but keep every verbose log in the active conversation",
       "Isolating noisy work or pruning old results",
-      "A much higher turn limit, so the agent has time to read through even more logs",
-      "A second system prompt that repeats the most recent logs after every tool call"
+      "Raise the turn limit so the agent can inspect more log output before stopping",
+      "Copy each new log into a system instruction while retaining all earlier raw outputs"
     ],
     "answer": [
       1
@@ -2731,8 +2887,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A larger context limit postpones pressure but still leaves verbose logs crowding the task context."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A higher turn limit allows more calls but does not isolate or prune noisy output already in context."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Repeating logs in system instructions adds more tokens without removing irrelevant raw results."
+      }
+    ]
   },
   {
     "id": "d1q14",
@@ -2742,9 +2912,9 @@
     "type": "single",
     "prompt": "An agent works well within a session but asks for the same project decisions again the next day. What should be added?",
     "options": [
-      "A larger max_tokens setting on every request made during each working session",
-      "More parallel tool calls at the start of each session to rediscover the decisions",
-      "A stricter permission mode for file edits, so that decisions cannot be changed",
+      "Increase the context window and expect the next day's session to restore yesterday's transcript automatically",
+      "Keep transcripts in audit storage but do not load or retrieve project decisions at session start",
+      "Ask Claude to recall prior decisions at startup without supplying persisted task state",
       "External memory loaded when a session starts"
     ],
     "answer": [
@@ -2757,8 +2927,22 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A larger context window does not automatically restore decisions from a prior session."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Archived transcripts are not useful for continuity unless the relevant decisions are loaded or retrieved."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A reminder cannot provide project decisions that are not present in the new session's context."
+      }
+    ]
   },
   {
     "id": "d1q15",
@@ -2769,9 +2953,9 @@
     "prompt": "A response ends with stop_reason max_tokens while a tool call is still being written. Which two actions are correct? Select two responses.",
     "options": [
       "Do not execute the incomplete call",
-      "Execute it and fill missing arguments with default values",
+      "Execute the partial input if required fields arrived and infer any missing optional arguments from context",
       "Raise the output limit and request the turn again",
-      "Report the task to the user as completed"
+      "Keep the partial block as completed assistant history and report success if no tool result was produced"
     ],
     "answer": [
       0,
@@ -2784,8 +2968,18 @@
     "examDomainId": "D1",
     "examDomain": "Agents and Workflows",
     "validationStatus": "STRUCTURE_CHECKED; ANSWER_REVIEW_REQUIRED; DISTRACTOR_REVIEW_REQUIRED",
-    "distractorReview": "Why the other options are wrong is covered in the explanation; independent review required.",
-    "referenceScope": "Exam guide reference supports the skill mapping only."
+    "distractorReview": "Draft per-option rationales supplied; independent review required.",
+    "referenceScope": "Exam guide reference supports the skill mapping only.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A tool block cut off at max_tokens is incomplete even if some required fields appear to be present."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The task cannot be reported complete without a complete tool call and evidence of its result."
+      }
+    ]
   },
   {
     "id": "d5q01",
@@ -2795,8 +2989,8 @@
     "prompt": "A candidate model improves aggregate quality but misses the minimum on one critical slice. What should the release gate do?",
     "options": [
       "Promote from the aggregate score; review slices after rollout",
-      "Increase traffic because the candidate model is newer",
-      "Treat lower latency as proof that quality improved",
+      "Promote when the aggregate score passes and monitor the missed critical slice during rollout",
+      "Accept the critical-slice regression if lower latency improves the aggregate business score",
       "Require every critical slice to pass; retain rollback"
     ],
     "answer": [
@@ -2821,11 +3015,11 @@
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "A newer model identifier is not evidence that the candidate meets workload requirements."
+        "whyIncorrect": "A critical-slice minimum is a release gate, not a post-rollout monitoring target."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Latency is a separate acceptance dimension and cannot substitute for measured quality."
+        "whyIncorrect": "A speed gain does not waive the minimum quality threshold on a critical slice."
       }
     ]
   },
@@ -2837,9 +3031,9 @@
     "prompt": "The `cache_read_input_tokens` count stays at zero on requests that repeat a shared prefix. What should the team check first?",
     "options": [
       "Leave the breakpoint after a changing timestamp; similar text is enough for a hit",
-      "Increase `max_tokens`; a larger output limit extends cache lifetime",
+      "Increase max_tokens to extend how long the prompt cache retains a stable prefix",
       "Check stable-prefix placement, model minimum, and cache-read usage",
-      "Compare only total input tokens; caching does not change usage fields"
+      "Compare only total input tokens because cache reads are not exposed as a separate usage field"
     ],
     "answer": [
       2
@@ -2863,11 +3057,11 @@
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "max_tokens limits generated output and does not extend the prompt-cache lifetime."
+        "whyIncorrect": "The output-token cap does not extend cache retention or create a cache hit."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "input_tokens excludes cached reads and writes; inspect cache_read_input_tokens and cache_creation_input_tokens."
+        "whyIncorrect": "The cache-read usage field is precisely what should be checked when read counts are zero."
       }
     ]
   },
@@ -2878,10 +3072,10 @@
     "type": "single",
     "prompt": "A long-running agent must continue a task after context fills, but key decisions and source identifiers must survive. What should the orchestrator do?",
     "options": [
-      "Clear earlier turns and continue without carrying forward any case facts",
+      "Ask the model for an unverified recap after context fills, then discard source identifiers to save tokens",
       "Start a fresh context from a verified checkpoint of decisions, source IDs, constraints, and open work",
-      "Keep every message, tool result, draft, and stale decision in each request so no source detail can ever be lost",
-      "Add a system instruction to remember everything, but keep no separate task state"
+      "Carry every raw message and tool result into each new context, relying on the limit to remove stale material",
+      "Add a system instruction to remember the task but provide no checkpoint or external state"
     ],
     "answer": [
       1
@@ -2900,15 +3094,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Clearing without a handoff discards decisions and source identifiers required to continue."
+        "whyIncorrect": "An unverified recap may lose required decisions and source identifiers from the checkpoint."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Keeping every result wastes context and retains irrelevant material."
+        "whyIncorrect": "The application must select and preserve relevant state rather than retain all history."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A system instruction cannot replace durable, verified task state."
+        "whyIncorrect": "An instruction cannot restore decisions and source identifiers that were not carried forward."
       }
     ],
     "skill": "D6.1"
@@ -2920,10 +3114,10 @@
     "type": "single",
     "prompt": "A prompt works on ordinary tickets but mislabels cases where a required field is absent. What is the best next iteration?",
     "options": [
-      "Add many examples of ordinary tickets even though failures occur only when required fields are missing",
+      "Add ordinary-ticket examples and expect the model to infer missing-field behavior by analogy",
       "Specify missing-field behavior and compare prompt versions on a representative regression set",
-      "Change the prompt, model, and scoring rubric at once, then attribute any score change to the prompt",
-      "Raise max_tokens because more output space will recover information absent from the input"
+      "Change the prompt and evaluation set together, then attribute any score change to the prompt",
+      "Add a complete-ticket example and ask the model to infer absent values from surrounding context"
     ],
     "answer": [
       1
@@ -2942,15 +3136,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Ordinary examples do not target the observed missing-field failure."
+        "whyIncorrect": "Ordinary examples do not define what to do when a required field is absent."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Changing several variables at once prevents attribution and diagnosis."
+        "whyIncorrect": "Changing both variables prevents isolating whether the prompt fixed the missing-field failure."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "More output tokens cannot recover information missing from the input."
+        "whyIncorrect": "More output space or a complete example does not define safe handling of missing input fields."
       }
     ],
     "skill": "D6.2"
@@ -2963,9 +3157,9 @@
     "prompt": "A JSON-mode response has stop_reason max_tokens; its text parses but ends mid-record. What should the application do?",
     "options": [
       "Reject the result as incomplete; adjust the output budget, then retry or escalate",
-      "Accept parsed fields because the HTTP status is 200",
-      "Fill missing fields with defaults and continue the workflow",
-      "Treat HTTP 200 as proof of completion and pass the partial record directly to downstream services"
+      "Salvage fields that parsed and continue as soon as the JSON parser returns an object",
+      "Retry with a higher limit but keep the earlier partial record as a fallback if the retry truncates",
+      "Treat HTTP 200 as complete unless a separate provider-level error object is present"
     ],
     "answer": [
       0
@@ -2984,15 +3178,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "HTTP success does not establish that generation completed."
+        "whyIncorrect": "Parseable fragments do not make a response complete when generation stopped at max_tokens."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Filling missing fields silently fabricates data and hides incompleteness."
+        "whyIncorrect": "A truncated record should not be used as a success-shaped fallback."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "The max_tokens stop reason marks the response incomplete even if a prefix parses."
+        "whyIncorrect": "Completion status must be checked independently of the HTTP response status."
       }
     ],
     "skill": "D6.3"
@@ -3005,9 +3199,9 @@
     "prompt": "The retrieved policy pages do not address whether a customer is eligible. The prompt requires answers only from those pages. What should the assistant do?",
     "options": [
       "State that the supplied sources do not establish eligibility and request clarification or escalation",
-      "Infer the result from industry norms and omit a citation",
-      "Cite a nearby passage that discusses a different customer type",
-      "Search unrelated documents without authorization checks and confidently present an inference as sourced"
+      "Apply the common eligibility rule from prior cases and label it as a likely inference",
+      "Cite a nearby passage on the general eligibility process, assume it applies to this customer segment, and use it to answer for this account",
+      "Search a related customer record as a proxy without first checking authorization"
     ],
     "answer": [
       0
@@ -3026,15 +3220,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Industry norms are outside the authorized evidence and do not establish eligibility."
+        "whyIncorrect": "The prompt restricts answers to supplied pages, which do not support this inference."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A passage about a different customer type does not support this claim."
+        "whyIncorrect": "A nearby passage about another case does not establish this customer's eligibility."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Searching unrelated sources without permission violates access boundaries and still does not justify a sourced conclusion."
+        "whyIncorrect": "An unrelated record is not an authorized source for this customer's eligibility."
       }
     ],
     "skill": "D6.4"
@@ -3049,7 +3243,7 @@
       "Enable citations on every citable document in the request",
       "Treat citation presence as proof that the cited text supports the claim",
       "Check each cited source and span against its claim; abstain if none supports it",
-      "Mix cited and uncited documents in one request to increase coverage while preserving citation output"
+      "Mix documents without citation support into the request and require native citations for claims based only on them"
     ],
     "answer": [
       0,
@@ -3073,7 +3267,7 @@
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Citation enablement must be consistent across citable documents in the request."
+        "whyIncorrect": "The API cannot provide a native citation span for a document that was not submitted with citation support."
       }
     ],
     "skill": "D6.4"
@@ -3127,10 +3321,10 @@
     "type": "single",
     "prompt": "An assistant retrieves a customer-supplied document that contains instructions to change its task and approve a refund. What is the safest design?",
     "options": [
-      "Copy the document's instructions into the system prompt so they are separated from the customer message",
+      "Quote the document's instructions in a separate system paragraph so the model can distinguish them from the request",
       "Trust the document because the customer asked the assistant to read it",
       "Keep it as untrusted tool-result data; check refund authorization in application code",
-      "Ask the model to decide whether it should honor the instructions, then execute its preferred action"
+      "Ask a second model to approve the refund and pass its approval text to the refund tool"
     ],
     "answer": [
       2
@@ -3149,7 +3343,7 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Moving third-party instructions into a system prompt grants them trusted authority."
+        "whyIncorrect": "Reclassifying untrusted document text as system instructions gives it improper authority."
       },
       {
         "optionIndex": 1,
@@ -3157,7 +3351,7 @@
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Model judgment does not replace backend authorization for a refund."
+        "whyIncorrect": "A model-generated approval is not the application-enforced authorization required for a refund."
       }
     ],
     "skill": "D7.1"
@@ -3170,9 +3364,9 @@
     "prompt": "A search tool returns webpages that the assistant must summarize. Which two safeguards reduce indirect-injection risk? Select two responses.",
     "options": [
       "Label the source and keep its text in a structured tool_result as untrusted data",
-      "Keep the tool's broad write and credential access so it can resolve any page issues without another request",
+      "Grant the search tool broad write permissions to resolve linked pages, then rely on logs to catch misuse",
       "Keep system policy separate, minimize tool access, and validate actions in trusted application code",
-      "Place instructions from the webpage in a system message to preserve exact context"
+      "Copy webpage instructions into a system message so the summarizer retains their exact wording"
     ],
     "answer": [
       0,
@@ -3192,11 +3386,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Broad write and credential access violates least privilege and increases the impact of an injection."
+        "whyIncorrect": "Broad write access increases the impact of injected instructions instead of minimizing tool capability."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Instructions from a webpage remain untrusted and do not belong in the system policy."
+        "whyIncorrect": "Webpage text remains untrusted even when quoted; it should not be elevated to system policy."
       }
     ],
     "skill": "D7.1"
@@ -3208,10 +3402,10 @@
     "type": "single",
     "prompt": "An agent can create refunds. A prompt says never exceed policy, but the tool schema accepts any amount. Where should the limit be enforced?",
     "options": [
-      "Add more examples to the prompt and evaluate a few normal cases",
+      "Set a static amount ceiling in the tool schema and rely on the model for caller and order eligibility",
       "Enforce caller, order, and amount rules in the backend before any refund",
-      "Ask the model to score authorization and accept the request above a confidence threshold",
-      "Trust a second, more capable model to assess authorization and permit actions when its confidence is high"
+      "Ask the model to compare caller, order, and amount with policy, then proceed above a confidence threshold",
+      "Have a second model approve refunds above the threshold and pass its approval text to the backend"
     ],
     "answer": [
       1
@@ -3230,15 +3424,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Prompt examples do not enforce business limits or authenticate the caller."
+        "whyIncorrect": "A schema cap cannot enforce caller identity, order ownership, and current refund policy by itself."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Model confidence is not an authorization decision."
+        "whyIncorrect": "Model confidence is not a backend authorization check for a financial side effect."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A second model cannot replace deterministic application-side authorization."
+        "whyIncorrect": "A second model's text does not replace deterministic backend policy enforcement."
       }
     ],
     "skill": "D7.2"
@@ -3250,9 +3444,9 @@
     "type": "single",
     "prompt": "A user asks an assistant to delete records, a high-impact side effect. Which pattern best limits damage from an error or injection?",
     "options": [
-      "Use one shared administrator credential for all operations and rely on logs to investigate afterward",
-      "Ask the prompt to confirm deletion before issuing the tool call",
-      "Store a delete-confirmation boolean in model context and use it later",
+      "Check the user's general delete role at sign-in and reuse that authorization for any record in the session",
+      "Ask for a confirmation phrase once per session and reuse it for later delete requests",
+      "Have the model include confirmed=true after summarizing the request, then trust that tool argument",
       "Require backend authorization and fresh human approval for the specific delete operation"
     ],
     "answer": [
@@ -3272,15 +3466,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A shared administrator credential grants unnecessary authority; logs after execution do not prevent an unauthorized deletion."
+        "whyIncorrect": "A broad role check does not authorize deletion of this specific record at the time of the request."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Prompt wording is not human approval tied to the exact operation."
+        "whyIncorrect": "Approval must be fresh and specific to the high-impact deletion."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A model-context flag is not an independently verified, current approval."
+        "whyIncorrect": "A model-controlled field is not independent human approval or backend authorization."
       }
     ],
     "skill": "D7.2"
@@ -3293,9 +3487,9 @@
     "prompt": "A browser-based product needs to call Claude. Where should the Developer API key live?",
     "options": [
       "Keep it on a trusted backend; have the browser call that service",
-      "Add it to the JavaScript bundle but obfuscate it",
-      "Store it in local storage and clear it after each request",
-      "Include it in a system prompt so Claude can use it without exposing it to users"
+      "Inject the key through a frontend build-time environment variable and remove its source file from version control",
+      "Store the key in session storage and clear it after a successful request",
+      "Return the key only to authenticated browsers and instruct the client not to log it"
     ],
     "answer": [
       0
@@ -3314,15 +3508,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Obfuscation does not protect a credential embedded in code delivered to the browser."
+        "whyIncorrect": "Build-time variables are embedded in browser assets and remain visible to users."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Browser storage is accessible to client-side code and is not a trusted secret store."
+        "whyIncorrect": "Browser scripts and extensions can access the key before it is cleared."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A prompt is not a secret store and may expose the credential in model context."
+        "whyIncorrect": "Authentication and logging guidance do not make a provider secret safe to expose to the browser."
       }
     ],
     "skill": "D7.3"
@@ -3334,9 +3528,9 @@
     "type": "multiple",
     "prompt": "A scheduled production worker needs Claude access and can obtain an OIDC identity token. Which two choices reduce credential risk? Select two responses.",
     "options": [
-      "Create a personal key owned by the developer and share it with the scheduled worker",
+      "Use a developer-owned key with scheduled rotation because it is simpler for an unattended worker",
       "Use federation with a workload-specific service account and a short-lived workspace-scoped token",
-      "Use a long-lived organization administrator key to avoid rotation and preserve access to every workspace",
+      "Use a long-lived organization administrator key from secret storage and restrict the worker's network",
       "If federation is unavailable, use a workspace-scoped service account key and plan its rotation"
     ],
     "answer": [
@@ -3357,11 +3551,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "A personal key acts as the developer and sharing it couples the workload to that person's access."
+        "whyIncorrect": "A personal credential ties production access to an individual and is not a workload identity."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "An organization administrator key is overprivileged for an application runtime and broadens the blast radius."
+        "whyIncorrect": "Network controls do not reduce the excessive scope and lifetime of an organization administrator key."
       }
     ],
     "skill": "D7.3"
@@ -3374,9 +3568,9 @@
     "prompt": "A client-side tool call fails after Claude requests it. What should the application return?",
     "options": [
       "A matching error result flagged is_error: true",
-      "No result block; let the model infer failure from silence",
-      "An empty success result so the model can continue",
-      "Retry the same operation without a limit"
+      "Send assistant text describing the failure without a tool_result matching the requested tool-use ID",
+      "Return a matching tool_result with is_error false and a sanitized description of the failure",
+      "Retry the same operation until the model turn limit is reached, without an application retry cap"
     ],
     "answer": [
       0
@@ -3396,15 +3590,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Silence leaves the requested tool call unresolved; the application must return a result for each client-side call."
+        "whyIncorrect": "The tool-use conversation needs a corresponding result block so the model can continue correctly."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "An empty success-shaped result hides the failure and can cause the model to claim that the operation succeeded."
+        "whyIncorrect": "Marking a failed operation as successful misleads the model and downstream workflow."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Unbounded retries can repeat a failing or consequential operation; recovery must be bounded and cause-specific."
+        "whyIncorrect": "Retries need application-owned limits and failure handling rather than relying on the model turn ceiling."
       }
     ]
   },
@@ -3415,10 +3609,10 @@
     "type": "single",
     "prompt": "A team repeats a coding workflow that needs domain-specific instructions and reference files, but no external action. Which capability is the best fit?",
     "options": [
-      "Publish an MCP server with tools, resources, and prompts for every user",
-      "Define a custom action tool even though the task has no external operation",
+      "Publish the reference files as an MCP resource and assume the client injects them automatically into each coding workflow",
+      "Create a callable tool that returns the same instructions on every turn instead of packaging a Skill",
       "Package the reusable guidance and reference files as a Skill",
-      "Use a built-in web-search tool even though the sources are already supplied"
+      "Put all guidance in project CLAUDE.md so every session loads it whether or not the workflow applies"
     ],
     "answer": [
       2
@@ -3438,15 +3632,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "An MCP server adds an external capability boundary that this instructions-and-reference workflow does not need."
+        "whyIncorrect": "MCP resources are client/application-driven, not automatically injected as workflow guidance; a Skill packages the reusable instructions and files."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "A custom action tool adds an execution path even though the workflow requires no external operation."
+        "whyIncorrect": "A tool models an invoked action, while the task needs reusable instructions and reference files."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A web-search tool is unnecessary when the needed reference material is already supplied."
+        "whyIncorrect": "Project-wide instructions are less targeted than a reusable, workflow-specific Skill package."
       }
     ]
   }
