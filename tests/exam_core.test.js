@@ -7,6 +7,7 @@ const { shuffle, chooseQuestions, createSession, restoreSession, isComplete, isC
 const bank = Array.from({ length: 20 }, (_, index) => ({
   id: `q${index}`,
   module: index < 10 ? 1 : 2,
+  skill: index === 0 ? "D2.1" : undefined,
   options: ["a", "b", "c", "d"],
   type: index === 0 ? "multiple" : "single",
   answer: index === 0 ? [0, 2] : [1]
@@ -20,7 +21,10 @@ test("shuffle preserves every item exactly once", () => {
 
 test("exam selection validates five-question increments and module limits", () => {
   assert.equal(chooseQuestions(bank, 10, null, () => 0.4).length, 10);
-  assert.equal(chooseQuestions(bank, 10, 1, () => 0.4).length, 10);
+  const moduleQuestions = chooseQuestions(bank, 10, 1, () => 0.4);
+  assert.equal(moduleQuestions.length, 10);
+  assert.ok(moduleQuestions.every(question => question.module === 1));
+  assert.ok(moduleQuestions.some(question => question.skill === "D2.1"));
   assert.throws(() => chooseQuestions(bank, 7), RangeError);
   assert.throws(() => chooseQuestions(bank, 15, 1), RangeError);
 });

@@ -213,7 +213,7 @@
         `${correct ? "Correct." : "Incorrect."} Correct answer: ${correctOptions}`,
         `Module: ${modules[question.module - 1]}`,
         `Topic: ${question.topic}`,
-        ...(domain ? [`Exam domain: ${domains[domain]} (skill ${question.skill})`] : [])
+        ...(domain ? [`Exam-domain cross-reference: ${domains[domain]} (skill ${question.skill})`] : [])
       ];
       const context = document.createElement("p");
       context.className = "feedback-context";

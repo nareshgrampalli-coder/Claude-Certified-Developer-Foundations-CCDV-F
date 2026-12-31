@@ -32,7 +32,7 @@ This guide and the application routes, bank schema, exam facts, weights, and rev
 | Start course-wide practice | `docs/pages/exam.html?mode=practice` |
 | Start the cumulative mock | `docs/pages/exam.html?mode=mock` |
 
-Candidates can use the modules as a progressive learning sequence or use the exam-domain links to focus on blueprint areas. A domain can draw on ideas introduced in more than one module. The course reader provides module, domain, and exam-preparation navigation in its left-hand panel.
+Candidates can use the modules as a progressive learning sequence or use the exam-domain links to focus on blueprint areas. A domain can draw on ideas introduced in more than one module. Module practice filters by the question's module assignment; an exam-domain tag is a separate cross-reference and may name a different domain. The course reader provides module, domain, and exam-preparation navigation in its left-hand panel.
 
 ### Practice and scoring behavior
 
