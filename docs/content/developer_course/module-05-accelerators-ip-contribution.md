@@ -19,7 +19,23 @@ A finished feature is not automatically reusable or deployable. Reuse requires e
 
 This module provides supplemental engineering practice for the broader course. Its topics are not presented as official CCDV-F exam domains; use the verified examination guide and the syllabus mapping in the project research files as the authority for exam coverage.
 
+### Working vocabulary
+
+- **Accelerator:** a reusable component or workflow intended to help another team solve a recurring problem. **Example:** an agent template ships with its prompt, tool schemas, and evaluation cases. **How it contributes:** it reduces repeated setup when its interface, limits, and dependencies are explicit.
+- **Adoption contract:** the documented inputs, outputs, prerequisites, permissions, and failure behavior a consumer needs. **Example:** an MCP package states required environment variables and the exact tools it exposes. **How it contributes:** it makes setup and safe use predictable for teams beyond the original author.
+- **Provenance and license:** information about where included code, data, or prompts came from and the terms that permit reuse. **Example:** a contribution links to an approved source and includes only material the project may redistribute. **How it contributes:** it lets maintainers review reuse rights before accepting or shipping the work.
+- **Functional requirement:** a verifiable statement of what the system must do. **Example:** a generated summary must be reviewed before it is stored. **How it contributes:** it defines observable product behavior and its acceptance test.
+- **Infrastructure requirement:** a verifiable constraint on how or where the system runs. **Example:** requests must be processed in an approved region under a latency target. **How it contributes:** it constrains architecture, identity, operations, and platform selection.
+- **Versioned release:** a reproducible set of application code and behavior-affecting configuration. **Example:** tag a deployment with its code revision, prompt version, model identifier, and dependencies. **How it contributes:** it supports evaluation comparisons, diagnosis, and rollback to a known-good state.
+
 **Checkpoint:** Pick a small tool or workflow you have built. List what another team would need to understand before adopting it.
+
+<details>
+<summary>Show answer</summary>
+
+An adoption handoff should explain the problem and supported use cases, prerequisites and setup, configuration and secrets-by-reference, permissions and data touched, input/output and error contracts, a runnable example, validation tests, known limitations, owner/support path, version/update policy, and uninstall or revocation steps. Another team should be able to follow it without relying on undocumented knowledge from the original author.
+
+</details>
 
 ## 2. Packaging for Reuse
 
@@ -33,6 +49,19 @@ For each package, make the changeable values explicit: environment, customer-spe
 
 **Exercise:** Write a one-page adoption checklist for a reusable model-backed component, including installation, configuration, validation, and removal.
 
+<details>
+<summary>Show answer</summary>
+
+An effective checklist covers:
+
+1. **Install:** supported runtime, pinned dependencies, integrity/source, and a clean-environment setup test.
+2. **Configure:** required values, safe defaults, secret references, environment separation, and minimum permissions.
+3. **Validate:** a runnable example, contract tests, expected outputs, error cases, and resource limits.
+4. **Operate:** owner, monitoring, update cadence, compatibility limits, and support route.
+5. **Remove:** stop scheduled work, revoke credentials/access, delete retained data as required, and verify cleanup.
+
+</details>
+
 ## 3. Contributing Back
 
 Before contributing to a shared project, read its contribution guide, license, code of conduct, test commands, and review expectations. Keep changes focused, include tests and user-facing documentation where appropriate, and explain the problem and tradeoffs.
@@ -45,6 +74,20 @@ Before submitting, confirm the receiving project's contribution process and the 
 
 **Exercise:** Draft a contribution description with problem statement, approach, tests, compatibility impact, and known limitations.
 
+<details>
+<summary>Show answer</summary>
+
+- **Problem:** Repeated setup currently requires each team to hand-build the same safe configuration.
+- **Approach:** Add a small reusable configuration helper with explicit inputs and a documented fallback.
+- **Tests:** Run the focused unit tests and the documented clean-install example; verify invalid configuration fails clearly.
+- **Compatibility:** Existing callers remain unchanged; the new helper is opt-in.
+- **Limitations:** The helper does not provision credentials or guarantee provider-side behavior.
+- **Provenance:** All included code, prompts, and fixtures are original or approved for contribution.
+
+Adapt the details to the actual change and follow the receiving project's contribution template and review rules.
+
+</details>
+
 ## 4. Requirements & Lifecycle
 
 Translate user and organizational needs into requirements that can be verified: functionality, quality, latency, cost, privacy, security, accessibility, and support. Assign an owner and a verification method to each important requirement.
@@ -55,6 +98,19 @@ Separate functional requirements (what the system does, such as producing a summ
 
 **Exercise:** Create a lifecycle table mapping each dependency or model configuration to owner, version, evaluation, update cadence, and rollback mechanism.
 
+<details>
+<summary>Show answer</summary>
+
+| Component | Owner | Version record | Evaluation | Update cadence | Rollback |
+|---|---|---|---|---|---|
+| Application SDK | Application team | Lockfile version | Integration and error-path tests | Review release notes monthly | Restore prior lockfile and deployment |
+| Prompt/configuration | Feature owner | Versioned file/revision | Golden evaluation set | Review when requirements or model change | Redeploy previous known-good revision |
+| Model identifier | Platform owner | Exact configured identifier | Quality, latency, and cost comparison | Recheck before planned upgrade | Switch to previously tested identifier if still supported |
+
+For each row, record dependencies, approval owner, and evidence location; verify current provider support before relying on an identifier or rollback target.
+
+</details>
+
 ## 5. Deployment & Versioning
 
 Choose a deployment target based on identity, data locality, network access, operational skills, availability needs, and cost. Separate development, test, and production configuration. Use managed secret storage and least-privilege identities.
@@ -64,6 +120,13 @@ Version code, prompt/configuration artifacts, and dependencies in ways that let 
 Pin model and dependency versions where the platform supports it, version prompts/configuration alongside application code, and retain the prior known-good set. Run the same evaluation against the candidate and baseline, promote gradually, and define rollback thresholds before rollout. Model identifiers, alias behavior, and feature availability differ by provider and change over time; verify them against the platform's current reference.
 
 **Exercise:** Propose a release plan for a prompt and model update, including pre-release evaluation, staged rollout, monitoring signals, and rollback triggers.
+
+<details>
+<summary>Show answer</summary>
+
+Run the fixed evaluation set against both the current and candidate configurations; block promotion if quality, safety, latency, or cost thresholds fail. Deploy to a small internal or canary cohort first, compare task success, error/refusal rates, p95 latency, spend, and user reports with the baseline, then expand gradually. Before rollout, identify the prior tested configuration and make rollback executable. Roll back on a material quality or safety regression, sustained operational threshold breach, or unexpected cost increase; investigate before retrying promotion.
+
+</details>
 
 ## 6. Comparing Platforms
 
@@ -77,6 +140,21 @@ The customer's existing cloud and compliance posture often constrain the choice.
 
 **Exercise:** Build a comparison matrix for two candidate platforms. Mark each criterion as verified, unverified, or not applicable, and identify the evidence needed to decide.
 
+<details>
+<summary>Show answer</summary>
+
+| Criterion | Candidate A | Candidate B | Evidence to collect |
+|---|---|---|---|
+| Required model/API and tool features | Unverified | Unverified | Current platform documentation and a contract test |
+| Data residency and retention | Unverified | Unverified | Applicable service terms and confirmed endpoint/region |
+| Identity and secret management | Unverified | Unverified | Architecture review and a least-privilege integration test |
+| Latency and reliability | Unverified | Unverified | Same workload run under comparable conditions |
+| Total cost and operations | Unverified | Unverified | Usage-based estimate, monitoring, and support-owner review |
+
+Replace each status with verified, unverified, or not applicable based on evidence; do not infer compliance or equivalent behavior from a platform name.
+
+</details>
+
 ## 7. Trust Boundaries
 
 Map where data and authority cross boundaries: user devices, application services, model providers, tools, MCP servers, logs, storage, and operators. For each boundary, identify the data, identity, permissions, safeguards, and accountable owner.
@@ -86,6 +164,13 @@ Trust is not transitive. A trusted client can connect to an untrusted server; a 
 For each handoff, record what data crosses the boundary, which identity carries it, what permissions are available, what gets logged or retained, and who can disable the connection. In workflows spanning model providers, tools, MCP servers, storage, and operators, each hop needs its own review; a control at one boundary does not automatically govern the next.
 
 **Exercise:** Draw a data-flow diagram for a deployed assistant. Annotate data classification, credential handling, retention, access controls, and points where a human approval is required.
+
+<details>
+<summary>Show answer</summary>
+
+For each hop—user device, application service, model provider, retrieval store, MCP/tool service, and logs—label the data sent, its classification, the identity used, allowed operations, retention, and accountable owner. Keep credentials in a managed secret store and pass only the minimum authorized data. Enforce access checks before retrieval, require approval before consequential writes, and avoid raw sensitive content in logs. Provide a tested disable/revoke action for every external integration.
+
+</details>
 
 ## 8. Cumulative Task
 

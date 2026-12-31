@@ -21,7 +21,26 @@ Use an explore-plan-code workflow: inspect the relevant project first, review a 
 
 For an unfamiliar repository, a read-only exploration and planning mode can establish what will change before edits begin. More permissive modes reduce confirmation friction but increase the impact of a broad command or mistaken scope; a bypass mode belongs only in an isolated, disposable environment. Deny rules and a human review of sensitive changes provide additional controls. Product modes and rule precedence can change, so confirm the current behavior before relying on a setting.
 
+### Working vocabulary
+
+- **Permission mode:** a setting that changes how actions are allowed, denied, or surfaced for approval. **Example:** a read-oriented task can inspect files while requiring confirmation before edits. **How it contributes:** it controls interaction friction, but does not replace server-side authorization or careful review of the actual action.
+- **Project context:** durable instructions and conventions supplied for work in a repository. **Example:** a short `CLAUDE.md` records test commands and architecture boundaries. **How it contributes:** it helps keep repeated work consistent, but is guidance rather than a security boundary.
+- **Hook:** a deterministic program attached to a lifecycle event. **Example:** a pre-tool check rejects edits to a protected path. **How it contributes:** it can enforce repeatable checks that natural-language instructions can only request.
+- **Skill or plugin:** a skill packages an on-demand procedure; a plugin can distribute a reusable bundle of skills and related configuration. **Example:** a portable release checklist skill is shipped with its required scripts. **How it contributes:** packaging makes a workflow discoverable and reusable, provided its dependencies and permissions are clear.
+- **MCP server:** a service that exposes protocol capabilities such as tools, resources, or prompts to a client. **Example:** a server offers a read-only issue lookup. **How it contributes:** it provides an integration boundary that needs separate provenance, identity, permission, and data-handling review.
+
 **Checkpoint:** Identify which actions in a coding workflow are read-only, locally modifying, or externally consequential.
+
+<details>
+<summary>Show answer</summary>
+
+- **Read-only:** inspect files, search the repository, and run tests that do not alter project or external state.
+- **Locally modifying:** edit source files, generate artifacts, or change local configuration.
+- **Externally consequential:** push a branch, publish a package, change a remote service, or deploy. Confirm scope and obtain the required human approval before these actions.
+
+Classify a command by its actual effects, not by its name; a script can modify or transmit data even if it is described as a test.
+
+</details>
 
 ## 2. Permission Modes & Human Gates
 
@@ -34,6 +53,13 @@ Separate the session-wide default from the action-specific rule. User settings c
 For the same ordinary settings key, the documented order from highest to lowest is managed settings, command-line `--settings`, local project settings, shared project settings, and user settings. List settings can merge, environment variables are resolved separately, and some security-sensitive settings have exceptions. Diagnose the effective configuration using the current [settings precedence reference](https://code.claude.com/docs/en/settings#settings-precedence); do not apply this simple ordering to `CLAUDE.md` instructions or assume that a lower-level file can weaken managed policy.
 
 **Exercise:** For a repository maintenance task, define which actions may run without approval, which require confirmation, and which must be prohibited.
+
+<details>
+<summary>Show answer</summary>
+
+For example, allow reading files and running the focused test suite without confirmation. Require review before editing outside the requested paths, installing dependencies, or running commands with broad side effects. Prohibit exposing secrets, changing production systems, or pushing/deploying unless those actions are explicitly authorized and independently gated. Check each command's actual behavior and scope before approval.
+
+</details>
 
 ## 3. Durable Project Context
 
@@ -53,6 +79,13 @@ Keep always-loaded guidance concise. Move task-specific procedures into on-deman
 `CLAUDE.md` files have their own instruction-loading hierarchy, separate from settings precedence: files in parent directories of the working directory load at session start, while relevant subdirectory files load on demand. Managed, user, and project instructions have different scopes. Consult the current [memory and instruction reference](https://code.claude.com/docs/en/memory) and test the effective instructions; prose guidance is not deterministic access control.
 
 **Exercise:** Draft a brief project context file containing build/test commands, architectural constraints, and coding conventions. Exclude credentials and temporary task details.
+
+<details>
+<summary>Show answer</summary>
+
+A concise project note could identify the application entry points, the command to run focused tests, the formatter or lint command, important module boundaries, and a few durable naming or error-handling conventions. Link to longer procedures instead of copying them into always-loaded context. Do not include API keys, personal data, one-off task status, or unverified assumptions; verify each command in the repository.
+
+</details>
 
 ## 4. Packaging Workflows
 
@@ -74,6 +107,13 @@ The same workflow can run in different environments, but its loading and availab
 
 **Exercise:** Turn a common maintenance activity into a reusable checklist or workflow. Include preconditions, execution steps, validation, and recovery guidance.
 
+<details>
+<summary>Show answer</summary>
+
+A reusable workflow should state its purpose, supported environment, required inputs, dependencies, and permissions before listing steps. It should include a safe example, validation commands with expected results, failure and recovery instructions, and cleanup guidance. Test it in a clean environment with missing inputs and an expected failure; replace author-specific paths and undeclared environment assumptions with documented configuration.
+
+</details>
+
 ## 5. MCP Servers
 
 The Model Context Protocol standardizes communication between clients and servers that expose capabilities such as tools or resources. An MCP integration adds a trust boundary: the client, server, transport, credentials, and data exchanged all need review.
@@ -90,6 +130,13 @@ To build a small server, start with one narrowly scoped capability: define its i
 
 **Exercise:** Create an MCP integration checklist covering identity, transport, authentication, least privilege, data handling, logging, updates, and revocation.
 
+<details>
+<summary>Show answer</summary>
+
+Check the server's owner and provenance; choose and secure the required transport; identify the user or service identity and authentication flow; expose only necessary tools and data; validate inputs and returned results; minimize sensitive data in logs; assign an update owner; and document how to disable the server and revoke credentials. Test both authorized requests and denied or failed requests before rollout.
+
+</details>
+
 ## 6. Enterprise Integration
 
 Enterprise deployment must align with organizational identity, access policy, data governance, network controls, auditing, and support ownership. Map each integration to the responsible team and approved environment. Define how access is granted, reviewed, rotated, and removed.
@@ -103,6 +150,13 @@ Match authentication to the identity model: user-delegated access commonly uses 
 For an unattended Claude API workload that requires a key, prefer an appropriately scoped service-account key rather than a personal key; legacy workspace keys and organization-administration keys have different purposes. Never embed a shared API key in browser or mobile client code: use a controlled server-side service that authenticates and authorizes callers. Use a secret manager or approved identity mechanism, separate environments, and review rotation and revocation procedures. See [Developer API keys](https://platform.claude.com/docs/en/manage-claude/api-keys).
 
 **Exercise:** Sketch an architecture for a team integration. Mark identity boundaries, data flows, secret locations, approval points, audit events, and emergency disablement.
+
+<details>
+<summary>Show answer</summary>
+
+Place a controlled server-side service between authenticated users and the model/MCP integrations. Authorize each user before retrieving data or allowing a tool action; keep service credentials in an approved secret store and separate staging from production. Require approval for consequential writes, log request IDs and action outcomes without secrets or unnecessary content, and provide an owner-operated kill switch that disables the integration and revokes its credentials. Test access denial, secret rotation, rollback, and emergency disablement before launch.
+
+</details>
 
 ## 7. Cumulative Integration Task
 

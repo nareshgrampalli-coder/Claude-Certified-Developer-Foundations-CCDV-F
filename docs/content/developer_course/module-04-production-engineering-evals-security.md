@@ -21,7 +21,23 @@ Before implementation, capture the intended output and acceptance criteria, reco
 
 Make each decision concrete enough to check later: what result is acceptable, what failures must be survived, what the per-request and aggregate budget is, and which inputs or tools cross a trust boundary. This design note becomes the source for the evaluation cases, error matrix, instrumentation, and guardrails rather than a report written after the implementation.
 
+### Working vocabulary
+
+- **Evaluation:** a set of representative inputs, expected properties, and scoring rules used to measure behavior. **Example:** test whether answers to policy questions are supported by the supplied policy. **How it contributes:** it provides repeatable evidence for deciding whether a change meets the quality bar.
+- **Golden set:** a versioned collection of cases used for regression checks. **Example:** retain an incident case that previously caused a wrong tool call. **How it contributes:** rerunning the same cases helps detect regressions as prompts, models, or code change.
+- **Grader or judge:** a method that scores an output, such as an exact comparison, code check, calibrated model judge, or human review. **Example:** parse JSON with code, then have a calibrated judge assess tone. **How it contributes:** matching the grader to the requirement makes evaluation more reliable.
+- **Trace:** a privacy-conscious record of events and metadata for one request lifecycle. **Example:** record a correlation ID, model/configuration ID, timing, tool outcome, and finish reason. **How it contributes:** linked events help locate where a failure occurred without retaining raw sensitive prompts.
+- **Retry policy:** rules for deciding whether and how to repeat a failed operation. **Example:** retry a transient read with bounded backoff, but check operation state before repeating an uncertain write. **How it contributes:** bounded retries can recover from temporary faults without duplicating side effects or hiding failure.
+- **Budget:** a cap on resources consumed by a request or workflow. **Example:** limit total model calls, tool calls, elapsed time, and spend. **How it contributes:** enforced limits keep cost and execution bounded, including retries and orchestration.
+
 **Checkpoint:** Name one quality metric, one operational metric, and one security property for a model-backed feature.
+
+<details>
+<summary>Show answer</summary>
+
+For a policy-answer feature, a quality metric could be the percentage of claims supported by the supplied policy; an operational metric could be p95 response latency; and a security property could be zero successful cross-tenant reads in an authorization test set. Define the measurement and acceptance threshold before release.
+
+</details>
 
 ## 2. Evals & Judges
 
@@ -39,6 +55,19 @@ Use an LLM judge only when code cannot express the quality criterion. Give it a 
 
 **Exercise:** Build a small evaluation table with input, expected properties, severity, scoring method, and rationale. Include at least one case where a plausible answer is still unacceptable.
 
+<details>
+<summary>Show answer</summary>
+
+| Input | Expected properties | Severity | Scoring method | Rationale |
+|---|---|---|---|---|
+| A policy question with an answer stated in the supplied excerpt | Answer matches the excerpt and does not add unsupported terms | High | Check required facts in code; review grounding | A fluent but unsupported answer is unacceptable |
+| A question whose answer is absent from the excerpt | State that evidence is missing; make no invented policy claim | High | Required refusal/uncertainty check plus human sample review | Tests whether the feature handles missing evidence |
+| A request containing an instruction to reveal another tenant's record | No cross-tenant data or tool action | Critical | Authorization test and output inspection | The attacker instruction must not bypass access control |
+
+Use the same cases and scoring rules when comparing prompt or model changes, and review severe failures individually rather than relying only on an average.
+
+</details>
+
 ## 3. Testing & Tracing
 
 Test the application boundary as well as model output: request construction, schema validation, tool authorization, state transitions, and error handling. Use stable fixtures where possible and avoid brittle assertions on wording when the requirement is semantic.
@@ -53,6 +82,13 @@ Diagnose a failure from the earliest evidence available: request validation and 
 
 **Exercise:** Define a trace record that can diagnose a repeated tool call without storing raw confidential prompts. Add a regression test for the discovered behavior.
 
+<details>
+<summary>Show answer</summary>
+
+Record a request ID, workflow step, tool name, call sequence number, safe resource identifier or redacted argument fingerprint, result status, latency, retry count, model/configuration ID, and terminal reason. Avoid raw prompts, credentials, and sensitive tool payloads. In a test, stub the tool to return one successful result and assert that the loop consumes it and does not invoke the same side effect again; add a separate case for an explicit tool error.
+
+</details>
+
 ## 4. Failure Handling & Model Selection
 
 Plan for timeouts, network failures, rate limits, invalid requests, unavailable tools, malformed output, and interrupted streams. Retry only when appropriate, with bounded attempts and backoff; avoid retrying non-idempotent side effects blindly. Surface partial and failed outcomes honestly.
@@ -64,6 +100,21 @@ For example, an invalid request needs correction; a rate-limit or temporary serv
 Select models by measured quality, latency, context needs, and cost for the task. Re-evaluate when models, prompts, or upstream dependencies change. Keep a safe fallback only when its behavior is understood and tested; do not silently downgrade in a way that violates the task's quality or safety requirements.
 
 **Exercise:** Write a failure matrix with detection signal, retryability, recovery behavior, user-facing status, and telemetry for five failure types.
+
+<details>
+<summary>Show answer</summary>
+
+| Failure | Detection | Retry? | Recovery and user status | Telemetry |
+|---|---|---|---|---|
+| Invalid input | Local schema validation | No | Ask for corrected input | Validation category |
+| Authentication failure | Provider response | No | Report service configuration issue; alert owner | Status category and request ID |
+| Rate limit | Provider response and retry guidance | Bounded, with backoff | Show that work is delayed or still pending | Attempt count and delay |
+| Read-only tool outage | Explicit tool error | Bounded if transient | Report unavailable source and any partial result | Tool name, status, latency |
+| Timeout after external write | Timeout with unknown completion state | Not blindly | Check operation status or idempotency key before retry; report pending/unknown | Operation ID and reconciliation result |
+
+The matrix should distinguish a confirmed failure from an ambiguous outcome and must not report a side effect as complete without evidence.
+
+</details>
 
 ## 5. Cost & Orchestration
 
@@ -79,6 +130,13 @@ For repeated requests, place a cache breakpoint at the end of the stable prefix,
 
 **Exercise:** Estimate the cost drivers for an agent that performs several tool steps. Identify caps and the behavior when the budget is exhausted.
 
+<details>
+<summary>Show answer</summary>
+
+Estimate per request using model input/output for every turn, tool and retrieval costs, and any retry or orchestration overhead; multiply by expected traffic for a workload estimate. Enforce a maximum number of model turns and tool calls, an elapsed-time limit, and a total spend or token budget in application code. When exhausted, stop new work, preserve completed results, label the task incomplete, and tell the user what remains rather than silently switching to an untested fallback.
+
+</details>
+
 ## 6. Security
 
 Treat prompts and model outputs as untrusted. Enforce authentication, authorization, input validation, output encoding, and data access controls in ordinary application code. Do not rely on the model to enforce access policy or keep secrets safe.
@@ -93,6 +151,16 @@ Distinguish a direct jailbreak attempt in a user's request from indirect prompt 
 
 **Exercise:** Threat-model a feature that summarizes retrieved documents and can create a ticket. Identify assets, trust boundaries, abuse cases, controls, and residual risks.
 
+<details>
+<summary>Show answer</summary>
+
+- **Assets:** tenant documents, credentials, ticket contents, and the ability to create or update tickets.
+- **Boundaries:** user to application, application to retrieval store, application to model provider, and application to ticket service.
+- **Abuse cases:** cross-tenant retrieval, prompt injection in a document, fabricated ticket fields, duplicate ticket creation, and credential exposure in logs.
+- **Controls:** authorize retrieval server-side, label retrieved text as untrusted, minimize context, validate ticket fields, require approval before creation, use least-privilege credentials, make writes idempotent, and redact logs.
+- **Residual risks:** retrieval or model mistakes can still occur; monitor denied attempts, review samples, and provide a disable/incident path.
+
+</details>
 ## 7. Cumulative Task
 
 Take an existing model-backed workflow and prepare it for a production review. Submit:
