@@ -91,18 +91,18 @@ On models that support [adaptive thinking](https://platform.claude.com/docs/en/b
 
 ### Selection exercise
 
-For three tasks—classification, summarizing a long document, and planning a multi-step operation—list the quality bar, latency tolerance, context needs, and how you would measure success. Use those constraints to justify a model/configuration choice, then verify it with a small evaluation set.
+For three tasks—classification, summarizing a long document, and planning a multi-step operation—make a table with columns for quality bar, latency tolerance, context needs, how to measure success, model/configuration choice, and a small evaluation set. Use the evaluation set to verify that the choice meets the requirements.
 
 <details>
 <summary>Show answer</summary>
 
-| Task | Quality bar and measurement | Latency/context needs | Initial choice |
-|---|---|---|---|
-| Classification | Correct label and required fields; measure per-class precision/recall on labeled examples | Very low latency; short input | Start with the least costly supported configuration that meets the error threshold; validate labels and fields in application code |
-| Long-document summary | Covers required points without unsupported claims; grade against a rubric and source evidence | Large input context; moderate latency may be acceptable | Choose a configuration with enough context and acceptable measured summarization quality; supply relevant material and verify claims |
-| Multi-step planning | Includes all required steps, respects constraints, and proposes no unauthorized action; test normal, edge, and adversarial cases | More deliberation may be useful; keep an explicit time/token budget | Compare a simpler configuration with a more capable supported reasoning configuration; select the least costly one meeting the acceptance bar and enforce action limits in the application |
+| Task | Quality bar | Latency tolerance | Context needs | How to measure success | Model/configuration choice | Small evaluation set |
+|---|---|---|---|---|---|---|
+| Classification | Correct permitted label and required fields; abstain or flag ambiguous cases | Low; use the product's measured response-time target | Short record plus label definitions | Per-class precision/recall, invalid-field rate, and correct handling of ambiguous inputs | Start with the least costly supported configuration likely to meet the quality bar; validate labels and fields in application code | 30 labeled examples spanning every class, uneven class frequencies, ambiguous cases, and missing fields |
+| Long-document summary | Cover required points and avoid unsupported claims | Moderate latency may be acceptable; set a target from the user workflow | Long source document or authorized retrieved passages within the context limit | Score required-point coverage and source support against a rubric; inspect omissions and unsupported claims | Choose a supported configuration with sufficient context and acceptable measured quality; provide relevant source material and validate claims | 10 documents of varied length and structure, with reference key points, missing-answer cases, and tempting unsupported details |
+| Multi-step planning | Include required steps, honor constraints, and propose no unauthorized action | A few seconds may be acceptable; enforce an explicit time/token budget | Task, constraints, relevant state, and permitted capabilities | Check required and prohibited steps, constraint violations, and completion on normal, edge, and adversarial cases | Compare a simpler configuration with a more capable supported reasoning configuration; use the least costly one meeting the bar and enforce action limits in the application | 10 plans covering routine work, dependencies, conflicting constraints, missing information, and an attempted out-of-scope action |
 
-These are starting hypotheses, not universal model rankings. Use the same representative evaluation set to compare supported configurations, and choose based on measured quality, latency, context fit, and cost.
+These are illustrative starting sets and criteria, not universal thresholds or model rankings. Tune the examples and limits to the product, compare supported configurations on the same cases, and choose based on measured quality, latency, context fit, and cost.
 
 </details>
 
