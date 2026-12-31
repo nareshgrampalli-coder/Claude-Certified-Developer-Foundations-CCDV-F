@@ -60,6 +60,19 @@ Sampling is one source of variation: the same request can produce different word
 
 Give a model a short factual task twice: once with no supplied source and once with a small source excerpt. Compare the answers. Mark which statements are supported by the excerpt and which would need independent verification.
 
+<details>
+<summary>Show answer</summary>
+
+For example, ask, "What days and hours is the help desk open?" Then provide this excerpt for the second run: "The help desk is open Monday through Friday, 09:00–17:00 UTC."
+
+- Without the excerpt, any claimed schedule is unsupported by the request; an answer that says it does not know is preferable to a confident guess.
+- With the excerpt, "Monday through Friday, 09:00–17:00 UTC" is supported.
+- Claims about weekend or holiday coverage, or response times, are not supported by this excerpt and need another source.
+
+Model wording can vary, so evaluate whether each claim is grounded rather than expecting an exact response.
+
+</details>
+
 ## 3. Models & Reasoning
 
 ### Match capability to work
@@ -102,6 +115,20 @@ A useful prompt often separates role or task framing, instructions, context, exa
 
 Turn an ambiguous request into a prompt with an explicit objective, supplied context, constraints, and a response shape. Test it against one normal input and one edge case; revise based on observed failures rather than intuition alone.
 
+<details>
+<summary>Show answer</summary>
+
+One possible prompt for the ambiguous request "Make this easier to read" is:
+
+> Rewrite the supplied support email for clarity for a general audience. Preserve all facts, dates, and amounts; do not add information. Keep it under 120 words and return only the revised email.
+
+- **Normal case:** Supply an email with awkward wording and verify that the rewrite is clearer while retaining its facts and details.
+- **Edge case:** Supply no email text and verify that the system asks for the missing text instead of inventing one.
+
+If the rewrite changes a date or adds a promise, tighten the constraint and test again.
+
+</details>
+
 ## 5. Technical Substrate
 
 ### Request lifecycle
@@ -138,6 +165,21 @@ When diagnosing an integration, separate request-construction and transport fail
 ### Practical exercise
 
 Sketch a minimal request lifecycle for a small feature. Identify where input validation, credential access, timeout handling, response validation, user-facing errors, and usage logging belong.
+
+<details>
+<summary>Show answer</summary>
+
+For a support-answer feature, a minimal lifecycle is:
+
+1. Validate the incoming question and authorize the user before building a request.
+2. On the trusted server, read the API credential and build the request from the question and approved context.
+3. Call the API with a timeout; handle transport, authentication, rate-limit, and server errors without exposing credentials.
+4. Parse the response and finish reason, validate the content for the feature, and only then present it or take an allowed next step.
+5. On failure, show a safe, actionable error. Log outcome, latency, and usage metadata without logging secrets or unnecessary user content.
+
+Exact ordering can vary, but credentials stay server-side and unvalidated model output must not directly change application state.
+
+</details>
 
 ## Module wrap-up
 
