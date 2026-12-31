@@ -16,6 +16,8 @@ The app is static: HTML, CSS, JavaScript, Markdown, and JSON are served as files
 
 The website's content and assessment experience are usable, but this is not a final content-validation sign-off. Independent item-level review, objective mapping review, example execution, and complete visual review remain open; see [HANDOFF.md](../../HANDOFF.md) and the [package milestone](milestones/2026-12-28-web-application-package.md).
 
+This guide and the application routes, bank schema, exam facts, weights, and review gates below describe this CCDV-F project only. To build similar material for another certification, start from the [reusable certification study-material prompt](certification_study_material_prompt.md) and re-discover the target project's evidence and architecture; do not treat this guide as a portable specification.
+
 ## Candidate navigation and routes
 
 | Candidate task | Route |

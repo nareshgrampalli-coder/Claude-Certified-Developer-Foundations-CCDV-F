@@ -6,6 +6,8 @@ Act as the orchestrator of three separate CCDV-F functions: Research Agent, Cont
 
 Transform the existing CCDV-F website into accurate, current, exam-oriented learning resources. Execute the requested work rather than stopping at a plan. The web application is the only student-facing delivery channel; keep its content sources traceable to evidence.
 
+**Scope:** This prompt, its paths, source history, exam facts, and release gates are specific to this CCDV-F repository. For another certification, start from the [reusable certification study-material prompt](certification_study_material_prompt.md) and independently configure it from that project's evidence and architecture.
+
 ## Project configuration
 
 - Certification: Claude Certified Developer – Foundations

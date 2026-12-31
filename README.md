@@ -24,6 +24,7 @@ styles.css
 docs/
   project/
     developer_course_project_prompt.md CCDV-F certification-preparation main prompt
+    certification_study_material_prompt.md Reusable prompt for other certifications
     application-guide.md               Candidate and maintainer application guide
     milestones/
       2026-12-28-web-application-package.md Web-only application documentation milestone
@@ -154,7 +155,7 @@ Course lessons, practice, and mock exams are delivered through the web applicati
 
 ### Three-agent workflow and completed work
 
-The [main prompt](docs/project/developer_course_project_prompt.md) defines the sequence [Research](docs/project/agents/research-agent.md) -> [Content](docs/project/agents/content-agent.md) -> [Quality Assurance](docs/project/agents/quality-assurance-agent.md). The work below is reported by role; it does not imply that three separate agent instances were run.
+The [CCDV-F main prompt](docs/project/developer_course_project_prompt.md) defines the sequence [Research](docs/project/agents/research-agent.md) -> [Content](docs/project/agents/content-agent.md) -> [Quality Assurance](docs/project/agents/quality-assurance-agent.md). The [reusable study-material prompt](docs/project/certification_study_material_prompt.md) is a starting point for other certifications, not a source of portable exam facts, paths, or release rules. The work below is reported by role; it does not imply that three separate agent instances were run.
 
 | Role | Work completed | Remaining status |
 | --- | --- | --- |
