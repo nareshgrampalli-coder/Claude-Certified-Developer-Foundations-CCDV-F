@@ -146,6 +146,17 @@ test("the course-wide question bank includes an integration question for every m
   }
 });
 
+test("Module 1 course-integration practice is covered by its lesson", () => {
+  const question = bank.find(item => item.id === "m1v2q10");
+  const lessonPath = path.join(__dirname, "..", "docs", "content", "developer_course", "module-01-mso-foundations.md");
+  const lesson = fs.readFileSync(lessonPath, "utf8");
+
+  assert.ok(question);
+  assert.equal(question.module, 1);
+  assert.equal(question.topic, "Course Integration");
+  assert.match(lesson, /^## 6\. Course Integration$/m);
+});
+
 test("multiple-response items state the selection count and answer positions vary", () => {
   const positions = [0, 0, 0, 0];
   bank.forEach(question => {

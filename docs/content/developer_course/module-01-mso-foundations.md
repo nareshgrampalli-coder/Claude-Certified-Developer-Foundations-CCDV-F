@@ -205,6 +205,29 @@ Exact ordering can vary, but credentials stay server-side and unvalidated model 
 
 </details>
 
+## 6. Course Integration
+
+Bring model choice and request-pattern selection together for an offline classification workload. First set the required quality and cost bar, then compare supported configurations on representative records. When records are independent and users do not need immediate responses, an asynchronous batch pattern fits better than streaming each result to a waiting user.
+
+```mermaid
+flowchart TD
+    R[Define quality bar and budget] --> E[Evaluate candidate configurations on representative records]
+    E --> G{Quality and cost requirements pass?}
+    G -->|No| A[Revise the candidate and evaluate again]
+    G -->|Yes| B[Submit the offline workload as a batch]
+    B --> V[Validate each result and completion status]
+    V --> F[Handle failed or invalid records explicitly]
+```
+
+**Integration exercise:** Propose a plan for classifying a large offline backlog. Include how you will measure quality, compare configurations, choose a request pattern, and handle incomplete or invalid results.
+
+<details>
+<summary>Show answer</summary>
+
+Set a quality threshold for the required labels, then build a representative set that includes each class, uneven class frequencies, and ambiguous or missing inputs. Compare candidate configurations on that same set; select the least costly configuration that passes the quality bar and measure cost per successful classification. Because the backlog is independent offline work, submit it as a batch and track each record's result and status. Validate the returned labels, and handle failed or invalid records explicitly instead of treating an aggregate completion as proof every item succeeded.
+
+</details>
+
 ## Module wrap-up
 
 You should now be able to explain why fluent output is not guaranteed truth, why context selection matters, and how model, prompt, and application responsibilities differ. Before continuing, summarize the request lifecycle and name at least three failure cases your application must handle.
