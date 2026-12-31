@@ -93,6 +93,19 @@ On models that support [adaptive thinking](https://platform.claude.com/docs/en/b
 
 For three tasks—classification, summarizing a long document, and planning a multi-step operation—list the quality bar, latency tolerance, context needs, and how you would measure success. Use those constraints to justify a model/configuration choice, then verify it with a small evaluation set.
 
+<details>
+<summary>Show answer</summary>
+
+| Task | Quality bar and measurement | Latency/context needs | Initial choice |
+|---|---|---|---|
+| Classification | Correct label and required fields; measure per-class precision/recall on labeled examples | Very low latency; short input | Start with the least costly supported configuration that meets the error threshold; validate labels and fields in application code |
+| Long-document summary | Covers required points without unsupported claims; grade against a rubric and source evidence | Large input context; moderate latency may be acceptable | Choose a configuration with enough context and acceptable measured summarization quality; supply relevant material and verify claims |
+| Multi-step planning | Includes all required steps, respects constraints, and proposes no unauthorized action; test normal, edge, and adversarial cases | More deliberation may be useful; keep an explicit time/token budget | Compare a simpler configuration with a more capable supported reasoning configuration; select the least costly one meeting the acceptance bar and enforce action limits in the application |
+
+These are starting hypotheses, not universal model rankings. Use the same representative evaluation set to compare supported configurations, and choose based on measured quality, latency, context fit, and cost.
+
+</details>
+
 ## 4. Prompting Modes
 
 ### Direct instructions
