@@ -207,6 +207,17 @@ Use the evaluation and security decisions from Module 4 as promotion gates: the 
 - Platform decisions should be workload-based and evidence-driven.
 - Trust boundaries and accountable owners should be explicit.
 
+## Module wrap-up
+
+Summarize what another team needs to adopt and operate a reusable model-backed component safely, and how you would decide whether and where to deploy it.
+
+<details>
+<summary>Show answer</summary>
+
+Provide a clear interface, prerequisites, safe configuration, permissions, examples, tests, limitations, ownership, and removal/revocation steps. Verify provenance and reuse rights for included material. Carry requirements into evaluations and lifecycle records; version code and behavior-affecting configuration, stage releases, monitor them, and keep a tested rollback. Select a platform by checking hard requirements such as region, identity, and required capabilities first, then compare the remaining options using the same workload and evidence for latency, cost, data handling, and operations. Review each data and authority boundary independently.
+
+</details>
+
 ## Self-check
 
 **1.** What should be parameterized and bundled in an agent template, MCP server package, or portable evaluation suite?

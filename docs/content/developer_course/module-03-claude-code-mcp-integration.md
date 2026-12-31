@@ -194,6 +194,13 @@ For a high-risk modernization task, define the affected paths and blast radius b
 
 You are ready to move on when you can explain how the local execution environment, project configuration, and external MCP capabilities are governed independently. Revisit the cumulative task if you cannot show a clear least-privilege and rollback design.
 
+<details>
+<summary>Show answer</summary>
+
+Use the most restrictive permission setup that supports the task, inspect and approve plans for unfamiliar or high-impact work, and review generated changes. Keep project guidance concise and separate it from deterministic hooks and actual authorization. Package repeatable procedures with explicit dependencies. Treat each MCP server as a separate trust boundary: verify provenance, transport, identity, scopes, data handling, ownership, and revocation. Keep credentials outside committed files and test disablement and rollback.
+
+</details>
+
 ## Self-check
 
 **1.** When should you inspect and approve a plan before allowing an agent to edit or execute commands?

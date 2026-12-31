@@ -262,6 +262,13 @@ Check authorization, file type, size, and retention policy before upload; reject
 
 Choose a workflow or agent based on uncertainty and control needs. Validate tool inputs and outputs, bound loops and costs, and treat streaming and multimodal content as structured, failure-prone inputs rather than plain text.
 
+<details>
+<summary>Show answer</summary>
+
+For predictable steps, use an application-controlled workflow; use a bounded agent only when adapting to uncertain intermediate results adds value. Keep permissions, tool validation, approval gates, and stopping limits in the application. Provide relevant, trusted context; preserve required response blocks across tool turns; and treat streamed, retrieved, and multimodal content as incomplete or untrusted until validated. Report failures and partial batch results honestly.
+
+</details>
+
 ## Self-check
 
 **1.** Which prompt change fits wrong output shape, scope drift, or invented formatting?

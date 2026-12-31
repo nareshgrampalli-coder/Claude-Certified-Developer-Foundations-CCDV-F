@@ -197,6 +197,17 @@ The review is complete only when each requirement has evidence and each known li
 - Retries, fallbacks, and budget limits must preserve truthful status and safety.
 - Enforce security in application code and capability boundaries, not in prompt text alone.
 
+## Module wrap-up
+
+Summarize how you would decide whether a model-backed feature is production-ready, from evaluation through failure handling, budget, and security.
+
+<details>
+<summary>Show answer</summary>
+
+Define measurable acceptance criteria and representative normal, boundary, adversarial, and known-failure cases before tuning. Use exact/code checks for deterministic requirements and calibrate any model judge against human labels. Test application boundaries and keep traces sufficient for diagnosis without unnecessary sensitive content. Classify failures, retry only eligible operations with bounded limits, and report partial or ambiguous outcomes honestly. Budget every model/tool step and enforce authentication, authorization, least privilege, output validation, and human approval for consequential actions in application code.
+
+</details>
+
 ## Self-check
 
 **1.** When is exact matching appropriate, when should code grade an output, and when is a calibrated judge useful?

@@ -198,6 +198,15 @@ Exact ordering can vary, but credentials stay server-side and unvalidated model 
 
 You should now be able to explain why fluent output is not guaranteed truth, why context selection matters, and how model, prompt, and application responsibilities differ. Before continuing, summarize the request lifecycle and name at least three failure cases your application must handle.
 
+<details>
+<summary>Show answer</summary>
+
+A typical lifecycle is: validate and authorize input; assemble messages, instructions, context, tools, and options; send the request using a trusted server-side credential and a timeout; handle transport or API errors; parse the response and inspect its completion/stop reason; validate the result before presenting it or taking an approved next step; and record privacy-conscious usage and outcome metadata.
+
+Failure cases include invalid input, authentication or rate-limit errors, network timeout, unavailable tools, refusal, malformed output, and a response cut off before completion. Retry only eligible transient failures, and do not treat an ambiguous write timeout as proof that the action failed.
+
+</details>
+
 ## Self-check
 
 **1.** Which parts of a request consume context-window capacity, and what should the application do when the response is incomplete?
