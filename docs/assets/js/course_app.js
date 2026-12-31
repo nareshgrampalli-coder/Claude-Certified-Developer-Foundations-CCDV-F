@@ -32,6 +32,15 @@
   const domainNavigation = document.querySelector("#course-domain-links");
   const prepNavigation = document.querySelector("#course-prep-links");
   const assessmentLink = document.querySelector("#course-practice-link");
+  const courseLayout = document.querySelector(".course-layout");
+  const courseNavigation = document.querySelector("#course-modules");
+  const navigationToggle = document.querySelector("#course-nav-toggle");
+  navigationToggle.addEventListener("click", () => {
+    courseNavigation.hidden = !courseNavigation.hidden;
+    courseLayout.classList.toggle("course-layout--full", courseNavigation.hidden);
+    navigationToggle.setAttribute("aria-expanded", String(!courseNavigation.hidden));
+    navigationToggle.textContent = courseNavigation.hidden ? "Show course navigation" : "Hide course navigation";
+  });
   const modulePages = Object.fromEntries(modules.map((module, index) => [module[1], `course.html?module=${index + 1}`]));
   modulePages["index.md"] = "course.html";
   modulePages[examPrep[1]] = "course.html?page=exam-prep";

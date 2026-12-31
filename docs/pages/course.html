@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Five-module independent Claude Developer course with practical study material.">
   <title>Claude Developer Course | Study Lab</title>
-  <link rel="stylesheet" href="../../styles.css?v=20261228-course-nav-groups">
+  <link rel="stylesheet" href="../../styles.css?v=20261231-course-nav-toggle">
   <script src="../assets/js/course_markdown.js" defer></script>
-  <script src="../assets/js/course_app.js?v=20261228-course-nav-groups" defer></script>
+  <script src="../assets/js/course_app.js?v=20261231-course-nav-toggle" defer></script>
   <script src="../assets/js/title_layout.js" defer></script>
 </head>
 <body>
@@ -33,7 +33,10 @@
           </section>
         </nav>
         <div class="course-main-content">
-          <a href="../../index.html">← Home</a>
+          <div class="course-toolbar">
+            <a href="../../index.html">← Home</a>
+            <button class="course-nav-toggle" id="course-nav-toggle" type="button" aria-controls="course-modules" aria-expanded="true">Hide course navigation</button>
+          </div>
           <p class="eyebrow">Developer course · Five modules</p>
           <h1 class="page-title" id="course-title">Loading course…</h1>
           <p id="course-error" class="error-state" role="alert" hidden></p>
