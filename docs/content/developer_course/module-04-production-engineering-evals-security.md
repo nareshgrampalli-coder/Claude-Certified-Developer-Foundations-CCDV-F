@@ -55,14 +55,16 @@ Use an LLM judge only when code cannot express the quality criterion. Give it a 
 
 ### Selection exercise
 
-Choose a grading approach for each requirement: (1) output must be valid JSON with required fields, (2) an answer must be supported by supplied source text but may use different wording, and (3) a response should sound empathetic without making unsupported promises. State how you would verify the grader.
+For each requirement—(1) valid JSON with required fields, (2) an answer supported by supplied source text but allowed to use different wording, and (3) an empathetic response that makes no unsupported promises—record the quality bar, context and latency needs, grader choice, success measure, and a small evaluation set.
 
 <details>
 <summary>Show answer</summary>
 
-1. Parse the JSON and check required fields with code; reject malformed output and validate business rules separately.
-2. Use a source-grounding rubric, with a calibrated model judge or human review for semantic support; check claims against the cited passages and track judge agreement with human-labeled examples.
-3. Use a rubric-based judge or human review for tone, while adding deterministic checks for forbidden promises or required phrases where applicable.
+| Requirement | Quality bar | Context and latency needs | Grader choice | How to measure success | Small evaluation set |
+|---|---|---|---|---|---|
+| Valid JSON with required fields | Parses and satisfies schema and business rules | Response is small; deterministic check should run immediately | Code parser/schema validation | Valid-output rate and required-field/business-rule pass rate | 20 outputs: valid cases, missing/extra fields, wrong types, malformed or truncated JSON |
+| Source-supported answer | Every material claim is supported; wording may vary | Supply the relevant source passages; allow review latency appropriate to risk | Code checks for required fields/citations plus a calibrated judge or human review for semantic support | Claim-level support rate, citation correctness, and judge agreement against human labels | 20 question/source pairs: direct support, paraphrase, partial support, conflicting passages, and absent answers |
+| Empathetic answer without unsupported promises | Meets tone rubric and makes no unapproved commitment | Include the user message and applicable policy; keep judge cost/latency within the product budget | Rubric-based judge or human review for tone, with code checks for known forbidden promises | Human-reviewed tone score and zero forbidden commitments | 20 messages: routine, frustrated, ambiguous, and policy-limited cases with acceptable tone examples and prohibited promises |
 
 Keep the cases fixed when comparing changes. Exact checks are best for exact requirements; judges need calibration, and high-impact failures should receive direct review rather than being hidden in an average score.
 

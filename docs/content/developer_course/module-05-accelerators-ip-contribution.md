@@ -140,10 +140,14 @@ The customer's existing cloud and compliance posture often constrain the choice.
 
 ### Selection exercise
 
-A team must deploy a model-backed assistant. It has a hard requirement for processing in an approved region, must use the organization's existing identity provider, needs one specified tool/API capability, and has both latency and cost targets. How would you select between two candidate platforms when their feature claims and compliance details are not yet verified?
+A team must deploy a model-backed assistant. It has a hard requirement for processing in an approved region, must use the organization's existing identity provider, needs one specified tool/API capability, and has both latency and cost targets. Compare two candidate platforms in a table with columns for quality and hard requirements, latency tolerance, context/workload needs, success measures, platform/configuration choice, and a small proof-of-concept evaluation set. Their feature claims and compliance details are not yet verified.
 
 <details>
 <summary>Show answer</summary>
+
+| Quality and hard requirements | Latency tolerance | Context/workload needs | How to measure success | Platform/configuration choice | Small proof-of-concept evaluation set |
+|---|---|---|---|---|---|
+| Meet the answer-quality and safety bar; verify approved-region processing, existing identity provider, and required tool/API capability before selection | Use the product's measured response-time target; compare p95 latency under the same conditions | Representative prompts, context sizes, tool calls, concurrency, and data flows | Evaluate answer quality/safety, region and identity integration, tool behavior, p95 latency, reliability, and total cost | Do not pick by name. Eliminate any candidate that fails a hard requirement; compare only verified eligible configurations on the same workload | 20 representative tasks spanning normal and boundary inputs, context sizes, tool success/failure, unauthorized access, and expected load; add a data-flow/region/identity verification |
 
 Treat region, identity, and required capability as gating requirements: eliminate a candidate if authoritative documentation and a representative integration test cannot verify them. For the remaining candidate or candidates, run the same workload to compare latency, reliability, and total cost, and confirm data handling and operational ownership with the responsible teams. Record evidence and unresolved assumptions; if neither platform meets every hard requirement, do not declare a winner—resolve the gap or revisit the requirements through the proper approval process.
 

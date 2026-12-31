@@ -192,14 +192,18 @@ Place human-in-the-loop checks where the cost of an unchecked action is highest:
 
 ### Selection exercise
 
-Choose a workflow or agent pattern for each task: (1) classify incoming forms using a fixed schema, (2) investigate a question by following evidence across sources whose relevance is not known in advance, and (3) create a support ticket after a person reviews a proposed action. State what the application must control.
+For each task—(1) classify incoming forms using a fixed schema, (2) investigate a question by following evidence across sources whose relevance is not known in advance, and (3) create a support ticket after a person reviews a proposed action—record the quality bar, latency tolerance, context needs, success measure, workflow/agent configuration, and a small evaluation set. State what the application must control.
 
 <details>
 <summary>Show answer</summary>
 
-1. Use a deterministic workflow for fixed-schema classification; validate the fields and route results in application code.
-2. A bounded agent may fit the open-ended investigation because its next read-only search can depend on previous evidence; constrain sources, call count, time, and final evidence reporting.
-3. Use a workflow with a human approval gate before ticket creation. The model may draft or classify, but the application authorizes the write, validates fields, and verifies the result.
+| Task | Quality bar | Latency tolerance | Context needs | How to measure success | Workflow/agent configuration | Small evaluation set |
+|---|---|---|---|---|---|---|
+| Fixed-schema classification | Correct permitted label and required fields; flag ambiguous inputs | Low; set a product-specific response-time target | One form and concise label definitions | Per-class precision/recall, invalid-field rate, and ambiguity handling | Deterministic workflow; validate fields and route results in application code | 30 labeled forms across classes, missing values, ambiguous cases, and irrelevant embedded instructions |
+| Evidence-based research | Claims supported by sources, with source IDs and explicit gaps | Moderate; bound total duration and calls | Question, source allow-list, retrieved passages, and relevant findings | Check source support, citation accuracy, coverage, and unsupported-claim rate | Bounded agent with read-only search; constrain sources, calls, time, and final evidence reporting | 10 questions including direct evidence, conflicting sources, missing evidence, and irrelevant search results |
+| Ticket after human review | Valid draft, correct target, no write before approval | Meet the review workflow's response target; keep write status explicit | Authorized ticket details, proposed fields, and policy constraints | Check field validity, authorization, approval enforcement, duplicate handling, and verified write status | Workflow with an application-enforced human approval gate before ticket creation | 10 cases including routine requests, invalid fields, unauthorized tickets, rejected approval, and ambiguous write timeout |
+
+These are illustrative starting criteria and sample sizes, not universal thresholds. Tune them to the task, then enforce permissions, limits, and consequential actions in the application.
 
 The distinction is not "simple versus complex" alone: use model-directed steps only where adapting to uncertain intermediate results adds value, and keep permissions, limits, and consequential actions application-controlled.
 

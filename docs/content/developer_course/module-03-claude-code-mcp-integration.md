@@ -107,15 +107,17 @@ The same workflow can run in different environments, but its loading and availab
 
 ### Selection exercise
 
-Choose the best mechanism for each need: (1) durable repository-wide conventions, (2) an on-demand release checklist, (3) a deterministic check that blocks edits to a protected path, and (4) a read-only issue lookup that must be available to multiple MCP-compatible clients. Explain what additional permission boundary each choice needs.
+For each need—(1) durable repository-wide conventions, (2) an on-demand release checklist, (3) a deterministic check that blocks edits to a protected path, and (4) a read-only issue lookup available to multiple MCP-compatible clients—record the need, mechanism choice, why it fits, required permission boundary, and a small validation set.
 
 <details>
 <summary>Show answer</summary>
 
-1. Use concise project instructions such as `CLAUDE.md` for durable conventions; they guide behavior but do not enforce permissions.
-2. Package the release procedure as a skill; declare its inputs and dependencies, and authorize any commands it invokes separately.
-3. Use a hook or equivalent deterministic application control for the protected-path check; test both permitted and denied cases and keep OS/tool permissions in force.
-4. Expose the lookup through an MCP server with a narrow schema and read-only access. Authenticate and authorize callers, validate inputs/results, and review the server's transport and data boundary.
+| Need | Mechanism choice | Why it fits | Permission boundary | Small validation set |
+|---|---|---|---|---|
+| Durable repository-wide conventions | Concise project instructions such as `CLAUDE.md` | Keeps shared guidance available for recurring work | Guidance does not enforce permissions; tool and OS access still govern actions | Check that instructions load in a clean session, then test a normal task and a conflicting or out-of-scope request |
+| On-demand release checklist | Skill | Packages a procedure without loading it for every unrelated task | Authorize commands the skill invokes separately; declare required inputs and dependencies | Run with complete inputs, missing inputs, and a simulated failed validation |
+| Block edits to a protected path | Hook or equivalent deterministic application control | Enforces a repeatable allow/deny check | Keep tool and OS permissions in force; do not rely on the hook as the only boundary | Verify an allowed path succeeds and a protected path is blocked, including path variants |
+| Shared read-only issue lookup | MCP server with a narrow read-only tool schema | Exposes an interoperable capability to multiple clients | Authenticate and authorize callers; validate inputs/results and review transport and data access | Test authorized lookup, unauthorized issue, malformed identifier, backend failure, and both intended clients |
 
 Choose mechanisms by responsibility, and do not treat instructions, skills, hooks, or protocol compatibility as substitutes for the authorization enforced at the execution boundary.
 
