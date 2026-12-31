@@ -27,6 +27,17 @@ A Claude-powered application is a system, not just a prompt. Its behavior depend
 
 **Checkpoint:** In one sentence each, distinguish the model, the prompt, and the application surrounding the model.
 
+<details>
+<summary>Show answer</summary>
+
+- **Model:** the learned system that generates a response from its input.
+- **Prompt:** the instructions and task-specific information supplied to guide that response.
+- **Application:** the surrounding software that assembles the request, enforces permissions, handles tools and failures, validates the result, and presents it.
+
+For example, in a policy assistant, the model drafts a response, the prompt includes the question and relevant policy, and the application retrieves approved policy and checks or gates the draft before showing it.
+
+</details>
+
 ## 2. How LLMs Behave
 
 ### Generation, not lookup
