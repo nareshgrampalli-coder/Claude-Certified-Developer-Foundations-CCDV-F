@@ -42,6 +42,7 @@ Candidates can use the modules as a progressive learning sequence or use the exa
 - Questions are presented one at a time. A candidate may move between questions, save and exit, resume a compatible saved session, and review submitted answers.
 - Single-response questions require one choice. Multiple-response questions require the exact number and set of choices shown in the prompt; partial or extra selections are not accepted.
 - Submitted answers receive immediate correct/incorrect feedback and an explanation. The completed scorecard reports results by exam domain, module, and topic where data is available.
+- The active question card does not show the item's module affiliation; submitted-answer feedback and the scorecard retain module details.
 - Starting another session replaces the one saved session after confirmation. A saved session is scoped to its practice mode, module, or domain.
 
 ## Content sources and ownership

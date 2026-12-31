@@ -37,7 +37,7 @@
     ["count", "question-count-select"], ["limit", "bank-limit"], ["start", "start-button"],
     ["resume", "resume-button"], ["reset", "reset-session-button"],
     ["questionPanel", "question-panel"], ["questionProgress", "question-progress"],
-    ["questionModule", "question-module"], ["questionText", "question-text"],
+    ["questionText", "question-text"],
     ["form", "question-form"], ["options", "question-options"],
     ["instruction", "selection-instruction"], ["back", "back-button"],
     ["submit", "answer-submit"], ["forward", "forward-button"],
@@ -179,7 +179,6 @@
     elements.results.hidden = true;
     elements.questionPanel.hidden = false;
     elements.questionProgress.textContent = `Question ${session.currentIndex + 1} of ${session.questionIds.length}${reviewMode ? " · Review" : ""}`;
-    elements.questionModule.textContent = `Module ${question.module}: ${modules[question.module - 1]}`;
     elements.questionText.textContent = question.prompt;
     elements.instruction.textContent = question.type === "multiple"
       ? `Select ${question.answer.length} answers.`
