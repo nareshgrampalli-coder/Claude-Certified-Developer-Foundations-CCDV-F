@@ -58,6 +58,7 @@ Lesson files are in `docs/content/developer_course/`.
 ### Continue web application review
 
 - [ ] Complete independent item-level review of all 90 unique questions: keyed answers, exact multi-select sets, explanations, each distractor, local skill/domain mapping, source alignment, and ambiguity. The earlier read-only pass corrected the D2 stateless-API wording and `d1q05` audit-trail ambiguity but did not provide full sign-off.
+- The 2026-12-31 practice update displays each incorrect option's rationale alongside the correct-answer explanation. Automated checks require per-option coverage and QA-snapshot synchronization, and a Module 1 browser smoke test confirmed the display; this does not independently validate the rationale content, which remains in scope for the review above.
 - [ ] Complete the 24 skill-specific reviews recorded in `research/syllabus.json` under `objective_traceability.skills[].remaining_work`. Local IDs and illustrative question mappings are provisional, not independent evidence of coverage.
 - [ ] Review and execute remaining non-Office examples and labs. The D6 fallback parser/tests and D8 MCP stdio lab were checked previously; most guide examples remain unexecuted. The D3 plugin-packaging lab was not run because the Claude Code CLI is unavailable in this environment; no installation was attempted.
 - [ ] Recheck Modules 1–4 against the current fact notes; this has not been done.

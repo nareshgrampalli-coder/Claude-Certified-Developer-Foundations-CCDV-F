@@ -58,6 +58,9 @@ fieldset { border: 0; margin: 0; padding: 0; }
 .feedback { min-height: 1.5rem; }
 .feedback.correct { background: #e8f2ee; border-left: 3px solid var(--green); color: var(--green); padding: .75rem; }
 .feedback.incorrect { color: var(--accent-dark); }
+.feedback > p { margin: .35rem 0 .75rem; }
+.feedback-rationales { margin: 0; padding-left: 1.4rem; }
+.feedback-rationales li + li { margin-top: .4rem; }
 .practice-footer { align-items: center; border-top: 1px solid var(--line); display: flex; justify-content: space-between; padding-top: 1rem; }
 .text-button { background: none; border: 0; color: var(--accent-dark); cursor: pointer; font: inherit; padding: .3rem 0; text-decoration: underline; }
 .fine-print { color: var(--muted); font-size: .82rem; margin: 1rem auto 0; max-width: 820px; }

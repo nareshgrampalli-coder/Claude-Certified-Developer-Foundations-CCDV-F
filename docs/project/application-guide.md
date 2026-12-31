@@ -56,7 +56,7 @@ Candidates can use the modules as a progressive learning sequence or use the exa
 | Original user-provided source | `docs/course/CCDV-F.docx` | Retained read-only; not rendered or linked from the student application |
 | Domain 8 MCP lab | `labs/domain-08-mcp/` | Optional local exercise with its own Python dependency |
 
-The runtime bank has 90 unique questions as of this milestone. Each runtime item uses an ID, module number, topic, response type, prompt, four options, answer-index array, and explanation; a local exam-skill tag may also be present. The QA snapshot adds review metadata, source and mapping notes, and explanations for distractors. Keep the two JSON files synchronized when runtime question wording, options, or keys change; the regression suite checks that relationship.
+The runtime bank has 90 unique questions as of this milestone. Each runtime item uses an ID, module number, topic, response type, prompt, four options, answer-index array, explanation for the correct answer, and a `distractorExplanations` entry for every incorrect option; a local exam-skill tag may also be present. After submission, the practice interface shows the correct answer explanation and each incorrect option's rationale. The QA snapshot adds review metadata and source/mapping notes. Keep the runtime and QA distractor explanations synchronized; the regression suite checks that relationship.
 
 Do not treat the QA snapshot's draft metadata as independent proof that an answer, rationale, or objective mapping is correct. The independent review gaps in `HANDOFF.md` remain open.
 

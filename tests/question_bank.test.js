@@ -129,6 +129,14 @@ test("every question has a valid answer, four distinct options, and an explanati
     assert.ok(question.answer.length === (question.type === "single" ? 1 : 2), question.id);
     assert.equal(new Set(question.answer).size, question.answer.length, question.id);
     question.answer.forEach(index => assert.ok(Number.isInteger(index) && index >= 0 && index < 4, question.id));
+    const incorrectOptions = [0, 1, 2, 3].filter(index => !question.answer.includes(index));
+    assert.ok(Array.isArray(question.distractorExplanations), question.id);
+    assert.deepEqual(
+      question.distractorExplanations.map(item => item.optionIndex).sort((left, right) => left - right),
+      incorrectOptions,
+      question.id
+    );
+    question.distractorExplanations.forEach(item => assert.ok(item.whyIncorrect.length > 30, question.id));
   });
 });
 
@@ -200,6 +208,7 @@ test("published JSON matches every source item and explains each distractor", ()
     assert.equal(published.prompt, question.prompt, question.id);
     assert.deepEqual(published.options, question.options, question.id);
     assert.deepEqual(published.answer, question.answer, question.id);
+    assert.deepEqual(published.distractorExplanations, question.distractorExplanations, question.id);
 
     const distractorIndices = [0, 1, 2, 3].filter(index => !question.answer.includes(index));
     const rationaleIndices = (published.distractorExplanations || [])

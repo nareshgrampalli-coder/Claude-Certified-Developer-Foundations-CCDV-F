@@ -214,12 +214,31 @@
         `${correct ? "Correct." : "Incorrect."} Correct answer: ${correctOptions}`,
         `Module: ${modules[question.module - 1]}`,
         `Topic: ${question.topic}`,
-        ...(domain ? [`Exam domain: ${domains[domain]} (skill ${question.skill})`] : []),
-        `Explanation: ${question.explanation}`
+        ...(domain ? [`Exam domain: ${domains[domain]} (skill ${question.skill})`] : [])
       ];
-      elements.feedback.replaceChildren(...feedbackLines.flatMap((line, index) =>
+      const context = document.createElement("p");
+      context.className = "feedback-context";
+      context.append(...feedbackLines.flatMap((line, index) =>
         index ? [document.createElement("br"), document.createTextNode(line)] : [document.createTextNode(line)]
       ));
+      const explanation = document.createElement("p");
+      explanation.className = "feedback-explanation";
+      const explanationLabel = document.createElement("strong");
+      explanationLabel.textContent = "Explanation: ";
+      explanation.append(explanationLabel, document.createTextNode(question.explanation));
+      const distractorHeading = document.createElement("p");
+      distractorHeading.className = "feedback-heading";
+      distractorHeading.textContent = "Why the other options are incorrect:";
+      const distractorList = document.createElement("ul");
+      distractorList.className = "feedback-rationales";
+      question.distractorExplanations.forEach(({ optionIndex, whyIncorrect }) => {
+        const item = document.createElement("li");
+        const option = document.createElement("strong");
+        option.textContent = `${String.fromCharCode(65 + optionIndex)}. ${question.options[optionIndex]} `;
+        item.append(option, document.createTextNode(whyIncorrect));
+        distractorList.append(item);
+      });
+      elements.feedback.replaceChildren(context, explanation, distractorHeading, distractorList);
     }
     elements.back.disabled = session.currentIndex === 0;
     elements.forward.disabled = session.currentIndex === session.questionIds.length - 1;

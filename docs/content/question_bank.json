@@ -16,7 +16,17 @@
       2
     ],
     "explanation": "The request context can include instructions, messages, tool definitions and results, supplied content, and generated output; the browser viewport is unrelated.",
-    "skill": "D5.1"
+    "skill": "D5.1",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Retry scheduling is client-side control flow, not content included in the model's context."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Prior conversation turns can remain in the request; context is not limited to the latest user message."
+      }
+    ]
   },
   {
     "id": "m1v2q02",
@@ -34,7 +44,21 @@
       1
     ],
     "explanation": "A generation that reaches a context limit can return incomplete output; the application must inspect completion metadata and manage history or output limits.",
-    "skill": "D5.1"
+    "skill": "D5.1",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "The API does not guarantee that it silently removes older messages; the application must inspect actual completion status."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Fluent wording does not prove that a response which hit a context limit is complete."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "An unchanged request retains the same context pressure and may fail or truncate again."
+      }
+    ]
   },
   {
     "id": "m1v2q03",
@@ -53,7 +77,17 @@
       3
     ],
     "explanation": "Generation may vary from run to run, so tests should focus on the required behavior or structure rather than assuming one exact wording.",
-    "skill": "D5.1"
+    "skill": "D5.1",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "One successful output cannot establish deterministic behavior across repeated runs."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Exact-text checks reject acceptable paraphrases and can be brittle for generated text."
+      }
+    ]
   },
   {
     "id": "m1v2q04",
@@ -71,7 +105,21 @@
       3
     ],
     "explanation": "Model choice and reasoning configuration are separate levers; select and measure each against the task's quality, latency, and cost needs.",
-    "skill": "D5.1"
+    "skill": "D5.1",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Reasoning configuration does not automatically choose a different model family member."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Model choice and reasoning configuration can be evaluated as separate settings."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A reasoning setting does not replace measuring the selected model on the target workload."
+      }
+    ]
   },
   {
     "id": "m1v2q05",
@@ -90,7 +138,17 @@
       3
     ],
     "explanation": "Examples illustrate a format within the prompt, not persistent training, and increase per-request context and token use.",
-    "skill": "D6.2"
+    "skill": "D6.2",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "In-context examples guide the current request; they do not persistently train later requests."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Unmeasured examples add tokens and may not address the specific output-shape failure."
+      }
+    ]
   },
   {
     "id": "m1v2q06",
@@ -108,7 +166,21 @@
     "answer": [
       2
     ],
-    "explanation": "An SDK is a convenience layer over the API, while application-side validation and policy remain necessary with either access method."
+    "explanation": "An SDK is a convenience layer over the API, while application-side validation and policy remain necessary with either access method.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An SDK is a client interface to the provider API, not a different model endpoint."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A REST client can use the same API request contract; the SDK mainly wraps request and response handling."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "An SDK does not remove the application's responsibility to validate generated output."
+      }
+    ]
   },
   {
     "id": "m1v2q07",
@@ -126,7 +198,21 @@
     "answer": [
       1
     ],
-    "explanation": "Batch processing is designed for independent offline workloads where delayed completion is acceptable; it also requires per-item status and recovery."
+    "explanation": "Batch processing is designed for independent offline workloads where delayed completion is acceptable; it also requires per-item status and recovery.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "One giant streamed prompt is not a suitable way to manage independent overnight records and their statuses."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A synchronous loop waits for each call and is not the best fit when delayed batch completion is acceptable."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Per-record interactive streams add connection and orchestration work when no user needs live progress."
+      }
+    ]
   },
   {
     "id": "m1v2q08",
@@ -144,7 +230,21 @@
     "answer": [
       3
     ],
-    "explanation": "Streaming can improve perceived responsiveness, but the client must handle partial events and determine whether the final message completed."
+    "explanation": "Streaming can improve perceived responsiveness, but the client must handle partial events and determine whether the final message completed.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A batch job is designed for delayed offline results, not progress in an interactive response."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A synchronous response that hides output until completion does not provide incremental progress."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A background queue without progress events cannot show the user response content as it arrives."
+      }
+    ]
   },
   {
     "id": "m2v2q03",
@@ -162,7 +262,21 @@
     "answer": [
       2
     ],
-    "explanation": "When required by the API contract, thinking blocks are structured content and must be passed back unchanged rather than edited or omitted."
+    "explanation": "When required by the API contract, thinking blocks are structured content and must be passed back unchanged rather than edited or omitted.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Deleting a block that the API requires for continuation can break the conversation contract."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Summarizing a signed block changes content that the API requires to be preserved exactly."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Converting structured thinking content to plain text loses its original block type and signature."
+      }
+    ]
   },
   {
     "id": "m2v2q10",
@@ -180,7 +294,21 @@
     "answer": [
       2
     ],
-    "explanation": "Multimodal and batch ingestion needs validation, traceable per-item outcomes, bounded retries, and honest partial-completion status."
+    "explanation": "Multimodal and batch ingestion needs validation, traceable per-item outcomes, bounded retries, and honest partial-completion status.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A batch can be partially complete, so its report must expose each failed file to the caller."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Input validation failures are not all transient and should not be retried indiscriminately."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Merging outcomes hides which files did not produce valid results."
+      }
+    ]
   },
   {
     "id": "m3v2q09",
@@ -198,7 +326,21 @@
     "answer": [
       0
     ],
-    "explanation": "User-delegated access commonly uses OAuth so the service can authorize each user's identity; the exact flow must be approved and configured for the environment."
+    "explanation": "User-delegated access commonly uses OAuth so the service can authorize each user's identity; the exact flow must be approved and configured for the environment.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A service identity in logs does not provide user-delegated authorization to the external service."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A username is an identifier, not a verifiable delegated credential."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The integration still needs an authenticated delegation mechanism for the employee."
+      }
+    ]
   },
   {
     "id": "m5v2q06",
@@ -217,7 +359,17 @@
       0,
       2
     ],
-    "explanation": "Versioned artifacts, evaluation gates, and a retained rollback target make changes reproducible and recoverable."
+    "explanation": "Versioned artifacts, evaluation gates, and a retained rollback target make changes reproducible and recoverable.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A moving alias can point to changed behavior and does not guarantee reproducibility."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A descriptive record alone may not restore the last known-good prompt and dependency configuration."
+      }
+    ]
   },
   {
     "id": "d2q01",
@@ -235,7 +387,21 @@
     "answer": [
       1
     ],
-    "explanation": "A successful HTTP response can still be truncated; inspect stop_reason and do not present max_tokens output as complete."
+    "explanation": "A successful HTTP response can still be truncated; inspect stop_reason and do not present max_tokens output as complete.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A successful HTTP status does not mean generation reached a normal completion stop reason."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Repeating an identical request does not address the output limit that caused truncation."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A context or output cap is not corrected by retrying the same request as a transient outage."
+      }
+    ]
   },
   {
     "id": "d2q02",
@@ -253,7 +419,21 @@
     "answer": [
       0
     ],
-    "explanation": "API version 2026-10-21 rejects temperature, top_p, and top_k; remove them and use prompting rather than retrying the invalid request."
+    "explanation": "API version 2026-10-21 rejects temperature, top_p, and top_k; remove them and use prompting rather than retrying the invalid request.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Changing max_tokens does not make a rejected sampling parameter valid."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A deterministic HTTP 400 is not a transient condition; retrying the same request will fail again."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Changing the value does not make an unsupported request parameter valid for this API version."
+      }
+    ]
   },
   {
     "id": "d2q03",
@@ -271,7 +451,21 @@
     "answer": [
       1
     ],
-    "explanation": "A direct Messages API call does not load project files; include the instruction in the request or load it in application code."
+    "explanation": "A direct Messages API call does not load project files; include the instruction in the request or load it in application code.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A direct Messages API request does not automatically load Claude Code project instructions."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "The API does not implicitly include the repository file when the output limit is increased."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Credentials identify the caller; they do not inject project instructions into the request."
+      }
+    ]
   },
   {
     "id": "d2q04",
@@ -289,7 +483,21 @@
     "answer": [
       3
     ],
-    "explanation": "Files are workspace-scoped, not end-user-scoped; keep the customer-to-file mapping on the server and never trust a client-supplied file_id."
+    "explanation": "Files are workspace-scoped, not end-user-scoped; keep the customer-to-file mapping on the server and never trust a client-supplied file_id.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A caller can submit another customer's ID, so the server must bind files to the authenticated identity."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Workspace-level existence does not establish that the authenticated customer owns the file."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A request-body customer identifier is not an authorization source."
+      }
+    ]
   },
   {
     "id": "d2q05",
@@ -308,7 +516,17 @@
       1,
       2
     ],
-    "explanation": "Untrusted pull-request code should not receive production credentials; limit the job's permissions and tool access, and cap its execution budget."
+    "explanation": "Untrusted pull-request code should not receive production credentials; limit the job's permissions and tool access, and cap its execution budget.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Untrusted code can still disclose a read-only secret, so production credentials should be withheld."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A model assessment is not a trusted authorization boundary for releasing secrets."
+      }
+    ]
   },
   {
     "id": "d2q06",
@@ -326,7 +544,21 @@
     "answer": [
       0
     ],
-    "explanation": "A file ID can return 404 when it is missing, deleted, or belongs to another workspace; resolve the server-side file mapping and workspace first."
+    "explanation": "A file ID can return 404 when it is missing, deleted, or belongs to another workspace; resolve the server-side file mapping and workspace first.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A new request does not fix a wrong workspace scope or a deleted file reference."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Creating another reference can duplicate data and still leave the ownership or scope problem unresolved."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Increasing access does not establish that the file reference is valid or in the expected workspace."
+      }
+    ]
   },
   {
     "id": "d2q07",
@@ -344,7 +576,21 @@
     "answer": [
       2
     ],
-    "explanation": "A streaming error can arrive after HTTP 200; surface the error, mark output incomplete, and apply an explicit retry policy because SDKs do not retry errors inside streams."
+    "explanation": "A streaming error can arrive after HTTP 200; surface the error, mark output incomplete, and apply an explicit retry policy because SDKs do not retry errors inside streams.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An initial HTTP 200 does not override an error event received later in the stream."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Partial streamed text is not a complete response and must not be used as final output."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "SDKs do not retry errors that arrive inside an active stream automatically."
+      }
+    ]
   },
   {
     "id": "m1v2q09",
@@ -362,7 +608,21 @@
       0
     ],
     "explanation": "Model selection should be measured against the actual workload and its quality, latency, and cost requirements.",
-    "skill": "D5.2"
+    "skill": "D5.2",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A larger model is not automatically worth its cost or latency for a high-volume classification task."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Choosing only by price without measuring quality can violate the feature's accuracy requirements."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A related benchmark does not establish quality, latency, or cost on the production distribution."
+      }
+    ]
   },
   {
     "id": "m1v2q10",
@@ -379,7 +639,21 @@
     "answer": [
       2
     ],
-    "explanation": "Measure model fit with representative cases, account for example and token costs, and choose a batch pattern when the workload is offline."
+    "explanation": "Measure model fit with representative cases, account for example and token costs, and choose a batch pattern when the workload is offline.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "This plan does not evaluate representative quality and ignores the workload's asynchronous fit."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "No user is waiting, and exact-text checks do not replace representative evaluation of candidate configurations."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A small average-case sample does not establish quality or remove generation variability."
+      }
+    ]
   },
   {
     "id": "m2v2q01",
@@ -398,7 +672,17 @@
       2
     ],
     "explanation": "An explicit output contract and examples of the required format directly address shape drift; unrelated context and a larger response limit do not.",
-    "skill": "D6.2"
+    "skill": "D6.2",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Background alone does not tell the model which exact labels or output shape the parser accepts."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The failure is format selection, not insufficient output-token capacity."
+      }
+    ]
   },
   {
     "id": "m2v2q02",
@@ -416,7 +700,21 @@
       1
     ],
     "explanation": "Prompt instructions can guide output but do not replace application-side parsing and validation of generated data.",
-    "skill": "D6.3"
+    "skill": "D6.3",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Prompt wording cannot validate that a required field is present and well-formed."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Inventing a missing value silently fabricates data instead of surfacing invalid output."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Valid JSON syntax does not prove that the schema or business rules passed."
+      }
+    ]
   },
   {
     "id": "m2v2q04",
@@ -434,7 +732,21 @@
     "answer": [
       3
     ],
-    "explanation": "Clear positive and exclusion conditions help distinguish tools whose names or input types otherwise overlap."
+    "explanation": "Clear positive and exclusion conditions help distinguish tools whose names or input types otherwise overlap.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Making every field required may over-constrain inputs and does not clarify which tool fits which use case."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Detailed arguments do not resolve selection when tool purpose and intended use remain overlapping."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Argument shapes alone may not communicate the tools' distinct purposes or non-use conditions."
+      }
+    ]
   },
   {
     "id": "m2v2q05",
@@ -453,7 +765,17 @@
       0,
       2
     ],
-    "explanation": "The full assistant turn is part of the conversation, and each tool result must be paired with its original call ID; failures should not be hidden."
+    "explanation": "The full assistant turn is part of the conversation, and each tool result must be paired with its original call ID; failures should not be hidden.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Authorization must be established before executing the side effect."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A failed action must not be represented as a successful tool result."
+      }
+    ]
   },
   {
     "id": "m2v2q06",
@@ -471,7 +793,21 @@
     "answer": [
       1
     ],
-    "explanation": "Dependent operations must be sequenced because the second call cannot be correctly formed until the first result is available."
+    "explanation": "Dependent operations must be sequenced because the second call cannot be correctly formed until the first result is available.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "The dependent call cannot be constructed correctly until the first call returns its identifier."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "The identifier is runtime data and must come from the validated first result."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A stale identifier may target the wrong record; the new result must be validated first."
+      }
+    ]
   },
   {
     "id": "m2v2q07",
@@ -490,7 +826,17 @@
       1,
       3
     ],
-    "explanation": "Tool arguments arrive incrementally, and an interrupted read loop does not prove message completion; only complete blocks and turns belong in history."
+    "explanation": "Tool arguments arrive incrementally, and an interrupted read loop does not prove message completion; only complete blocks and turns belong in history.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A first delta may contain only a partial tool argument and is not safe to parse or execute."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A read loop can end because of interruption; only the documented terminal event confirms turn completion."
+      }
+    ]
   },
   {
     "id": "m2v2q08",
@@ -508,7 +854,21 @@
       0
     ],
     "explanation": "Compaction can preserve task continuity at lower context cost, but critical details should be checked against authoritative state because summaries can omit information.",
-    "skill": "D6.1"
+    "skill": "D6.1",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "An unverified summary can lose or distort the task facts that must survive compaction."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Retaining all raw results preserves context pressure rather than selecting relevant task state."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A larger limit does not replace a verified checkpoint or relevance-based pruning."
+      }
+    ]
   },
   {
     "id": "m2v2q09",
@@ -527,7 +887,17 @@
       1,
       3
     ],
-    "explanation": "An agent needs bounded execution and human approval for consequential actions; its capabilities must remain controlled by the application."
+    "explanation": "An agent needs bounded execution and human approval for consequential actions; its capabilities must remain controlled by the application.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "The model must not expand its own permissions; the application controls the allowed capabilities."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A turn ceiling alone is not an explicit stop condition or an approval gate for external writes."
+      }
+    ]
   },
   {
     "id": "m3v2q01",
@@ -545,7 +915,21 @@
     "answer": [
       0
     ],
-    "explanation": "Plan mode supports codebase exploration and planning without edits; depending on version and settings, commands may still be allowed after the applicable review. Check the current mode behavior before relying on it."
+    "explanation": "Plan mode supports codebase exploration and planning without edits; depending on version and settings, commands may still be allowed after the applicable review. Check the current mode behavior before relying on it.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Bypass mode skips prompts; it is not the mode for controlled exploration and planning."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Auto mode uses a classifier for actions rather than providing the planning-only workflow described."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Accept-edits mode approves edits in scope instead of holding file changes for review."
+      }
+    ]
   },
   {
     "id": "m3v2q02",
@@ -564,7 +948,17 @@
       1,
       3
     ],
-    "explanation": "A scoped deny rule is enforced by Claude Code, and a human review gate controls the sensitive release. A prompt or permissive mode alone does not enforce the boundary."
+    "explanation": "A scoped deny rule is enforced by Claude Code, and a human review gate controls the sensitive release. A prompt or permissive mode alone does not enforce the boundary.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A post-run review detects a violation after the protected configuration may already have changed."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Written guidance does not enforce the boundary when the tool is permitted to edit those files."
+      }
+    ]
   },
   {
     "id": "m3v2q03",
@@ -582,7 +976,21 @@
     "answer": [
       2
     ],
-    "explanation": "A project CLAUDE.md supplies durable project guidance, while a path-scoped rule can load only for matching SQL files. Settings and environment variables are not substitutes for instruction files."
+    "explanation": "A project CLAUDE.md supplies durable project guidance, while a path-scoped rule can load only for matching SQL files. Settings and environment variables are not substitutes for instruction files.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A root instruction is not a path-scoped rule and applies broadly across the project."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Environment variables do not serve as persistent project instruction files."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Settings do not replace CLAUDE.md plus a path-matched instruction rule."
+      }
+    ]
   },
   {
     "id": "m3v2q04",
@@ -600,7 +1008,21 @@
     "answer": [
       3
     ],
-    "explanation": "A PreToolUse hook can return a deny decision before a matching tool action runs; a prompt or post-run review cannot guarantee that the action is blocked."
+    "explanation": "A PreToolUse hook can return a deny decision before a matching tool action runs; a prompt or post-run review cannot guarantee that the action is blocked.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A model instruction is not the custom runtime check requested by the scenario."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "PostToolUse runs after the tool, so it cannot make the requested pre-execution decision."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A Stop hook does not inspect and block each proposed call before it runs."
+      }
+    ]
   },
   {
     "id": "m3v2q05",
@@ -619,7 +1041,17 @@
       0,
       2
     ],
-    "explanation": "Portable paths and explicit dependency handling make packages reusable; runtime capabilities differ and secrets must not be bundled."
+    "explanation": "Portable paths and explicit dependency handling make packages reusable; runtime capabilities differ and secrets must not be bundled.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Absolute author-machine paths are not portable package references."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Credentials should not be packaged with a shareable plugin, even if rotation is requested."
+      }
+    ]
   },
   {
     "id": "d3q01",
@@ -637,7 +1069,21 @@
     "answer": [
       1
     ],
-    "explanation": "`-c` continues the most recent conversation in the current directory and `-p` runs non-interactively. Resuming by ID requires a session identifier, and `/resume` is an in-session command."
+    "explanation": "`-c` continues the most recent conversation in the current directory and `-p` runs non-interactively. Resuming by ID requires a session identifier, and `/resume` is an in-session command.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "This continues a session interactively and supplies no new prompt to a non-interactive run."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A slash command is entered inside a Claude Code session, not as the CLI invocation for this job."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Resuming by ID or name requires a session identifier; -c is the latest-conversation form."
+      }
+    ]
   },
   {
     "id": "d3q02",
@@ -656,7 +1102,17 @@
       0,
       1
     ],
-    "explanation": "The plugin CLI can validate a local directory and `--plugin-dir` loads that plugin for one session. A marketplace is not required for local testing, and the manifest belongs under `.claude-plugin/`."
+    "explanation": "The plugin CLI can validate a local directory and `--plugin-dir` loads that plugin for one session. A marketplace is not required for local testing, and the manifest belongs under `.claude-plugin/`.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Publishing is unnecessary for a one-session local smoke test and does not replace strict validation."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The explicit plugin path is needed to validate the intended local package."
+      }
+    ]
   },
   {
     "id": "m3v2q06",
@@ -674,7 +1130,21 @@
     "answer": [
       1
     ],
-    "explanation": "MCP resources expose data for clients to retrieve, while tools represent callable actions and prompts provide reusable instruction templates."
+    "explanation": "MCP resources expose data for clients to retrieve, while tools represent callable actions and prompts provide reusable instruction templates.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A tool represents a callable action; it is not the read-only data capability described in the question."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A prompt is a template, not the client-fetched read-only data capability asked for here."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A read-only tool is still a model-invoked action rather than a resource fetched into context."
+      }
+    ]
   },
   {
     "id": "m3v2q07",
@@ -692,7 +1162,21 @@
     "answer": [
       2
     ],
-    "explanation": "Standard input/output transport is suited to a local server process; remote shared servers generally need a network transport such as HTTP."
+    "explanation": "Standard input/output transport is suited to a local server process; remote shared servers generally need a network transport such as HTTP.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A remote HTTP transport does not match a server process launched locally for each developer."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A remotely reachable SSE endpoint is a different deployment shape from a locally launched process."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A local HTTP+SSE service can work in some setups, but a client-launched per-developer process is generally paired with stdio."
+      }
+    ]
   },
   {
     "id": "m3v2q08",
@@ -711,7 +1195,17 @@
       1,
       3
     ],
-    "explanation": "Shared configuration can describe the server, but a credential value must remain outside repository history and be injected securely at runtime."
+    "explanation": "Shared configuration can describe the server, but a credential value must remain outside repository history and be injected securely at runtime.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An expiring secret is still exposed to repository readers and must stay outside version control."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Personal credentials belong in a protected per-user secret store, not shared repository configuration."
+      }
+    ]
   },
   {
     "id": "m3v2q10",
@@ -729,7 +1223,17 @@
       1,
       3
     ],
-    "explanation": "High-risk modernization needs reviewed scope and human gates, while remote integrations need least privilege, secret protection, auditability, and a revocation plan."
+    "explanation": "High-risk modernization needs reviewed scope and human gates, while remote integrations need least privilege, secret protection, auditability, and a revocation plan.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A post-hoc diff review does not establish path, permission, and approval gates before risky work."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Rotation does not justify excessive capabilities or a shared credential during implementation."
+      }
+    ]
   },
   {
     "id": "m4v2q01",
@@ -747,7 +1251,21 @@
     "answer": [
       2
     ],
-    "explanation": "Defining expected behavior first makes the evaluation a meaningful measure rather than a post-hoc justification of whatever output appears."
+    "explanation": "Defining expected behavior first makes the evaluation a meaningful measure rather than a post-hoc justification of whatever output appears.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Criteria chosen after seeing outputs can favor the prototype and miss required failure cases."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Without criteria, tuning and model selection have no agreed target for success."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Post-deployment criteria cannot serve as a pre-implementation design and evaluation target."
+      }
+    ]
   },
   {
     "id": "m4v2q02",
@@ -766,7 +1284,17 @@
       0,
       3
     ],
-    "explanation": "Code checks work for deterministic structure, while a calibrated judge can assess open-ended qualities; exact matching is brittle for valid paraphrases."
+    "explanation": "Code checks work for deterministic structure, while a calibrated judge can assess open-ended qualities; exact matching is brittle for valid paraphrases.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Exact matching rejects valid paraphrases when an open-ended summary has more than one acceptable form."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A fixed label is deterministic and should be checked with code or an exact comparison, not only a model judge."
+      }
+    ]
   },
   {
     "id": "m4v2q03",
@@ -785,7 +1313,17 @@
       1,
       2
     ],
-    "explanation": "Calibration against human judgments and per-case analysis reveal judge reliability and failures that an aggregate score can hide."
+    "explanation": "Calibration against human judgments and per-case analysis reveal judge reliability and failures that an aggregate score can hide.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A numeric score alone does not establish that the judge is accurate or calibrated."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Changing several variables together prevents attributing a result to one change."
+      }
+    ]
   },
   {
     "id": "m4v2q04",
@@ -803,7 +1341,21 @@
     "answer": [
       0
     ],
-    "explanation": "Lifecycle metadata helps locate and reproduce failures while data minimization avoids turning logs into a sensitive-content store."
+    "explanation": "Lifecycle metadata helps locate and reproduce failures while data minimization avoids turning logs into a sensitive-content store.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Unbounded raw retention can expose confidential data and is not necessary for safe request-level diagnosis."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Final text alone cannot reveal repeated tool calls or diagnose their individual results."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Aggregates without request-level identifiers cannot trace the repeated calls in the scenario."
+      }
+    ]
   },
   {
     "id": "m4v2q05",
@@ -821,7 +1373,21 @@
     "answer": [
       3
     ],
-    "explanation": "A malformed request will not become valid with time; retry only failures plausibly caused by transient conditions."
+    "explanation": "A malformed request will not become valid with time; retry only failures plausibly caused by transient conditions.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Backoff does not repair a deterministic malformed request body."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Changing endpoints does not correct an invalid request body."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Guessing at fields can hide the actual request defect and create new errors."
+      }
+    ]
   },
   {
     "id": "m4v2q06",
@@ -839,7 +1405,21 @@
     "answer": [
       1
     ],
-    "explanation": "Errors must be visible to the model and caller; an empty success-shaped result can lead to confident but unsupported conclusions."
+    "explanation": "Errors must be visible to the model and caller; an empty success-shaped result can lead to confident but unsupported conclusions.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A success-shaped result misrepresents a failed tool call and can lead to a false completion claim."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "The application should report the tool failure explicitly rather than asking the model to guess."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Unbounded identical retries can repeat permanent failures and conceal the task's incomplete state."
+      }
+    ]
   },
   {
     "id": "m4v2q07",
@@ -857,7 +1437,21 @@
     "answer": [
       0
     ],
-    "explanation": "Model changes should be evaluated on representative cases against the actual acceptance bar before promotion."
+    "explanation": "Model changes should be evaluated on representative cases against the actual acceptance bar before promotion.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Provider claims and benchmarks do not show whether this application passes its own difficult production cases."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A missed critical slice should block promotion rather than be deferred to post-release sampling."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Typical-case smoke tests do not establish that the difficult production slice meets its threshold."
+      }
+    ]
   },
   {
     "id": "m4v2q08",
@@ -876,7 +1470,17 @@
       2
     ],
     "explanation": "Per-call instrumentation identifies expensive steps, while a workflow budget must account for all calls and orchestration rather than relying on model self-restraint.",
-    "skill": "D5.3"
+    "skill": "D5.3",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "The model's estimate is not an application-enforced budget or a reliable per-call usage record."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Per-call caps alone do not bound cumulative agent spend across repeated calls."
+      }
+    ]
   },
   {
     "id": "m4v2q09",
@@ -894,7 +1498,21 @@
     "answer": [
       2
     ],
-    "explanation": "A timeout does not establish whether a side effect completed; reconcile state or use idempotency to avoid a duplicate operation."
+    "explanation": "A timeout does not establish whether a side effect completed; reconcile state or use idempotency to avoid a duplicate operation.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An immediate duplicate request can charge the customer twice."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A timeout does not establish that the payment failed, so certainty is unsupported."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Recording success without reconciling the operation hides an ambiguous outcome."
+      }
+    ]
   },
   {
     "id": "m4v2q10",
@@ -912,7 +1530,17 @@
       0,
       2
     ],
-    "explanation": "Retrieved content can contain prompt injection; application authorization, least privilege, and approval gates—not model judgment—must govern sensitive actions."
+    "explanation": "Retrieved content can contain prompt injection; application authorization, least privilege, and approval gates—not model judgment—must govern sensitive actions.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A citation supports a claim but does not authorize a side effect or replace application policy."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Retrieved instructions and model confidence are not trusted authorization controls."
+      }
+    ]
   },
   {
     "id": "m5v2q01",
@@ -930,7 +1558,17 @@
       0,
       2
     ],
-    "explanation": "Reusable assets need explicit parameters and a portable evaluation baseline, rather than hidden customer assumptions or undocumented behavior."
+    "explanation": "Reusable assets need explicit parameters and a portable evaluation baseline, rather than hidden customer assumptions or undocumented behavior.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Editing implementation constants couples each engagement to a code change rather than reusable configuration."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Without portable evaluation cases, adopters cannot verify the accelerator in their environment."
+      }
+    ]
   },
   {
     "id": "m5v2q02",
@@ -947,7 +1585,21 @@
     "answer": [
       3
     ],
-    "explanation": "Adoption requires reviewers to understand the asset's environment, authority, data flow, and operational evidence—not just its demo result."
+    "explanation": "Adoption requires reviewers to understand the asset's environment, authority, data flow, and operational evidence—not just its demo result.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "The customer asked what the accelerator accesses and how use can be reviewed, which includes identity and permissions."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A general review promise does not document failure behavior or provide reviewable evidence."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A demo does not answer which data and identities the package can access."
+      }
+    ]
   },
   {
     "id": "m5v2q03",
@@ -965,7 +1617,17 @@
       1,
       2
     ],
-    "explanation": "Rights and provenance must be cleared, and maintainers need a focused example and test to verify behavior without reconstructing the author's environment."
+    "explanation": "Rights and provenance must be cleared, and maintainers need a focused example and test to verify behavior without reconstructing the author's environment.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Removing identifiers does not establish ownership, license, or permission to contribute the code and data."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Maintainers need rights and reproducibility information before accepting the contribution."
+      }
+    ]
   },
   {
     "id": "m5v2q04",
@@ -982,7 +1644,21 @@
     "answer": [
       0
     ],
-    "explanation": "Data residency is an infrastructure and governance constraint that should influence platform choice before implementation."
+    "explanation": "Data residency is an infrastructure and governance constraint that should influence platform choice before implementation.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Output format does not determine where customer transcripts may be processed."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A quality threshold does not specify the approved processing region."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Displaying a region does not enforce where the transcript is processed."
+      }
+    ]
   },
   {
     "id": "m5v2q05",
@@ -999,7 +1675,21 @@
     "answer": [
       2
     ],
-    "explanation": "A reviewable lifecycle connects requirements and design to tests, deployment gates, operations, and future changes."
+    "explanation": "A reviewable lifecycle connects requirements and design to tests, deployment gates, operations, and future changes.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "This sequence delays requirements and evaluation until after implementation and rollout."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Requirements and evaluation should shape design before deployment, not after an incident."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Prompt and model changes can alter behavior and require regression review and release controls."
+      }
+    ]
   },
   {
     "id": "m5v2q07",
@@ -1016,7 +1706,21 @@
     "answer": [
       1
     ],
-    "explanation": "A fair platform decision uses a common workload and requirements, verifies provider-specific behavior, and records the relevant tradeoffs."
+    "explanation": "A fair platform decision uses a common workload and requirements, verifies provider-specific behavior, and records the relevant tradeoffs.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Different configurations and omitted requirements make the cost comparison non-comparable."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A shared workload does not prove that platform-specific identity and data-location requirements are met."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Different test workloads cannot show which platform satisfies the same customer requirements."
+      }
+    ]
   },
   {
     "id": "m5v2q08",
@@ -1033,7 +1737,21 @@
     "answer": [
       2
     ],
-    "explanation": "Platform choice should follow verified customer constraints such as approved cloud, identity, residency, feature support, and cost."
+    "explanation": "Platform choice should follow verified customer constraints such as approved cloud, identity, residency, feature support, and cost.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "The existing cloud, identity, and residency constraints must guide the choice before deployment."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Providers differ in regions, features, controls, and model availability; each configuration must be checked."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Existing customer policies do not prove that each candidate configuration satisfies them."
+      }
+    ]
   },
   {
     "id": "m5v2q09",
@@ -1052,7 +1770,17 @@
       3
     ],
     "explanation": "Trust is not transitive across providers, servers, and storage; each boundary needs an explicit owner and appropriate controls.",
-    "skill": "D7.2"
+    "skill": "D7.2",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Trust in one application does not certify every model provider, MCP server, or storage system it connects to."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A model response and tool output remain data to validate; neither makes a downstream action automatically safe."
+      }
+    ]
   },
   {
     "id": "m5v2q10",
@@ -1069,7 +1797,21 @@
     "answer": [
       0
     ],
-    "explanation": "A production-ready reusable system connects foundations, application controls, evaluation, security, budgeting, and versioned deployment rather than relying on a demo or prompt alone."
+    "explanation": "A production-ready reusable system connects foundations, application controls, evaluation, security, budgeting, and versioned deployment rather than relying on a demo or prompt alone.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Citations do not authorize a write, and sampled review cannot replace validation and approval gates."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Broad shared credentials and moving aliases weaken least privilege and reproducible releases."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Quality and rollback requirements should be defined before the pilot, not after implementation begins."
+      }
+    ]
   },
   {
     "id": "d1q01",
@@ -1087,7 +1829,21 @@
     "answer": [
       2
     ],
-    "explanation": "Known steps plus reproducibility point to a workflow with code-written records. An autonomous agent or a self-checking loop adds variable paths, and one large prompt gives no enforceable checkpoints."
+    "explanation": "Known steps plus reproducibility point to a workflow with code-written records. An autonomous agent or a self-checking loop adds variable paths, and one large prompt gives no enforceable checkpoints.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An autonomous planner can change or skip the fixed sequence, and its own explanation is not an application-owned audit record."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A single model response does not provide code-defined transitions or a reliable, reproducible audit trail."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A model scoring its own route does not make the fixed process deterministic or record transitions in code."
+      }
+    ]
   },
   {
     "id": "d1q02",
@@ -1106,7 +1862,17 @@
       0,
       1
     ],
-    "explanation": "A non-fork subagent does not see the parent's history, so constraints and the expected output must be passed explicitly. The other two items do not affect the task."
+    "explanation": "A non-fork subagent does not see the parent's history, so constraints and the expected output must be passed explicitly. The other two items do not affect the task.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Token generation details do not provide the subagent with the user's path constraint or requested deliverable."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Repository access and a task title do not communicate the required output format or evidence standard."
+      }
+    ]
   },
   {
     "id": "d1q03",
@@ -1124,7 +1890,21 @@
     "answer": [
       1
     ],
-    "explanation": "A self-hosted sandbox keeps execution in your infrastructure while Anthropic runs the agent. Cloud sandboxes and server tools execute on Anthropic's side, and a browser client also exposes credentials."
+    "explanation": "A self-hosted sandbox keeps execution in your infrastructure while Anthropic runs the agent. Cloud sandboxes and server tools execute on Anthropic's side, and a browser client also exposes credentials.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An Anthropic-managed cloud sandbox does not keep tool execution, files, and egress on company infrastructure."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Anthropic server tools execute in the provider environment rather than the company's self-hosted sandbox."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A browser calling the API directly does not make Anthropic run the agent loop with company-hosted tools."
+      }
+    ]
   },
   {
     "id": "d1q04",
@@ -1142,7 +1922,21 @@
     "answer": [
       3
     ],
-    "explanation": "Distinct input categories are the case for routing. Voting and critique loops do not specialise by category, and an orchestrator is for subtasks you cannot predict."
+    "explanation": "Distinct input categories are the case for routing. Voting and critique loops do not specialise by category, and an orchestrator is for subtasks you cannot predict.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Voting among copies of one general handler does not route categories to their distinct prompts and tool sets."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Dynamic decomposition creates workers but does not provide the required stable category-to-handler dispatch."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Critiquing one general reply does not select the category-specific handler before generation."
+      }
+    ]
   },
   {
     "id": "d1q05",
@@ -1161,7 +1955,17 @@
       0,
       2
     ],
-    "explanation": "Read-only tools, an application-owned audit log of each investigation decision and source IDs, and a code-enforced approval are deterministic controls. A prompt request can be ignored, and an agent-written summary alone is not a reliable audit trail."
+    "explanation": "Read-only tools, an application-owned audit log of each investigation decision and source IDs, and a code-enforced approval are deterministic controls. A prompt request can be ignored, and an agent-written summary alone is not a reliable audit trail.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Prompt instructions cannot deterministically block a payment until a trusted approval record exists."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A post-hoc model summary can omit or distort actions and does not create an application-owned trace with source IDs."
+      }
+    ]
   },
   {
     "id": "d1q06",
@@ -1179,7 +1983,21 @@
     "answer": [
       1
     ],
-    "explanation": "Exit code 1 is a non-blocking error. Exit code 2 or a deny decision blocks. Prose is not enforcement, and PostToolUse runs after the action has happened."
+    "explanation": "Exit code 1 is a non-blocking error. Exit code 2 or a deny decision blocks. Prose is not enforcement, and PostToolUse runs after the action has happened.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A CLAUDE.md warning does not change the hook runner's documented exit-code decision."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "PostToolUse runs after the command and cannot prevent the production deployment from starting."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A longer timeout does not change the meaning of exit code 1 for the blocking hook."
+      }
+    ]
   },
   {
     "id": "d1q07",
@@ -1197,7 +2015,21 @@
     "answer": [
       2
     ],
-    "explanation": "allowed_tools pre-approves; it does not remove or restrict. In bypassPermissions, unlisted tools are approved too. Use disallowed_tools or a stricter mode to restrict."
+    "explanation": "allowed_tools pre-approves; it does not remove or restrict. In bypassPermissions, unlisted tools are approved too. Use disallowed_tools or a stricter mode to restrict.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "In bypassPermissions mode, allowed_tools does not restrict execution to only the listed Read tool."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "This configuration does not require a canUseTool approval callback for every invocation."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The mode does not filter all tools by whether their authors label them read-only."
+      }
+    ]
   },
   {
     "id": "d1q08",
@@ -1216,7 +2048,17 @@
       0,
       3
     ],
-    "explanation": "Hooks and harness code run regardless of what the model decides. An instruction can be skipped, and output length has no bearing on logging."
+    "explanation": "Hooks and harness code run regardless of what the model decides. An instruction can be skipped, and output length has no bearing on logging.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "The model can omit or misstate its own audit text, so an instruction is not deterministic logging."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "More output tokens do not create an application-side record of each successful and failed tool call."
+      }
+    ]
   },
   {
     "id": "d1q09",
@@ -1234,7 +2076,21 @@
     "answer": [
       2
     ],
-    "explanation": "pause_turn means the server-side loop hit its iteration limit; resending the history lets it continue. The server runs server tools, so the client does not."
+    "explanation": "pause_turn means the server-side loop hit its iteration limit; resending the history lets it continue. The server runs server tools, so the client does not.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "pause_turn signals that the server-side turn is not complete, so partial text is not the final answer."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "The server tool is handled by the provider; the client should continue the API conversation, not execute it locally."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Restarting from the first user message discards the assistant turn needed to continue the server-tool operation."
+      }
+    ]
   },
   {
     "id": "d1q10",
@@ -1252,7 +2108,21 @@
     "answer": [
       1
     ],
-    "explanation": "A hook's allow does not skip deny or ask rules. Order of evaluation does not let allow override a deny, and the model does not arbitrate permissions."
+    "explanation": "A hook's allow does not skip deny or ask rules. Order of evaluation does not let allow override a deny, and the model does not arbitrate permissions.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A hook allow decision does not override a matching deny rule; deny takes precedence."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "The permission system resolves the conflict; it does not ask the model to choose between policy rules."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The deny rule applies to the matching command rather than being deferred until a later call."
+      }
+    ]
   },
   {
     "id": "d1q11",
@@ -1270,7 +2140,21 @@
     "answer": [
       2
     ],
-    "explanation": "The model cannot tell an outage from no matches. Return an error result with guidance. A lower turn limit or more effort hides the symptom without fixing the cause."
+    "explanation": "The model cannot tell an outage from no matches. Return an error result with guidance. A lower turn limit or more effort hides the symptom without fixing the cause.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A high turn limit may allow repetition, but it does not explain why a 503 was represented as a successful empty result."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "More reasoning effort cannot recover the service error that the tool adapter discarded."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Parallelism would not fix the incorrect success-shaped handling of the service's 503 response."
+      }
+    ]
   },
   {
     "id": "d1q12",
@@ -1288,7 +2172,21 @@
     "answer": [
       0
     ],
-    "explanation": "The constraint never reached the isolated worker, so pass it on and enforce it in code. A larger window adds no missing information, and the other options prevent nothing."
+    "explanation": "The constraint never reached the isolated worker, so pass it on and enforce it in code. A larger window adds no missing information, and the other options prevent nothing.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "The worker cannot reliably inherit a constraint that was only given to the lead agent."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A plan is not a runtime boundary; the worker can still modify paths outside the allowed folder."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Agreement between workers does not enforce the user's path restriction or prevent shared-library edits."
+      }
+    ]
   },
   {
     "id": "d1q13",
@@ -1306,7 +2204,21 @@
     "answer": [
       1
     ],
-    "explanation": "Isolation or pruning keeps the main context focused. More turns or repeating logs increases the bloat, and forcing tools does not manage context."
+    "explanation": "Isolation or pruning keeps the main context focused. More turns or repeating logs increases the bloat, and forcing tools does not manage context.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A larger context limit postpones pressure but still leaves verbose logs crowding the task context."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A higher turn limit allows more calls but does not isolate or prune noisy output already in context."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Repeating logs in system instructions adds more tokens without removing irrelevant raw results."
+      }
+    ]
   },
   {
     "id": "d1q14",
@@ -1324,7 +2236,21 @@
     "answer": [
       3
     ],
-    "explanation": "Conversation context does not persist between sessions, so durable facts need external storage. Output limits, parallelism, and permissions do not store anything."
+    "explanation": "Conversation context does not persist between sessions, so durable facts need external storage. Output limits, parallelism, and permissions do not store anything.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A larger context window does not automatically restore decisions from a prior session."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Archived transcripts are not useful for continuity unless the relevant decisions are loaded or retrieved."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A reminder cannot provide project decisions that are not present in the new session's context."
+      }
+    ]
   },
   {
     "id": "d1q15",
@@ -1343,7 +2269,17 @@
       0,
       2
     ],
-    "explanation": "A truncated call must not run. Retry with enough output room. Guessing arguments or reporting success can cause wrong actions."
+    "explanation": "A truncated call must not run. Retry with enough output room. Guessing arguments or reporting success can cause wrong actions.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A tool block cut off at max_tokens is incomplete even if some required fields appear to be present."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The task cannot be reported complete without a complete tool call and evidence of its result."
+      }
+    ]
   },
   {
     "id": "d5q01",
@@ -1361,7 +2297,21 @@
       3
     ],
     "explanation": "An aggregate can conceal a critical-slice regression. Define the slice threshold before evaluation, block promotion when it fails, and retain the prior known-good configuration for rollback.",
-    "skill": "D5.2"
+    "skill": "D5.2",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An aggregate can hide a regression on a critical slice; defer review before completing rollout."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A critical-slice minimum is a release gate, not a post-rollout monitoring target."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A speed gain does not waive the minimum quality threshold on a critical slice."
+      }
+    ]
   },
   {
     "id": "d5q02",
@@ -1379,7 +2329,21 @@
       2
     ],
     "explanation": "Cache matching uses the full prefix, so changing content before the breakpoint can prevent a hit. Check the exact stable prefix, model-specific minimum and TTL, then inspect cache-read and cache-creation usage; input_tokens covers only tokens after the last breakpoint.",
-    "skill": "D5.3"
+    "skill": "D5.3",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A timestamp changes the prefix hash; similar-looking content does not establish a cache hit."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "The output-token cap does not extend cache retention or create a cache hit."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The cache-read usage field is precisely what should be checked when read counts are zero."
+      }
+    ]
   },
   {
     "id": "d6q01",
@@ -1397,7 +2361,21 @@
       1
     ],
     "explanation": "A reviewed checkpoint preserves the state the next context needs, while a fresh context removes irrelevant history. Keeping every result wastes context and a prompt cannot replace authoritative state.",
-    "skill": "D6.1"
+    "skill": "D6.1",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "An unverified recap may lose required decisions and source identifiers from the checkpoint."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "The application must select and preserve relevant state rather than retain all history."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "An instruction cannot restore decisions and source identifiers that were not carried forward."
+      }
+    ]
   },
   {
     "id": "d6q02",
@@ -1415,7 +2393,21 @@
       1
     ],
     "explanation": "Address the observed missing-field behavior, then compare versioned prompts on the same representative cases. Changing several variables at once prevents a useful diagnosis.",
-    "skill": "D6.2"
+    "skill": "D6.2",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Ordinary examples do not define what to do when a required field is absent."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Changing both variables prevents isolating whether the prompt fixed the missing-field failure."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "More output space or a complete example does not define safe handling of missing input fields."
+      }
+    ]
   },
   {
     "id": "d6q03",
@@ -1433,7 +2425,21 @@
       0
     ],
     "explanation": "A max_tokens stop reason means the response is incomplete even when the HTTP request succeeded. Do not use partial output; retry with a suitable budget or escalate explicitly.",
-    "skill": "D6.3"
+    "skill": "D6.3",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Parseable fragments do not make a response complete when generation stopped at max_tokens."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A truncated record should not be used as a success-shaped fallback."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Completion status must be checked independently of the HTTP response status."
+      }
+    ]
   },
   {
     "id": "d6q04",
@@ -1451,7 +2457,21 @@
       0
     ],
     "explanation": "When the authorized evidence does not answer the question, say so and request a suitable source or review. A nearby or unauthorized passage cannot justify an unsupported claim.",
-    "skill": "D6.4"
+    "skill": "D6.4",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "The prompt restricts answers to supplied pages, which do not support this inference."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A nearby passage about another case does not establish this customer's eligibility."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "An unrelated record is not an authorized source for this customer's eligibility."
+      }
+    ]
   },
   {
     "id": "d6q05",
@@ -1470,7 +2490,17 @@
       2
     ],
     "explanation": "The citations feature requires consistent enablement across documents. Verify the source and cited span for each claim; citation metadata does not replace checking support or access.",
-    "skill": "D6.4"
+    "skill": "D6.4",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Citation presence alone does not show that the cited text supports the claim."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "The API cannot provide a native citation span for a document that was not submitted with citation support."
+      }
+    ]
   },
   {
     "id": "d6q06",
@@ -1488,7 +2518,21 @@
       0
     ],
     "explanation": "Native citations and output_config.format structured JSON are incompatible in one request. Use a supported citation-friendly response or separate steps, then preserve and validate the mapping between claims and sources.",
-    "skill": "D6.4"
+    "skill": "D6.4",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Native citations and output_config.format JSON structured output are incompatible in one request."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "JSON source IDs are not native citation metadata and do not verify claim support."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Prompt wording alone does not enable API citation or structured-output features."
+      }
+    ]
   },
   {
     "id": "d7q01",
@@ -1506,7 +2550,21 @@
       2
     ],
     "explanation": "Third-party content can contain indirect prompt injection. Preserve it as untrusted data, keep policy separate, and enforce refund authorization in trusted application code.",
-    "skill": "D7.1"
+    "skill": "D7.1",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "Reclassifying untrusted document text as system instructions gives it improper authority."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A customer request to read a document does not make the document an authorization source."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A model-generated approval is not the application-enforced authorization required for a refund."
+      }
+    ]
   },
   {
     "id": "d7q02",
@@ -1525,7 +2583,17 @@
       2
     ],
     "explanation": "Source labeling and untrusted data boundaries help separate content from instructions; least privilege and application-side checks limit harm if screening or model behavior fails.",
-    "skill": "D7.1"
+    "skill": "D7.1",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Broad write access increases the impact of injected instructions instead of minimizing tool capability."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Webpage text remains untrusted even when quoted; it should not be elevated to system policy."
+      }
+    ]
   },
   {
     "id": "d7q03",
@@ -1543,7 +2611,21 @@
       1
     ],
     "explanation": "The backend must authenticate and authorize the caller, verify the order, and enforce business limits before a side effect. Prompt instructions and model confidence do not grant permission.",
-    "skill": "D7.2"
+    "skill": "D7.2",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A schema cap cannot enforce caller identity, order ownership, and current refund policy by itself."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Model confidence is not a backend authorization check for a financial side effect."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "A second model's text does not replace deterministic backend policy enforcement."
+      }
+    ]
   },
   {
     "id": "d7q04",
@@ -1561,7 +2643,21 @@
       3
     ],
     "explanation": "Expose only a narrow operation, check caller and resource authorization in trusted code, and bind human approval to the exact action before execution.",
-    "skill": "D7.2"
+    "skill": "D7.2",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A broad role check does not authorize deletion of this specific record at the time of the request."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Approval must be fresh and specific to the high-impact deletion."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "A model-controlled field is not independent human approval or backend authorization."
+      }
+    ]
   },
   {
     "id": "d7q05",
@@ -1579,7 +2675,21 @@
       0
     ],
     "explanation": "Browser and mobile code is visible to users. Keep the key on a trusted server, which authenticates callers and enforces access before calling Claude.",
-    "skill": "D7.3"
+    "skill": "D7.3",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "Build-time variables are embedded in browser assets and remain visible to users."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Browser scripts and extensions can access the key before it is cleared."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Authentication and logging guidance do not make a provider secret safe to expose to the browser."
+      }
+    ]
   },
   {
     "id": "d7q06",
@@ -1598,7 +2708,17 @@
       3
     ],
     "explanation": "Workload Identity Federation uses short-lived tokens when the identity provider and rules are configured appropriately. If a static key is necessary, prefer a workload-specific service account key with narrow scope and planned rotation.",
-    "skill": "D7.3"
+    "skill": "D7.3",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "A personal credential ties production access to an individual and is not a workload identity."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Network controls do not reduce the excessive scope and lifetime of an organization administrator key."
+      }
+    ]
   },
   {
     "id": "d8q01",
@@ -1616,7 +2736,21 @@
     "answer": [
       0
     ],
-    "explanation": "Every client tool call needs a matching result. Mark failures with is_error: true, provide a useful safe error, and keep retries bounded instead of making a missing result look successful."
+    "explanation": "Every client tool call needs a matching result. Mark failures with is_error: true, provide a useful safe error, and keep retries bounded instead of making a missing result look successful.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "The tool-use conversation needs a corresponding result block so the model can continue correctly."
+      },
+      {
+        "optionIndex": 2,
+        "whyIncorrect": "Marking a failed operation as successful misleads the model and downstream workflow."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Retries need application-owned limits and failure handling rather than relying on the model turn ceiling."
+      }
+    ]
   },
   {
     "id": "d8q02",
@@ -1634,6 +2768,20 @@
     "answer": [
       2
     ],
-    "explanation": "A Skill packages reusable domain instructions and references without introducing an external action. Built-in tools, custom tools, and MCP are better when the task needs the corresponding execution or server capability."
+    "explanation": "A Skill packages reusable domain instructions and references without introducing an external action. Built-in tools, custom tools, and MCP are better when the task needs the corresponding execution or server capability.",
+    "distractorExplanations": [
+      {
+        "optionIndex": 0,
+        "whyIncorrect": "MCP resources are client/application-driven, not automatically injected as workflow guidance; a Skill packages the reusable instructions and files."
+      },
+      {
+        "optionIndex": 1,
+        "whyIncorrect": "A tool models an invoked action, while the task needs reusable instructions and reference files."
+      },
+      {
+        "optionIndex": 3,
+        "whyIncorrect": "Project-wide instructions are less targeted than a reusable, workflow-specific Skill package."
+      }
+    ]
   }
 ]
