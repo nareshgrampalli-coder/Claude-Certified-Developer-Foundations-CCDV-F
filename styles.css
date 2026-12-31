@@ -29,7 +29,7 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.7rem, 6.
 .hero h1 span { display: inline; }
 h2 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; margin-bottom: .6rem; }
 h3 { line-height: 1.25; }
-.lede { color: var(--muted); font-size: 1.18rem; max-width: 680px; }
+.lede { color: var(--muted); font-size: 1.18rem; }
 .hero-actions, .controls { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.6rem 0; }
 .button { border: 1px solid var(--line); border-radius: 5px; cursor: pointer; display: inline-block; font: inherit; font-size: .92rem; font-weight: 700; padding: .7rem 1rem; text-decoration: none; }
 .primary { background: var(--accent); border-color: var(--accent); color: white; }
