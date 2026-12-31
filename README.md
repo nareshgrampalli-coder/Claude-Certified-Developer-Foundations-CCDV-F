@@ -84,6 +84,8 @@ Open `http://localhost:8000/`. Opening the HTML files directly with `file://` pr
 
 The question bank has at least ten questions for each of the five modules, plus exam-domain tags on released domains (90 questions in total). Domains 1–8 have 18, 15, 7, 7, 8, 10, 7, and 7 tagged questions. Module and domain practice support focused sessions; course-wide practice samples all modules; the cumulative mock now follows the 70-question exam-domain blueprint because every domain meets its minimum. Sessions are untimed. Multiple-response answers are correct only when the exact answer set is selected. Scores are for independent study and do not represent an official exam result.
 
+Each question's `module` and `topic` map it to teaching in that module. Its optional exam-domain `skill` is a separate cross-reference and may point to a different domain.
+
 The Domain 8 MCP lab is separate from the static site and requires Python 3.11+ plus the `mcp` SDK. See [the lab instructions](labs/domain-08-mcp/README.md).
 
 Saved question order, draft selections, and submitted answers are stored in this browser's local storage under `claude-developer-course-session-v1`; they are not sent to a server. Pause and resume work on the same browser/device. Clearing browser site data also deletes saved progress.
@@ -108,7 +110,7 @@ With Node.js installed, run the dependency-free regression tests:
 node --test
 ```
 
-The tests cover question-bank structure and distribution, answer validation, shuffling, session persistence and scoring, Markdown rendering, the Domain 6 fallback parser, and provisional skill-to-lesson and question references. See the [application guide](docs/project/application-guide.md) for the current test scope and release checks.
+The tests cover question-bank structure and distribution, answer validation, shuffling, session persistence and scoring, Markdown rendering, the Domain 6 fallback parser, provisional skill-to-lesson references, and module lesson coverage for the course-integration questions and audited topic headings. See the [application guide](docs/project/application-guide.md) for the current test scope and release checks.
 
 ## GitHub Pages
 

@@ -33,6 +33,8 @@ You receive pass or fail, a scaled score, and the percentage correct in each dom
 
 All eight exam-domain guides are now available. Use the five course modules for broader technical background and implementation practice.
 
+The question bank's `module` and `topic` fields map practice items to their taught course module. An optional `skill` tag maps an item to an exam-domain objective; it may differ from the module number and does not indicate missing module instruction.
+
 ## How to answer scenario questions
 
 1. Find the constraint that decides the answer: audit, cost, latency, safety, or data location.

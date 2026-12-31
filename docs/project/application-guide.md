@@ -59,6 +59,8 @@ Candidates can use the modules as a progressive learning sequence or use the exa
 
 The runtime bank has 90 unique questions as of this milestone. Each runtime item uses an ID, module number, topic, response type, prompt, four options, answer-index array, explanation for the correct answer, and a `distractorExplanations` entry for every incorrect option; a local exam-skill tag may also be present. After submission, the practice interface shows the correct answer explanation and each incorrect option's rationale. The QA snapshot adds review metadata and source/mapping notes. Keep the runtime and QA distractor explanations synchronized; the regression suite checks that relationship.
 
+The question's `module` and `topic` fields are a lesson-coverage contract: the topic must be taught in the assigned module. An optional local `skill` tag is an exam-domain cross-reference, not the module assignment; a cross-domain tag does not mean the topic belongs in a different module.
+
 Do not treat the QA snapshot's draft metadata as independent proof that an answer, rationale, or objective mapping is correct. The independent review gaps in `HANDOFF.md` remain open.
 
 ## Application architecture
@@ -77,7 +79,7 @@ Do not treat the QA snapshot's draft metadata as independent proof that an answe
 
 The course reader supports headings, paragraphs, inline emphasis/code and links, lists, fenced code, Mermaid diagrams, blockquotes, tables, and the answer-key `<details>/<summary>` pattern used by the lessons. It is a small project-specific renderer, not a complete CommonMark implementation. Mermaid rendering uses a version-pinned CDN script with strict security settings; if that script is unavailable, the fenced diagram source remains visible and can be expanded separately. Keep lesson formatting within the syntax covered by `tests/course_markdown.test.js`.
 
-When adding or renaming content, update the applicable module/domain navigation in `docs/assets/js/course_app.js`, the home-page module metadata in `app.js` if needed, lesson indexes, and research mappings. Keep links and route names consistent; run the tests after edits.
+When adding or renaming content, first verify each affected question's `module` and `topic` against the actual lesson for that module; do not count a topic label, a mention in another lesson, or an exam-domain `skill` tag as teaching coverage. Update the applicable module/domain navigation in `docs/assets/js/course_app.js`, the home-page module metadata in `app.js` if needed, lesson indexes, and research mappings. Keep links and route names consistent; run the tests after edits.
 
 ## Privacy and security boundaries
 
@@ -111,7 +113,7 @@ Run the dependency-free regression suite from the repository root:
 node --test
 ```
 
-The tests cover question-bank structure and domain/module minimums, Markdown rendering, assessment selection/scoring/session behavior, and the Domain 6 fallback parser. At the documentation milestone review on 2026-12-28, all 28 tests passed. This automated coverage does not replace independent answer review, example execution, browser checks, or an accessibility audit.
+The tests cover question-bank structure and domain/module minimums, module lesson coverage for course-integration questions and audited topic headings, Markdown rendering, assessment selection/scoring/session behavior, and the Domain 6 fallback parser. At the documentation milestone review on 2026-12-28, all 28 tests passed. This automated coverage does not replace independent answer review, example execution, browser checks, or an accessibility audit.
 
 Before a content or app release:
 

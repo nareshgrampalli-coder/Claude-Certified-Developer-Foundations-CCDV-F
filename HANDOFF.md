@@ -1,4 +1,4 @@
-# Session handoff (saved 2026-12-25)
+# Session handoff (updated 2026-12-31)
 
 To resume in another VS Code instance or device: clone or pull the repository, open it, and tell the assistant:
 
@@ -61,7 +61,7 @@ Lesson files are in `docs/content/developer_course/`.
 - The 2026-12-31 practice update displays each incorrect option's rationale alongside the correct-answer explanation. Automated checks require per-option coverage and QA-snapshot synchronization, and a Module 1 browser smoke test confirmed the display; this does not independently validate the rationale content, which remains in scope for the review above.
 - [ ] Complete the 24 skill-specific reviews recorded in `research/syllabus.json` under `objective_traceability.skills[].remaining_work`. Local IDs and illustrative question mappings are provisional, not independent evidence of coverage.
 - [ ] Review and execute remaining non-Office examples and labs. The D6 fallback parser/tests and D8 MCP stdio lab were checked previously; most guide examples remain unexecuted. The D3 plugin-packaging lab was not run because the Claude Code CLI is unavailable in this environment; no installation was attempted.
-- [ ] Recheck Modules 1–4 against the current fact notes; this has not been done.
+- [ ] Recheck Modules 1–4 against the current fact notes for volatile claims; the 2026-12-31 module-topic audit checked lesson coverage, not technical fact freshness.
 - [ ] Map the detailed version 1.0 objectives; they remain unmapped.
 - [ ] Recheck the official certification detail page before relying on guide-specific facts. It was last recorded as linking v1.1 on 2026-12-25, while the separate certification listing's static HTML still links v1.0.
 - [ ] Recheck volatile technical facts before implementation, especially model availability/pricing/cache rules, Claude Code defaults, product-specific D7 controls, and D8 platform/model compatibility.
@@ -79,6 +79,13 @@ Lesson files are in `docs/content/developer_course/`.
 - The seven D8-tagged question keys and rationales were checked against first-party tool-use, MCP resources/transport/authorization, and Skills documentation; the keyed answers appear supported, but this remains a limited pass. The 2026-12-28 authoring pass revised weak choices in `m3v2q07` and `m3v2q08` in the maintained JSON banks; source/mapping sign-off remains open.
 - A direct retrieval of the official MCP connector page clarified its version table: `mcp-client-2026-11-21` supports pinned tool lists and images; `mcp-client-2026-09-15` supports pinned tool lists; `mcp-client-2025-11-20` supports neither. Send only one MCP connector beta header per request. The page metadata lists platform/model availability as beta, so select a version supported by the actual target platform/model and recheck before implementation; basic examples still use the older `2025-11-20` header.
 - The D5.3 worked prefix-cost arithmetic was independently recalculated: the stated shared-prefix cost is `$0.248`. The model price snapshot remains time-sensitive and still needs a current-source check.
+
+### Module-topic coverage audit (2026-12-31)
+
+- Cross-checked all 90 unique runtime question-bank items by `module` and `topic` against the lesson assigned to each module. Treated the optional `skill` value as a separate exam-domain cross-reference, not proof of module coverage.
+- Module 1's Course Integration section was already present. Added explicit lesson coverage for the previously missing topics and Course Integration practice in Modules 2–5, and added regression checks for all five integration items and audited topic headings.
+- `node --test` passed 31/31; `git diff --check` passed. The lesson/test audit was committed and pushed on `main` as `b884cd6` (`Cross-check course module question coverage`).
+- This verifies topic-to-lesson coverage only. Independent review of answer keys, distractors, source alignment, provisional skill mappings, and volatile facts remains open; the Domain 8 review gate is unchanged.
 
 ### Review gate
 

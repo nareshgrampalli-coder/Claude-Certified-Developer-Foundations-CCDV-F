@@ -12,6 +12,7 @@ Verify the latest publicly available official CCDV-F syllabus and examination re
 - Record source title, URL, publication date if available, verification date, and exactly what each source supports in `research/verified_sources.json`, `research/syllabus.json`, and `HANDOFF.md`.
 - Never infer official requirements. Mark unavailable information `NOT VERIFIED`; if browsing is unavailable, report that limitation.
 - Inventory `docs/course/CCDV-F.docx` read-only and review `docs/content/developer_course/`, reader pages, and the website question bank for accurate, stale, unsupported, duplicate, off-syllabus, and missing material.
+- Separately compare each question's assigned `module` and `topic` with the lesson for that module. Treat its optional exam-domain `skill` tag as a separate mapping, and hand off any topic that is not actually taught in the assigned lesson.
 - Check version-sensitive technical claims against current official documentation.
 - Update `research/syllabus.json` and provide a domain/objective coverage matrix with source sections, classification, remaining gaps, required updates, and verification basis. A brief mention is not full coverage.
 

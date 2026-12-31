@@ -20,6 +20,8 @@ By the end of the course, you should be able to:
 4. [Module 4 — Production Engineering, Evals, and Security](module-04-production-engineering-evals-security.md)
 5. [Module 5 — Accelerators and IP Contribution](module-05-accelerators-ip-contribution.md)
 
+Each module includes a Course Integration exercise. Module practice follows each question's module assignment and taught topic; an exam-domain skill tag is a separate cross-reference and does not imply the topic is missing from that module.
+
 ## Exam preparation
 
 - [Exam guide and revision](exam-preparation.md)
