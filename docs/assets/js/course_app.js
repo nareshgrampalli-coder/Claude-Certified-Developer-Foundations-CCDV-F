@@ -56,6 +56,26 @@
     container.append(link);
   }
 
+  async function renderDiagrams() {
+    const diagrams = content.querySelectorAll("pre.mermaid");
+    if (!diagrams.length) return;
+    if (!window.mermaid) {
+      console.warn("Mermaid is unavailable; displaying diagram source instead.");
+      return;
+    }
+
+    window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral" });
+    for (const diagram of diagrams) {
+      try {
+        await window.mermaid.run({ nodes: [diagram] });
+      } catch (renderError) {
+        console.error("Could not render a course diagram.", renderError);
+        const source = diagram.parentElement.querySelector("details.course-diagram-source");
+        if (source) source.open = true;
+      }
+    }
+  }
+
   async function load() {
     modules.forEach((module, index) => {
       addLink(moduleNavigation, `${index + 1}. ${module[0]}`, `course.html?module=${index + 1}`, moduleNumber === index + 1);
@@ -84,6 +104,7 @@
       const response = await fetch(`../content/developer_course/${fileName}`);
       if (!response.ok) throw new Error(`Course content request failed (${response.status}).`);
       content.innerHTML = CourseMarkdown.render(await response.text(), modulePages);
+      await renderDiagrams();
     } catch (loadError) {
       console.error("Could not load course content.", loadError);
       error.textContent = `Could not load course content. ${loadError.message}`;

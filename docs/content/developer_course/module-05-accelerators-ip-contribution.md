@@ -119,6 +119,20 @@ Version code, prompt/configuration artifacts, and dependencies in ways that let 
 
 Pin model and dependency versions where the platform supports it, version prompts/configuration alongside application code, and retain the prior known-good set. Run the same evaluation against the candidate and baseline, promote gradually, and define rollback thresholds before rollout. Model identifiers, alias behavior, and feature availability differ by provider and change over time; verify them against the platform's current reference.
 
+```mermaid
+flowchart LR
+    R[Requirements and owners] --> A[Package contract and provenance]
+    A --> T[Test candidate against baseline]
+    T --> G{Quality, safety, and operations pass?}
+    G -->|No| X[Reject or revise candidate]
+    X --> T
+    G -->|Yes| C[Canary release]
+    C --> M[Monitor acceptance and operational signals]
+    M --> H{Rollback trigger reached?}
+    H -->|Yes| B[Restore known-good version]
+    H -->|No| P[Promote gradually]
+```
+
 **Exercise:** Propose a release plan for a prompt and model update, including pre-release evaluation, staged rollout, monitoring signals, and rollback triggers.
 
 <details>

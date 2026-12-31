@@ -1,6 +1,6 @@
 # Claude Developer Course Study Lab
 
-An independent five-module study course for developers building production applications with Claude. The course progresses from model foundations through production prompting and agents, Claude Code and MCP integration, production engineering, and reusable deployment practices. The site is static and designed for GitHub Pages; the site itself has no build step or external runtime dependency.
+An independent five-module study course for developers building production applications with Claude. The course progresses from model foundations through production prompting and agents, Claude Code and MCP integration, production engineering, and reusable deployment practices. The site is static and designed for GitHub Pages with no build step. Course diagrams render with a version-pinned Mermaid CDN script; their source remains available in the lesson if the CDN cannot load.
 
 ## Start studying
 

@@ -70,6 +70,24 @@ Start from the earliest evidence, not the most visible symptom:
 
 An integration fault usually has evidence at request construction, transport, permission, tool dispatch, parsing, or application state. A model-behavior fault occurs after a valid request and response boundary, such as a refusal, unsupported answer, lost context, or inconsistent format. The distinction matters: a prompt change will not fix a missing tool definition, and a transport retry will not fix an ambiguous rubric.
 
+```mermaid
+flowchart TD
+    T[Reproduce and inspect the trace] --> Q{Request constructed correctly?}
+    Q -->|No| QR[Fix request, schema, or configuration]
+    Q -->|Yes| N{Transport and response completed?}
+    N -->|No| NR[Apply bounded, cause-specific recovery]
+    N -->|Yes| M{Output or tool result valid?}
+    M -->|No| MR[Fix parsing, tool handling, or validation]
+    M -->|Yes| A{Application state and policy correct?}
+    A -->|No| AR[Fix authorization or state transition]
+    A -->|Yes| B[Assess model behavior against eval cases]
+    QR --> R[Add a regression case]
+    NR --> R
+    MR --> R
+    AR --> R
+    B --> R
+```
+
 ### Keep traces useful and minimal
 
 Use a correlation ID to join the request, tool steps, retries, and final outcome. Depending on the system, capture the model and prompt/config version, timestamps, latency, token usage, stop reason, tool names and outcomes, retry count, safe error metadata, and the final application status. Store only what the diagnosis and retention policy require. Redact credentials and sensitive payloads; do not retain raw prompts or customer records by default.

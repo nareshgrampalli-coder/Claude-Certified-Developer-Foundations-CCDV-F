@@ -17,6 +17,17 @@ By the end, you should be able to:
 
 A Claude-powered application is a system, not just a prompt. Its behavior depends on the selected model, instructions, conversation history, tools, application logic, and the way outputs are validated and presented. Keep those responsibilities distinct when diagnosing a surprising result.
 
+```mermaid
+flowchart LR
+    U[User request] --> A[Application validates input and builds context]
+    A --> M[Model inference generates a response]
+    M --> C{Response complete and valid?}
+    C -->|Yes| P[Application presents the result]
+    C -->|No or incomplete| R[Application handles error or recovery]
+    M -->|Tool request| T[Application authorizes and executes tool]
+    T -->|Tool result| A
+```
+
 ### Working vocabulary
 
 - **Model:** the learned system that generates a continuation from input. **Example:** an application selects a model to draft a response from a customer's question. **How it contributes:** the model's capabilities and limits affect the quality, speed, context capacity, and cost of that response; the application's policy is not part of the model unless it is supplied.

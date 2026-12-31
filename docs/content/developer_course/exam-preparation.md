@@ -41,6 +41,18 @@ All eight exam-domain guides are now available. Use the five course modules for 
 4. Reject options that hide errors, grant broad permissions, or retry a request that cannot succeed.
 5. Select exactly the number of responses asked for, and answer every question.
 
+```mermaid
+flowchart TD
+    Q[Read the complete scenario and response count] --> C[Identify the deciding constraint]
+    C --> B[Locate the failing or risky boundary]
+    B --> R[Choose a cause-specific control or recovery]
+    R --> S{Does the choice satisfy every stated constraint?}
+    S -->|No| X[Reject it and compare remaining options]
+    X --> R
+    S -->|Yes| N[Select exactly the requested number]
+    N --> V[Check for hidden risk, broad access, or false success]
+```
+
 ## Domain 1 revision: Agents and Workflows
 
 | If the question says | Think |

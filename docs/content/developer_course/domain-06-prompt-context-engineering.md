@@ -24,6 +24,20 @@ First decide what must survive. Keep important decisions and source identifiers 
 | Old tool results or thinking blocks are the main source of growth | Evaluate server-side context editing for the specific strategy. | This is a versioned beta; clearing content is not the same as summarizing it. |
 | The next task is unrelated or needs a clean boundary | Start a fresh session with a concise, reviewed handoff. | Only state explicitly included in the handoff will carry forward. |
 
+```mermaid
+flowchart TD
+    S[Context is too large or drifting] --> A[Preserve authoritative decisions and source IDs]
+    A --> T{What must continue?}
+    T -->|Same task; irrelevant history| P[Prune irrelevant turns or results]
+    T -->|Same task; need concise continuity| C[Compact, then verify the checkpoint]
+    T -->|Old tool or thinking blocks dominate| E[Evaluate supported context editing]
+    T -->|Unrelated task| F[Start a fresh session with a reviewed handoff]
+    P --> V[Check required facts, constraints, and open work]
+    C --> V
+    E --> V
+    F --> V
+```
+
 On-demand compaction is distinct from ordinary prompt summarization. The documented beta uses the `compact-2026-09-04` header and a top-level `compaction` parameter. Its response is a signed compaction block: preserve it exactly and put it first in the next request's `messages` in place of the turns it summarizes. Do not treat a returned summary as a replacement for durable application state.
 
 Context editing is a separate beta, enabled with `context-management-2025-06-27`. Its `clear_tool_uses_20250919` strategy can remove older tool results; `clear_thinking_20251015` manages earlier thinking blocks. The API edits the context it sends, while the application can retain its full conversation history. Check current model, platform, beta, and cache behavior before relying on either strategy.

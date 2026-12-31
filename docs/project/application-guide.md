@@ -72,7 +72,7 @@ Do not treat the QA snapshot's draft metadata as independent proof that an answe
 | `docs/content/` | Static course and question-bank source files fetched by the browser |
 | `tests/` | Dependency-free Node.js regression tests |
 
-The course reader supports headings, paragraphs, inline emphasis/code and links, lists, fenced code, blockquotes, tables, and the answer-key `<details>/<summary>` pattern used by the lessons. It is a small project-specific renderer, not a complete CommonMark implementation. Keep lesson formatting within the syntax covered by `tests/course_markdown.test.js`.
+The course reader supports headings, paragraphs, inline emphasis/code and links, lists, fenced code, Mermaid diagrams, blockquotes, tables, and the answer-key `<details>/<summary>` pattern used by the lessons. It is a small project-specific renderer, not a complete CommonMark implementation. Mermaid rendering uses a version-pinned CDN script with strict security settings; if that script is unavailable, the fenced diagram source remains visible and can be expanded separately. Keep lesson formatting within the syntax covered by `tests/course_markdown.test.js`.
 
 When adding or renaming content, update the applicable module/domain navigation in `docs/assets/js/course_app.js`, the home-page module metadata in `app.js` if needed, lesson indexes, and research mappings. Keep links and route names consistent; run the tests after edits.
 

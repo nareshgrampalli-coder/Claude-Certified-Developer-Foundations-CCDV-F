@@ -94,6 +94,20 @@ Help the model distinguish similar tools by describing both when a tool applies 
 
 The model may request a tool call; the application checks that it is permitted, validates the arguments, executes the capability, and returns a result in the expected conversation format. A tool request is not itself proof that the action occurred. Handle tool errors and repeated or invalid requests without silently reporting success.
 
+```mermaid
+flowchart TD
+    M[Model response] --> D{Final answer or tool request?}
+    D -->|Final answer| V[Application validates completion and output]
+    V -->|Valid| U[Present result]
+    V -->|Invalid or incomplete| E[Report or recover explicitly]
+    D -->|Tool request| A[Authorize caller, resource, and action]
+    A -->|Denied or invalid| X[Return explicit tool error]
+    A -->|Allowed| T[Execute tool and verify outcome]
+    T --> R[Return matching tool result]
+    X --> R
+    R --> M
+```
+
 Tool definitions need a specific name, a description that says when to use the tool and when not to use it, and an input schema with only genuinely required fields. In a Messages API conversation, preserve the assistant's full content blocks; return each tool result in the next user turn with the matching tool-use ID. Run dependent calls sequentially, and parallelize independent calls only when the application can safely do so.
 
 The application—not the model—executes the tool. A tool-use block contains the requested tool and arguments; the application authorizes and validates that request, executes it, and returns a tool-result block linked by the original ID. Preserve any text or other content blocks in the assistant turn as well as the tool-use block. Return tool failures explicitly as errors so the model cannot mistake a missing result for successful data.

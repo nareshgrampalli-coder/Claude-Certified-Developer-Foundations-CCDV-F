@@ -69,8 +69,13 @@
         const code = [];
         let end = index + 1;
         while (end < lines.length && !/^\s*```\s*$/.test(lines[end])) code.push(lines[end++]);
-        const language = fence[1] ? ` class="language-${fence[1]}"` : "";
-        result.push(`<pre><code${language}>${escapeHtml(code.join("\n"))}</code></pre>`);
+        const codeText = escapeHtml(code.join("\n"));
+        if (fence[1].toLowerCase() === "mermaid") {
+          result.push(`<figure class="course-diagram"><pre class="mermaid" role="img" aria-label="Mermaid diagram; source is available below.">${codeText}</pre><details class="course-diagram-source"><summary>View diagram source</summary><pre><code class="language-mermaid">${codeText}</code></pre></details></figure>`);
+        } else {
+          const language = fence[1] ? ` class="language-${fence[1]}"` : "";
+          result.push(`<pre><code${language}>${codeText}</code></pre>`);
+        }
         index = end;
         continue;
       }

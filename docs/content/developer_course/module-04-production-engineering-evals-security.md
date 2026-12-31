@@ -21,6 +21,21 @@ Before implementation, capture the intended output and acceptance criteria, reco
 
 Make each decision concrete enough to check later: what result is acceptable, what failures must be survived, what the per-request and aggregate budget is, and which inputs or tools cross a trust boundary. This design note becomes the source for the evaluation cases, error matrix, instrumentation, and guardrails rather than a report written after the implementation.
 
+```mermaid
+flowchart TD
+    R[Define requirements and acceptance thresholds] --> D[Build representative evaluation set]
+    D --> B[Run baseline and candidate]
+    B --> C[Compare per-case quality, safety, latency, and cost]
+    C --> G{All release gates pass?}
+    G -->|Yes| L[Canary and monitor]
+    G -->|No| F[Diagnose first failing boundary]
+    F --> I[Change one cause-specific control]
+    I --> D
+    L --> H{Monitoring thresholds hold?}
+    H -->|Yes| P[Promote gradually]
+    H -->|No| X[Stop or roll back to known-good version]
+```
+
 ### Working vocabulary
 
 - **Evaluation:** a set of representative inputs, expected properties, and scoring rules used to measure behavior. **Example:** test whether answers to policy questions are supported by the supplied policy. **How it contributes:** it provides repeatable evidence for deciding whether a change meets the quality bar.

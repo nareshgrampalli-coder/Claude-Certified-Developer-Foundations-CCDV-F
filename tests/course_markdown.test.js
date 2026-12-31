@@ -31,6 +31,13 @@ test("tables, callouts, and resumed numbered lists render", () => {
   assert.match(html, /<ol start="3"><li>third step<\/li><\/ol>/);
 });
 
+test("Mermaid fences provide a diagram target and an escaped source fallback", () => {
+  const html = render("```mermaid\nflowchart LR\n  A[User] --> B[Model]\n```");
+  assert.match(html, /<figure class="course-diagram"><pre class="mermaid"/);
+  assert.match(html, /<details class="course-diagram-source"><summary>View diagram source<\/summary>/);
+  assert.match(html, /<code class="language-mermaid">flowchart LR\n  A\[User\] --&gt; B\[Model\]<\/code>/);
+});
+
 test("every lesson page renders without leaking raw Markdown syntax", () => {
   fs.readdirSync(lessonRoot).filter(name => name.endsWith(".md")).forEach(name => {
     const source = fs.readFileSync(path.join(lessonRoot, name), "utf8");

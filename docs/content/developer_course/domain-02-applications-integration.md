@@ -56,6 +56,21 @@ A stop reason is part of a **successful** response. An error is a 4xx or 5xx sta
 
 If the **input alone** exceeds the context window, the request fails with a 400 "prompt is too long". If input fits but generation reaches the window, the response stops with `model_context_window_exceeded`.
 
+```mermaid
+flowchart TD
+    Q[Send validated Messages API request] --> H{HTTP response?}
+    H -->|4xx or 5xx| E[Classify API error and recover by cause]
+    H -->|Successful response| S[Inspect stop_reason and completion]
+    S -->|end_turn| V[Validate final output]
+    S -->|tool_use| A[Authorize, execute, and return matching tool_result]
+    A --> Q
+    S -->|max_tokens or context exceeded| I[Mark incomplete; trim, continue, or retry safely]
+    S -->|refusal| F[Handle refusal explicitly]
+    S -->|Other documented reason| D[Apply reason-specific handling]
+    V -->|Valid| O[Present or use permitted result]
+    V -->|Invalid| I
+```
+
 ## D2.1 Tool use, thinking, and structured output
 
 - **Tools:** send definitions in `tools`; run requested calls; return every result in the next user message. See [Module 2](module-02-production-prompting-agents-tool-use.md) for tool-use and schema design.

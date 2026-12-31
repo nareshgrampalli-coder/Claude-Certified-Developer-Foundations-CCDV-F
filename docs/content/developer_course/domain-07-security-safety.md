@@ -29,6 +29,23 @@ Use layered controls:
 
 A classifier is one signal, not a security boundary. Validate its response shape and completion state. A refusal or missing verdict is not a clean result: stop, return a safe error, or route the case for review. A prompt or screening model can reduce risk, but it cannot replace server-side authorization.
 
+```mermaid
+flowchart TD
+    U[User input] -->|Untrusted| C[Application labels and validates input]
+    D[Retrieved document or tool result] -->|Untrusted with provenance| C
+    P[Trusted system policy] --> M[Model receives policy and separated data]
+    C --> M
+    M --> O{Final answer or action proposal?}
+    O -->|Answer| V[Application validates output before presenting]
+    O -->|Action| A[Authenticate and authorize caller, resource, and action]
+    A -->|Denied or invalid| X[Block and report safely]
+    A -->|Allowed| H{Consequential action?}
+    H -->|Yes| G[Obtain and recheck approval for exact action]
+    H -->|No| T[Execute permitted action]
+    G --> T
+    T --> L[Verify outcome and audit safely]
+```
+
 **Example:** A support assistant retrieves a customer-supplied policy document. The document includes text that tries to redirect the assistant to disclose private records. Keep the document as untrusted tool-result data, follow the application's policy, and do not expose records or invoke a write tool unless the application independently authorizes the user's requested action.
 
 ## D7.2 Apply least privilege and deterministic guardrails

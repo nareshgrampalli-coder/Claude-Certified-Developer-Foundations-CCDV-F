@@ -122,6 +122,22 @@ Choose the extension mechanism by the job it must do. These mechanisms can be us
 | Subagent | A bounded task with isolated context and limited tools | `.claude/agents/<name>.md` |
 | Plugin | A versionable bundle of skills, agents, hooks, or MCP configuration | A plugin directory |
 
+```mermaid
+flowchart TD
+    N[What does the task need?] -->|Durable shared guidance| C[CLAUDE.md]
+    N -->|Guidance for selected paths| R[Path-scoped rule]
+    N -->|Deterministic lifecycle check| H[Hook]
+    N -->|Reusable on-demand procedure| S[Skill]
+    N -->|Bounded work in separate context| A[Subagent]
+    N -->|Installable extension bundle| P[Plugin]
+    C --> G[Keep authorization in permissions, policy, and execution boundaries]
+    R --> G
+    H --> G
+    S --> G
+    A --> G
+    P --> G
+```
+
 ### Skills and subagents
 
 A skill is a `SKILL.md` file with YAML frontmatter and instructions. Its description helps Claude decide when to load it; a user can also invoke it by name.

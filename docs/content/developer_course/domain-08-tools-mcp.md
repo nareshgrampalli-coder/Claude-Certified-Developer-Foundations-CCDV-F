@@ -32,6 +32,20 @@ Anthropic distinguishes **client tools**, whose execution is handled by the appl
 
 **Worked loop:** Claude returns assistant content containing explanatory text and a `tool_use` with ID `toolu_123`. The application authenticates the user, authorizes the requested lookup, validates the arguments, and executes it. The next user message begins with a `tool_result` whose `tool_use_id` is `toolu_123`; if the lookup failed, that block sets `is_error: true`. The application does not discard the assistant text or claim a result that it did not obtain.
 
+```mermaid
+flowchart TD
+    M[Assistant response includes tool_use and ID] --> A[Host checks caller, resource, and policy]
+    A -->|Denied or invalid| E[Create matching tool_result with is_error]
+    A -->|Allowed client tool| C[Application executes tool]
+    A -->|MCP capability| X[MCP client calls approved server]
+    X --> S[Server validates and accesses authorized backend]
+    S --> C
+    C -->|Success or explicit error| R[Return matching tool_result ID]
+    E --> R
+    R --> N[Send full assistant content and results in next turn]
+    N --> M
+```
+
 ## D8.2 Build and integrate MCP servers
 
 ### Understand the boundary and primitives

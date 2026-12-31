@@ -19,6 +19,21 @@ Claude Code works within a local project and terminal environment, so its action
 
 Use an explore-plan-code workflow: inspect the relevant project first, review a proposed plan before changes on unfamiliar or high-stakes work, and then verify the edits and commands. Permission modes differ in what they approve and deny; choose based on task scope and reversibility rather than treating a mode as a guarantee of safety. Review generated code and place a human gate before high-impact or irreversible actions.
 
+```mermaid
+flowchart TD
+    E[Explore repository and scope] --> P[Plan changes and identify risks]
+    P --> G{Within scope and permitted?}
+    G -->|No| S[Stop, clarify, or revise plan]
+    G -->|Yes| W[Make approved local changes]
+    W --> V[Run checks and review the diff]
+    V --> X{External or high-impact action?}
+    X -->|No| F[Report verified result]
+    X -->|Yes| H[Present exact action for human review]
+    H -->|Approved| R[Execute and verify external outcome]
+    H -->|Rejected| S
+    R --> F
+```
+
 For an unfamiliar repository, a read-only exploration and planning mode can establish what will change before edits begin. More permissive modes reduce confirmation friction but increase the impact of a broad command or mistaken scope; a bypass mode belongs only in an isolated, disposable environment. Deny rules and a human review of sensitive changes provide additional controls. Product modes and rule precedence can change, so confirm the current behavior before relying on a setting.
 
 ### Working vocabulary

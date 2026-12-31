@@ -31,6 +31,20 @@ The four listed models have a 1M-token context window and a 128K-token synchrono
 
 Choose a model for the workload, not its name or release date. Compare representative cases, including difficult inputs and critical slices. Start with a less costly configuration that may meet the task's quality bar; move to a more capable one only when measured failures justify it. Report cost per successful task as well as cost per call.
 
+```mermaid
+flowchart TD
+    R[Define quality, latency, context, and cost requirements] --> E[Build representative evaluation set]
+    E --> C[Compare supported model/configuration candidates]
+    C --> G{Every required and critical-slice threshold passes?}
+    G -->|No| F[Diagnose failures; revise candidate or requirements]
+    F --> C
+    G -->|Yes| L[Choose the least costly passing configuration]
+    L --> P[Pin, canary, and monitor]
+    P --> H{Release thresholds remain satisfied?}
+    H -->|No| B[Stop promotion or roll back]
+    H -->|Yes| D[Promote gradually]
+```
+
 ### Reasoning settings do not certify correctness
 
 On supported models, adaptive thinking lets Claude decide whether and how much to think. The API's effort setting influences the quality-versus-token-efficiency trade-off; it does not select a model or impose a hard spend cap. Current Messages API examples use `output_config.effort`; supported values and defaults depend on the model. The checked current catalog lists `high` as Fable 5.2's default and `medium` for Opus 5.6, Sonnet 5.6, and Haiku 5.5. Adaptive thinking is always on for the first three and available for Haiku 5.5. Verify the [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive) and [effort](https://platform.claude.com/docs/en/build-with-claude/effort) references before relying on a particular model or setting.

@@ -21,6 +21,18 @@ A **workflow** follows code paths you wrote in advance. Model calls fill in indi
 
 Start with the simplest design that meets the requirement: one well-written call, then a workflow, then an agent. The options combine well. A deterministic workflow can contain one narrowly scoped agent step.
 
+```mermaid
+flowchart TD
+    S[Start with the task requirements] --> K{Are steps and branches known?}
+    K -->|Yes| W[Use a deterministic workflow]
+    K -->|No| U{Can uncertain steps be safely bounded?}
+    U -->|No| R[Clarify scope or redesign the task]
+    U -->|Yes| A[Use a bounded agent]
+    W --> C[Enforce permissions, checks, and audit in code]
+    A --> C
+    C --> E[Evaluate outcomes and failure cases]
+```
+
 ### Common patterns
 
 | Pattern | How it works | Use it when |
