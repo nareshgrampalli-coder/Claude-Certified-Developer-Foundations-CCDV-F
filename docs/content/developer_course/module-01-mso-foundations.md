@@ -19,11 +19,11 @@ A Claude-powered application is a system, not just a prompt. Its behavior depend
 
 ### Working vocabulary
 
-- **Model:** the learned system that generates a continuation from input.
-- **Token:** a unit used to represent input and output; token counts are not the same as words or characters.
-- **Context:** the information available to the model for a particular request.
-- **Message:** a role-labelled part of a conversation, such as a user or assistant turn.
-- **Inference:** generating a response from a model given a request.
+- **Model:** the learned system that generates a continuation from input. **Example:** an application selects a model to draft a response from a customer's question. **How it contributes:** the model's capabilities and limits affect the quality, speed, context capacity, and cost of that response; the application's policy is not part of the model unless it is supplied.
+- **Token:** a unit used to represent input and output; it may be a word, part of a word, or punctuation, so token counts are not the same as words or characters. **Example:** the tokenizer splits `Hello, world!` into units, with the exact split depending on the tokenizer. **How it contributes:** input and output token counts use the context budget and help determine usage cost.
+- **Context:** the information available to the model for a particular request, such as instructions, messages, tool definitions and results, or supplied documents. **Example:** an application includes a customer's question and the relevant policy excerpt. **How it contributes:** context gives the model information to work from and uses the request's token budget; conversation history is available only when the application includes it.
+- **Message:** a role-labelled part of a conversation, such as a user or assistant turn, made up of a role and its content. **Example:** a user message asks for a refund policy and an assistant message gives an answer. **How it contributes:** roles distinguish who supplied each part, while the content carries the text or other input the model should process.
+- **Inference:** generating a response from a model given a request and its context. **Example:** the model processes the question and policy excerpt above and generates a draft answer. **How it contributes:** inference is the runtime work that uses time and tokens; it does not by itself verify the answer, execute an application-side tool, or retain memory for a later request.
 
 **Checkpoint:** In one sentence each, distinguish the model, the prompt, and the application surrounding the model.
 
