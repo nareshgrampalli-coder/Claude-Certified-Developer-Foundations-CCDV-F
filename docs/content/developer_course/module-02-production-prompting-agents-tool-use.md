@@ -139,6 +139,12 @@ Assemble content by block index and wait for each block to close before parsing 
 
 In a Messages API stream, the lifecycle includes a message start, content-block start/deltas/stops, message-level metadata, and a terminal message event. Accumulate deltas into the correct block; tool input may be partial JSON until its block closes. A read loop ending is not proof of completion. Only a fully completed turn is safe to append to history or use as the basis for a consequential action.
 
+### Stop reasons and streaming errors
+
+An HTTP 200 does not prove that generation completed. Inspect `stop_reason`: `end_turn` is a completed assistant turn, `tool_use` requests a client-side tool action, `max_tokens` means the response was cut off, and `pause_turn` means a server-tool loop paused. If a tool block is still being written when `max_tokens` is reached, do not parse or execute it; increase the output budget or use the documented recovery path. For `pause_turn`, preserve the paused assistant content unchanged and send it with a bounded continuation request; the provider, not the client, runs server tools. See the [stop-reason guidance](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).
+
+A direct stream can emit an error event after its initial HTTP 200. Record and surface that error, mark the response incomplete, and apply an explicit retry policy; do not assume an SDK will retry an error after streaming has started. Never present partial text or a partial tool call as completed work. See the [streaming guide](https://platform.claude.com/docs/en/build-with-claude/streaming).
+
 **Exercise:** Draw a streaming state machine with states for connecting, receiving, completed, cancelled, and failed. Identify what the UI displays in each state.
 
 <details>
@@ -185,9 +191,25 @@ A useful compact state records the task goal, non-negotiable constraints, decisi
 
 An agent combines model decisions with tools and a control loop. Build a bounded loop with explicit termination conditions, a maximum work budget, tool allow-lists, and observable outcomes. Prefer a deterministic workflow when the steps are known; use agentic choice when adapting to uncertain intermediate results is valuable.
 
-Choose the pattern before writing the loop. Use a workflow when steps and branches are enumerable; use an agent when the path depends on results that are not known in advance and the available actions can still be constrained. A raw API loop gives the application direct control but also makes it responsible for iterations, context, retries, and stopping. An SDK or hosted runtime can own more of that machinery, so compare control, data handling, operational dependencies, and compliance needs before selecting one.
+Choose the pattern before writing the loop. Use a workflow when steps and branches are enumerable; use an agent when the path depends on results that are not known in advance and the available actions can still be constrained. For known input categories with different prompts and tools, classify first and route to the matching handler. A raw API loop gives the application direct control but also makes it responsible for iterations, context, retries, and stopping.
 
-The Claude Agent SDK is one option for building an agent with managed loop and tool behavior; a custom harness is appropriate when the application needs explicit control over orchestration or execution boundaries. Compare capabilities against the task rather than selecting a runtime by name: check supported tools, state handling, isolation, observability, policy controls, deployment model, and data handling. Managed or sandboxed execution does not remove the need to define permissions, validate results, budget work, or review consequential actions.
+### Runtime selection
+
+The Claude Agent SDK supplies a client-side harness that runs in the application's environment. Claude Managed Agents is different: Anthropic runs the agent loop. If Anthropic should run that loop while tool execution, files, and network egress stay on company infrastructure, use Managed Agents with a self-hosted sandbox; an Anthropic-managed cloud sandbox or Anthropic server tool does not meet that placement requirement. Compare runtime, tool, data, and network boundaries before choosing, and verify them against the [Managed Agents self-hosted sandbox documentation](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes).
+
+### Orchestration and subagent isolation
+
+Use an orchestrator when work must be decomposed based on intermediate results. A subagent does not automatically inherit the lead agent's conversation, so pass the user's constraints, allowed paths, relevant evidence, permitted tools, budget, completion criteria, and required output format in the delegation. Keep noisy work such as verbose test logs isolated when possible, and return a concise result with source or file identifiers. Enforce path and action limits with permissions or deterministic controls; a plan or final report is not a runtime boundary.
+
+### Agent SDK options and permission order
+
+In the Claude Agent SDK, `allowed_tools`/`allowedTools` pre-approves listed tools; it does not make unlisted tools unavailable. In `bypassPermissions`, unlisted tools can also be approved, so use a restrictive permission mode or explicit deny rules when the goal is to limit capability. A matching deny rule takes precedence over an allow decision, including an allow returned by a hook. Check the effective configuration rather than treating an allow list as a tool boundary. See [Agent SDK permissions](https://code.claude.com/docs/en/agent-sdk/permissions).
+
+For a Claude Code `PreToolUse` command hook, exit code 2 blocks the call; exit code 1 without a valid JSON decision is generally non-blocking unless event-specific failure handling is configured to block. An Agent SDK `PreToolUse` callback can return `permissionDecision: "deny"` to block. `PostToolUse` runs after the action and cannot prevent it. Required controls must use the runtime's documented blocking decision, not a warning in project instructions. See the [hooks reference](https://code.claude.com/docs/en/hooks) and [Agent SDK hooks](https://code.claude.com/docs/en/agent-sdk/hooks).
+
+### Required actions and trace diagnosis
+
+Write audit events from application dispatch code or deterministic success and failure hooks such as `PostToolUse` and `PostToolUseFailure`; a model instruction to emit an audit line is not reliable. Keep the log application-owned and record safe identifiers, outcomes, and failure status. If a trace shows repeated empty results while the service returned an error, inspect the adapter that converted the failure into success-shaped empty data and return an explicit tool error instead. See the [Agent SDK hook events](https://code.claude.com/docs/en/agent-sdk/hooks).
 
 Use deterministic hooks or equivalent application controls for required actions such as policy checks, approval gates, audit events, and cleanup. Keep model-selectable behavior separate from controls that must happen on every execution. For an agent failure, inspect the task state, tool request/result history, hook or policy outcomes, termination condition, and resource budget to locate the failed boundary before changing the prompt.
 
@@ -267,12 +289,45 @@ Use the documented message-block structure for images and PDFs, and consider a f
 
 Validate media types, size limits, and user permission before upload. For bulk workloads, track each request independently so partial completion is visible; retry only eligible failures with bounded attempts, and make result-to-input association deterministic. Reusable file handles and batch jobs have their own lifecycle and retention behavior, which should be checked in current documentation.
 
+### Files API ownership and lifecycle
+
+Files API IDs are scoped to a workspace, not to an end user. Keep the authenticated customer-to-file mapping on the server and never trust a client-supplied `file_id` as proof of ownership. If a file reference returns 404, first check the server-side mapping, workspace, and whether the file was deleted or expired; do not blindly retry or re-upload it. See the [Files API guide](https://platform.claude.com/docs/en/build-with-claude/files).
+
 **Exercise:** Design an ingestion path for a set of documents and images. Include validation, privacy controls, per-item status, retry policy, and result traceability.
 
 <details>
 <summary>Show answer</summary>
 
 Check authorization, file type, size, and retention policy before upload; reject unsupported or oversized items with an item-specific reason. Process each file as a separate job with a stable ID, source reference, and status such as queued, completed, or failed. Retry only eligible transient failures with bounded attempts and idempotent handling; do not retry permission or validation failures. Minimize retained content, record safe provenance and outcomes, and make deletion and partial completion visible.
+
+</details>
+
+## 11. Course Integration
+
+For an investigation with an unpredictable path that may update external records, let the agent choose among constrained read actions, but keep permissions and stopping behavior in application code. Enforce step and resource limits, explicit stop conditions, and an approval gate before consequential writes. Record attempted actions and verified outcomes, and report partial work honestly when a limit or tool failure stops the task.
+
+```mermaid
+flowchart TD
+    I[Task and user constraints] --> A[Agent investigates with scoped read tools]
+    A --> E{Enough evidence?}
+    E -->|No| B{Budget and stop conditions remain?}
+    B -->|Yes| A
+    B -->|No| P[Report partial result]
+    E -->|Yes| W[Propose an external write]
+    W --> H{Application approval?}
+    H -->|No| N[Stop without the write]
+    H -->|Yes| T[Run scoped write and verify outcome]
+    T --> L[Record status, usage, and audit evidence]
+    N --> L
+    P --> L
+```
+
+**Exercise:** Design this agent's tool boundary, stop conditions, approval point, and audit record.
+
+<details>
+<summary>Show answer</summary>
+
+Keep investigation tools read-only and narrowly scoped. Enforce maximum turns, tool calls, elapsed time, and total budget in the application. Validate the proposed record update and require an approval record before enabling the write tool; after execution, verify the external result and log the request ID, action, approval, outcome, and safe error metadata. If evidence is insufficient or a limit is reached, stop and report what remains instead of guessing or claiming completion.
 
 </details>
 

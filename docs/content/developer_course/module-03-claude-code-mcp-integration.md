@@ -93,6 +93,10 @@ Keep always-loaded guidance concise. Move task-specific procedures into on-deman
 
 `CLAUDE.md` files have their own instruction-loading hierarchy, separate from settings precedence: files in parent directories of the working directory load at session start, while relevant subdirectory files load on demand. Managed, user, and project instructions have different scopes. Consult the current [memory and instruction reference](https://code.claude.com/docs/en/memory) and test the effective instructions; prose guidance is not deterministic access control.
 
+### Application boundaries: project context versus API requests
+
+Claude Code can load repository instructions from `CLAUDE.md`; a server making direct Messages API requests does not automatically read repository files. Load only the approved project guidance in application code and include the needed instruction in the API request's `system` field. A workspace key authenticates a request; it does not attach project context. Keep authorization and action enforcement in the application rather than assuming either prompt source is a security boundary.
+
 **Exercise:** Draft a brief project context file containing build/test commands, architectural constraints, and coding conventions. Exclude credentials and temporary task details.
 
 <details>
@@ -113,6 +117,14 @@ Claude Code skills, custom commands, and plugins are ways to package repeatable 
 Skills are on-demand procedures with a description that helps determine when they apply. A plugin can bundle skills and other reusable configuration for distribution. Prefer paths relative to the project or plugin, document required environment variables, and include scripts and assets that the workflow needs. A skill that assumes the author's home directory or shell environment may install successfully and still fail for every teammate.
 
 Claude Code may be used through more than one surface, and available controls can differ by environment and release. Before automating it in a development or CI workflow, verify the current CLI invocation, non-interactive behavior, streaming/output mode, permission settings, and extension-loading rules in the [official Claude Code documentation](https://code.claude.com/docs/en/overview). Keep project context and settings under version control only when they contain shareable instructions and safe defaults; inject credentials at runtime and test the setup in a clean environment.
+
+### Claude Code CLI
+
+For a non-interactive run that supplies a new prompt and continues the most recent conversation in the current directory, use `claude -c -p "Check for type errors"`. `-c` selects the latest conversation for that directory and `-p` runs without the interactive UI. Resuming by ID requires an ID; `/resume` is an in-session command. See the [CLI reference](https://code.claude.com/docs/en/cli-reference).
+
+### Plugin packaging and local validation
+
+Keep the plugin manifest under `.claude-plugin/plugin.json` and use portable paths and declared dependencies. Validate a local directory with `claude plugin validate --strict ./my-plugin`, then smoke-test it for one session with `claude --plugin-dir ./my-plugin`; local validation does not require publishing to a marketplace. See the [plugin CLI reference](https://code.claude.com/docs/en/plugins/cli-reference).
 
 Choose an extension mechanism by responsibility: use project instructions for durable guidance, rules for scoped guidance, skills for on-demand procedures, plugins for distributing a package, hooks for deterministic lifecycle actions, and subagents for bounded work with isolated context. These mechanisms do not replace tool authorization or OS-level isolation.
 
@@ -182,6 +194,10 @@ Match authentication to the identity model: user-delegated access commonly uses 
 
 For an unattended Claude API workload that requires a key, prefer an appropriately scoped service-account key rather than a personal key; legacy workspace keys and organization-administration keys have different purposes. Never embed a shared API key in browser or mobile client code: use a controlled server-side service that authenticates and authorizes callers. Use a secret manager or approved identity mechanism, separate environments, and review rotation and revocation procedures. See [Developer API keys](https://platform.claude.com/docs/en/manage-claude/api-keys).
 
+### File ownership in multi-tenant applications
+
+Files API IDs are workspace-scoped, not end-user-scoped. Keep the authenticated customer's file mapping on the server, authorize each requested file against that identity, and do not accept a client-supplied `file_id` as proof of ownership. If a reference returns 404, check the server-side mapping and workspace, then determine whether the file was deleted or expired before retrying. See the [Files API access guidance](https://platform.claude.com/docs/en/build-with-claude/files).
+
 **Exercise:** Sketch an architecture for a team integration. Mark identity boundaries, data flows, secret locations, approval points, audit events, and emergency disablement.
 
 <details>
@@ -193,11 +209,20 @@ Place a controlled server-side service between authenticated users and the model
 
 ## 7. Cumulative Integration Task
 
+### Course Integration
+
 Design a team coding assistant that uses durable project guidance, has access to a narrowly scoped MCP service, and can propose code changes.
 
 Deliver a threat-aware integration plan: configuration ownership, permission mode, MCP server vetting, allowed operations, user approval points, logging policy, rollout stages, and a test plan. Demonstrate how access is revoked and how a failing integration is disabled.
 
-For a high-risk modernization task, define the affected paths and blast radius before coding, use a read-only exploration and reviewed plan, place deterministic guardrails on protected files, and log tool outcomes without recording secrets. Treat the proposed diff as an input to human review, not as proof that the change is safe.
+**Exercise:** Before a high-risk modernization begins, specify the scope and safeguards for the local repository and remote MCP service.
+
+<details>
+<summary>Show answer</summary>
+
+Define affected paths and blast radius before coding; start with read-only exploration and review the plan before execution. Scope MCP capabilities and credentials, put deterministic guardrails on protected files, and require approval for consequential actions. Log tool outcomes without secrets, and define how to disable the integration and revoke access. Treat the proposed diff as input to human review, not as proof that the change is safe.
+
+</details>
 
 ## 8. Key Takeaways
 

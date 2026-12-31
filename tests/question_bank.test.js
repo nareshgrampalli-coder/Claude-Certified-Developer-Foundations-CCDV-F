@@ -146,15 +146,59 @@ test("the course-wide question bank includes an integration question for every m
   }
 });
 
-test("Module 1 course-integration practice is covered by its lesson", () => {
-  const question = bank.find(item => item.id === "m1v2q10");
-  const lessonPath = path.join(__dirname, "..", "docs", "content", "developer_course", "module-01-mso-foundations.md");
-  const lesson = fs.readFileSync(lessonPath, "utf8");
+test("each module's course-integration question is covered by its lesson", () => {
+  const lessonFiles = [
+    "module-01-mso-foundations.md",
+    "module-02-production-prompting-agents-tool-use.md",
+    "module-03-claude-code-mcp-integration.md",
+    "module-04-production-engineering-evals-security.md",
+    "module-05-accelerators-ip-contribution.md"
+  ];
 
-  assert.ok(question);
-  assert.equal(question.module, 1);
-  assert.equal(question.topic, "Course Integration");
-  assert.match(lesson, /^## 6\. Course Integration$/m);
+  for (let module = 1; module <= lessonFiles.length; module += 1) {
+    const question = bank.find(item => item.module === module && item.topic === "Course Integration");
+    const lessonPath = path.join(__dirname, "..", "docs", "content", "developer_course", lessonFiles[module - 1]);
+    const lesson = fs.readFileSync(lessonPath, "utf8");
+
+    assert.ok(question, `Module ${module} has a course-integration question`);
+    assert.match(lesson, /^#{2,3}\s+(?:\d+\.\s+)?Course Integration\b/m, `Module ${module}`);
+  }
+});
+
+test("lessons include the question-bank topics found missing in the module audit", () => {
+  const lessonFiles = {
+    2: "module-02-production-prompting-agents-tool-use.md",
+    3: "module-03-claude-code-mcp-integration.md",
+    4: "module-04-production-engineering-evals-security.md",
+    5: "module-05-accelerators-ip-contribution.md"
+  };
+  const requiredHeadings = {
+    2: [
+      /^### Stop reasons and streaming errors$/m,
+      /^### Files API ownership and lifecycle$/m,
+      /^### Runtime selection$/m,
+      /^### Orchestration and subagent isolation$/m,
+      /^### Agent SDK options and permission order$/m,
+      /^### Required actions and trace diagnosis$/m
+    ],
+    3: [
+      /^### Application boundaries: project context versus API requests$/m,
+      /^### Claude Code CLI$/m,
+      /^### Plugin packaging and local validation$/m,
+      /^### File ownership in multi-tenant applications$/m
+    ],
+    4: [
+      /^### CI Configuration for untrusted pull requests$/m,
+      /^### Credential security$/m
+    ],
+    5: [/^### Model Release Controls$/m]
+  };
+
+  Object.entries(requiredHeadings).forEach(([module, patterns]) => {
+    const lessonPath = path.join(__dirname, "..", "docs", "content", "developer_course", lessonFiles[module]);
+    const lesson = fs.readFileSync(lessonPath, "utf8");
+    patterns.forEach(pattern => assert.match(lesson, pattern, `Module ${module}: ${pattern}`));
+  });
 });
 
 test("multiple-response items state the selection count and answer positions vary", () => {

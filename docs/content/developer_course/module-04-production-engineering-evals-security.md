@@ -112,6 +112,10 @@ Useful trace fields include a request correlation ID, model and prompt/config id
 
 Diagnose a failure from the earliest evidence available: request validation and configuration, transport/provider response, stream completeness, model finish reason, tool dispatch and result, output parsing, then application-side policy or state changes. This separates integration-layer faults from model behavior such as refusal, unsupported claims, lost context, or format drift. Fix the cause at the boundary that failed and add a focused regression case.
 
+### CI Configuration for untrusted pull requests
+
+Treat code and metadata from external pull requests as untrusted. Do not expose production secrets or privileged credentials to those runs. Give the CI token only the permissions the job needs, start with read-only access where possible, limit tools and execution budgets, and use an isolated runner. For GitHub Actions, do not run untrusted pull-request code in a privileged workflow that has access to secrets or write permissions; a model-generated trust score is not an authorization check. See GitHub's [secure use reference](https://docs.github.com/actions/learn-github-actions/security-hardening-for-github-actions).
+
 **Exercise:** Define a trace record that can diagnose a repeated tool call without storing raw confidential prompts. Add a regression test for the discovered behavior.
 
 <details>
@@ -180,6 +184,14 @@ Prompt injection can appear in user input, retrieved documents, or tool results.
 Use defense in depth: authenticate the caller, authorize data and actions in trusted application code, validate tool arguments, encode output for its rendering context, and separate read capabilities from writes. Require a human decision for high-impact actions and verify the external result before reporting success. Treat retrieved text and tool output as untrusted data even when the source is useful; never let a model instruction grant itself access or bypass a policy.
 
 Distinguish a direct jailbreak attempt in a user's request from indirect prompt injection embedded in retrieved content or a tool response. Test both against an explicit safety policy. Input and output screening, clear instruction boundaries, least-privilege tools, independent authorization, and approval for consequential actions provide layers of defense; none makes untrusted text safe by itself. Review failures and false positives using the current [guardrail guidance](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks).
+
+### Credential security
+
+Never put a Developer API key in browser or mobile code. Have the client call a trusted backend that authenticates the user, authorizes the requested operation, and keeps the provider credential server-side. For a scheduled worker, prefer Workload Identity Federation using its OIDC identity and a workload-specific service account to obtain a short-lived, workspace-scoped token. If federation is unavailable, use a narrowly scoped service-account key from an approved secret manager and plan its rotation; avoid personal and organization-administration credentials. See the [authentication guidance](https://platform.claude.com/docs/en/manage-claude/authentication).
+
+### Course Integration
+
+For a retrieval-backed assistant that can create tickets, treat retrieved instructions as untrusted data. A citation can support a factual claim but does not authorize an action; application code must authorize access, restrict the tool to necessary operations, validate the proposed ticket, and require approval for a sensitive write.
 
 **Exercise:** Threat-model a feature that summarizes retrieved documents and can create a ticket. Identify assets, trust boundaries, abuse cases, controls, and residual risks.
 

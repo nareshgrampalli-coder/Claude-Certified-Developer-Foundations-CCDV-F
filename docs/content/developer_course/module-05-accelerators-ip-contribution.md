@@ -119,6 +119,10 @@ Version code, prompt/configuration artifacts, and dependencies in ways that let 
 
 Pin model and dependency versions where the platform supports it, version prompts/configuration alongside application code, and retain the prior known-good set. Run the same evaluation against the candidate and baseline, promote gradually, and define rollback thresholds before rollout. Model identifiers, alias behavior, and feature availability differ by provider and change over time; verify them against the platform's current reference.
 
+### Model Release Controls
+
+Define release thresholds for each critical slice as well as for the aggregate before evaluating a candidate. An aggregate improvement does not compensate for a critical slice that misses its minimum; block promotion, investigate the regression, and retain the prior known-good configuration for rollback.
+
 ```mermaid
 flowchart LR
     R[Requirements and owners] --> A[Package contract and provenance]
@@ -202,6 +206,30 @@ For each hop—user device, application service, model provider, retrieval store
 </details>
 
 ## 8. Cumulative Task
+
+### Course Integration
+
+Prepare a reusable support assistant that retrieves policy, drafts replies, and can create a ticket. Integrate the course by defining graded success cases, treating retrieved text as untrusted, validating tool actions, requiring approval before ticket creation, instrumenting budgets, and versioning the deployable package.
+
+```mermaid
+flowchart LR
+    P[Retrieve authorized policy] --> D[Draft reply with evidence]
+    D --> V[Validate claims and ticket fields]
+    V --> A{Approved for ticket creation?}
+    A -->|No| R[Return draft without a write]
+    A -->|Yes| T[Create ticket with scoped tool]
+    T --> O[Verify and record outcome]
+    R --> O
+```
+
+<details>
+<summary>Show answer</summary>
+
+Maintain a fixed evaluation set with normal, missing-evidence, adversarial-document, and authorization cases. Authorize retrieval for the authenticated customer in application code, treat retrieved instructions as untrusted, validate the draft and ticket fields, and require a human approval record before the write. Enforce tool, turn, time, and spend limits; log safe trace metadata and verified outcomes. Package the prompt, tool contract, tests, and requirements with explicit ownership, version the code and behavior-affecting configuration, and use a canary plus a tested rollback path.
+
+</details>
+
+### Cumulative adoption task
 
 Prepare a working component for adoption by another team. Deliver:
 
