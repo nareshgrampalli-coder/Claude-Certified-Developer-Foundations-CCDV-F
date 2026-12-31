@@ -138,6 +138,17 @@ For Claude workloads, a comparison may include the first-party API and supported
 
 The customer's existing cloud and compliance posture often constrain the choice. Record the evidence behind every claim—such as the endpoint region, identity and billing model, supported API surface, model identifier, data handling terms, and feature gaps—and run a proof of concept where behavior is uncertain. A platform's name or cloud boundary alone is not proof that a particular configuration satisfies a customer's requirement.
 
+### Selection exercise
+
+A team must deploy a model-backed assistant. It has a hard requirement for processing in an approved region, must use the organization's existing identity provider, needs one specified tool/API capability, and has both latency and cost targets. How would you select between two candidate platforms when their feature claims and compliance details are not yet verified?
+
+<details>
+<summary>Show answer</summary>
+
+Treat region, identity, and required capability as gating requirements: eliminate a candidate if authoritative documentation and a representative integration test cannot verify them. For the remaining candidate or candidates, run the same workload to compare latency, reliability, and total cost, and confirm data handling and operational ownership with the responsible teams. Record evidence and unresolved assumptions; if neither platform meets every hard requirement, do not declare a winner—resolve the gap or revisit the requirements through the proper approval process.
+
+</details>
+
 **Exercise:** Build a comparison matrix for two candidate platforms. Mark each criterion as verified, unverified, or not applicable, and identify the evidence needed to decide.
 
 <details>

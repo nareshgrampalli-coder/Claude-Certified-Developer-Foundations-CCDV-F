@@ -190,6 +190,21 @@ Do not let a model grant itself permissions, expand its own tools, or declare an
 
 Place human-in-the-loop checks where the cost of an unchecked action is highest: before destructive or external writes, after a plan that changes sensitive scope, or when a tool returns an unexpected result. Keep read-only and state-changing tools distinct, and have the application—not model confidence—enforce the approval requirement.
 
+### Selection exercise
+
+Choose a workflow or agent pattern for each task: (1) classify incoming forms using a fixed schema, (2) investigate a question by following evidence across sources whose relevance is not known in advance, and (3) create a support ticket after a person reviews a proposed action. State what the application must control.
+
+<details>
+<summary>Show answer</summary>
+
+1. Use a deterministic workflow for fixed-schema classification; validate the fields and route results in application code.
+2. A bounded agent may fit the open-ended investigation because its next read-only search can depend on previous evidence; constrain sources, call count, time, and final evidence reporting.
+3. Use a workflow with a human approval gate before ticket creation. The model may draft or classify, but the application authorizes the write, validates fields, and verifies the result.
+
+The distinction is not "simple versus complex" alone: use model-directed steps only where adapting to uncertain intermediate results adds value, and keep permissions, limits, and consequential actions application-controlled.
+
+</details>
+
 For a deeper, exam-focused treatment, see the [Domain 1 guide](domain-01-agents-workflows.md).
 
 **Exercise:** Implement or pseudocode a bounded agent for a read-only research task. Include a termination rule, tool-call limit, error path, and final evidence summary.

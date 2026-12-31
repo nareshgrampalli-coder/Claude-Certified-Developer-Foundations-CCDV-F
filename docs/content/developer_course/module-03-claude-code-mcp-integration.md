@@ -105,6 +105,22 @@ For capabilities, use a built-in tool when it already provides the necessary act
 
 The same workflow can run in different environments, but its loading and available tools may differ. Verify how project settings and skills are loaded in Claude Code, the Messages API, and the Agent SDK; do not assume that a filesystem or local command exists in a hosted execution environment.
 
+### Selection exercise
+
+Choose the best mechanism for each need: (1) durable repository-wide conventions, (2) an on-demand release checklist, (3) a deterministic check that blocks edits to a protected path, and (4) a read-only issue lookup that must be available to multiple MCP-compatible clients. Explain what additional permission boundary each choice needs.
+
+<details>
+<summary>Show answer</summary>
+
+1. Use concise project instructions such as `CLAUDE.md` for durable conventions; they guide behavior but do not enforce permissions.
+2. Package the release procedure as a skill; declare its inputs and dependencies, and authorize any commands it invokes separately.
+3. Use a hook or equivalent deterministic application control for the protected-path check; test both permitted and denied cases and keep OS/tool permissions in force.
+4. Expose the lookup through an MCP server with a narrow schema and read-only access. Authenticate and authorize callers, validate inputs/results, and review the server's transport and data boundary.
+
+Choose mechanisms by responsibility, and do not treat instructions, skills, hooks, or protocol compatibility as substitutes for the authorization enforced at the execution boundary.
+
+</details>
+
 **Exercise:** Turn a common maintenance activity into a reusable checklist or workflow. Include preconditions, execution steps, validation, and recovery guidance.
 
 <details>

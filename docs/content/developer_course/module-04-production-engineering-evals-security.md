@@ -53,6 +53,21 @@ An evaluation should include normal inputs, boundary cases, adversarial or untru
 
 Use an LLM judge only when code cannot express the quality criterion. Give it a rubric with explicit score bands and require a short rationale; compare its judgments with human labels before trusting the score. Keep inexpensive deterministic checks in a fast regression loop and reserve costly judge evaluation for the cases where it adds signal.
 
+### Selection exercise
+
+Choose a grading approach for each requirement: (1) output must be valid JSON with required fields, (2) an answer must be supported by supplied source text but may use different wording, and (3) a response should sound empathetic without making unsupported promises. State how you would verify the grader.
+
+<details>
+<summary>Show answer</summary>
+
+1. Parse the JSON and check required fields with code; reject malformed output and validate business rules separately.
+2. Use a source-grounding rubric, with a calibrated model judge or human review for semantic support; check claims against the cited passages and track judge agreement with human-labeled examples.
+3. Use a rubric-based judge or human review for tone, while adding deterministic checks for forbidden promises or required phrases where applicable.
+
+Keep the cases fixed when comparing changes. Exact checks are best for exact requirements; judges need calibration, and high-impact failures should receive direct review rather than being hidden in an average score.
+
+</details>
+
 **Exercise:** Build a small evaluation table with input, expected properties, severity, scoring method, and rationale. Include at least one case where a plausible answer is still unacceptable.
 
 <details>
