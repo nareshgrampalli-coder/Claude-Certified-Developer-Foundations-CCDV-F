@@ -1,8 +1,8 @@
-# Session handoff (updated 2026-12-31)
+# Session handoff (updated 2027-01-01)
 
 To resume in another VS Code instance or device: clone or pull the repository, open it, and tell the assistant:
 
-> Read HANDOFF.md. Domain 8 is released; ask me to review and confirm before starting any further domain work.
+> Read HANDOFF.md. Domain 8 is released and its review gate was explicitly cleared on 2027-01-01. Work course modules one at a time and ask me for confirmation before starting each.
 
 ## Goal
 
@@ -10,7 +10,7 @@ Improve the CCDV-F study course so a student can prepare for the exam without fo
 
 ## Prompt scope
 
-The [CCDV-F main prompt](docs/project/developer_course_project_prompt.md) and [agent instructions](docs/project/agents/README.md) apply to this repository. For other certifications, start from the [reusable certification study-material prompt](docs/project/certification_study_material_prompt.md) and verify that certification's own sources, objectives, delivery architecture, and release gates. This distinction does not change the active Domain 8 review gate below.
+The [CCDV-F main prompt](docs/project/developer_course_project_prompt.md) and [agent instructions](docs/project/agents/README.md) apply to this repository. For other certifications, start from the [reusable certification study-material prompt](docs/project/certification_study_material_prompt.md) and verify that certification's own sources, objectives, delivery architecture, and release gates.
 
 ## Web application package milestone
 
@@ -18,13 +18,15 @@ The [application guide](docs/project/application-guide.md) documents the candida
 
 ## Agreed way of working
 
+For course modules, ask for explicit user confirmation before starting each module, work on one module at a time, and stop for user review before moving to the next.
+
 One domain per cycle:
 
 1. Complete every step for that domain.
 2. Commit and push all changes.
 3. Stop for user review; do not start the next domain until the user explicitly agrees.
 
-The current review gate is **Domain 8**. Do not start further domain work until the user reviews the pushed changes and explicitly confirms.
+The Domain 8 review gate was explicitly cleared by the user on 2027-01-01. Module work follows the confirmation workflow above.
 
 ## Current state
 
@@ -87,9 +89,15 @@ Lesson files are in `docs/content/developer_course/`.
 - `node --test` passed 31/31; `git diff --check` passed. The lesson/test audit was committed and pushed on `main` as `b884cd6` (`Cross-check course module question coverage`).
 - This verifies topic-to-lesson coverage only. Independent review of answer keys, distractors, source alignment, provisional skill mappings, and volatile facts remains open; the Domain 8 review gate is unchanged.
 
+### Module 1 recap and sources (2027-01-01)
+
+- Added the user's five MSO Foundations takeaways and supplied Skilljar source titles at the end of Module 1; each takeaway topic is explained in the learning sections.
+- Verified token counting, context-window overflow behavior, and the `model_context_window_exceeded` stop reason against current Claude Platform documentation. Model-version behavior is recorded in `research/verified_sources.json` and `research/syllabus.json`.
+- No other course module was changed.
+
 ### Review gate
 
-- [ ] Stop at Domain 8 until the user reviews the pushed work and explicitly confirms before any further domain work.
+- [x] Domain 8 review was explicitly confirmed on 2027-01-01. Continue course content work only with the module-by-module confirmation process above.
 
 The mock exam switches to domain weighting by itself once every domain has enough tagged questions: D1 12, D2 14, D3 6, D4 7, D5 8, D6 10, D7 6, D8 7.
 

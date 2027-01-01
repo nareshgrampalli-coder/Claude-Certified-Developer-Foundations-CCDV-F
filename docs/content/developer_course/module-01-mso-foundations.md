@@ -31,7 +31,7 @@ flowchart LR
 ### Working vocabulary
 
 - **Model:** the learned system that generates a continuation from input. **Example:** an application selects a model to draft a response from a customer's question. **How it contributes:** the model's capabilities and limits affect the quality, speed, context capacity, and cost of that response; the application's policy is not part of the model unless it is supplied.
-- **Token:** a unit used to represent input and output; it may be a word, part of a word, or punctuation, so token counts are not the same as words or characters. **Example:** the tokenizer splits `Hello, world!` into units, with the exact split depending on the tokenizer. **How it contributes:** input and output token counts use the context budget and help determine usage cost.
+- **Token:** a unit used to represent input and output; it may be a word, part of a word, or punctuation, so token counts are not the same as words or characters. **Example:** the tokenizer splits `Hello, world!` into units, with the exact split depending on the tokenizer. **How it contributes:** the API reports input and output usage in tokens; those counts consume context and determine usage cost. The token-counting endpoint can estimate input size before a request.
 - **Context:** the information available to the model for a particular request, such as instructions, messages, tool definitions and results, or supplied documents. **Example:** an application includes a customer's question and the relevant policy excerpt. **How it contributes:** context gives the model information to work from and uses the request's token budget; conversation history is available only when the application includes it.
 - **Message:** a role-labelled part of a conversation, such as a user or assistant turn, made up of a role and its content. **Example:** a user message asks for a refund policy and an assistant message gives an answer. **How it contributes:** roles distinguish who supplied each part, while the content carries the text or other input the model should process.
 - **Inference:** generating a response from a model given a request and its context. **Example:** the model processes the question and policy excerpt above and generates a draft answer. **How it contributes:** inference is the runtime work that uses time and tokens; it does not by itself verify the answer, execute an application-side tool, or retain memory for a later request.
@@ -59,13 +59,13 @@ A language model generates likely next tokens conditioned on its input. Fluent o
 
 The model can use only information supplied in the current request context and information it can obtain through explicitly available mechanisms. Long inputs consume context capacity and can make relevant details harder to use. Applications should select relevant information rather than assume that adding more text always improves results.
 
-The context window is a token budget for the complete request, not just the user's latest message. Instructions, conversation history, tool definitions and results, supplied documents, and generated output all compete for that budget. If the input itself exceeds the limit, the request can fail before generation; if generation reaches the limit, the response may stop early. Check the current API's reported finish reason and plan how the application will trim or summarize long-running history.
+The context window is a finite, model-specific token budget for the complete request and generated response, not just the user's latest message. Instructions, conversation history, tool definitions and results, supplied documents, and generated output all compete for that budget. If the input itself exceeds the selected model's limit, the request can fail before generation. On Claude 4.5 and newer, a request can be accepted even when `input_tokens` plus the requested `max_tokens` exceeds the context window; if generation fills the remaining context, the response stops with `model_context_window_exceeded`. Earlier models can reject that request during validation. Treat the context-window stop as truncated, inspect the current API's reported stop reason, and plan how the application will trim or summarize long-running history. See the [context-window guide](https://platform.claude.com/docs/en/build-with-claude/context-windows) and [stop-reason guidance](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons).
 
 ### Variability and reliability
 
 Generation behavior and the task itself influence variation. Even when a request appears deterministic, ambiguous instructions, incomplete context, and model updates can change results. For critical outputs, constrain the task, validate the response, and test representative cases instead of relying on a single successful example.
 
-Sampling is one source of variation: the same request can produce different wording or choices on different runs. Sampling controls are API-version-specific. As checked on 2026-12-24, the Messages API version `2026-10-21` rejects `temperature`, `top_p`, and `top_k` with HTTP 400 for all models; omit them for requests using that version and consult the [migration guide](https://platform.claude.com/docs/en/api/migration-2026-10-21) before copying older examples. The migration guide documents no replacement parameter, so test legacy behavior before upgrading requests that depended on non-default sampling values. Prompting and evaluation can guide and measure behavior, but no setting guarantees correctness. Prefer tests of required properties—such as a valid field, permitted label, or grounded claim—over exact-text comparisons when multiple answers are acceptable.
+Sampling is one source of variation: the same request can produce different wording or choices on different runs. Sampling controls are API-version-specific. As checked on 2026-12-24, the Messages API version `2026-10-21` rejects `temperature`, `top_p`, and `top_k` with HTTP 400 for all models; omit them for requests using that version and consult the [migration guide](https://platform.claude.com/docs/en/api/migration-2026-10-21) before copying older examples. The migration guide documents no replacement parameter, so test legacy behavior before upgrading requests that depended on non-default sampling values. Prompting and evaluation can guide and measure behavior, but no setting guarantees correctness. An evaluation uses representative inputs and expected properties or a rubric to measure whether a configuration meets its quality bar. Prefer testing meaning, structure, or grounding over exact text when multiple answers are valid; see the [evaluation guidance](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).
 
 ### Practical exercise
 
@@ -91,6 +91,8 @@ Model wording can vary, so evaluate whether each claim is grounded rather than e
 Different models and model configurations can trade off quality, latency, and cost. Choose against the actual task: complexity, required accuracy, response time, input size, and operational budget. Avoid assuming that the largest or newest option is automatically the right choice.
 
 Start with a representative evaluation set and the least costly configuration likely to meet the quality bar. Move to a more capable model when measured failures justify the cost; use a less expensive option only when its quality remains acceptable for the task. Re-check current model names, capabilities, and API parameters at implementation time because they evolve.
+
+Model, reasoning, and prompt configuration are separate but composable choices. Start with the least costly model and simplest prompting and reasoning setup that meets the evaluation bar; add capability only when repeatable evaluation cases show a measured gap.
 
 ### Reasoning is not a correctness certificate
 
@@ -159,7 +161,7 @@ If the rewrite changes a date or adds a promise, tighten the constraint and test
 
 A typical application constructs a request from messages and configuration, sends it through an SDK or HTTP client, receives a response, and then decides what to do with it. The model response is data to parse and handle—not an instruction to bypass application policy.
 
-The official SDK and a direct REST client reach the same API. An SDK can reduce request-construction and response-parsing boilerplate; REST provides a direct HTTP path when that fits the existing stack. In either case, the application owns credential handling, validation, error reporting, and authorization.
+The Claude Messages API is an HTTP REST API, commonly called through an official SDK. The SDK can reduce request-construction and response-parsing boilerplate; a direct HTTP client is also an option. In either case, the application owns credential handling, validation, error reporting, and authorization.
 
 ### Operational basics
 
@@ -169,7 +171,7 @@ The official SDK and a direct REST client reach the same API. An SDK can reduce 
 - Track usage and latency with privacy-conscious metadata.
 - Validate any structured output before it affects application state.
 
-An official SDK and a direct REST client reach the same API; the SDK generally handles request construction and response parsing. Use a synchronous response when waiting for the complete result is acceptable, stream when a person benefits from seeing long output arrive incrementally, and use asynchronous client calls when the application must serve concurrent real-time work. Async/await is an application-language concurrency pattern, not a separate Messages API response mode. For offline bulk work where users can wait, a batch API can be a better fit than a synchronous call loop.
+Use a synchronous response when waiting for the complete result is acceptable, stream when a person benefits from seeing long output arrive incrementally, and use asynchronous client calls when the application must serve concurrent real-time work. Async/await is an application-language concurrency pattern, not a separate Messages API response mode. For offline bulk work where users can wait, a batch API can be a better fit than a synchronous call loop.
 
 These request patterns solve different needs:
 
@@ -287,3 +289,17 @@ Add examples when they measurably clarify a format, convention, or edge case; th
 Stream for interactive incremental output, use async calls for concurrent real-time work, and use batches for independent offline work where delayed results are acceptable.
 
 </details>
+
+## Key Takeaways
+
+1. **Tokens are the unit of input, output, and cost.** The API reports usage in token counts, and the context window is measured in tokens; budget tokens rather than words when estimating request size and spend.
+2. **The context window is a finite token budget for the whole request.** Input beyond the selected model's limit can be rejected before generation. On Claude 4.5 and newer, a request whose input plus `max_tokens` exceeds the window can be accepted, then stop with `model_context_window_exceeded` if generation fills the remaining context. Treat that response as truncated and manage history in the application.
+3. **Sampling makes generation non-deterministic.** The same prompt can produce different valid wording, so evaluate required properties across representative cases rather than requiring exact text.
+4. **Model choice and reasoning mode are separate, composable levers.** Start with the least costly model and simplest reasoning and prompting that meet the evaluation bar; add capability only when evaluation shows a need.
+5. **The Messages API is REST, commonly used through an SDK.** Choose synchronous, streaming, async/await, or batch based on whether a user is waiting and whether the workload is interactive, concurrent, or offline bulk.
+
+## Sources
+
+- Skilljar sources supplied for this module: Claude 101; Building with the Claude API; AI Fluency: Framework & Foundations. See the [Anthropic course catalog](https://anthropic.skilljar.com/).
+- Claude Platform documentation: [Token counting](https://platform.claude.com/docs/en/build-with-claude/token-counting), [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows), [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons), [Models overview](https://platform.claude.com/docs/en/models/overview), [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive), [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), and [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices).
+- API integration and evaluation: [Using the Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing), [API version migration](https://platform.claude.com/docs/en/api/migration-2026-10-21), and [evaluation guidance](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests).

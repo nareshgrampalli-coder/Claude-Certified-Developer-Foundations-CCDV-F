@@ -707,6 +707,39 @@
         "Client connections use an async context manager; the connected client can list and call tools."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-25"
+    },
+    {
+      "title": "Token counting - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The token-counting endpoint estimates input-token counts for structured Messages API inputs; actual usage can differ slightly.",
+        "Token counts help manage context size, rate limits, costs, and model routing, and should be measured against the intended model."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Context windows - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The context window includes message history, current input, tools, media, documents, and generated output, including thinking tokens.",
+        "For Claude 4.5 and newer, the API accepts a request when input tokens plus max_tokens exceed the context window; if generation fills the remaining context, it stops with model_context_window_exceeded. Earlier models return a validation error in this situation."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; behavior is model-version-specific"
+    },
+    {
+      "title": "Stop reasons and fallback - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The model_context_window_exceeded stop reason means the response filled the model's context window.",
+        "Treat this response as truncated and inspect stop_reason before using it as complete output."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     }
   ],
   "unverified_information": [

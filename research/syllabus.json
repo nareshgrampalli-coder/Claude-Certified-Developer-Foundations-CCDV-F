@@ -843,6 +843,18 @@
       "verified_date": "2026-12-25",
       "status": "Message Threads are beta. Create requests include the full conversation, system, and tools; continue requests include only new messages and the previous response ID. Threads are best-effort and short-lived (plan for 5 minutes, at most 1 hour); retain an application-owned history and replay path for thread_not_found.",
       "source": "https://platform.claude.com/docs/en/build-with-claude/message-threads"
+    },
+    {
+      "topic": "Messages API context-window overflow",
+      "verified_date": "2027-01-01",
+      "status": "The context window includes message history, current input, tools, media, and generated output. Current documentation says Claude 4.5 and newer accept requests where input_tokens plus max_tokens exceed the context window, then stop with model_context_window_exceeded if generation fills the remaining context; earlier models return a validation error in this situation. Treat this stop as truncated output.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    },
+    {
+      "topic": "Messages API token counting",
+      "verified_date": "2027-01-01",
+      "status": "The token-counting endpoint estimates input token counts for structured Messages API requests. Use the intended model for estimates and rely on response usage for actual request token counts.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
     }
   ],
   "limitations": [
