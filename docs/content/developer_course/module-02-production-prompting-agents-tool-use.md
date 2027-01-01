@@ -48,6 +48,8 @@ Diagnose the failure before lengthening a prompt: wrong shape calls for an outpu
 
 [Structured output](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) constrains representation, not whether a claim is true. Check completion and refusal metadata, parse the returned block, and validate both the schema and the application's business rules before taking action. A truncated, refused, or otherwise incomplete response needs an explicit failure or recovery path.
 
+When prompt-level instructions still leave untested inputs that break a parser, move shape control into the API: JSON outputs (`output_config.format`) constrain Claude's final response to a JSON Schema, while [strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) (`strict: true`) constrains tool names and arguments to the supplied tool definitions and schemas. These controls do not establish factual or business validity, so the application must still validate meaning and authorization. Compiling a new schema can add first-call latency, especially for a large schema, and the format instructions and schema add input tokens; measure both against the workload.
+
 ### Iterate from failures
 
 Keep representative inputs and observed failure cases. Change one prompt element at a time where practical, and compare outputs against a rubric rather than selecting the most appealing response.
@@ -67,7 +69,7 @@ Test it with a normal record, a record missing `amount`, a record that gives two
 
 ## 3. Extended Thinking
 
-Some complex tasks can benefit from model configurations that support more deliberate reasoning. Use current API documentation for the supported parameters and response behavior. More reasoning may consume additional time or budget, and it does not replace verification.
+Choose a model for the workload first (see [MSO Foundations](module-01-mso-foundations.md)), then separately select whether and how deeply to reason using the supported `thinking` and `effort` settings. Adaptive thinking can vary its depth by task on supported models; compare it with a simpler configuration and keep only the least costly option that meets the evaluation bar. More reasoning may consume additional time and output tokens, and it does not replace verification.
 
 Keep the user-facing result focused on the required answer. Establish limits appropriate to the task, measure quality and latency, and compare against a simpler configuration before adopting a more expensive one.
 
@@ -90,6 +92,8 @@ A tool definition communicates a name, purpose, and input schema. Make descripti
 
 Help the model distinguish similar tools by describing both when a tool applies and when it does not. Mark only essential inputs as required; optional fields should remain optional so the model does not have to invent values. When tool descriptions or parameter shapes overlap, explicitly identify the use case that differentiates them.
 
+Give each description an exclusion condition, such as "Use this for current order status, not for changing or canceling an order." A specific boundary often distinguishes overlapping tools better than repeating a broad purpose such as "find information."
+
 ### The tool cycle
 
 The model may request a tool call; the application checks that it is permitted, validates the arguments, executes the capability, and returns a result in the expected conversation format. A tool request is not itself proof that the action occurred. Handle tool errors and repeated or invalid requests without silently reporting success.
@@ -109,6 +113,8 @@ flowchart TD
 ```
 
 Tool definitions need a specific name, a description that says when to use the tool and when not to use it, and an input schema with only genuinely required fields. In a Messages API conversation, preserve the assistant's full content blocks; return each tool result in the next user turn with the matching tool-use ID. Run dependent calls sequentially, and parallelize independent calls only when the application can safely do so.
+
+An MCP server can expose maintained tools without requiring the application to author each integration, but the connector's supported feature set and compatibility depend on the platform and version. Inspect the server's tools and enforce authorization in the application. For large tool catalogs, supported tool-search or deferred-loading mechanisms can keep rarely used definitions out of the initial model context and load matches on demand.
 
 The application—not the model—executes the tool. A tool-use block contains the requested tool and arguments; the application authorizes and validates that request, executes it, and returns a tool-result block linked by the original ID. Preserve any text or other content blocks in the assistant turn as well as the tool-use block. Return tool failures explicitly as errors so the model cannot mistake a missing result for successful data.
 
@@ -135,9 +141,9 @@ Streaming sends response content incrementally, allowing an interface to display
 
 Consume events according to the current API's documented event types. Handle interrupted connections, cancellation, partial output, tool-use events, and final completion. Do not execute side effects based on incomplete streamed text.
 
-Assemble content by block index and wait for each block to close before parsing streamed tool arguments. Treat the turn as complete only after the documented terminal message event; if a stream is interrupted first, discard the partial turn rather than adding malformed content to conversation history. Check the final stop reason before entering another tool-use cycle.
+Assemble content by block index and wait for each block to close before parsing streamed tool arguments. Treat the turn as complete only after the terminal `message_stop` event; if a stream is interrupted first, discard the partial turn rather than adding it to conversation history. Run a streamed client-side tool call only when the response ends with `message_stop` and `stop_reason: "tool_use"`; after an error or any other stop, do not execute the partial call. On retry, rebuild from the last fully committed history rather than carrying an open or partial block forward.
 
-In a Messages API stream, the lifecycle includes a message start, content-block start/deltas/stops, message-level metadata, and a terminal message event. Accumulate deltas into the correct block; tool input may be partial JSON until its block closes. A read loop ending is not proof of completion. Only a fully completed turn is safe to append to history or use as the basis for a consequential action.
+In a Messages API stream, the lifecycle includes a message start, content-block start/deltas/stops, message-level metadata, and a terminal message event. Accumulate deltas into the correct block; tool input may be partial JSON until its block closes. A read loop ending is not proof of completion. Only a fully completed turn is safe to append to history or use as the basis for a consequential action. If a tool-use error appears after a dropped stream, inspect event assembly and history replay before changing the schema.
 
 ### Stop reasons and streaming errors
 
@@ -159,6 +165,8 @@ Start in **connecting** with a pending indicator. On the first event, move to **
 ### Curate, don't accumulate
 
 Context should contain information useful to the current task: instructions, user input, relevant history, retrieved references, and tool results. Unrelated or stale history can obscure important requirements and consume limited capacity.
+
+Loaded tool definitions, message history, and tool results all use context; verbose results can crowd out the state needed for later turns. Measure token use with representative production-sized results and high-end cases, not only small development fixtures. A 3-5x result-size gap or a test that survives 50 turns while a realistic workload reaches the limit around turn 8 are useful stress scenarios, not universal production ratios or fixed thresholds. If behavior degrades after a predictable number of turns, inspect token counts, result sizes, and retained history before changing the tool schema. Where supported, deferred tool loading can also reduce the definitions present in the initial context.
 
 ### Retrieval and boundaries
 
@@ -192,6 +200,8 @@ A useful compact state records the task goal, non-negotiable constraints, decisi
 An agent combines model decisions with tools and a control loop. Build a bounded loop with explicit termination conditions, a maximum work budget, tool allow-lists, and observable outcomes. Prefer a deterministic workflow when the steps are known; use agentic choice when adapting to uncertain intermediate results is valuable.
 
 Choose the pattern before writing the loop. Use a workflow when steps and branches are enumerable; use an agent when the path depends on results that are not known in advance and the available actions can still be constrained. For known input categories with different prompts and tools, classify first and route to the matching handler. A raw API loop gives the application direct control but also makes it responsible for iterations, context, retries, and stopping.
+
+Each model-directed step can add latency, token use, and tool overhead. Use agentic control only when adapting to uncertain intermediate results improves measured outcomes; keep an enumerated path in application code when that is enough.
 
 ### Runtime selection
 
@@ -258,11 +268,13 @@ One safe design allows up to four calls to an approved read-only search tool. Fo
 
 ## 8. Agent Memory
 
-Distinguish short-lived conversation context from durable application state. Persist only information that is useful and appropriate, define its source and lifetime, and provide update or deletion behavior. Treat retrieved memory as data that may be stale or incorrect; verify it before high-impact use.
+Match memory to the session shape. Stateless handling is appropriate when a job completes without carrying state forward. In-context memory is simple for a bounded conversation, but it consumes context and does not persist automatically into a new session. Summarized memory preserves selected state at lower context cost but may omit details. External storage supports continuity across sessions, with retrieval latency and application responsibilities for authorization, freshness, retention, update, and deletion.
 
 Avoid storing secrets or unnecessary sensitive information in model context or agent memory. Apply access controls and retention rules in the application.
 
 Choose a memory scope deliberately: task/session state supports one active job, project memory can support related future work, and user-level preferences should be kept separate from project facts. Store provenance and freshness, define how conflicting facts are resolved, and provide an explicit correction or deletion path.
+
+Reusable procedures are different from session state. A Claude Code [Skill](https://code.claude.com/docs/en/skills) packages instructions in a `SKILL.md`; Claude can identify relevant skills from their descriptions, and the skill body loads when used. Use a skill for repeatable guidance, not as a substitute for storing task or user state. Estimates such as 20 minutes for deliberate design versus one hour for a retrofit are workload-specific planning examples, not general guarantees.
 
 **Exercise:** Define a memory record for a project assistant. Specify fields, provenance, expiry/update behavior, and which data must never be stored.
 
@@ -288,6 +300,12 @@ Multimodal requests can include non-text inputs such as images or other supporte
 Use the documented message-block structure for images and PDFs, and consider a file API when assets need to be reused rather than retransmitted. Batch processing can suit independent workloads where asynchronous completion is acceptable. Design for partial failures, retries, idempotency, result association, and delayed completion. Use the current API contract rather than assuming batch behavior matches synchronous requests.
 
 Validate media types, size limits, and user permission before upload. For bulk workloads, track each request independently so partial completion is visible; retry only eligible failures with bounded attempts, and make result-to-input association deterministic. Reusable file handles and batch jobs have their own lifecycle and retention behavior, which should be checked in current documentation.
+
+For image-cost estimates, use `ceil(width / 28) * ceil(height / 28)` visual tokens at the resolution the model processes. Oversized images are downscaled to the selected model's limits: current documentation lists a 2,576-pixel long edge and 4,784-token ceiling for the high-resolution tier (Claude 4.7 and later), and 1,568 pixels and 1,568 tokens for the standard tier (other models). For example, a 3840x2160 image is downscaled to 2576x1449 and 4,784 tokens on the high-resolution tier, or 1456x819 and 1,560 tokens on the standard tier. Estimate against the largest production image you expect and the selected model's input price, then recheck current model limits.
+
+Inline base64 is straightforward for a one-off image. In a multi-turn conversation, resending base64 history can resend the image bytes; for reused assets, upload once with the [Files API](https://platform.claude.com/docs/en/build-with-claude/files) and reference its `file_id`.
+
+The [Message Batches API](https://platform.claude.com/docs/en/build-with-claude/batch-processing) handles independent requests asynchronously at 50 percent of standard token prices. Most batches finish in under an hour, but processing time varies and a batch can expire after 24 hours, so it is not an interactive latency guarantee. A loop of synchronous requests is not batch processing and does not receive the batch API's asynchronous processing or pricing.
 
 ### Files API ownership and lifecycle
 
@@ -397,3 +415,20 @@ Enforce stop and resource limits in application code, constrain tools, gate cons
 Report the missing evidence rather than inventing a claim. Preserve source identifiers, verify any citations, and enforce access checks independently of the model.
 
 </details>
+
+## Key Takeaways
+
+1. **Diagnose prompt failures before rewording.** Wrong shape calls for an output constraint, cross-turn drift for a clearer system/developer instruction, and invented formatting for representative few-shot examples. When prompting alone cannot keep untested inputs parseable, JSON outputs constrain the final response and strict tool use constrains tool names and arguments; neither establishes truth or business validity. Compiling a new schema can add first-call latency, and schema instructions add input tokens.
+2. **Choose reasoning depth separately from the model.** Model selection is covered in [MSO Foundations](module-01-mso-foundations.md). After choosing a suitable model, use the simplest supported reasoning configuration that passes evaluation, and add depth only when it improves task outcomes enough to justify extra tokens and latency. Preserve thinking blocks and signatures exactly when the API requires them in a later tool turn.
+3. **A stream is complete only at its terminal event.** Wait for each content block to close, and commit a turn only after `message_stop`. Execute a client tool call only when the response ends with `message_stop` and `stop_reason: "tool_use"`; on interruption, discard partial state and retry from the last committed history. If a tool error follows a dropped stream, inspect block assembly and history replay before changing the schema.
+4. **Tool selection depends on clear definitions, especially descriptions.** Give each tool a distinct purpose, precise input schema, and an exclusion condition that says when not to call it. MCP can expose tools from a maintained server, but the application still owns authorization and must check connector compatibility. Loaded definitions consume context; use supported deferred loading or tool search for large catalogs.
+5. **Tool results can spend context faster than expected.** History, loaded tool definitions, and results share the model's finite token budget. Measure with realistic and high-end outputs, then prune, compact, or hand off state according to what must be retained. A 3-5x fixture-size gap and a 50-turn test that reaches the limit around turn 8 in production are illustrative stress scenarios, not universal ratios or thresholds.
+6. **The workflow-or-agent choice sets the cost and control surface.** Use a workflow when the steps are known and an agent when choices must adapt to uncertain intermediate results. Agent loops add model calls, latency, context, and tool overhead, so use them only where evaluation justifies the added behavior. Design application-enforced human approval before any irreversible or consequential action.
+7. **Choose memory by session shape, not implementation convenience.** Stateless jobs need no carryover; in-context memory is simple but bounded by the current conversation; summaries reduce context while risking omissions; external storage survives sessions but adds latency and application-owned access and lifecycle controls. A Skill carries reusable procedure instructions, not state. The 20-minute-versus-one-hour refactor comparison is a planning anecdote, not a general time guarantee.
+8. **Estimate multimodal cost before choosing the ingestion path.** Image cost is `ceil(width / 28) * ceil(height / 28)` visual tokens at processed resolution, with different model-tier ceilings; estimate using the largest expected input. Use base64 for one-off images, the Files API for reused assets, and Message Batches for independent offline requests that can tolerate variable asynchronous completion in exchange for 50 percent lower standard token prices. A synchronous loop is not batching.
+
+## Sources
+
+- Skilljar materials supplied for this module: Claude 101; Claude Code 101 In Action; AI Fluency: Framework & Foundations; and Building with the Claude API. See the [Anthropic course catalog](https://anthropic.skilljar.com/).
+- Claude Platform documentation: [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use), [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), [Streaming](https://platform.claude.com/docs/en/build-with-claude/streaming), [Stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons), [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools), [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), [Tool search](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool), [Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows), [Compaction](https://platform.claude.com/docs/en/build-with-claude/compaction), [Claude Code Skills](https://code.claude.com/docs/en/skills), [Vision](https://platform.claude.com/docs/en/build-with-claude/vision), [Files API](https://platform.claude.com/docs/en/build-with-claude/files), and [Message Batches](https://platform.claude.com/docs/en/build-with-claude/batch-processing).
+- Anthropic's [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) describes workflow patterns and agent design. Its page notes that much of the tooling landscape has changed since December 2024; use current Platform documentation for implementation details.

@@ -89,6 +89,13 @@ Lesson files are in `docs/content/developer_course/`.
 - `node --test` passed 31/31; `git diff --check` passed. The lesson/test audit was committed and pushed on `main` as `b884cd6` (`Cross-check course module question coverage`).
 - This verifies topic-to-lesson coverage only. Independent review of answer keys, distractors, source alignment, provisional skill mappings, and volatile facts remains open; the Domain 8 review gate is unchanged.
 
+### Module 2 takeaways and source update (2027-01-01)
+
+- Added the user's eight takeaways and explanatory learning coverage to `module-02-production-prompting-agents-tool-use.md`, including structured outputs and strict tool use, reasoning depth, stream completion, tool descriptions and MCP loading, context budgets, workflow/agent selection, memory versus Skills, and image/batch costs.
+- Rechecked the current Platform documentation for structured outputs, strict tool use, thinking and effort, streaming, tool search, vision, Files API, and Message Batches. Production-size and migration-time figures are labeled as illustrative scenarios rather than universal guarantees.
+- `node --test tests/course_markdown.test.js` passed 5/5; the source registry and syllabus JSON parse; the module has eight takeaways with Sources last; `git diff --check` passed.
+- Module 2 is complete. Stop for explicit user review before starting Module 3; wait for its takeaways, sources, and confirmation.
+
 ### Module 1 recap and sources (2027-01-01)
 
 - Added the user's five MSO Foundations takeaways and supplied Skilljar source titles at the end of Module 1; each takeaway topic is explained in the learning sections.

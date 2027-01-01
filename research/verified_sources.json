@@ -1,6 +1,6 @@
 {
   "certification": "CCDV-F",
-  "verified_date": "2026-12-25",
+  "verified_date": "2027-01-01",
   "sources": [
     {
       "title": "Claude Certification Program by Anthropic - Pearson VUE",
@@ -116,9 +116,10 @@
       "verified_information": [
         "A stream uses message and content-block events; message_delta can occur more than once, and message_stop is the terminal event.",
         "An error event can arrive after HTTP 200, and SDKs do not retry errors that occur inside a stream.",
-        "Tool input arrives incrementally and must be assembled before parsing; incomplete tool-use blocks must not be executed."
+        "Tool input arrives incrementally and must be assembled before parsing; incomplete tool-use blocks must not be executed.",
+        "For strict streamed tool calls, execute only when the stream ends with message_stop and stop_reason tool_use; after an error or another stop, do not run the incomplete call."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Message Batches - Claude Platform Docs",
@@ -127,10 +128,11 @@
       "source_type": "Official Anthropic API documentation",
       "verified_information": [
         "Message Batches support asynchronous independent requests with unique custom_id values; result lines can arrive in any order.",
-        "The documented limits include 100,000 requests or 256 MB, a 24-hour processing window, and result availability for 29 days.",
-        "Per-request results distinguish succeeded, errored, canceled, and expired; the discount applies to input and output tokens."
+        "Most batches finish in under one hour, but processing time varies and batches expire if they have not completed within 24 hours; result files remain available for 29 days.",
+        "The documented limits include 100,000 requests or 256 MB, whichever is reached first.",
+        "Per-request results distinguish succeeded, errored, canceled, and expired; batch usage is charged at 50 percent of standard input and output token prices."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; timing and pricing are version-sensitive"
     },
     {
       "title": "Files API - Claude Platform Docs",
@@ -150,10 +152,12 @@
       "publication_date": null,
       "source_type": "Official Anthropic API documentation",
       "verified_information": [
-        "The vision documentation describes supported image media types, request limits, image sizing, and visual-token estimation.",
+        "Visual-token estimates use ceil(width / 28) * ceil(height / 28) at the processed resolution; oversized images are downscaled to model-tier limits.",
+        "The current high-resolution tier (Claude 4.7 and later) allows a 2,576-pixel long edge and 4,784 visual tokens; the standard tier allows 1,568 pixels and 1,568 visual tokens.",
+        "Base64 image bytes can be resent with multi-turn conversation history; the Files API can upload a reusable image once and reference it by file_id.",
         "Animated GIF inputs use only the first frame; image handling and limits depend on the API surface."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; model-tier limits are version-sensitive"
     },
     {
       "title": "PDF support - Claude Platform Docs",
@@ -274,9 +278,10 @@
       "verified_information": [
         "A skill is a directory containing SKILL.md with YAML frontmatter and instructions; project skills live under .claude/skills/<name>/SKILL.md.",
         "disable-model-invocation: true prevents automatic model invocation, while user-invocable: false hides a skill from the user's command menu but leaves it model-invocable.",
-        "Custom command files remain supported; skills are preferred for new procedures that need supporting files."
+        "Custom command files remain supported; skills are preferred for new procedures that need supporting files.",
+        "Claude can identify relevant skills from their descriptions, and the skill body loads when used rather than being included in every session by default."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Create custom Claude Code subagents",
@@ -349,9 +354,21 @@
       "publication_date": null,
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
-        "Supported effort settings trade response thoroughness against token efficiency; availability and defaults vary by product and model."
+        "Supported effort settings trade response thoroughness against token efficiency; availability and defaults vary by product and model.",
+        "For the Messages API, set output_config.effort; where adaptive thinking is available, the current documentation recommends effort as the control for thinking depth."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Thinking - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Thinking configuration is separate from model selection; adaptive thinking adjusts reasoning by task on supported models, and thinking tokens count toward max_tokens.",
+        "Thinking blocks may contain a summary and signature rather than raw thinking; preserve required blocks and signatures exactly when carrying them into a later tool turn."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Prompt caching - Claude Platform Docs",
@@ -372,9 +389,22 @@
       "verified_information": [
         "JSON output is configured through output_config.format with type json_schema; the JSON is returned in a text content block.",
         "Parse JSON output only when stop_reason is end_turn; handle refusals and incomplete responses explicitly, and validate business meaning in application code.",
-        "Message prefilling is incompatible with JSON outputs."
+        "Message prefilling is incompatible with JSON outputs.",
+        "Compiling a new schema happens before generation and can add first-call latency, especially for large schemas; format instructions increase input-token usage, and schema definitions are cached for up to 24 hours since last use."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Strict tool use - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Setting strict: true on a tool enforces its input_schema for tool inputs and ensures the returned tool name is valid among the provided client or server tools when stop_reason is tool_use.",
+        "Strict tool use shares the structured-output grammar pipeline; schema compilation, supported-model availability, and schema limitations apply.",
+        "For a streamed strict tool call, run it only after message_stop with stop_reason tool_use; after an error or any other stop, do not execute the incomplete call."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Structured outputs schema rules - Claude Platform Docs",
@@ -641,6 +671,30 @@
         "The beta header matrix lists mcp-client-2026-11-21 for pinned tool lists and images, mcp-client-2026-09-15 for pinned tool lists without images, and mcp-client-2025-11-20 for neither feature. Send only one MCP connector beta header per request; examples still use the older header, so choose a version accepted by the target platform/model."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-28; beta compatibility remains platform/model-specific"
+    },
+    {
+      "title": "Tool search tool - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+      "publication_date": null,
+      "source_type": "Official Anthropic API documentation",
+      "verified_information": [
+        "Tool search can discover tool definitions and load matching tools on demand; deferred tools are excluded from the initial model context and expanded when selected.",
+        "Tool definitions that are loaded into context consume context capacity; deferred loading is supported for MCP toolsets through their documented configuration.",
+        "Tool search support is model- and platform-specific, so verify availability before relying on it."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; feature availability is model/platform-specific"
+    },
+    {
+      "title": "Building Effective Agents - Anthropic Research",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "publication_date": null,
+      "source_type": "Official Anthropic research article",
+      "verified_information": [
+        "The article distinguishes workflows, which follow predefined code paths, from agents, which dynamically direct their process and tool use.",
+        "It describes workflow patterns including prompt chaining, routing, parallelization, and evaluator-optimizer loops, and recommends the simplest approach that meets the task.",
+        "The page notes that much of the tooling landscape has changed since December 2024; use current product documentation for implementation details."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "MCP transports - Model Context Protocol Specification",

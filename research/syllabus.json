@@ -855,6 +855,42 @@
       "verified_date": "2027-01-01",
       "status": "The token-counting endpoint estimates input token counts for structured Messages API requests. Use the intended model for estimates and rely on response usage for actual request token counts.",
       "source": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+    },
+    {
+      "topic": "Structured outputs and strict tool use",
+      "verified_date": "2027-01-01",
+      "status": "JSON outputs constrain the final response through output_config.format; strict: true on a tool enforces its input schema and valid tool name when stop_reason is tool_use. Compiling a new schema can add first-call latency, format instructions add input tokens, and applications must still validate semantics and authorization.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    },
+    {
+      "topic": "Streaming tool calls",
+      "verified_date": "2027-01-01",
+      "status": "Assemble tool input by content block and execute a streamed client-side tool call only after message_stop with stop_reason tool_use. After an error or another stop, discard partial state and retry from the last committed conversation.",
+      "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+    },
+    {
+      "topic": "Thinking configuration",
+      "verified_date": "2027-01-01",
+      "status": "Model selection and reasoning configuration are separate decisions. Adaptive thinking varies depth by task on supported models; thinking counts toward max_tokens, and required thinking blocks/signatures must be preserved unchanged in later tool turns.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/thinking"
+    },
+    {
+      "topic": "Tool definitions and deferred loading",
+      "verified_date": "2027-01-01",
+      "status": "Loaded tool definitions consume context. Supported tool search/deferred-loading features can keep deferred tools out of the initial model context and expand selected tools on demand; verify model/platform compatibility.",
+      "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
+    },
+    {
+      "topic": "Vision image token accounting",
+      "verified_date": "2027-01-01",
+      "status": "Estimate visual tokens as ceil(width / 28) * ceil(height / 28) at processed resolution; oversized images downscale to tier limits. Current documentation lists 2,576 px/4,784 tokens for Claude 4.7+ high-resolution models and 1,568 px/1,568 tokens for the standard tier.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/vision"
+    },
+    {
+      "topic": "Message Batches latency and pricing",
+      "verified_date": "2027-01-01",
+      "status": "Message Batches process independent requests asynchronously at 50 percent of standard token prices. Most finish in under one hour, but timing varies and batches expire after 24 hours; do not treat this as an interactive latency guarantee.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
     }
   ],
   "limitations": [
