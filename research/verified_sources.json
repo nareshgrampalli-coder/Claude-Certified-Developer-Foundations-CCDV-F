@@ -220,7 +220,7 @@
       "verified_information": [
         "Ordinary settings precedence is managed, command-line --settings, local project, shared project, then user; lists, environment variables, and certain security-sensitive settings have separate rules or exceptions."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "How Claude remembers your project - Claude Code Docs",
@@ -233,7 +233,7 @@
         "Path-scoped rules use paths frontmatter; @path imports can nest up to four hops; Anthropic recommends keeping CLAUDE.md under 200 lines.",
         "Auto memory loads up to the first 200 lines or 25 KB of MEMORY.md and is context, not an enforcement mechanism."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Configure permissions and choose a Claude Code mode",
@@ -243,9 +243,30 @@
       "verified_information": [
         "Permission rules are evaluated deny, then ask, then allow; deny rules apply in every permission mode, including bypassPermissions.",
         "Permission modes include default, acceptEdits, plan, auto, dontAsk, and bypassPermissions; plan mode permits reads and commands reviewed by the auto-mode classifier.",
-        "On Claude Code v2.1.283 and later, auto is the built-in starting mode for interactive terminal and VS Code sessions."
+        "bypassPermissions skips most prompts and is intended for isolated containers or VMs; managed settings can disable it."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Code Review - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/code-review",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Claude Code Code Review examines a change with surrounding code and attempts to verify candidate findings.",
+        "Reviews can miss issues, and the findings are for human triage rather than an approval or merge decision."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Customizing Code Review - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/code-review-customize",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Repository conventions and review guidance can be provided through files such as REVIEW.md and CLAUDE.md rather than left for the reviewer to infer."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Run Claude Code programmatically",
@@ -284,15 +305,48 @@
       "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
+      "title": "Agent Skills guide - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/skills-guide",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The Messages API Skills integration is documented as stable and uses container.skills with the code-execution tool for skill execution.",
+        "Skill availability and execution are configured for the API request and its container; verify model and endpoint support before deployment."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Skills in the Claude Agent SDK",
+      "url": "https://code.claude.com/docs/en/agent-sdk/skills",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The Agent SDK loads filesystem-based skills according to configured settingSources."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
       "title": "Create custom Claude Code subagents",
       "url": "https://code.claude.com/docs/en/sub-agents",
       "publication_date": null,
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
         "Custom subagents are Markdown files with name and description frontmatter and can be restricted to a selected tool set.",
-        "Project subagents live in .claude/agents/; user-level subagents live in ~/.claude/agents/; more-specific configuration takes precedence."
+        "Project subagents live in .claude/agents/; user-level subagents live in ~/.claude/agents/; more-specific configuration takes precedence.",
+        "Subagents use separate contexts; a skills field can preload selected skill content, while a non-fork subagent does not inherit the parent's full conversation or preloaded skill content by default."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Subagents in the Claude Agent SDK",
+      "url": "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "A non-fork subagent starts in a separate context and does not receive the parent's full conversation history.",
+        "AgentDefinition.skills explicitly preloads selected skill content; without listing a skill, its preloaded content is not inherited. Forked subagents inherit the parent conversation."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Create a Claude Code plugin",
@@ -304,6 +358,17 @@
         "claude plugin validate can validate a local plugin and claude --plugin-dir can load it for a session without publishing it."
       ],
       "verification_status": "Verified by direct page retrieval on 2026-12-24"
+    },
+    {
+      "title": "Claude Code plugin components",
+      "url": "https://code.claude.com/docs/en/plugins/components",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Plugin components should use portable paths; CLAUDE_PLUGIN_ROOT resolves files bundled with the plugin independently of the installation directory.",
+        "A shareable plugin should document and validate external environment requirements rather than assuming the author's home directory or working directory."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Claude Code plugin marketplace reference",
@@ -600,9 +665,21 @@
       "source_type": "Official Anthropic documentation",
       "verified_information": [
         "PreToolUse hooks run before a tool action and can return a JSON permission decision such as deny.",
-        "A command hook that exits successfully without a decision leaves the call to the normal permission flow."
+        "A command hook that exits successfully without a decision leaves the call to the normal permission flow.",
+        "PostToolUse runs after a successful tool action; PostToolUseFailure runs after a tool action fails."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Claude Code managed settings",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Administrator-managed settings provide organization-level configuration and have precedence over ordinary project and user settings, subject to documented exceptions and merge behavior.",
+        "Managed policy can control MCP server availability and disable permission bypass mode."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Claude Managed Agents overview",
@@ -728,7 +805,19 @@
         "Clients identify the intended MCP resource when requesting tokens, and servers validate that tokens were issued specifically for the server as the intended audience.",
         "Clients must not send tokens to an MCP server unless they were issued by that server's authorization server."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "MCP servers and configuration scopes - Claude Code Docs",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Local scope applies to the current project for one user; project scope is stored in .mcp.json and can be shared through version control; user scope applies to that user's projects; managed configuration is administrator-provided.",
+        "Stdio launches a local process, while HTTP is the recommended transport for remote servers.",
+        "A project-scoped stdio configuration shares the launch recipe, not one server instance; each developer starts a local process. Project servers can require workspace trust and approval."
+      ],
+      "verification_status": "Verified by direct page retrieval and official documentation search on 2027-01-01"
     },
     {
       "title": "Deprecated features - Model Context Protocol Specification",

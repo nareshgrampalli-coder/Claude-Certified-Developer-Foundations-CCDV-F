@@ -63,6 +63,19 @@ Permission modes determine what actions can proceed and when the user must autho
 
 Use human gates for operations with meaningful external impact, irreversible changes, sensitive data access, or ambiguous scope. The gate should present the proposed action and relevant consequences clearly.
 
+Permission modes are authorization choices, not speed presets. Current Claude Code modes range from interactive approval to skipping most prompts:
+
+| Mode | Safety-relevant behavior |
+| --- | --- |
+| `default` | Uses the normal permission rules and asks when an action is not already allowed. |
+| `plan` | Supports exploration and planning without direct file edits. |
+| `acceptEdits` | Accepts file edits without a separate prompt; other tools remain governed by their rules. |
+| `auto` | Uses a classifier to decide which actions can proceed automatically. |
+| `dontAsk` | Denies actions that would otherwise require an interactive prompt. |
+| `bypassPermissions` | Skips most permission prompts; reserve it for isolated containers or VMs. |
+
+Do not treat bypass mode as a guarantee that every action is allowed: deny rules are evaluated ahead of the mode and still apply in `bypassPermissions`. Put a deny rule on paths that must not be changed at the project or managed-policy level, and verify the effective rule. Managed settings can also disable bypass mode. Mode names and behavior can change between releases, so confirm the current permission reference before deployment.
+
 Separate the session-wide default from the action-specific rule. User settings can hold personal defaults, project settings can carry team conventions, local project settings can hold unshared overrides, and administrator-managed settings can apply organization-wide controls. A deny rule for a sensitive path or command should be placed at the level that matches the required governance. Never assume a convenient mode protects paths or commands unless that behavior has been verified.
 
 For the same ordinary settings key, the documented order from highest to lowest is managed settings, command-line `--settings`, local project settings, shared project settings, and user settings. List settings can merge, environment variables are resolved separately, and some security-sensitive settings have exceptions. Diagnose the effective configuration using the current [settings precedence reference](https://code.claude.com/docs/en/settings#settings-precedence); do not apply this simple ordering to `CLAUDE.md` instructions or assume that a lower-level file can weaken managed policy.
@@ -76,6 +89,12 @@ For example, allow reading files and running the focused test suite without conf
 
 </details>
 
+### AI code review: findings to triage
+
+Claude Code Code Review examines a change with surrounding code and attempts to verify candidate findings, but it can miss defects and its report is not a merge decision. Confirm each finding on the cited lines and against the actual diff; reproduce behavior with tests or the relevant runtime when the claim depends on execution or another system. Treat claims without that evidence as hypotheses, not facts to apply automatically.
+
+Give the reviewer repository conventions in a maintained `REVIEW.md` or `CLAUDE.md` rather than expecting it to infer local standards. Keep a human approval gate before merging, deploying, or taking another action that is difficult to reverse.
+
 ## 3. Durable Project Context
 
 Project-level instructions help keep repeated work consistent. Keep them concise, actionable, and limited to durable conventions, architecture facts, and verification commands. Avoid copying transient task state or secrets into shared context.
@@ -86,10 +105,10 @@ Use each mechanism for its intended lifetime and scope:
 
 - `CLAUDE.md` carries the small set of project-wide instructions needed in every session.
 - Path-scoped rules hold guidance that applies only to a particular part of the repository.
-- Hooks run deterministic actions at lifecycle events; a pre-tool hook can enforce a rule that natural-language guidance can only request.
-- Subagents work in isolated context and return a result; pass them the files, constraints, tools, and exit conditions they actually need.
+- Hooks enforce deterministic checks at lifecycle events; a `PreToolUse` hook can block an action that natural-language guidance can only discourage.
+- Subagents keep bounded exploration in a separate context; pass them the files, constraints, tools, and exit conditions they actually need.
 
-Keep always-loaded guidance concise. Move task-specific procedures into on-demand workflows, and test hooks and rules against both allowed and denied cases.
+`CLAUDE.md` is session-persistent project guidance, not an enforcement mechanism. It loads into each session's context, so long files consume that budget and can reduce adherence; target under 200 lines and move path-specific guidance or reusable procedures into rules or skills. Test hooks and rules against both allowed and denied cases.
 
 `CLAUDE.md` files have their own instruction-loading hierarchy, separate from settings precedence: files in parent directories of the working directory load at session start, while relevant subdirectory files load on demand. Managed, user, and project instructions have different scopes. Consult the current [memory and instruction reference](https://code.claude.com/docs/en/memory) and test the effective instructions; prose guidance is not deterministic access control.
 
@@ -112,11 +131,17 @@ Package a repeatable workflow with a clear purpose, required inputs, expected ou
 
 Test a workflow on a small, low-risk example before sharing it. Document limitations and ensure any scripts or commands have understandable effects.
 
-Claude Code skills, custom commands, and plugins are ways to package repeatable workflows. Keep instructions focused, use portable paths, make required inputs and dependencies explicit, and test the workflow in a clean environment. Hooks can enforce or automate repeatable checks at defined points, while subagents can isolate bounded tasks; neither should be treated as a substitute for permission controls.
+Claude Code skills, custom commands, and plugins are ways to package repeatable workflows. Keep instructions focused, make required inputs and dependencies explicit, and test the workflow in a clean environment. Hooks can enforce or automate repeatable checks at defined points, while subagents can isolate bounded tasks; neither should be treated as a substitute for permission controls.
 
-Skills are on-demand procedures with a description that helps determine when they apply. A plugin can bundle skills and other reusable configuration for distribution. Prefer paths relative to the project or plugin, document required environment variables, and include scripts and assets that the workflow needs. A skill that assumes the author's home directory or shell environment may install successfully and still fail for every teammate.
+Skills are on-demand procedures with a description that helps determine when they apply. A plugin can bundle skills and other reusable configuration for distribution. Resolve bundled files with paths relative to the plugin or `${CLAUDE_PLUGIN_ROOT}`; do not rely on the author's home directory, an absolute checkout path, or an assumed working directory. Document required environment variables, validate them before use, and include scripts and assets that the workflow needs. Test installation and execution from a clean environment.
 
-Claude Code may be used through more than one surface, and available controls can differ by environment and release. Before automating it in a development or CI workflow, verify the current CLI invocation, non-interactive behavior, streaming/output mode, permission settings, and extension-loading rules in the [official Claude Code documentation](https://code.claude.com/docs/en/overview). Keep project context and settings under version control only when they contain shareable instructions and safe defaults; inject credentials at runtime and test the setup in a clean environment.
+### Skills across execution environments
+
+A `SKILL.md` can be reused across runtimes, but loading and execution are runtime-specific. Claude Code discovers skills from filesystem and plugin locations; the Messages API attaches Skills through `container.skills` and uses the code-execution container; the Agent SDK loads filesystem skills according to configured `settingSources`. The current Platform Skills guide marks the API integration stable. Check current feature documentation for the target model and endpoint rather than assuming an old beta header is still required.
+
+A non-fork subagent starts with its own context and does not automatically receive the parent's full conversation or preloaded skill content. Claude Code subagent definitions and Agent SDK `AgentDefinition.skills` can explicitly preload named skills; an API application must provide the relevant skill to each separate worker request. A forked subagent is an exception because it inherits the parent conversation. Keep skills clear of local-environment assumptions, and verify what each runtime and subagent can actually load.
+
+Before automating Claude Code in development or CI, verify the current CLI invocation, non-interactive behavior, output mode, permission settings, and extension-loading rules in the [official Claude Code documentation](https://code.claude.com/docs/en/overview). Keep project context and settings under version control only when they contain shareable instructions and safe defaults; inject credentials at runtime.
 
 ### Claude Code CLI
 
@@ -165,7 +190,16 @@ The Model Context Protocol standardizes communication between clients and server
 
 Before connecting a server, establish its provenance, purpose, permissions, data access, and operational owner. Configure only necessary capabilities; protect credentials; validate returned data; and monitor failures. Do not treat protocol compatibility as a security review or an endorsement of a server.
 
-An MCP server can expose tools, resources, and prompts. Select a transport and configuration scope that fit how the client and server communicate and who should load the integration. Treat every server as a separate trust boundary, validate its results, and provide a clear process to update, disable, and revoke its access.
+An MCP server can expose tools, resources, and prompts. Choose transport based on where the server runs, and scope based on who should receive its configuration; these are independent decisions. Stdio launches a process on the client machine, while HTTP/Streamable HTTP is the recommended transport for a hosted remote server.
+
+| Configuration | Who receives it | Where it is stored |
+| --- | --- | --- |
+| Local | One developer, for the current project | That project's entry in `~/.claude.json` |
+| Project | Teammates who clone the project | `.mcp.json` in the project root |
+| User | One developer, across their projects | The user-level `~/.claude.json` configuration |
+| Managed | Users covered by organization policy | Administrator-managed settings |
+
+A project `.mcp.json` can be shared through version control, but a `stdio` entry shares only the launch recipe: each developer starts a separate local process. For one centrally hosted server used by a team, choose remote HTTP and distribute the endpoint through project or administrator-managed configuration. Project servers may still require workspace trust and user approval. Treat every server as a separate trust boundary, validate its results, and provide a clear process to update, disable, and revoke its access.
 
 Use an MCP tool for an action the client can invoke, a resource for data the client can fetch into context, and a prompt for a reusable instruction template. A local process commonly uses standard input/output transport; a server hosted remotely generally uses HTTP. Choose local, user, project, or administrator-managed configuration according to who needs the server and who owns its lifecycle. These configuration and transport details are product-specific and should be checked against current documentation.
 
@@ -190,7 +224,11 @@ Use organization-approved authentication and narrowly scoped identities for ente
 
 Test in a controlled environment before broad rollout. Capture enough operational evidence to investigate failures while minimizing sensitive content in logs. Provide a clear incident and rollback path.
 
-Match authentication to the identity model: user-delegated access commonly uses an approved OAuth flow, while a service identity may use a narrowly scoped key injected at runtime. Keep configuration separate from secret values, rotate exposed credentials immediately, and validate environment-specific settings such as redirect registrations before production cutover. For regulated work, establish the allowed endpoint, region, logging path, and data-retention requirements with the responsible organization before implementation.
+Match authentication to the identity model: user-delegated access commonly uses an approved OAuth flow, while a service identity may use a narrowly scoped credential injected at runtime. Keep configuration separate from secret values, rotate exposed credentials immediately, and validate environment-specific settings such as redirect registrations before production cutover. For regulated work, establish the allowed endpoint, region, logging path, and data-retention requirements with the responsible organization before implementation.
+
+For protected remote HTTP MCP services, follow the applicable OAuth authorization flow when access must represent a user. A local stdio server should obtain service credentials from its environment or an approved secret mechanism; never commit the credential value in `.mcp.json`. Use short-lived or narrowly scoped service identities where available.
+
+Claude Code's `PostToolUse` hook runs after a successful tool action; `PostToolUseFailure` covers failed tool actions. Pair them when the audit requirement includes both outcomes. Record only the metadata needed to investigate an action, such as actor, tool or server, time, and outcome; avoid copying secrets, personal data, or full tool payloads into logs. Use administrator-managed settings and managed MCP policy for organization-wide configuration controls, such as restricting available servers or disabling bypass mode, and test the effective policy before rollout.
 
 For an unattended Claude API workload that requires a key, prefer an appropriately scoped service-account key rather than a personal key; legacy workspace keys and organization-administration keys have different purposes. Never embed a shared API key in browser or mobile client code: use a controlled server-side service that authenticates and authorizes callers. Use a secret manager or approved identity mechanism, separate environments, and review rotation and revocation procedures. See [Developer API keys](https://platform.claude.com/docs/en/manage-claude/api-keys).
 
@@ -224,7 +262,7 @@ Define affected paths and blast radius before coding; start with read-only explo
 
 </details>
 
-## 8. Key Takeaways
+## 8. Core Reminders
 
 - Tool availability does not imply authorization for every use.
 - Shared project instructions should be durable, reviewed, and free of secrets.
@@ -307,3 +345,20 @@ From highest to lowest: managed, command-line `--settings`, local project, share
 A custom tool implements an application capability, a skill packages a reusable procedure, and an MCP server exposes capabilities across a client/server boundary. Select based on ownership, discovery, execution, and permissions.
 
 </details>
+
+## Key Takeaways
+
+1. **Permission mode is a risk decision, not a speed decision.** Claude Code offers modes from interactive approval to skipping most prompts. Choose according to the work's risk, reversibility, and environment rather than the number of confirmations. `bypassPermissions` is intended for isolated containers or VMs; on a developer workstation with a live codebase, it removes most interactive checkpoints. Deny rules still apply in bypass mode, so put a deny rule on protected paths at the project or managed-policy level and verify it.
+2. **An AI code review gives you findings to triage, not a verdict to apply.** Confirm each finding against the cited diff and surrounding code. Claims about runtime behavior or another system are hypotheses until tested with the evidence that would prove them. Repository conventions in `REVIEW.md` or `CLAUDE.md` give the reviewer context it would otherwise have to guess, but findings still need human review before merge or another hard-to-reverse action.
+3. **A skill is portable, but “runs everywhere” is something you design for.** A clear, environment-agnostic `SKILL.md` can serve Claude Code, the Messages API, and the Agent SDK, but each runtime loads it differently: filesystem discovery in Claude Code, `container.skills` with code execution in the API, and `settingSources` in the SDK. Non-fork subagents start with separate context and do not automatically inherit preloaded skill content; explicitly configure the skills they need. Forked subagents inherit the parent conversation.
+4. **Durable context requires the right mechanism for each concern.** `CLAUDE.md` is session-persistent project guidance, but it consumes context and can lose effectiveness as it grows. Path-scoped rules provide focused guidance, hooks enforce deterministic guardrails, and subagents keep exploration work out of the main context. These mechanisms solve different problems; forcing all of them into one `CLAUDE.md` makes it harder to maintain and easier to ignore.
+5. **A shareable setup requires portable components.** A plugin that depends on the author's home directory or an absolute path may work only on that machine. Use project-relative paths or `${CLAUDE_PLUGIN_ROOT}` for bundled assets, document and validate environment-variable requirements, and test installation and execution from a clean environment.
+6. **Transport and scope are independent decisions with dependent consequences.** Stdio launches a local process; HTTP/Streamable HTTP connects to a remote service. Local scope is personal to one project, user scope is personal across projects, project scope shares configuration through `.mcp.json`, and managed configuration is controlled by administrators. A project-scoped stdio entry shares the launch recipe, not one server instance; use remote HTTP with project or managed configuration for a centrally hosted team service.
+7. **Enterprise integration requires identifying security requirements before deployment.** Map user identity, service credentials, data residency, access logging, and configuration control before release. Use OAuth for user-delegated remote services and environment-injected credentials for local service processes. `PostToolUse` records successful tool actions; pair it with `PostToolUseFailure` when failures must also be audited. Use managed settings for organization-wide controls, and keep secrets and unnecessary tool payloads out of logs.
+
+## Sources
+
+- Skilljar materials supplied for this module: Claude 101; Claude Code 101 In Action; Building with the Claude API. See the [Anthropic course catalog](https://anthropic.skilljar.com/).
+- Claude Code documentation: [Permissions](https://code.claude.com/docs/en/permissions), [Settings](https://code.claude.com/docs/en/settings), [Code Review](https://code.claude.com/docs/en/code-review), [Customizing Code Review](https://code.claude.com/docs/en/code-review-customize), [Memory and project instructions](https://code.claude.com/docs/en/memory), [Skills](https://code.claude.com/docs/en/skills), [Subagents](https://code.claude.com/docs/en/sub-agents), [Agent SDK skills](https://code.claude.com/docs/en/agent-sdk/skills), [Agent SDK subagents](https://code.claude.com/docs/en/agent-sdk/subagents), [Plugin components](https://code.claude.com/docs/en/plugins/components), [MCP](https://code.claude.com/docs/en/mcp), [Hooks](https://code.claude.com/docs/en/hooks), and [Managed settings](https://code.claude.com/docs/en/managed-settings).
+- Claude Platform documentation: [docs.claude.com](https://docs.claude.com) redirects to the current [Platform documentation](https://platform.claude.com/docs/en/home), including the [Agent Skills guide](https://platform.claude.com/docs/en/build-with-claude/skills-guide) and [Agent Skills overview](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview).
+- Model Context Protocol: [Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [Transports](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports).

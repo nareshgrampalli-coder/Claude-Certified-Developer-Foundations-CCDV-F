@@ -891,6 +891,54 @@
       "verified_date": "2027-01-01",
       "status": "Message Batches process independent requests asynchronously at 50 percent of standard token prices. Most finish in under one hour, but timing varies and batches expire after 24 hours; do not treat this as an interactive latency guarantee.",
       "source": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    },
+    {
+      "topic": "Claude Code permission modes and deny controls",
+      "verified_date": "2027-01-01",
+      "status": "Current modes include default, plan, acceptEdits, auto, dontAsk, and bypassPermissions. Deny rules remain active in bypass mode; managed policy can disable bypass. Match the mode to environment risk and verify the current release behavior.",
+      "source": "https://code.claude.com/docs/en/permissions"
+    },
+    {
+      "topic": "AI code review findings",
+      "verified_date": "2027-01-01",
+      "status": "Code Review checks candidate findings against the change and surrounding code, but can miss defects and does not approve or block a merge. Verify findings against cited code and tests; provide repository conventions explicitly.",
+      "source": "https://code.claude.com/docs/en/code-review"
+    },
+    {
+      "topic": "Skills in the Messages API",
+      "verified_date": "2027-01-01",
+      "status": "The current Skills integration is documented as stable and uses container.skills with the code-execution tool. Loading, endpoint/model support, and execution capabilities must be checked for the target runtime.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
+    },
+    {
+      "topic": "Skills and subagent context",
+      "verified_date": "2027-01-01",
+      "status": "Non-fork subagents start with separate context and do not inherit preloaded skill content unless explicitly listed; AgentDefinition.skills provides explicit preload in the Agent SDK. Forked subagents inherit the parent conversation.",
+      "source": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    },
+    {
+      "topic": "Portable Claude Code plugin paths",
+      "verified_date": "2027-01-01",
+      "status": "Use paths relative to the plugin or CLAUDE_PLUGIN_ROOT for bundled assets; avoid absolute author-machine paths and document/validate external environment requirements.",
+      "source": "https://code.claude.com/docs/en/plugins/components"
+    },
+    {
+      "topic": "MCP configuration scopes and transport",
+      "verified_date": "2027-01-01",
+      "status": "Local, project, user, and managed scopes determine who receives configuration independently of transport. Project .mcp.json shares configuration; a stdio entry still starts one local process per developer. HTTP is recommended for hosted remote services.",
+      "source": "https://code.claude.com/docs/en/mcp"
+    },
+    {
+      "topic": "Claude Code audit hooks and managed policy",
+      "verified_date": "2027-01-01",
+      "status": "PostToolUse observes successful tool actions and PostToolUseFailure observes failures. Managed settings can apply organization-wide configuration, including MCP restrictions and disabling permission bypass; avoid logging unnecessary sensitive tool payloads.",
+      "source": "https://code.claude.com/docs/en/hooks"
+    },
+    {
+      "topic": "MCP user and service authentication",
+      "verified_date": "2027-01-01",
+      "status": "Protected remote HTTP MCP implementations should follow the specification's OAuth 2.1 flow; stdio implementations should obtain service credentials from the environment. Keep secrets out of committed configuration.",
+      "source": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
     }
   ],
   "limitations": [

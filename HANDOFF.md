@@ -89,12 +89,20 @@ Lesson files are in `docs/content/developer_course/`.
 - `node --test` passed 31/31; `git diff --check` passed. The lesson/test audit was committed and pushed on `main` as `b884cd6` (`Cross-check course module question coverage`).
 - This verifies topic-to-lesson coverage only. Independent review of answer keys, distractors, source alignment, provisional skill mappings, and volatile facts remains open; the Domain 8 review gate is unchanged.
 
+### Module 3 takeaways and source update (2027-01-01)
+
+- Added the user's seven takeaways at the end of `module-03-claude-code-mcp-integration.md` and expanded the learning sections to explain permission risk, AI review triage, cross-runtime Skills and subagents, durable context, portable plugins, MCP scope/transport, and enterprise identity/audit/configuration.
+- Rechecked relevant official documentation. The lesson distinguishes stable Messages API Skills loading from feature-specific beta requirements, explicit subagent skill preloading from inherited context, project-scoped stdio configuration from a shared hosted server, and successful `PostToolUse` from failed `PostToolUseFailure` events.
+- Updated `research/verified_sources.json` and `research/syllabus.json` with the current source records and technical compatibility notes.
+- `node --test tests/course_markdown.test.js` passed 5/5. JSON parsing, seven-item/end-section checks, learning-topic checks, source-note checks, and `git diff --check` passed.
+- Module 3 is complete. Commit and push this module, then stop for explicit user review before starting Module 4; wait for its takeaways, sources, and confirmation.
+
 ### Module 2 takeaways and source update (2027-01-01)
 
 - Added the user's eight takeaways and explanatory learning coverage to `module-02-production-prompting-agents-tool-use.md`, including structured outputs and strict tool use, reasoning depth, stream completion, tool descriptions and MCP loading, context budgets, workflow/agent selection, memory versus Skills, and image/batch costs.
 - Rechecked the current Platform documentation for structured outputs, strict tool use, thinking and effort, streaming, tool search, vision, Files API, and Message Batches. Production-size and migration-time figures are labeled as illustrative scenarios rather than universal guarantees.
 - `node --test tests/course_markdown.test.js` passed 5/5; the source registry and syllabus JSON parse; the module has eight takeaways with Sources last; `git diff --check` passed.
-- Module 2 is complete. Stop for explicit user review before starting Module 3; wait for its takeaways, sources, and confirmation.
+- Module 2 is complete. Module 3 proceeded only after the user supplied its takeaways and sources and explicitly confirmed execution.
 
 ### Module 1 recap and sources (2027-01-01)
 
