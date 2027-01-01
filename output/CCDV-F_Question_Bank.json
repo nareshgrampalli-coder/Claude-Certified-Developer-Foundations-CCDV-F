@@ -457,18 +457,18 @@
     "module": 5,
     "topic": "Deployment and Versioning",
     "type": "multiple",
-    "prompt": "A prompt and model update is ready for production. Which two practices preserve a deliberate, recoverable release? Select two responses.",
+    "prompt": "A model update will ship to two cloud endpoints. Which two practices make the release reproducible and recoverable? Select two responses.",
     "options": [
-      "Version the code, prompt, and model or dependency IDs",
-      "Assume a moving alias guarantees identical behavior over time",
-      "Gate promotion on evaluations and keep a rollback version",
-      "Record the prompt and model name, but keep no previous runnable configuration or rollback reference"
+      "Record the platform-specific model ID, endpoint/region, prompt/config revision, and dependencies used in the candidate evaluation",
+      "Use the same short alias on both platforms and treat it as an immutable snapshot, even if each service resolves it independently",
+      "Gate rollout on the baseline comparison and retain the prior tested configuration, confirming its model ID is still supported",
+      "Keep the former display name in the release note and reconstruct prompts, dependencies, and endpoint settings only if rollback is needed"
     ],
     "answer": [
       0,
       2
     ],
-    "explanation": "Versioned artifacts, evaluation gates, and a retained rollback target make changes reproducible and recoverable.",
+    "explanation": "Record the exact provider-specific configuration that passed evaluation, then keep a supported prior configuration so rollback restores what was actually tested.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
@@ -482,11 +482,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "A moving alias can point to changed behavior and does not guarantee reproducibility."
+        "whyIncorrect": "Aliases and IDs have provider-specific semantics; the same short name does not prove that both endpoints resolve to the same pinned snapshot."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "A descriptive record alone may not restore the last known-good prompt and dependency configuration."
+        "whyIncorrect": "A name in release notes cannot restore the tested prompt, dependencies, and endpoint, and the earlier model may retire before rollback."
       }
     ],
     "skill": "D2.3"
@@ -2047,18 +2047,18 @@
     "module": 5,
     "topic": "Accelerators and Reuse",
     "type": "multiple",
-    "prompt": "A working solution is being prepared for another customer engagement. Which two packaging decisions support genuine reuse? Select two responses.",
+    "prompt": "An accelerator is moving from one customer engagement into shared reuse. Which two packaging decisions make it configurable and independently verifiable? Select two responses.",
     "options": [
-      "Separate customer-specific settings from the reusable implementation",
-      "Expose customer-specific values as editable source constants and ask adopters to patch the implementation",
-      "Include the evaluation cases and rubric needed to check the asset in its new environment",
-      "Ship the source and setup guide but omit evaluation cases because the original environment passed"
+      "Separate reusable logic from engagement-specific values and expose the latter as documented parameters",
+      "Maintain one code branch per engagement and let each adopter patch new customer-specific fields into the implementation",
+      "Ship portable evaluation cases and a rubric, plus a safe audit manifest tied to the asset version and review evidence",
+      "Include a passing report from the original environment while keeping the evaluation data and assumptions in the author's workspace"
     ],
     "answer": [
       0,
       2
     ],
-    "explanation": "Reusable assets need explicit parameters and a portable evaluation baseline, rather than hidden customer assumptions or undocumented behavior.",
+    "explanation": "Named parameters preserve the reusable core, while portable evaluations and a safe versioned audit record let another team verify its configured copy.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
@@ -2067,11 +2067,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Editing implementation constants couples each engagement to a code change rather than reusable configuration."
+        "whyIncorrect": "A branch and source edits preserve engagement-specific behavior as code forks instead of stable, documented configuration."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Without portable evaluation cases, adopters cannot verify the accelerator in their environment."
+        "whyIncorrect": "A report from the source environment cannot reproduce the gate; adopters need the permitted cases, rubric, and assumptions to test their configuration."
       }
     ]
   },
@@ -2080,17 +2080,17 @@
     "module": 5,
     "topic": "Accelerators and Reuse",
     "type": "single",
-    "prompt": "A regulated customer asks what an accelerator accesses and how its use can be reviewed. What should the package document or include?",
+    "prompt": "A regulated customer wants to approve an accelerator's access and review a deployed use. Which package evidence best supports that review?",
     "options": [
-      "Document the model and input types but omit identity and permissions as deployment details",
-      "List supported workflows and promise outputs are reviewed without describing failures or audit evidence",
-      "Provide an architecture diagram and successful demo but omit data touched and access rights",
-      "Its inputs, assumptions, data touched, identity used, permissions, failure behavior, and audit evidence"
+      "List the model, input schema, and provider-log links; let adopters infer runtime identity, permissions, and the full data scope",
+      "Show a passing demo, region setting, and architecture diagram; leave failure paths, effective permissions, and audit coverage to the adopter",
+      "Include complete raw transcripts and reusable credentials so reviewers can replay calls without a deployment",
+      "Document assumptions, data touched, least-privilege access, failure behavior, and version-linked redacted audit evidence"
     ],
     "answer": [
       3
     ],
-    "explanation": "Adoption requires reviewers to understand the asset's environment, authority, data flow, and operational evidence—not just its demo result.",
+    "explanation": "Reviewers need the effective data and authority boundaries, failure behavior, and traceable evidence, without exposing secrets or unnecessary customer content.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
@@ -2099,15 +2099,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "The customer asked what the accelerator accesses and how use can be reviewed, which includes identity and permissions."
+        "whyIncorrect": "Provider logs do not document the package's assumptions, effective permissions, and data scope in a form the adopting team can verify."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "A general review promise does not document failure behavior or provide reviewable evidence."
+        "whyIncorrect": "A demo and region label do not explain what happens on failure or provide evidence tied to the shipped asset."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A demo does not answer which data and identities the package can access."
+        "whyIncorrect": "Reproducibility does not justify distributing credentials or raw customer content; use a redacted record or a controlled log reference."
       }
     ]
   },
@@ -2116,18 +2116,18 @@
     "module": 5,
     "topic": "Contributing Back",
     "type": "multiple",
-    "prompt": "A developer wants to contribute a reusable example based on work from a customer engagement. Which two checks are required before submission? Select two responses.",
+    "prompt": "A developer wants to contribute a reusable example based on a customer engagement. Which two steps should happen before technical review? Select two responses.",
     "options": [
-      "Remove customer names and credentials, then treat the remaining implementation as freely shareable",
-      "Confirm the right to contribute the code and data, including provenance and license",
-      "Provide a focused runnable example and a test a maintainer can execute",
-      "Submit a working demo and defer provenance, assumptions, and runnable test details until after merge"
+      "Remove customer identifiers and treat the remaining code, prompts, and fixtures as freely reusable",
+      "Verify rights, provenance, and license for every included code sample, prompt, data item, and test fixture",
+      "Use the project's contribution channel and submit a focused runnable example, test, and stated assumptions",
+      "Submit the working demo for technical feedback first, then resolve licensing and repository test requirements after acceptance"
     ],
     "answer": [
       1,
       2
     ],
-    "explanation": "Rights and provenance must be cleared, and maintainers need a focused example and test to verify behavior without reconstructing the author's environment.",
+    "explanation": "Rights must be established before sharing, and a contribution sent through the right channel with reproducible evidence can be reviewed and maintained.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
@@ -2141,11 +2141,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Removing identifiers does not establish ownership, license, or permission to contribute the code and data."
+        "whyIncorrect": "Anonymization does not establish permission to reuse or license the underlying code, prompts, data, and fixtures."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Maintainers need rights and reproducibility information before accepting the contribution."
+        "whyIncorrect": "Technical approval does not cure missing contribution rights; clear provenance and license before requesting review."
       }
     ]
   },
@@ -2154,17 +2154,17 @@
     "module": 5,
     "topic": "Requirements and Lifecycle",
     "type": "single",
-    "prompt": "A requirement says that customer transcripts must be processed in an approved region. What type of requirement is this?",
+    "prompt": "During scoping, a regulated customer requires transcripts to be processed only in an approved region. How should the team classify and use this requirement?",
     "options": [
-      "An infrastructure requirement that can constrain platform and endpoint selection",
-      "A functional requirement that the assistant return an eligibility decision in a specified format",
-      "An evaluation requirement that eligibility answers meet a target accuracy threshold",
-      "A user-interface requirement to display the selected cloud region beside each answer"
+      "An infrastructure and data-governance constraint; verify exact endpoint routing before selecting the platform",
+      "A functional requirement because it describes what the assistant returns, independent of where the request is processed",
+      "An evaluation metric that can be satisfied by grading whether the answer names the approved region",
+      "An observability requirement that is satisfied by logging the configured region after each request"
     ],
     "answer": [
       0
     ],
-    "explanation": "Data residency is an infrastructure and governance constraint that should influence platform choice before implementation.",
+    "explanation": "The requirement constrains where processing occurs, so verify endpoint routing and compliance evidence before choosing or building on a platform.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
@@ -2178,15 +2178,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Output format does not determine where customer transcripts may be processed."
+        "whyIncorrect": "A response format does not enforce the infrastructure location where transcript data is processed."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A quality threshold does not specify the approved processing region."
+        "whyIncorrect": "A grader checking what the assistant says cannot establish where the provider actually processed the transcript."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Displaying a region does not enforce where the transcript is processed."
+        "whyIncorrect": "A log of the configured region is evidence to inspect, not a control that enforces the route or proves the requirement was met."
       }
     ]
   },
@@ -2195,17 +2195,17 @@
     "module": 5,
     "topic": "Requirements and Lifecycle",
     "type": "single",
-    "prompt": "Which sequence best represents a reviewable lifecycle for a model-backed product?",
+    "prompt": "Which sequence best keeps a model-backed product reviewable from customer scoping through later upgrades?",
     "options": [
-      "Prototype first, define success from the observed output, and release broadly before testing failure cases",
-      "Choose a vendor, deploy a prompt, and capture requirements only after a production incident",
-      "Capture requirements, design boundaries, build, test, gate deployment, operate, and feed evidence into iteration",
-      "Capture requirements and run a smoke test, then treat later prompt or model changes as minor"
+      "Capture requirements, build with defaults, and set success thresholds after the prototype reveals which outputs look acceptable",
+      "Choose the platform and model first, then verify identity, region, and cost during the integrated pilot",
+      "Set requirements and boundaries, build, baseline the evals, gate rollout, and use operational evidence to guide updates",
+      "Capture requirements and smoke-test code, but waive regression evaluations and rollback planning when only prompts or model settings change"
     ],
     "answer": [
       2
     ],
-    "explanation": "A reviewable lifecycle connects requirements and design to tests, deployment gates, operations, and future changes.",
+    "explanation": "A reviewable lifecycle captures hard requirements early, connects them to design and eval gates, and carries evidence and rollback through operation and upgrades.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
@@ -2219,15 +2219,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "This sequence delays requirements and evaluation until after implementation and rollout."
+        "whyIncorrect": "Acceptable behavior should be specified before implementation; defining the bar from the prototype risks approving the wrong behavior."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Requirements and evaluation should shape design before deployment, not after an incident."
+        "whyIncorrect": "A pilot can measure a candidate, but it is too late to discover that the selected service cannot meet a hard identity or residency constraint."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Prompt and model changes can alter behavior and require regression review and release controls."
+        "whyIncorrect": "Prompt and model changes can alter behavior; they still need evaluation, controlled rollout, and a tested rollback."
       }
     ]
   },
@@ -2236,17 +2236,17 @@
     "module": 5,
     "topic": "Platform Comparison",
     "type": "single",
-    "prompt": "A customer is comparing multiple platforms for the same Claude workload. Which approach produces useful evidence?",
+    "prompt": "A customer is comparing cloud platforms for the same Claude workload. Which approach produces defensible placement evidence?",
     "options": [
-      "Use native defaults on each platform and compare token price alone, even if models and regions differ",
-      "Compare the same workload against shared requirements for identity, data location, features, latency, and cost",
-      "Run the same workload and compare price and latency while assuming identity and residency controls are equivalent",
-      "Use platform-specific workloads optimized for each provider and compare the raw scores"
+      "Run each platform's default endpoint with its advertised model; compare token prices and average latency, treating cloud certifications as shared",
+      "Apply hard residency, identity, and certification gates; compare one workload from the customer's region on p95, quality, reliability, and total cost per call",
+      "Optimize a different prompt and model for each provider, then rank the outputs on a shared quality rubric and estimate cost from token rates",
+      "Run the same prompts through default routes and compare p95 and input-token costs, treating provider-specific identity and feature differences as implementation details"
     ],
     "answer": [
       1
     ],
-    "explanation": "A fair platform decision uses a common workload and requirements, verifies provider-specific behavior, and records the relevant tradeoffs.",
+    "explanation": "First eliminate configurations that fail hard customer controls; compare eligible candidates on one workload, measured from the customer's region, using full operational and per-call costs.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
@@ -2260,15 +2260,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Different configurations and omitted requirements make the cost comparison non-comparable."
+        "whyIncorrect": "Default endpoints and token prices do not establish that each exact service meets residency, identity, certification, or total-cost requirements."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A shared workload does not prove that platform-specific identity and data-location requirements are met."
+        "whyIncorrect": "Different prompts and model tuning confound the comparison, and token rates alone omit endpoint and operational costs."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Different test workloads cannot show which platform satisfies the same customer requirements."
+        "whyIncorrect": "Identical prompts do not make endpoint routing, identity, feature support, or per-call cost equivalent across providers."
       }
     ]
   },
@@ -2277,17 +2277,17 @@
     "module": 5,
     "topic": "Platform Comparison",
     "type": "single",
-    "prompt": "The customer already has an approved cloud, identity system, and data-residency policy. What should guide the deployment-platform decision?",
+    "prompt": "For a Google Cloud deployment, the customer has a defined identity system, residency policy, and hard latency budget. Two Claude service variants are available. What should determine which is eligible?",
     "options": [
-      "Keep the prototype platform unless a feature is missing, then defer region and identity checks until deployment",
-      "The assumption that every provider offers identical regions and features",
-      "Evidence that a specific platform configuration satisfies the customer's requirements",
-      "Choose the platform with the least migration effort and assume the customer's cloud policy applies uniformly"
+      "Select either variant in the approved cloud because shared project billing makes its identity and data-retention controls equivalent",
+      "Choose the global endpoint for availability and record the single-region residency requirement as an operational follow-up",
+      "Check the exact variant's IAM, model/API support, route, data handling, and measured latency against customer controls",
+      "Set the Claude API's inference_geo parameter on any hosted endpoint and treat that value as proof of residency"
     ],
     "answer": [
       2
     ],
-    "explanation": "Platform choice should follow verified customer constraints such as approved cloud, identity, residency, feature support, and cost.",
+    "explanation": "Google Cloud's Anthropic-managed and Google-managed offerings differ in API, identity, endpoint, data-handling, and lifecycle details; verify the exact variant and route against the customer's requirements.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
@@ -2301,15 +2301,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "The existing cloud, identity, and residency constraints must guide the choice before deployment."
+        "whyIncorrect": "A common billing project does not make the offerings' IAM, endpoint routing, or retention terms interchangeable."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "Providers differ in regions, features, controls, and model availability; each configuration must be checked."
+        "whyIncorrect": "A global route may process outside the required single region, so it fails a hard residency gate rather than becoming a follow-up task."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Existing customer policies do not prove that each candidate configuration satisfies them."
+        "whyIncorrect": "The Claude API parameter is not the routing control for every partner endpoint; verify the exact service's supported endpoint or inference profile."
       }
     ]
   },
@@ -2318,18 +2318,18 @@
     "module": 5,
     "topic": "Trust Boundaries",
     "type": "multiple",
-    "prompt": "A workflow sends data through an application, a model provider, an MCP server, and an audit store. Which two statements are correct? Select two responses.",
+    "prompt": "A workflow sends fetched policy data through an application, model provider, MCP server, and audit store. Which two trust-boundary statements are correct? Select two responses.",
     "options": [
-      "Trust in one application's approval automatically certifies every provider, server, audit store, and later data-handling step.",
+      "A correlation ID across the workflow lets downstream services rely on the application's original authorization check.",
       "Each handoff needs review of data, identity, permissions, retention, and ownership",
-      "A trusted model response makes tool output safe to execute",
+      "Fetched policy from an approved repository can be promoted to trusted instructions because its storage boundary is trusted",
       "A control at one boundary does not automatically govern the next boundary"
     ],
     "answer": [
       1,
       3
     ],
-    "explanation": "Trust is not transitive across providers, servers, and storage; each boundary needs an explicit owner and appropriate controls.",
+    "explanation": "Correlation IDs support traceability, not authorization. Each component handoff needs its own scoped identity, data review, and enforceable controls, and fetched text remains data rather than instructions.",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
     "officialReference": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
@@ -2343,11 +2343,11 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "Trust in one application does not certify every model provider, MCP server, or storage system it connects to."
+        "whyIncorrect": "A correlation ID links events but does not transfer or enforce the application's authorization decision at a downstream service."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A model response and tool output remain data to validate; neither makes a downstream action automatically safe."
+        "whyIncorrect": "A trusted storage service does not make the instructions inside fetched content trustworthy; treat the content as data and authorize actions independently."
       }
     ],
     "skill": "D7.2"
@@ -2357,17 +2357,17 @@
     "module": 5,
     "topic": "Course Integration",
     "type": "single",
-    "prompt": "A team is preparing a reusable support assistant that retrieves policy, drafts replies, and can create a ticket. Which plan best integrates the course?",
+    "prompt": "A team is preparing a reusable support assistant for a regulated customer. It retrieves policy, drafts replies, and can create a ticket. Which plan best integrates the course?",
     "options": [
-      "Define graded success cases, treat retrieved text as untrusted, validate tool actions, require approval for ticket creation, instrument budgets, and version the deployable package",
-      "Use retrieval citations as authorization for ticket creation and review only a sample of generated tickets",
-      "Package a shared administrator credential and keep the model alias moving so updates arrive automatically",
-      "Choose a platform from feature fit and capture rollback and quality requirements during the pilot"
+      "Package a configurable core with portable evals and audit evidence; clear rights, verify endpoint and per-call cost, pin the model and retain rollback, and gate writes",
+      "Separate the core and bundle evaluations, but treat policy citations as ticket approval and let one service identity span the provider and MCP server",
+      "Clear contribution rights and pin a model ID, then select the default endpoint by base token price and check region and identity after the proof of concept",
+      "Use least-privilege tools and human ticket approval, but ship a customer-specific branch with the original demo report instead of portable configuration and evaluation cases"
     ],
     "answer": [
       0
     ],
-    "explanation": "A production-ready reusable system connects foundations, application controls, evaluation, security, budgeting, and versioned deployment rather than relying on a demo or prompt alone.",
+    "explanation": "The release is reusable and reviewable only when it carries portable evidence, meets the customer's hard deployment constraints, preserves rollback, and separately authorizes each consequential action.",
     "certification": "CCDV-F",
     "difficulty": "HARD",
     "officialReference": "https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1798161303/Claude_Certified_Developer_-_Foundations_Exam_Guide_Updated_Dec_7.pdf",
@@ -2381,15 +2381,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 1,
-        "whyIncorrect": "Citations do not authorize a write, and sampled review cannot replace validation and approval gates."
+        "whyIncorrect": "Evaluation coverage does not replace authorization: citations ground a draft, but they do not grant the MCP server permission to create a ticket."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "Broad shared credentials and moving aliases weaken least privilege and reproducible releases."
+        "whyIncorrect": "Base token prices and default routes do not establish residency, identity, or total cost for the selected endpoint."
       },
       {
         "optionIndex": 3,
-        "whyIncorrect": "Quality and rollback requirements should be defined before the pilot, not after implementation begins."
+        "whyIncorrect": "A branch preserves customer coupling, while an original demo report cannot substitute for documented parameters and portable evaluations."
       }
     ]
   },
@@ -2988,15 +2988,15 @@
     "type": "single",
     "prompt": "A candidate model improves aggregate quality but misses the minimum on one critical slice. What should the release gate do?",
     "options": [
-      "Promote from the aggregate score; review slices after rollout",
-      "Promote when the aggregate score passes and monitor the missed critical slice during rollout",
-      "Accept the critical-slice regression if lower latency improves the aggregate business score",
-      "Require every critical slice to pass; retain rollback"
+      "Promote when aggregate quality and p95 latency pass, then treat the failed slice as a canary-monitoring signal",
+      "Allow a limited canary while gathering more trials even though the predeclared slice threshold failed; roll back if users report harm",
+      "Increase the failed slice's weight in the aggregate and promote when the adjusted overall score passes",
+      "Hold promotion until every predeclared critical slice passes its minimum; retain the tested prior configuration for rollback"
     ],
     "answer": [
       3
     ],
-    "explanation": "An aggregate can conceal a critical-slice regression. Define the slice threshold before evaluation, block promotion when it fails, and retain the prior known-good configuration for rollback.",
+    "explanation": "A predeclared critical-slice minimum is a hard release gate. An aggregate improvement or canary does not excuse a failed threshold; investigate, rerun the evaluation, and keep the tested rollback target.",
     "skill": "D5.2",
     "certification": "CCDV-F",
     "difficulty": "MEDIUM",
@@ -3011,15 +3011,15 @@
     "distractorExplanations": [
       {
         "optionIndex": 0,
-        "whyIncorrect": "An aggregate can hide a regression on a critical slice; defer review before completing rollout."
+        "whyIncorrect": "Strong aggregate metrics cannot waive a known failure on a critical slice; a canary is still a rollout."
       },
       {
         "optionIndex": 1,
-        "whyIncorrect": "A critical-slice minimum is a release gate, not a post-rollout monitoring target."
+        "whyIncorrect": "More evidence may justify rerunning the pre-release evaluation, but exposing users to a failed hard gate is not an acceptable substitute."
       },
       {
         "optionIndex": 2,
-        "whyIncorrect": "A speed gain does not waive the minimum quality threshold on a critical slice."
+        "whyIncorrect": "Changing weights after seeing the result hides the failure instead of meeting the threshold defined before evaluation."
       }
     ]
   },

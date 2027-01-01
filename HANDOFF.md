@@ -95,6 +95,7 @@ Lesson files are in `docs/content/developer_course/`.
 - Expanded the learning sections to cover reusable cores and customer parameters, portable evals and safe audit records, contribution channels and maintainer-verifiable submissions, provider-specific model IDs and rollback, region-based latency/compliance/cost measurement, and least-privilege trust boundaries.
 - Rechecked current Platform documentation for Bedrock and Google Cloud offerings, data residency, model identifiers and retirement, plus the Anthropic Claude Cookbooks contribution and proposal guides; updated `research/verified_sources.json` and `research/syllabus.json`.
 - `node --test tests/course_markdown.test.js` passed 5/5. JSON parsing, five-takeaway/source placement/learning-coverage/source-registry checks, and `git diff --check` passed.
+- Refreshed the 11 Module 5 question-bank items against the updated lesson, strengthened distractors, avoided longest-correct-option cues, and synchronized the QA snapshot; `node --test tests\question_bank.test.js` passed 17/17 and `git diff --check` passed.
 - Module 5 is complete. Stop for explicit user review before starting any next module.
 
 ### Module 4 takeaways and source update (2027-01-01)
