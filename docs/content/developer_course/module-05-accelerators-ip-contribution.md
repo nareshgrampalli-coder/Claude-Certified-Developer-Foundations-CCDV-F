@@ -45,7 +45,7 @@ Common accelerator forms include an agent template containing its prompt, tool s
 
 Include examples that can be run safely, tests for the public contract, and versioned dependencies. Prefer small composable components over a broad package with hidden assumptions. State what the package does not support.
 
-For each package, make the changeable values explicit: environment, customer-specific prompts, paths, scopes, thresholds, or credentials by reference. Document assumptions, input and output contracts, failure behavior, deployment requirements, data touched, identity used, and audit evidence. A package that runs only on its author's machine is not yet a reusable accelerator.
+For each package, make the changeable values explicit: environment, customer-specific prompts, paths, scopes, thresholds, or credentials by reference. Record the line between reusable logic and customer-specific configuration while the build context is fresh; name each variable and its safe default rather than forking the core. Bundle the evaluation dataset, graders or rubric, runnable example, and a safe audit record or reference to an approved audit log. That record can identify the asset version, non-secret configuration, evaluation result, assumptions, provenance, and approvals without copying secrets or raw customer content. Preserve why a setting varies while the people who know it are still available.
 
 **Exercise:** Write a one-page adoption checklist for a reusable model-backed component, including installation, configuration, validation, and removal.
 
@@ -71,6 +71,10 @@ Never include credentials, private prompts, customer data, or third-party materi
 Help maintainers verify the contribution with a runnable example, focused tests, documented assumptions, and compatibility notes. Verify third-party provenance and licensing before including code or data; removing identifying details does not establish permission to reuse it.
 
 Before submitting, confirm the receiving project's contribution process and the right to share every included code sample, prompt, dataset, and test fixture. Keep the change focused, describe its behavior and tradeoffs, and include the exact command or example a reviewer can run. If customer or third-party rights are unclear, stop and get approval rather than attempting to anonymize your way around the restriction.
+
+Choose the contribution channel to fit the artifact and the receiving project's process. For a teaching notebook, the [Claude Cookbooks contribution guide](https://github.com/anthropics/claude-cookbooks/blob/main/CONTRIBUTING.md) calls for focused concepts, clear explanations, expected outputs, and end-to-end validation; its [proposal guidance](https://github.com/anthropics/claude-cookbooks/blob/main/.github/ISSUE_GUIDELINES.md) asks for the problem, learning objectives, outline, and differentiation before proposing a new cookbook. Other projects may use a proposal issue, a documentation contribution, or a code pull request; check first rather than submitting to the wrong queue.
+
+A maintainer should be able to verify the contribution without reconstructing the author's environment: clear rights and provenance before technical review, then provide a focused change, a runnable example or exact test command, a passing test, assumptions, compatibility notes, and known limitations. If the reviewer cannot reproduce the claim or the rights are unresolved, the contribution is not ready to merge.
 
 **Exercise:** Draft a contribution description with problem statement, approach, tests, compatibility impact, and known limitations.
 
@@ -117,7 +121,9 @@ Choose a deployment target based on identity, data locality, network access, ope
 
 Version code, prompt/configuration artifacts, and dependencies in ways that let operators reproduce behavior. Roll out changes gradually when possible, monitor acceptance and operational metrics, and keep a tested rollback path. Do not assume a model alias guarantees fixed behavior; verify current provider semantics.
 
-Pin model and dependency versions where the platform supports it, version prompts/configuration alongside application code, and retain the prior known-good set. Run the same evaluation against the candidate and baseline, promote gradually, and define rollback thresholds before rollout. Model identifiers, alias behavior, and feature availability differ by provider and change over time; verify them against the platform's current reference.
+For a reproducible release, record the exact provider model ID, endpoint and region, API version, prompt/configuration revision, and dependencies in its release manifest. Check what the identifier means: older Claude API convenience aliases can resolve to a newer dated snapshot, while current dateless model IDs can themselves identify pinned snapshots. Provider prefixes, inference-profile IDs, alias rules, feature support, and lifecycle schedules differ across the first-party API, Bedrock, and Google Cloud offerings. A pinned model ID fixes model weights and configuration, but serving-infrastructure changes can still cause small behavior differences.
+
+Run the same evaluation against the candidate and baseline, promote gradually, and define rollback thresholds before rollout. Keep the prior tested configuration and its evaluation evidence available, and verify that the old model ID is still supported on the chosen platform; partner-operated services set their own retirement schedules. A cookbook example may follow its repository's guidance to use a maintained alias for easier updates, but that is not a production pinning policy. State the update policy explicitly and make rollback executable before shipping.
 
 ### Model Release Controls
 
@@ -155,6 +161,14 @@ Separate verified capabilities from vendor claims and assumptions. Run a small p
 For Claude workloads, a comparison may include the first-party API and supported cloud-hosted offerings such as Amazon Bedrock or Google Vertex AI. Validate current model availability and behavior, latency, compliance, data residency, operational ownership, and cost against the customer's requirements rather than assuming equivalent features.
 
 The customer's existing cloud and compliance posture often constrain the choice. Record the evidence behind every claim—such as the endpoint region, identity and billing model, supported API surface, model identifier, data handling terms, and feature gaps—and run a proof of concept where behavior is uncertain. A platform's name or cloud boundary alone is not proof that a particular configuration satisfies a customer's requirement.
+
+### Gate on compliance and measure the actual placement
+
+Identify the exact product before comparing providers. Amazon Bedrock exposes endpoint-specific model IDs and feature support; Google Cloud offers both Anthropic-managed and Google-managed Claude services with different API surfaces, identity roles, billing, and lifecycle ownership. Select the variant that matches the customer's account, operating model, and control requirements, then verify its current model and feature availability.
+
+Measure latency from the customer's region using representative prompts, output sizes, concurrency, and tool traffic. Compare the same workload and report p50/p95 latency and reliability. Global endpoints can route across available regions, while multi-region and regional endpoints constrain routing differently; do not equate an endpoint name, a cloud provider, or a model's inference setting with a complete data-residency guarantee. Verify the exact endpoint, model, route, and data-handling terms for the selected service.
+
+For a regulated customer, the customer's existing certifications and required controls are gates, not weighted preferences: map each requirement to evidence for the exact service, endpoint, region, identity, retention, and data flow, and get the compliance owner to confirm it during scoping. Estimate total cost per call from observed usage and the selected platform's pricing, including input and output tokens, cache behavior, endpoint premiums, retries, tools, and supporting infrastructure. A base token price alone is not a comparable cost estimate.
 
 ### Selection exercise
 
@@ -195,6 +209,8 @@ Map where data and authority cross boundaries: user devices, application service
 Trust is not transitive. A trusted client can connect to an untrusted server; a trusted model response can contain untrusted content; a package can introduce a new dependency. Vet provenance, minimize access, monitor changes, and plan for revocation.
 
 For each handoff, record what data crosses the boundary, which identity carries it, what permissions are available, what gets logged or retained, and who can disable the connection. In workflows spanning model providers, tools, MCP servers, storage, and operators, each hop needs its own review; a control at one boundary does not automatically govern the next.
+
+Treat every component seam as an independent trust boundary. A sender's identity or reputation does not authorize the receiver to use the data or perform an action: authenticate, authorize, validate provenance, and limit data and permissions at each handoff. Fetched documents and tool output are data to evaluate, not instructions to follow. If a seam has no enforceable owner, identity, scope, or control, assign it to a human owner and hold deployment until the gap is resolved.
 
 **Exercise:** Draw a data-flow diagram for a deployed assistant. Annotate data classification, credential handling, retention, access controls, and points where a human approval is required.
 
@@ -244,7 +260,7 @@ Have a peer attempt the documented setup without verbal help. Record where they 
 
 Use the evaluation and security decisions from Module 4 as promotion gates: the reusable artifact should carry the cases and rubric that define its quality, and the receiving team should be able to inspect its data flow, identity, permissions, and audit trail before deployment.
 
-## 9. Key Takeaways
+## 9. Core Reminders
 
 - Reuse depends on a clear contract, safe defaults, tests, and ownership.
 - Contributions need to respect project conventions, licenses, and data provenance.
@@ -310,3 +326,25 @@ Version code, prompts/configuration, and model or dependency identifiers; evalua
 Identify what data crosses, which identity and permissions apply, what is logged or retained, and who owns and can disable the connection. Review every boundary independently.
 
 </details>
+
+## Key Takeaways
+
+1. **Package while the build is fresh.** Keep reusable logic in the core and expose customer-specific values as named, documented parameters. Ship the evaluation dataset and graders with the asset, plus a safe audit record or secured-log reference for its version, assumptions, tests, and approvals. Capture why each value varies while the people who know the context are still available.
+
+2. **A maintainer accepts what they can verify.** Choose the contribution channel that fits the artifact and follow its conventions. Clear provenance and licensing rights before technical review; then make the change focused and supply a runnable example, test, assumptions, compatibility notes, and known limitations. A reviewer should be able to reproduce the claim without relying on private knowledge.
+
+3. **Pin what ships.** Choose the platform and endpoint against the customer's cloud and compliance requirements, then record the exact provider model ID and configuration that passed evaluation. Alias semantics differ: some older aliases move to a newer snapshot, while newer dateless model IDs can be pinned snapshots. Keep the prior tested configuration for rollback and verify that its model remains supported on that platform.
+
+4. **Measure the dimension that decides placement.** Measure latency from the customer's region on a representative workload, treat their existing certifications and required controls as pass-or-fail gates, and estimate full cost per call rather than comparing token prices alone. Check the exact service, endpoint, region, identity, data handling, and cost model during scoping so a late compliance review does not invalidate the build.
+
+5. **Mark every seam as a boundary.** Give each component only the access its role needs and independently authorize every data and action handoff. Treat fetched content as data, not instructions; trust from one component does not transfer to the next. If a seam cannot be secured and assigned an accountable owner, stop and escalate rather than ship it.
+
+## Sources
+
+| ID | Source | Type | Used for |
+| --- | --- | --- | --- |
+| S1 | [Claude in Amazon Bedrock (bedrock-mantle)](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Bedrock runtime](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview), and [data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) | Product documentation | Deployment variants, identity and billing models, data handling, model availability, and global, multi-region, or regional routing. Verify current service and endpoint terms before deployment. |
+| S2 | [Model IDs and versioning](https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions), [model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations), and [models overview](https://platform.claude.com/docs/en/models/overview) | Product documentation | Pinned IDs versus aliases, provider-specific identifiers, model availability, and lifecycle schedules. Recheck at release time. |
+| S3 | [Anthropic Claude Cookbooks](https://github.com/anthropics/claude-cookbooks), [contribution guide](https://github.com/anthropics/claude-cookbooks/blob/main/CONTRIBUTING.md), and [proposal guidance](https://github.com/anthropics/claude-cookbooks/blob/main/.github/ISSUE_GUIDELINES.md) | Product and repository | Contribution channels, focused runnable examples, repository review/testing conventions, and proposal expectations. |
+| S4 | Building with the Claude API (Skilljar) | Course source | Evaluation datasets, graders, and the evaluation pipeline as a deployment gate. |
+| S5 | Claude Code 101 In Action (Skilljar) | Course source | Claude Code agentic tasks and MCP server roles in a multi-component workflow. |

@@ -981,6 +981,42 @@
       "verified_date": "2027-01-01",
       "status": "PreToolUse runs before a tool action and blocks it when the hook returns an explicit deny decision. A successful response without a decision leaves the normal permission flow in place; keep application authorization independent and test allowed, denied, and hook-failure paths.",
       "source": "https://code.claude.com/docs/en/hooks"
+    },
+    {
+      "topic": "Amazon Bedrock endpoint and routing choices",
+      "verified_date": "2027-01-01",
+      "status": "bedrock-mantle Messages API and bedrock-runtime InvokeModel/Converse have endpoint-specific model IDs and feature support. Global routing may span available regions, regional endpoints target one region, and inference profiles can span regions within a geography; confirm current route, feature, and lifecycle support for the selected endpoint.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock"
+    },
+    {
+      "topic": "Claude on Google Cloud service variants",
+      "verified_date": "2027-01-01",
+      "status": "Anthropic-managed Claude API and Google-managed Agent Platform differ in API surface, identity roles, billing, model IDs, data handling, and lifecycle ownership. Google-managed offers global, US/EU multi-region, and single-region endpoints; model support and endpoint prices vary.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview"
+    },
+    {
+      "topic": "Inference and data-residency routing",
+      "verified_date": "2027-01-01",
+      "status": "Inference geography and data-at-rest/endpoint-processing geography are separate controls where supported. Amazon Bedrock and Google-managed Agent Platform route through endpoint URLs or inference profiles rather than the Claude API inference_geo parameter; verify the exact product, endpoint, and route.",
+      "source": "https://platform.claude.com/docs/en/manage-claude/data-residency"
+    },
+    {
+      "topic": "Claude model identifier and lifecycle semantics",
+      "verified_date": "2027-01-01",
+      "status": "Model IDs identify pinned snapshots; older Claude API aliases can resolve to the latest dated snapshot, while newer dateless IDs are also pinned. Serving infrastructure may still change observable behavior, and provider ID formats differ.",
+      "source": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions"
+    },
+    {
+      "topic": "Partner-operated model retirement schedules",
+      "verified_date": "2027-01-01",
+      "status": "Bedrock and Google-managed Agent Platform set their own model retirement dates, which can differ from Anthropic-operated platform schedules. Verify the target platform's current status before release and again before relying on an old ID for rollback.",
+      "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "topic": "Claude Cookbook contribution channel",
+      "verified_date": "2027-01-01",
+      "status": "The current repository favors focused, self-contained educational notebooks with expected outputs and validation, and asks contributors to follow its proposal, testing, licensing, and focused-PR conventions. Recheck repository guidance before contributing.",
+      "source": "https://github.com/anthropics/claude-cookbooks/blob/main/CONTRIBUTING.md"
     }
   ],
   "limitations": [

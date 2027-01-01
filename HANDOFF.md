@@ -89,13 +89,21 @@ Lesson files are in `docs/content/developer_course/`.
 - `node --test` passed 31/31; `git diff --check` passed. The lesson/test audit was committed and pushed on `main` as `b884cd6` (`Cross-check course module question coverage`).
 - This verifies topic-to-lesson coverage only. Independent review of answer keys, distractors, source alignment, provisional skill mappings, and volatile facts remains open; the Domain 8 review gate is unchanged.
 
+### Module 5 takeaways and source update (2027-01-01)
+
+- Added the user's five Accelerators & IP Contribution takeaways after the learning material and self-check, followed by the S1–S5 sources table.
+- Expanded the learning sections to cover reusable cores and customer parameters, portable evals and safe audit records, contribution channels and maintainer-verifiable submissions, provider-specific model IDs and rollback, region-based latency/compliance/cost measurement, and least-privilege trust boundaries.
+- Rechecked current Platform documentation for Bedrock and Google Cloud offerings, data residency, model identifiers and retirement, plus the Anthropic Claude Cookbooks contribution and proposal guides; updated `research/verified_sources.json` and `research/syllabus.json`.
+- `node --test tests/course_markdown.test.js` passed 5/5. JSON parsing, five-takeaway/source placement/learning-coverage/source-registry checks, and `git diff --check` passed.
+- Module 5 is complete. Stop for explicit user review before starting any next module.
+
 ### Module 4 takeaways and source update (2027-01-01)
 
 - Added the user's five Production Engineering, Evals & Security takeaways after the learning material and self-check, followed by the S1–S5 sources table.
 - Expanded the learning sections with eval-first criteria and grader calibration, test boundaries and trace diagnosis, retrieval strategy, SDK-aware retry budgets and named fallbacks, per-call usage and cache measurement, qualified multi-agent costs, and explicit `PreToolUse` deny behavior for untrusted content.
 - Rechecked the current Platform and Claude Code documentation and Anthropic research on evals, context engineering, and multi-agent systems; updated `research/verified_sources.json` and `research/syllabus.json` with the verified facts and compatibility notes.
 - `node --test tests/course_markdown.test.js` passed 5/5. JSON parsing, five-takeaway/source placement/learning-coverage checks, and `git diff --check` passed.
-- Module 4 is complete. Stop for explicit user review before starting Module 5.
+- Module 4 was complete before Module 5 began; the user has since supplied Module 5's takeaways and sources and explicitly authorized this update.
 
 ### Module 3 takeaways and source update (2027-01-01)
 

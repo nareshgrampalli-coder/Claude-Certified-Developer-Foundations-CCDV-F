@@ -387,10 +387,10 @@
       "publication_date": null,
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
-        "The current first-party catalog lists model IDs, workload guidance, relative latency, context/output limits, thinking support, and default effort.",
-        "On 2026-12-24, the listed Haiku 5.5, Sonnet 5.6, Opus 5.6, and Fable 5.2 models each showed a 1M-token context window and a 128K synchronous output limit; verify the live catalog before implementation."
+        "The current catalog lists model IDs by platform alongside workload guidance, relative latency, features, and model-specific limits.",
+        "Platform IDs, endpoint availability, feature support, pricing, and lifecycle details differ and change over time; check the current product-specific model table before implementation."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24; catalog details are version-sensitive"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; catalog details are version-sensitive"
     },
     {
       "title": "Pricing - Claude Platform Docs",
@@ -919,6 +919,96 @@
         "Orchestrator-worker patterns fit breadth-first tasks with independent directions; domains with tightly shared context or many dependencies are a poor fit."
       ],
       "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Claude in Amazon Bedrock - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Amazon Bedrock's bedrock-mantle Messages API and bedrock-runtime InvokeModel/Converse endpoints have endpoint-specific model IDs and feature support.",
+        "Global endpoints can route dynamically across available regions, regional endpoints target one AWS region, and inference profiles can route across regions within a geography; confirm the selected route against residency and cost requirements.",
+        "The service uses AWS-managed identity and billing controls, and AWS governs its data handling."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; endpoint availability and routing are version-sensitive"
+    },
+    {
+      "title": "Claude Models on Google Cloud overview - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/overview",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Google Cloud offers both Anthropic-managed Claude API service and Google-managed Agent Platform service; their API surfaces, endpoints, identity roles, billing, model IDs, data handling, and lifecycle ownership differ.",
+        "The exact Google Cloud offering must be identified before comparing feature support, location, data handling, or operational responsibility."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; platform details are version-sensitive"
+    },
+    {
+      "title": "Claude Models on Google Cloud (Google managed) - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Google-managed Claude runs on Agent Platform and uses Google Cloud IAM credentials; global endpoints may route to any available region, multi-region endpoints constrain routing to the US or EU, and regional endpoints target one region.",
+        "Model availability, endpoint support, pricing, billing, and data-retention terms depend on the exact model and endpoint; Google controls lifecycle dates and data handling for this offering."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; endpoint and model support are version-sensitive"
+    },
+    {
+      "title": "Data residency - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/manage-claude/data-residency",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Inference geography and workspace data-at-rest/endpoint-processing geography are separate controls on supported products.",
+        "For Amazon Bedrock and Google-managed Claude on Agent Platform, endpoint URLs or inference profiles determine inference routing; the Claude API inference_geo parameter does not apply to those offerings."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; product support and routing controls are version-sensitive"
+    },
+    {
+      "title": "Model IDs and versioning - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "Each model ID identifies a pinned model snapshot; older Claude API convenience aliases can resolve to the latest dated snapshot for a minor version, while dateless IDs introduced with the 4.6 generation are canonical pinned snapshots.",
+        "Serving infrastructure can still change and cause minor observable behavior differences; model ID formats and inference-profile prefixes vary by provider."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; identifier semantics are platform- and generation-specific"
+    },
+    {
+      "title": "Model deprecations - Claude Platform Docs",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "publication_date": null,
+      "source_type": "Official Anthropic developer documentation",
+      "verified_information": [
+        "The model lifecycle distinguishes active, legacy, deprecated, and retired; requests to retired models fail.",
+        "Amazon Bedrock and Google-managed Claude on Agent Platform set their own retirement schedules, which can differ from Anthropic-operated platform dates."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; retirement schedules are time-sensitive"
+    },
+    {
+      "title": "Contributing to Claude Cookbooks - Anthropic GitHub",
+      "url": "https://github.com/anthropics/claude-cookbooks/blob/main/CONTRIBUTING.md",
+      "publication_date": null,
+      "source_type": "Official Anthropic GitHub repository guidance",
+      "verified_information": [
+        "The repository asks for focused notebooks, clear explanations and expected outputs, environment-based secret handling, and notebook validation; pull requests should explain changes and tests and remain focused.",
+        "The repository states contributions are licensed under the same license as the project; contributors must confirm they have rights to submit included material.",
+        "Its current notebook guidance recommends maintained model aliases where available, a repository-specific convention for examples rather than a production model-pinning policy."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; repository guidance can change"
+    },
+    {
+      "title": "Claude Cookbook proposal guidance - Anthropic GitHub",
+      "url": "https://github.com/anthropics/claude-cookbooks/blob/main/.github/ISSUE_GUIDELINES.md",
+      "publication_date": null,
+      "source_type": "Official Anthropic GitHub repository guidance",
+      "verified_information": [
+        "The repository welcomes self-contained, practical notebooks with clear educational value and asks proposals to explain the problem, Claude capability, learning objectives, outline, and differentiation.",
+        "The guidance discourages duplicate documentation and proposals that primarily promote external tools or lack a concrete implementation plan."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; repository guidance can change"
     }
   ],
   "unverified_information": [
