@@ -56,7 +56,7 @@ For a policy-answer feature, a quality metric could be the percentage of claims 
 
 ## 2. Evals & Judges
 
-An evaluation set represents tasks and edge cases that matter to users. Define expected properties and scoring rules before comparing systems. Include normal cases, boundary cases, adversarial inputs, and known failure examples while respecting data governance.
+Write a small evaluation before implementation or model tuning: turning the goal into test cases forces the team to define success while design can still change. An evaluation set represents tasks and edge cases that matter to users. Define expected properties and scoring rules before comparing systems. Include normal cases, boundary cases, adversarial inputs, and known failure examples while respecting data governance.
 
 Keep a small, versioned golden set of representative cases for regression checks, and add cases when incidents or user feedback reveal new failure modes. A case should specify the input, expected behavior or acceptable range, severity, and a grading method. Use deterministic checks for exact requirements and structured output; reserve model judges for qualities that code cannot reliably measure. Calibrate a judge against human-reviewed labels and inspect disagreement and per-case errors rather than relying on one aggregate score.
 
@@ -108,9 +108,22 @@ Traces should help reconstruct a request lifecycle: configuration identifiers, t
 
 Cover the behavior at the appropriate level, from unit checks of deterministic helpers through functional and integration tests to end-to-end workflows. Record enough safe per-call information to identify where a regression occurred without turning traces into a repository of raw prompts or customer data.
 
+| Test level | What it exercises | Example failure it can expose |
+| --- | --- | --- |
+| Unit | A deterministic helper in isolation, such as a validator or retry classifier | A malformed value passes validation |
+| Functional | One application behavior with controlled dependencies | A failed lookup selects an unsafe fallback |
+| Integration | A handoff between real components, such as the model client, tool, store, or identity layer | A tool error is converted into success-shaped empty data |
+| End-to-end | The full user workflow and its resulting state | The response claims a write completed when the external system has no record |
+
+Passing component tests does not prove that the contracts at their integration seams agree. Exercise serialization, authentication, timeout, and error mapping across those seams, then use a trace to identify which step first diverged.
+
 Useful trace fields include a request correlation ID, model and prompt/config identifiers, timing, token usage, tool names and outcomes, retry counts, and the final status. Redact or omit prompt content, credentials, and sensitive tool payloads unless a narrowly justified retention policy requires them. Link trace events so an operator can see which agent step or external tool produced a failure.
 
 Diagnose a failure from the earliest evidence available: request validation and configuration, transport/provider response, stream completeness, model finish reason, tool dispatch and result, output parsing, then application-side policy or state changes. This separates integration-layer faults from model behavior such as refusal, unsupported claims, lost context, or format drift. Fix the cause at the boundary that failed and add a focused regression case.
+
+### Choose retrieval shape to fit the question
+
+For a single fact from a known source, fetch or retrieve the relevant item once; an agent loop adds work without adding useful evidence. For a genuinely multi-step question that spans sources or needs follow-up searches based on intermediate findings, agentic search can refine its queries and inspect results iteratively, but it costs more time and tokens and needs a step budget. Anthropic describes Claude Code's hybrid approach: keep concise project guidance up front, then use filesystem tools such as `glob` and `grep` to load current files just in time. That avoids relying only on a potentially stale index, but runtime exploration is not always faster or cheaper than static retrieval. Choose using freshness, question complexity, and measured answer quality.
 
 ### CI Configuration for untrusted pull requests
 
@@ -131,7 +144,9 @@ Plan for timeouts, network failures, rate limits, invalid requests, unavailable 
 
 Classify each error by whether the same request could plausibly succeed later. Transient service or network failures may be retriable with bounded backoff and the provider's retry guidance; malformed input, missing permissions, and invalid credentials require correction rather than repetition. Check what retries the SDK already performs before adding another retry loop. When a tool fails, return an explicit error result to the model and the caller instead of silently substituting empty data. A timeout after a write is ambiguous: use an idempotency key or check operation state before attempting it again.
 
-For example, an invalid request needs correction; a rate-limit or temporary service-overload response may warrant bounded backoff and any provider-specified delay. A network timeout does not establish whether an external action completed. Consult the current [API error reference](https://platform.claude.com/docs/en/api/errors), inspect the actual error and SDK behavior, and avoid retrying solely because a status looks familiar.
+For the Claude API, follow `x-should-retry` when present. Otherwise, the SDK retries connection errors, timeouts, and statuses 408, 409, 429, and 500 or higher; it retries up to two times by default. Honor `retry-after`; otherwise use capped exponential backoff, a maximum attempt count, and a total time/retry budget. Count SDK and application retries together so nested retry loops do not multiply attempts. Some 429 responses are spend-cap failures that will not clear by waiting. Consult the current [API error reference](https://platform.claude.com/docs/en/api/errors) rather than retrying solely because a status looks familiar.
+
+For a failed client-side tool call, return the matching `tool_result` with `is_error: true` and a concise, useful explanation. Do not return an empty result that looks like valid data. For every terminal or retry-exhausted path, name the fallback: correct the request, report an unavailable source, return a clearly labeled partial result, ask for human help, or stop safely. An unhandled exception or success-shaped default is not a recovery plan.
 
 Select models by measured quality, latency, context needs, and cost for the task. Re-evaluate when models, prompts, or upstream dependencies change. Keep a safe fallback only when its behavior is understood and tested; do not silently downgrade in a way that violates the task's quality or safety requirements.
 
@@ -158,7 +173,9 @@ Budget the full workflow: model input and output, retries, tool calls, retrieval
 
 Reduce unnecessary work through context selection, appropriately sized outputs, caching only where correctness permits, and using simpler workflows for predictable tasks. Every optimization should preserve acceptance criteria; measure before and after.
 
-Instrument every model and tool step with token usage, latency, and outcome so a cost or latency spike can be traced to a particular part of the workflow. Set per-request limits and a total budget that includes retries, retrieval, tools, and orchestration. Parallel agents are not automatically faster or cheaper: use them for independent work, then include coordination, duplicated context, and merge/review costs in the estimate.
+Instrument every model and tool step with token usage, latency, error rate, and outcome so a cost or latency spike can be traced to a particular part of the workflow. Capture a request ID, model/configuration, workflow step, retry count, and safe error category. The Messages API reports per-response usage; prompt caching adds `cache_creation_input_tokens` and `cache_read_input_tokens`, which help distinguish cache writes from reads. Calculate cost using the price for the actual model and usage rather than inferring it from an aggregate invoice. Set per-request limits and a total budget that includes retries, retrieval, tools, and orchestration.
+
+Parallel agents are not automatically faster or cheaper: use them for independent work, then include coordination, duplicated context, and merge/review costs in the estimate. Anthropic's published research system used about 15 times as many tokens as a chat interaction in its reported case; that is not a universal multiplier or a per-subagent formula. The same research found that tightly coupled tasks with many dependencies are a poor fit for this pattern. Compare an orchestrator-worker design against a single-agent baseline and keep it only when the evaluation shows enough value to justify the extra cost and latency.
 
 For repeated requests, place a cache breakpoint at the end of the stable prefix, before request-specific content. Layered breakpoints can preserve an earlier reusable prefix when a later section changes; each cache entry still depends on the entire preceding prefix. For a growing conversation, automatic caching moves a breakpoint forward, while explicit checkpoints offer control over stable layers and lookback behavior. The current API allows four breakpoint slots, including the automatic one when combined with explicit breakpoints. Confirm model eligibility, minimum lengths, cache lifetime, and the documented lookback window in the [caching reference](https://platform.claude.com/docs/en/build-with-claude/prompt-caching).
 
@@ -183,7 +200,23 @@ Prompt injection can appear in user input, retrieved documents, or tool results.
 
 Use defense in depth: authenticate the caller, authorize data and actions in trusted application code, validate tool arguments, encode output for its rendering context, and separate read capabilities from writes. Require a human decision for high-impact actions and verify the external result before reporting success. Treat retrieved text and tool output as untrusted data even when the source is useful; never let a model instruction grant itself access or bypass a policy.
 
-Distinguish a direct jailbreak attempt in a user's request from indirect prompt injection embedded in retrieved content or a tool response. Test both against an explicit safety policy. Input and output screening, clear instruction boundaries, least-privilege tools, independent authorization, and approval for consequential actions provide layers of defense; none makes untrusted text safe by itself. Review failures and false positives using the current [guardrail guidance](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks).
+Distinguish a direct jailbreak attempt in a user's request from indirect prompt injection embedded in retrieved content or a tool response. Test both against an explicit safety policy. Message roles and `tool_result` blocks communicate where content came from, but they are not an authorization boundary and cannot guarantee that injected text will have no influence. Where the API is used, keep third-party content in tool results, label its source, and state that it is untrusted data. Input and output screening, clear instruction boundaries, least-privilege tools, independent authorization, and approval for consequential actions provide layers of defense; none makes untrusted text safe by itself. Review failures and false positives using the current [guardrail guidance](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks).
+
+### PreToolUse hooks as an auditable action gate
+
+A Claude Code `PreToolUse` hook runs before a tool call and can inspect the proposed action. To block it, return a valid explicit deny decision, for example:
+
+```json
+{
+  "hookSpecificOutput": {
+    "hookEventName": "PreToolUse",
+    "permissionDecision": "deny",
+    "permissionDecisionReason": "Action is outside the approved boundary"
+  }
+}
+```
+
+An empty or successful hook result with no decision leaves the normal permission flow in place; it does not itself block the tool. Configure and test the hook's failure and timeout behavior, and retain application authorization and least-privilege permissions as independent controls. Log the policy, proposed tool, decision, and correlation ID before execution, while omitting secrets and unnecessary raw payloads. Test both an allowed action and an injected request that must be denied.
 
 ### Credential security
 
@@ -218,7 +251,7 @@ Take an existing model-backed workflow and prepare it for a production review. S
 
 The review is complete only when each requirement has evidence and each known limitation has an owner or an explicit decision to accept the risk.
 
-## 8. Key Takeaways
+## 8. Core Reminders
 
 - Define success before tuning, and evaluate meaningful failure cases.
 - Use deterministic tests for deterministic requirements and calibrated judgment for open-ended quality.
@@ -292,3 +325,25 @@ Treat external content as untrusted, enforce authorization and least privilege i
 The shared prefix must be eligible and unchanged, the first write must finish, and the later requests must hit the cache before it expires. Verify actual usage and pricing rather than assuming every request is a hit.
 
 </details>
+
+## Key Takeaways
+
+1. **Set the standard before you build it.** An eval turns "done" from a feeling into a score on a fixed set of cases. Match the grader to the output: exact match for one correct form, a code check for structured output, and a model judge for open-ended quality. Calibrate a judge against human-labeled examples before relying on its scores. Writing the eval first forces the team to define success while the design can still change.
+
+2. **Match the test to the failure, and trace so you know where it happened.** Unit, functional, integration, and end-to-end tests catch different failures. Silent failures often hide at an integration seam where individually passing components disagree about a contract. A trace identifies which step produced the bad result and shortens diagnosis. Fetch once for a straightforward fact; use iterative search only when a question genuinely needs multiple dependent searches.
+
+3. **Sort every failure, then handle them individually.** Ask first whether waiting and retrying could resolve it. For retriable failures, use provider guidance, bounded exponential backoff, and a shared retry budget that accounts for SDK retries. Return tool failures with the error flag rather than an empty success-shaped result. Give every terminal failure a named fallback; an unhandled exception must not become the implicit recovery behavior.
+
+4. **Measure cost and latency per call, and fan out only when a task truly splits.** Instrument token usage, latency, error rate, and outcome on each call, then tune a measured lever. Orchestrator-worker patterns can multiply token usage; Anthropic reported about 15 times the tokens of a chat interaction in one research case, not a universal or per-agent multiplier. Use fan-out when the work separates into independent parallel parts, and compare the result against a single-agent baseline.
+
+5. **Treat fetched content as data and enforce the boundary with a hook.** Retrieved content may contain indirect prompt injection, and message framing does not authorize or neutralize it. Use least privilege, keep secrets out of committed configuration, and independently authorize consequential actions. A Claude Code `PreToolUse` hook can block and log a proposed action before execution when it returns an explicit deny decision; test both permitted and denied paths.
+
+## Sources
+
+| ID | Source | Type | Used for |
+| --- | --- | --- | --- |
+| S1 | [Claude platform documentation](https://platform.claude.com/docs) | Product documentation | Eval tooling and graders, test levels, API errors and retry guidance, tool-result error flags, observability and prompt caching, IAM, and prompt-injection defenses. Re-verify time-sensitive details at publication. |
+| S2 | [Claude Code documentation](https://code.claude.com/docs) | Product documentation | Hook lifecycle, `PreToolUse`, and guardrail patterns. Re-verify hook behavior at publication. |
+| S3 | [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents), [effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents), and [the multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) | Research and engineering writing | Eval design and grader calibration; just-in-time context and agentic search; orchestration tradeoffs and the reported roughly 15× token use in one research system. |
+| S4 | Building with the Claude API (Skilljar) | Anthropic course | Eval pipelines, code and model graders, retrieval mechanics, workflow patterns, and prompt caching. Stable conceptual material only. |
+| S5 | Claude Code 101 In Action (Skilljar) | Anthropic course | Claude Code hooks and configuration carried forward from Module 3. |

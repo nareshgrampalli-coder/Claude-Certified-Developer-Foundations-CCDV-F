@@ -89,13 +89,21 @@ Lesson files are in `docs/content/developer_course/`.
 - `node --test` passed 31/31; `git diff --check` passed. The lesson/test audit was committed and pushed on `main` as `b884cd6` (`Cross-check course module question coverage`).
 - This verifies topic-to-lesson coverage only. Independent review of answer keys, distractors, source alignment, provisional skill mappings, and volatile facts remains open; the Domain 8 review gate is unchanged.
 
+### Module 4 takeaways and source update (2027-01-01)
+
+- Added the user's five Production Engineering, Evals & Security takeaways after the learning material and self-check, followed by the S1–S5 sources table.
+- Expanded the learning sections with eval-first criteria and grader calibration, test boundaries and trace diagnosis, retrieval strategy, SDK-aware retry budgets and named fallbacks, per-call usage and cache measurement, qualified multi-agent costs, and explicit `PreToolUse` deny behavior for untrusted content.
+- Rechecked the current Platform and Claude Code documentation and Anthropic research on evals, context engineering, and multi-agent systems; updated `research/verified_sources.json` and `research/syllabus.json` with the verified facts and compatibility notes.
+- `node --test tests/course_markdown.test.js` passed 5/5. JSON parsing, five-takeaway/source placement/learning-coverage checks, and `git diff --check` passed.
+- Module 4 is complete. Stop for explicit user review before starting Module 5.
+
 ### Module 3 takeaways and source update (2027-01-01)
 
 - Added the user's seven takeaways at the end of `module-03-claude-code-mcp-integration.md` and expanded the learning sections to explain permission risk, AI review triage, cross-runtime Skills and subagents, durable context, portable plugins, MCP scope/transport, and enterprise identity/audit/configuration.
 - Rechecked relevant official documentation. The lesson distinguishes stable Messages API Skills loading from feature-specific beta requirements, explicit subagent skill preloading from inherited context, project-scoped stdio configuration from a shared hosted server, and successful `PostToolUse` from failed `PostToolUseFailure` events.
 - Updated `research/verified_sources.json` and `research/syllabus.json` with the current source records and technical compatibility notes.
 - `node --test tests/course_markdown.test.js` passed 5/5. JSON parsing, seven-item/end-section checks, learning-topic checks, source-note checks, and `git diff --check` passed.
-- Module 3 is complete. Commit and push this module, then stop for explicit user review before starting Module 4; wait for its takeaways, sources, and confirmation.
+- Module 3 is complete and pushed on `main` as `a66b9c3`. Module 4 began only after the user supplied its takeaways and sources and explicitly authorized the update.
 
 ### Module 2 takeaways and source update (2027-01-01)
 

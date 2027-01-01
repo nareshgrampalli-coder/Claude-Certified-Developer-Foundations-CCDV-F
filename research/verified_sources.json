@@ -441,10 +441,10 @@
       "publication_date": null,
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
-        "Prompt caching supports automatic and explicit breakpoints, eligibility constraints, cache-write and cache-read usage, and different lifetimes; the automatic breakpoint uses one of four available slots.",
-        "Cache matches depend on the full prefix, and the documentation describes layered and growing-conversation breakpoint placement and lookback behavior."
+        "Prompt caching supports automatic and explicit breakpoints, eligibility constraints, cache-write and cache-read usage, and different lifetimes; inspect cache_creation_input_tokens and cache_read_input_tokens in response usage rather than assuming a hit.",
+        "Cache matches depend on the full prefix, and the documentation describes layered and growing-conversation breakpoint placement and lookback behavior. Eligibility, TTL, model support, and pricing are version-sensitive."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; eligibility, model support, TTLs, and pricing are version-sensitive"
     },
     {
       "title": "Structured outputs - Claude Platform Docs",
@@ -568,7 +568,7 @@
         "Third-party content should remain untrusted tool-result data with its source identified; JSON encoding can clarify boundaries but does not replace authorization.",
         "Input and tool-output classifiers should be handled explicitly, and synthetic red-team cases should verify that unauthorized actions remain blocked."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Developer API keys - Claude Platform Docs",
@@ -623,9 +623,11 @@
       "publication_date": null,
       "source_type": "Official Anthropic API documentation",
       "verified_information": [
-        "The API documents distinct invalid-request, rate-limit, overload, and other error classes; retry decisions need error-specific handling."
+        "The API documents distinct invalid-request, rate-limit, overload, and other error classes; retry decisions need error-specific handling.",
+        "The SDK retries up to two times by default and follows x-should-retry when present; otherwise it retries connection errors, timeouts, and statuses 408, 409, 429, and 5xx. It follows retry-after or falls back to exponential backoff.",
+        "Some 429 spend-cap failures continue until access resumes and should not be retried as if waiting would resolve them; account for SDK retries in the application retry budget."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01; retry policy and status handling are version-sensitive"
     },
     {
       "title": "Build an MCP server",
@@ -698,10 +700,10 @@
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
         "Success criteria should be specific, measurable, achievable, and relevant; many applications need multiple task and operational dimensions.",
-        "Evaluation cases should reflect the task and edge cases, and grading should be automated where possible.",
-        "Code grading is suited to deterministic requirements; model-based grading is flexible but should be validated for reliability before scaling."
+        "Build evaluation cases for representative tasks and edge cases before iterating on prompts, then use held-out cases to validate behavior.",
+        "Exact-match and code graders suit deterministic requirements; model-based graders handle open-ended criteria but should be validated for reliability before scaling."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-24"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "Handle errors - Claude Platform Docs",
@@ -733,10 +735,10 @@
       "source_type": "Official Anthropic developer documentation",
       "verified_information": [
         "A client-side tool_use block is a request with an identifier, name, and input; the application runs the tool and returns a matching tool_result.",
-        "The assistant content is preserved in the next request, every client tool call receives a result even on failure, and errors can set is_error to true.",
+        "The assistant content is preserved in the next request, every client tool call receives a matching result even on failure, and failed or invalid calls can set is_error to true.",
         "In the user message containing results, tool_result blocks come before any text; server tools have a different execution flow."
       ],
-      "verification_status": "Verified by direct page retrieval on 2026-12-25"
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
     },
     {
       "title": "MCP connector - Claude Platform Docs",
@@ -881,6 +883,40 @@
       "verified_information": [
         "The model_context_window_exceeded stop reason means the response filled the model's context window.",
         "Treat this response as truncated and inspect stop_reason before using it as complete output."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Demystifying evals for AI agents - Anthropic Research",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "publication_date": null,
+      "source_type": "Anthropic research article",
+      "verified_information": [
+        "Evals make agent behavior and regressions measurable before they affect users, and writing them early forces teams to specify success.",
+        "Agent evaluations can combine code-based, model-based, and human graders; model-based graders are non-deterministic and should be calibrated with human graders.",
+        "Track outcomes, traces, token usage, latency, and error rates alongside task quality."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Effective context engineering for AI agents - Anthropic Research",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "publication_date": null,
+      "source_type": "Anthropic research article",
+      "verified_information": [
+        "Just-in-time context keeps lightweight references and uses tools to load relevant data as needed; it trades up-front retrieval for runtime exploration, which can be slower and requires suitable tools and guidance.",
+        "A hybrid approach loads essential guidance up front and retrieves current material on demand; Claude Code combines CLAUDE.md with filesystem tools such as glob and grep."
+      ],
+      "verification_status": "Verified by direct page retrieval on 2027-01-01"
+    },
+    {
+      "title": "Multi-agent research system - Anthropic Research",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "publication_date": null,
+      "source_type": "Anthropic research article",
+      "verified_information": [
+        "The reported multi-agent research system used about 15 times as many tokens as chat interactions; this is a result from that system, not a universal or per-agent multiplier.",
+        "Orchestrator-worker patterns fit breadth-first tasks with independent directions; domains with tightly shared context or many dependencies are a poor fit."
       ],
       "verification_status": "Verified by direct page retrieval on 2027-01-01"
     }

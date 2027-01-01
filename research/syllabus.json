@@ -939,6 +939,48 @@
       "verified_date": "2027-01-01",
       "status": "Protected remote HTTP MCP implementations should follow the specification's OAuth 2.1 flow; stdio implementations should obtain service credentials from the environment. Keep secrets out of committed configuration.",
       "source": "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
+    },
+    {
+      "topic": "Messages API failure classification and retries",
+      "verified_date": "2027-01-01",
+      "status": "The SDK retries up to two times by default, follows x-should-retry and retry-after when present, and otherwise retries connection errors, timeouts, 408, 409, 429, and 5xx with exponential backoff. Bound the total application retry budget across SDK and application attempts; some spend-cap 429 errors persist until access resumes.",
+      "source": "https://platform.claude.com/docs/en/api/errors"
+    },
+    {
+      "topic": "Client-side tool failure results",
+      "verified_date": "2027-01-01",
+      "status": "Return one matching tool_result for every client-side tool_use, including failed calls; set is_error to true on failure. Preserve tool-result framing and treat external tool content as untrusted.",
+      "source": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+    },
+    {
+      "topic": "Evaluation timing and grader calibration",
+      "verified_date": "2027-01-01",
+      "status": "Define representative task cases and measurable success criteria before implementation or prompt iteration. Use exact-match or code graders for deterministic requirements, model graders for open-ended quality, and calibrate model judgments against human-labeled cases. Track task outcomes, traces, token use, latency, and errors.",
+      "source": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
+    },
+    {
+      "topic": "Prompt-cache usage measurement",
+      "verified_date": "2027-01-01",
+      "status": "Measure cache_creation_input_tokens and cache_read_input_tokens in response usage rather than assuming a hit; cache eligibility, TTL, model support, and pricing are version-sensitive.",
+      "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+    },
+    {
+      "topic": "Agentic retrieval strategy",
+      "verified_date": "2027-01-01",
+      "status": "Use a direct fetch for a straightforward fact and iterative, just-in-time retrieval when a question needs dependent exploration; runtime navigation can cost more time and tokens. A hybrid can provide essential context up front and retrieve current material on demand.",
+      "source": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
+    },
+    {
+      "topic": "Multi-agent token-cost tradeoff",
+      "verified_date": "2027-01-01",
+      "status": "Orchestrator-worker patterns fit independent parallel directions and are a poor fit for tightly coupled work with many dependencies. Anthropic reported about 15x chat token use in one multi-agent research system; this is a case-specific result, not a universal multiplier.",
+      "source": "https://www.anthropic.com/research/multi-agent-research-system"
+    },
+    {
+      "topic": "Claude Code PreToolUse hook decisions",
+      "verified_date": "2027-01-01",
+      "status": "PreToolUse runs before a tool action and blocks it when the hook returns an explicit deny decision. A successful response without a decision leaves the normal permission flow in place; keep application authorization independent and test allowed, denied, and hook-failure paths.",
+      "source": "https://code.claude.com/docs/en/hooks"
     }
   ],
   "limitations": [
